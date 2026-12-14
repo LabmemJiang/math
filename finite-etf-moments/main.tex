@@ -1,0 +1,344 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\arraystretch}{1.18}
+
+\title[Finite moments of equiangular tight frames]
+  {The first construction-dependent moments of random subframes of equiangular tight frames}
+\author{Kenan Jiang}
+\author{Chengjian Xu}
+\date{}
+\subjclass[2020]{Primary 42C15, Secondary 05C38, 15B48}
+\keywords{Equiangular tight frames, erasures, spectral moments, conference matrices, Latin squares}
+\hypersetup{pdftitle={The first construction-dependent moments of random subframes of equiangular tight frames},
+  pdfauthor={Kenan Jiang and Chengjian Xu}}
+
+\begin{document}
+
+\begin{abstract}
+For equiangular tight frames of the same size, we determine the
+first order at which the expected spectral moments after independent
+erasures can differ. The threshold is six over the complex numbers
+and ten over the reals. At the threshold the difference is governed
+by squared triangle phases or by signed complete graphs on five
+vertices. We give explicit pairs of frames, exact differences for
+both Bernoulli and uniform fixed-size samples, and a separation at
+every higher order for fixed sample sizes.
+\end{abstract}
+\maketitle
+
+\section{Dependence on the frame}
+
+Let $F$ have $n$ unit columns in $\mathbb F^m$, with
+$\mathbb F=\mathbb R$ or $\mathbb C$. Assume that $FF^*=(n/m)I$
+and that the off-diagonal entries of its Gram matrix $G=F^*F$ have
+constant modulus. Thus $F$ is an equiangular tight frame (ETF).
+The case $n=m$ gives an orthonormal basis, so take $m<n$. Then
+\begin{equation}\label{eq:seidel}
+ G=I+\mu S,\qquad \mu^2=\frac{n-m}{m(n-1)},\qquad
+ S^2=(n-1)I+\frac{n/m-2}{\mu}S .
+\end{equation}
+Indeed $G^2=(n/m)G$ gives both the formula for $\mu>0$ and the
+quadratic relation. The Hermitian matrix $S$ has zero diagonal and
+unimodular off-diagonal entries.
+
+For a diagonal matrix $P$ with independent Bernoulli$(p)$ entries,
+$0<p<1$, and a uniform $k$-subset $R$ of $[n]=\{1,\ldots,n\}$, put
+\[
+ m_r(F,p)=\frac1n\E\Tr(FPF^*)^r,\qquad
+ A_r(F,k)=\E\Tr(G_{RR}^r),\qquad r\ge1 .
+\]
+We use the normalization of Haikin, Gavish, Mixon and Zamir
+\cite[(7.4)]{HGMZ} for $m_r$ and the full trace for $A_r$.
+Their Question~6 in \S11.2 asks whether the choice of ETF can affect
+the finite-dimensional moments. Earlier calculations include the
+low-order erasure moments in \cite{HZG,HGMZ}. For the asymptotic
+moment problem see \cite{HZ}.
+
+\begin{theorem}\label{thm:threshold}
+For two ETFs of equal dimensions write $\Delta$ for the second
+value minus the first. Over $\mathbb C$, $\Delta m_r$ and
+$\Delta A_r$ vanish for all $r\le5$. Over $\mathbb R$ they vanish
+for all $r\le9$. With $v=p(1-p)$ there are pairs giving
+\[
+\begin{array}{c|c|c|c|c|c}
+\mathbb F&m\times n&r&\Delta m_r&k&\Delta A_r\\ \hline
+\mathbb C&3\times6&6&-16v^3/125&3&-24/625\\
+\mathbb R&15\times36&10&-67584v^5/1953125&5&-768/232421875
+\end{array}
+\]
+Each pair also has $\Delta A_s<0$ at the indicated $k$ for every
+$s>r$. At each such order the Bernoulli polynomials differ except
+possibly at finitely many $p$.
+\end{theorem}
+
+These thresholds concern the first possible order over all dimensions.
+Conditioning on the set selected by $P$ and using the common nonzero
+spectrum of the two Gram matrices gives
+\begin{equation}\label{eq:bern}
+ n m_r(F,p)=\sum_{k=0}^n\binom nk p^k(1-p)^{n-k} A_r(F,k).
+\end{equation}
+Here $A_r(F,0)=0$. Divide by $(1-p)^n$ to see independence of
+the basis functions. In particular if $n\Delta m_r=Cv^d$ with
+$n\ge2d$, then
+\begin{equation}\label{eq:extract}
+ \Delta A_r(k)=C\binom{n-2d}{k-d}\bigg/\binom nk ,
+\end{equation}
+by multiplying $v^d$ by $(p+1-p)^{n-2d}$. Out-of-range binomial
+coefficients are zero.
+
+\section{Centered words and the complex case}
+
+Put $D=P-pI$. Since $FPF^*=(pn/m)I+FDF^*$, we can expand the
+power about a scalar matrix. Its centered terms have the form
+\begin{equation}\label{eq:words}
+ \E\Tr(FDF^*)^j=
+ \sum_{i_1,\ldots,i_j}\E\bigg[\prod_{a=1}^j D_{i_ai_a}\bigg]
+                \prod_{a=1}^jG_{i_ai_{a+1}},\qquad i_{j+1}=i_1 .
+\end{equation}
+A word is rooted at its first position. Its shape is the partition
+of positions by equality of labels, with distinct blocks assigned
+distinct labels. The expectation depends only on the shape. As in
+the centered walk expansion of \cite[\S2]{JF}, a label occurring
+once annuls the expectation. Hence there are at most $\lfloor j/2\rfloor$
+vertices in a surviving shape. Loops have weight one. With at most
+two vertices every crossing has a return in the opposite direction,
+giving only powers of $\mu$. This proves the assertion through order
+five, using \eqref{eq:bern}.
+
+For distinct $i,j,k$ set $z_{ijk}=S_{ij}S_{jk}S_{ki}$ and write
+\[
+ \Sigma_3(S)=\sum_{i<j<k}\Re(z_{ijk}^2).
+\]
+\begin{proposition}\label{prop:six}
+For any pair of complex ETFs of the same size,
+\[
+ n\Delta m_6=6\mu^6 v^3\,\Delta\Sigma_3 .
+\]
+\end{proposition}
+
+\begin{proof}
+Only the term $j=6$ with three vertices can contribute a difference.
+Each vertex occurs twice, giving the mask factor $v^3$. Orient the
+triangle cyclically. Conservation of flow makes the forward count
+minus the reverse count the same integer $b$ on each edge, with
+$3|b|\le6$. The phase is $z_{ijk}^b$. For $b=0$ it is constant.
+For $|b|=1$ summing over injective labels gives $\Tr S^3$, determined
+by the spectrum of $G$. For $|b|=2$ the word runs twice around the
+triangle with no other steps. The three starting points and two
+directions give $6\Re(z_{ijk}^2)$ on each unordered triple.
+\end{proof}
+
+\subsection*{Two conference matrices}
+On $\{0,1,2,3,4,\infty\}$ let $C$ be real symmetric with zero
+diagonal. Give edges at $\infty$ and edges of the pentagon sign $+1$,
+and all others sign $-1$. Any two distinct rows have two agreements
+and two disagreements away from their own indices, so $C^2=5I$.
+Let $U$ act on coordinates $0,1$ by
+\[
+        2^{-1/2}\begin{pmatrix}1&i\\ i&1\end{pmatrix}
+\]
+and fix the rest. Put $C'=UCU^*$. The two-by-two principal block
+commutes with the rotation, and applying the rotation to any sign
+pair gives two entries of modulus one. Thus $C'$ has the same
+conference property. In each case $I+S/\sqrt5$ is positive
+semidefinite with three eigenvalues $2$ and three zeros, giving an
+ETF by factorization. See \cite{Et} for related conference constructions.
+
+At the four external vertices the signs to $0,1$ agree twice and
+disagree twice. Rephase both rotated coordinates by $e^{-i\pi/4}$.
+The agreeing pairs are then unchanged and the disagreeing pairs
+acquire a common factor $-i$. Exactly eight triangles acquire purely
+imaginary product, those with one rotated vertex and one external
+vertex of each kind. All other products remain real. Hence
+$\Sigma_3(C)=20$ and $\Sigma_3(C')=4$. Proposition~\ref{prop:six}
+and \eqref{eq:extract} give the complex row of the theorem.
+
+\section{Even graphs and the real case}
+
+Now every off-diagonal sign is real. Remove loops from a word and
+keep exactly the unordered edges traversed an odd number of times.
+Retain the vertex set. The resulting simple graph $H$ has only even
+degrees, since the word is closed. Up to a power of $\mu$ the sum
+of Gram products for this shape is
+\[
+ J(H)=\sum_{\phi:V(H)\hookrightarrow[n]}
+                \prod_{ab\in E(H)} S_{\phi(a)\phi(b)}.
+\]
+
+\begin{proposition}\label{prop:reduce}
+If the simple graph $H$ has all degrees even and at most five
+vertices, $J(H)$ depends only on $m,n,H$
+unless $H=K_5$.
+\end{proposition}
+
+\begin{proof}
+An isolated vertex can be deleted at the cost of a factor
+$n-|V(H)|+1$. Suppose a vertex has degree two. Fix the remaining
+injective labels, with set $B$, and let $a,b$ be the labels of its
+neighbors. By \eqref{eq:seidel},
+\[
+ \sum_{x\notin B} S_{ax}S_{xb}
+ =\frac{n/m-2}{\mu} S_{ab}
+        -\sum_{x\in B\setminus\{a,b\}}S_{ax}S_{xb}.
+\]
+The first term inserts an edge between the neighbors after deletion.
+Each subtracted term routes the two edges through a specified
+remaining vertex. Cancel repeated edges in pairs using $S_{ij}^2=1$
+for $i\ne j$. All resulting graphs have even degrees and fewer
+vertices, so we may iterate. A nonempty terminal graph has minimum
+degree at least four and hence must be $K_5$ under our size bound.
+\end{proof}
+
+By \eqref{eq:words} the result through order nine follows, since
+at most four vertices survive. Put
+\[
+ \Sigma_5(S)=\sum_{\substack{B\subset[n]\\|B|=5}}
+                 \prod_{\substack{i,j\in B\\ i<j}} S_{ij}.
+\]
+\begin{proposition}\label{prop:ten}
+For real ETFs of the same size,
+\[
+           n\Delta m_{10}=2640\,\mu^{10}v^5\,\Delta\Sigma_5 .
+\]
+\end{proposition}
+
+\begin{proof}
+A contributing difference requires $j=10$, five vertices visited
+twice each, and odd-edge graph $K_5$. There are just enough steps
+to traverse each of the ten edges once. On a specified five-set
+each such word has the same sign product and mask factor $v^5$.
+
+For clarity label the five vertices $0,\ldots,4$. Let $f(x,E)$
+count ways to use every edge of $E$ exactly once starting at $x$
+and ending at 0. Then
+\[
+ f(x,\varnothing)=\mathbf1_{x=0},\qquad
+ f(x,E)=\sum_{\{x,y\}\in E}f(y,E\setminus\{\{x,y\}\})\quad(E\ne\varnothing).
+\]
+This recursion over the $2^{10}$ edge sets gives $f(0,E(K_5))=528$,
+as verified in the accompanying certificate. The root has five
+choices and orientations are already counted. This gives $2640$
+words on the specified set.
+\end{proof}
+
+\subsection*{Two Latin square graphs}
+For $0\le a,b<6$ let $L(a,b)=a+b\bmod6$. For $a=i+3e$,
+$b=j+3f$ with $0\le i,j<3$ and $e,f\in\{0,1\}$ put
+\[
+ L'(a,b)=\big((i+(-1)^ej)\bmod3\big)+3\big((e+f)\bmod2\big).
+\]
+These are the multiplication tables of the cyclic and dihedral
+groups of order six. Join distinct cells of each Latin square when
+they share a row, column or symbol. Write $A$ for the adjacency
+matrix and $J$ for the all-ones matrix. The degree is 15. Adjacent
+cells have four other cells on their common line and two cross
+intersections as common neighbors. For nonadjacent cells the six
+ordered choices of different line types give six distinct common
+neighbors, since any two types determine a cell. Thus
+\[
+ A^2=9I+6J,\qquad S=2A-J+I,\qquad (I-S)^2=36I .
+\]
+The trace of $S$ is zero. Its eigenvalues are $7,-5$ with
+multiplicities $15,21$. Therefore $I+S/5$ is the Gram matrix of a
+real $15\times36$ ETF.
+
+\subsection*{Integer certificate}
+The verification uses only the Python standard library. With Python
+3.9 or later run \texttt{python -B verify\_etf\_moments.py}. In the complex
+case it stores the phases after rephasing as exponents modulo four
+and checks the conference identities. In the real case it checks
+$S^2=35I+2S$ and enumerates all $\binom{36}5=376992$ five-sets
+for each construction.
+
+On a five-set switch by a diagonal sign matrix to make the first
+off-diagonal row entries positive. This preserves the spectrum and
+the ten-edge product, since each vertex has degree four. Thus at
+most $2^6$ patterns need matrix arithmetic. With $T_B=5G_{BB}$
+the counts by sign and the direct power sums are
+\[
+\begin{array}{c|rr|r|r}
+ & +&-&\Sigma_5&\sum_B\Tr(T_B^{10})\\ \hline
+ L &181440&195552&-14112&414083409213600\\
+ L'&179136&197856&-18720&414083397048480
+\end{array}
+\]
+The final column uses integer matrix multiplication independently
+of the Euler word count. Its difference is
+$-12165120=2640(-4608)$. Dividing by $36\cdot5^{10}$ gives the
+coefficient of $v^5$ by Proposition~\ref{prop:ten}. Dividing by
+$\binom{36}5\,5^{10}$ gives the five-column difference, also obtained
+from \eqref{eq:extract}.
+
+\section{Higher orders and a determinant comparison}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:threshold}]
+It remains to check higher orders. Expand the trace directly on a
+uniform five-set in the real example. Every injective labeling of
+a given shape occurs on the same number of five-sets. Thus
+Proposition~\ref{prop:reduce} cancels every difference except those
+with odd-edge graph $K_5$. Each such shape has a positive scalar
+weight times the sign product on its five vertices. An Euler word
+with any number of loops inserted supplies one such shape at each
+order $s\ge10$. The difference is strictly negative.
+
+For the complex pair on triples, a word and its reverse contribute
+a positive multiple of $\Re(z^b)$, with the same convention for
+winding as above. Words on fewer vertices give no difference.
+The frequencies of $\Re z=-1,0,1$ are $(10,0,10)$ and $(6,8,6)$.
+Indeed $\Tr S^3=0$ balances the real signs in each example, and
+the eight imaginary triangles were counted above. The averaged
+difference is zero for odd $b$ and for $4\mid b$, and negative for
+$b\equiv2\bmod4$. Two full turns with added loops give a term of
+the latter kind at every $s\ge6$. Finally \eqref{eq:bern} implies
+that each corresponding Bernoulli difference is a nonzero polynomial.
+\end{proof}
+
+For the real examples every five-column Gram matrix is positive
+definite by strict diagonal dominance. Write $D_1,D_2$ for the
+products of their determinants over all five-sets in the order
+$L,L'$. Collecting integer determinants of $T_B$ in the same
+enumeration gives
+\[
+ \left(\frac{D_2}{D_1}\right)^{1/72}
+ =\frac{1728^{10}\cdot2000^{12}\cdot2112^{10}}
+        {1296\cdot1872^{15}\cdot2048^{15}\cdot2304}>1 .
+\]
+Thus the expected log determinant of the five-column Gram matrix
+also differs. The metric in \cite[(3.8)]{HGMZ} uses the row Gram
+matrix for $k\ge m$, a different size regime.
+
+\begin{thebibliography}{9}
+\bibitem{Et} Boumediene Et-Taoui,
+\emph{Complex conference matrices, complex Hadamard matrices and
+equiangular tight frames},
+\href{https://arxiv.org/abs/1409.5720}{arXiv:1409.5720} (2014).
+
+\bibitem{HGMZ} Marina Haikin, Matan Gavish, Dustin G. Mixon and Ram Zamir,
+\emph{Asymptotic frame theory for analog coding},
+Found. Trends Commun. Inf. Theory \textbf{18} (2021), no.~4, 526--645.
+\doi{10.1561/0100000125}. Numbering as in
+\href{https://arxiv.org/abs/2108.12618}{arXiv:2108.12618}.
+
+\bibitem{HZ} Marina Haikin and Ram Zamir,
+\emph{Moments of subsets of general equiangular tight frames},
+\href{https://arxiv.org/abs/2107.00888}{arXiv:2107.00888} (2021).
+
+\bibitem{HZG} Marina Haikin, Ram Zamir and Matan Gavish,
+\emph{Frame moments and Welch bound with erasures},
+Proc. IEEE Int. Symp. Inform. Theory (ISIT), 2018, pp.~2057--2061.
+\doi{10.1109/ISIT.2018.8437468}.
+
+\bibitem{JF} Kenan Jiang,
+\emph{Spectral edges of random restrictions of flat unitary matrices},
+\href{https://github.com/LabmemJiang/math/tree/main/farrell-fourier-minors}{preprint} (2026).
+\end{thebibliography}
+\end{document}

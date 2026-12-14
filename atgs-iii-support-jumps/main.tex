@@ -1,0 +1,678 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\OOE}{\mathcal O_E}
+\newcommand{\Nm}{\mathrm N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\spc}{\operatorname{sp}}
+
+\title[Geometric Support III. Lifting and support jumps]{Arithmetic Theory of Geometric Support III. Quantitative Lifting and Support Jumps}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support III. Quantitative Lifting and Support Jumps}}
+\begin{document}
+\begin{abstract}
+For a fixed projective variety over a number field, we bound the
+total logarithmic weight of primes at which a geometric integral
+$r$-fold of degree at most $D$ can fail to lift as a fundamental
+cycle. The bound is exponential in $D^{r+1}\log(2D)$. We obtain
+an integral comparison of bounded-degree cycle lattices, and a
+variant for short arithmetic programs. On a product of two elliptic
+curves and two projective lines we then exhibit a two-dimensional
+coherent subspace orthogonal to all nodal support in characteristic
+zero. At primes $p\equiv11\bmod12$ it occurs on a single nodal
+section. The least degree of a surface detecting the subspace is
+of order $p^{1/4}$. The subspace contains no nonzero rational Betti
+class.
+\end{abstract}
+\maketitle
+
+\section{Lifting fundamental cycles}
+
+Fix a number field $E$ and a smooth projective geometrically
+integral variety $X\subset\PP^m_E$ of dimension $b_X$. Fix a smooth
+projective model off finitely many places and integral homogeneous
+equations cutting it out there. Use degrees in this embedding.
+For a finite set of finite places write
+\[
+                   w(S)=\sum_{v\in S}\log\Nm v ,
+\]
+where $\Nm v$ is the residue field cardinality. Fix $0\le r\le b_X$.
+Throughout, specialization uses a chosen prolongation of the place
+to an algebraic closure.
+
+\begin{theorem}\label{lifting}
+For every integer $D\ge2$ there is an exceptional set $S_D$ with
+\begin{equation}\label{weight}
+             w(S_D)\le\exp(C_XD^{r+1}\log(2D)).
+\end{equation}
+For $v\notin S_D$, every integral $r$-fold $Z_0$ of degree
+$d\le D$ in the geometric special fiber is the fundamental cycle
+of the specialization of a geometrically integral $r$-fold of
+degree $d$ over a finite extension of $E$.
+\end{theorem}
+
+The exceptional set is uniform in the field of definition of
+$Z_0$. A finite list can be handled over a common extension.
+The flat schematic closure has special fiber with fundamental
+cycle $[Z_0]$ and may have additional structure in lower dimensions.
+
+\begin{corollary}\label{lattice}
+For every prime $\ell$ different from the residue characteristic,
+in degree $2c$, $c=b_X-r$, with twist $c$, one has
+\begin{equation}\label{integral}
+ \spc_v\left(\sum_{\deg Z\le D}\Z_\ell[Z]\right)
+             =\sum_{\deg Z_0\le D}\Z_\ell[Z_0]
+                  \qquad(v\notin S_D).
+\end{equation}
+The sums use integral subvarieties of dimension $r$ in the two
+geometric fibers.
+\end{corollary}
+
+We prove the lifting statement by controlling the vertical
+components of a system of equations that may have many generic
+solutions. A projection with monic auxiliary equations keeps the
+parameter dimension small. In the last sections we study a
+different issue. If degrees grow with the residue characteristic,
+even a coherent subspace invisible to all rational Hodge vectors in
+characteristic zero can be detected on many special fibers.
+
+\section{Vertical components of a system of equations}
+
+\begin{lemma}\label{horizontal}
+Let a finite list of homogeneous polynomials on $\PP^b_{\OOE}$
+have degrees at most $e\ge2$. Assume all their coefficients at
+all infinite places have absolute value at most $\exp H$, $H\ge1$.
+Off a set of weight at most
+\begin{equation}\label{vertical}
+      [E:\Q](H+1)\big((b+2)e\big)^{C_0(b+1)}
+\end{equation}
+every geometric special solution belongs to the closure of the
+generic solution set. Here $C_0$ is absolute. The number of input
+equations does not enter the bound.
+\end{lemma}
+
+\begin{proof}
+Begin with $\PP^b_E$. At an integral projective node $T$ of this
+construction, stop if every equation vanishes identically on $T$.
+Otherwise choose one, $f$, nonzero on $T$, with degree $e'$.
+Continue on the $E$-irreducible components of its zero set on $T$.
+Each step decreases dimension and the sum of child degrees is at
+most $e'\deg T$. We must charge every place where cutting the
+closure of $T$ by $f$ introduces a vertical component.
+
+\emph{A product attached to a cut.}
+Write $s=\dim T$, $\Delta=\deg T$. Use the Chow form
+$P(\mathbf u,\mathbf v)$ with $s$ blocks of hyperplane
+coefficients $\mathbf u$ and one last block $\mathbf v$,
+each of degree $\Delta$ \cite[Remark 1.39]{DKS}. For a geometrically
+reducible $T$ take the product for its geometric components.
+For generic $\mathbf u$ let $z_\nu$ represent the points of
+the linear section, normalized collectively so that
+\[
+ P(\mathbf u,\mathbf v)=\prod_{\nu=1}^{\Delta}(\mathbf v\cdot z_\nu),
+ \qquad R(\mathbf u)=\prod_{\nu=1}^{\Delta}f(z_\nu).
+\]
+The second expression is unaffected by rescalings of product one.
+It is nonzero and belongs to $E(\mathbf u)$ by descent. This
+also makes sense for $s=0$ with no $\mathbf u$.
+
+Extend any prime-polynomial valuation of $E[\mathbf u]$ to a
+splitting field. By multiplicativity of the Gauss norm in
+$\mathbf v$, $\prod_\nu\|z_\nu\|=\|P(\mathbf u,\cdot)\|\le1$.
+Thus $|R|\le1$ there and $R$ is polynomial. Scaling each block
+shows that it has degree $e'\Delta$ in that block. Using instead
+the Gauss extension in $\mathbf u$ at a finite place gives
+\[
+     b_v=\ord_v R-e'\ord_v P\ge0,
+\]
+where order means the minimum coefficient valuation.
+
+\emph{Height with the finite losses retained.}
+At an infinite place let $\|\cdot\|_1$ denote the sum of absolute
+values of coefficients. On the unit polycircle in $\mathbf u$
+the factorization holds almost everywhere. The logarithmic Mahler
+measure of a linear form is at least the logarithm of its largest
+coefficient in absolute value by Jensen's formula in that
+coordinate. Additivity therefore gives
+$\prod_\nu\|z_\nu\|_\infty\le\|P\|_1$. By the coefficient estimate
+on the polycircle,
+$\|R\|_\infty\le\|f\|_1^\Delta\|P\|_1^{e'}$.
+For the absolute logarithmic projective coefficient height $h$,
+these inequalities give
+\begin{equation}\label{height}
+\begin{aligned}
+ h(R)+[E:\Q]^{-1}\sum_v b_v\log\Nm v
+   \le{}& e'h(P)+e'(b+1)^2\log(1+\Delta)\\
+         &+\Delta\big(H+(b+1)\log(1+e)\big).
+\end{aligned}
+\end{equation}
+Here the sum is over finite places. The two combinatorial terms
+come from bounding the numbers of monomials in the blocks.
+
+\emph{Detection of a vertical component.}
+Over a discrete valuation ring the closure of $T$ is integral and
+flat, with all special components of dimension $s$. A vertical
+component of the cut must therefore be a full component of the
+special fiber, by the principal ideal theorem. Intersect with $s$
+hyperplanes whose reduced coefficients are algebraically independent.
+They meet that component, and every such intersection point is a
+specialization of a generic intersection point. Indeed, the incidence
+over the closure of $T$ is a product of projective bundles over that
+closure, hence integral. Localize on the hyperplane parameter space
+at the generic point of its special fiber. Over this Gauss valuation
+ring the incidence is proper and quasi-finite, hence finite, and
+flat by torsion freeness. For $s=0$ use the closure itself.
+With $P$ locally primitive, take primitive representatives of the
+points after a splitting extension. Their factorization has residual
+scalar a unit by the Gauss norm. At least one $f(z_\nu)$ vanishes
+on reduction. Hence $b_v>0$.
+
+\emph{Passing to the children.}
+For each child $T'$ its Chow form divides $R$. To see vanishing
+even at a special hyperplane tuple, take the projective closure
+of the incidence with all generic section points ordered, allowing
+all orderings. Forgetting all but one point gives a closed image
+containing the generic incidence, hence the entire one-point
+incidence. In affine charts for the point representatives the
+identities
+\[
+ P=c\prod_\nu(\mathbf v\cdot z_\nu),\qquad
+ R=c^{e'}\prod_\nu f(z_\nu)
+\]
+extend by closure, since $c$ is obtained using a nonzero coefficient
+of the linear-factor product. Thus a tuple through a point of
+$T\cap V(f)$ makes $R$ vanish. This gives divisibility over $E$.
+For $e'=0$ one may simply count the prime divisors of the
+nonzero coefficient and end the branch.
+
+The factor height bound
+\[
+          h(P_{T'})\le h(R)+O((b+1)^2(e'\Delta+1))
+\]
+follows by Gauss multiplicativity at finite places and additivity
+of Mahler measure at infinite places. In detail each coefficient
+is bounded by the exponential of the logarithmic measure times
+$2^{\sum_i\deg_i}$ by iterating the univariate coefficient
+inequality. The reverse bound uses the coefficient sum. Apply
+these estimates to the two factors and use nonnegativity of
+their projective heights.
+
+The initial Chow form is a determinant of height zero. At each
+depth the sum of degrees is at most $e^b$. There are at most
+$b+1$ cuts along any branch. Iterating \eqref{height}, using
+$e'\le e$ and $\Delta\le e^b$ in its additive terms and the
+factor bound, gives $(H+1)((b+2)e)^{O(b+1)}$ for each normalized
+loss and each height. Summing over the nodes gives
+\eqref{vertical}. Off the charged places, each special solution
+passes to a child closure until a retained horizontal closure
+is reached.
+\end{proof}
+
+\section{Monic projections and the degree of the graph}
+
+\begin{lemma}\label{projection}
+Over an algebraically closed field let $Z\subset\PP^m$ be integral
+of dimension $r<m$ and degree $d$. There are linear coordinates
+$x=(x_0,\ldots,x_r),y,z_1,\ldots,z_{m-r-1}$ and homogeneous
+forms of degree $d$ with
+\begin{equation}\label{data}
+     F(x,y)=0,\qquad z_j F_y+G_j(x,y)=0,\qquad T_j(x,z_j)=0
+                        \quad\text{on }Z.
+\end{equation}
+Here $F$ is irreducible and monic in $y$, $F_y\ne0$ as a
+polynomial, and $T_j$ is monic in its last variable. On $F_y\ne0$
+the variety is the graph over $F=0$ of $z_j=-G_j/F_y$.
+\end{lemma}
+
+\begin{proof}
+General projection to $\PP^r$ is finite by ampleness, of degree
+$d$, and may be chosen with surjective differential at a smooth
+point. Thus the function field extension is separable. On affine
+cones it still has degree $d$, adjoining the common independent
+scale on $x_0\ne0$. A general linear form $y$ separates the $d$
+embeddings and is a primitive element.
+
+The cone coordinate ring is finite over $k[x]$, since the quotient
+by $(x)$ is finite dimensional. Take the characteristic polynomials
+of $y$ and $z_j$ in the function field extension for $F,T_j$.
+Integrality and normality of $k[x]$ put their coefficients in
+$k[x]$, and scaling gives the total degrees. Similarly take the
+characteristic polynomial $F_{j,t}(x,Y)$ of $y+t z_j$ with an
+indeterminate $t$. The linear coefficient in $t$ of
+$F_{j,t}(x,y+t z_j)=0$ gives the middle identity with
+$G_j=[t]F_{j,t}(x,y)$, where the coefficient is first taken with
+$Y$ indeterminate. Finiteness and dominance onto $F=0$ prove the
+graph assertion. No division by $d$ occurs.
+\end{proof}
+
+\section{Lifting the equations}
+
+\begin{proof}[Proof of Theorem~\ref{lifting}]
+The case $r=m$ is immediate. For each $d\le D$ use as variables
+the entries of a matrix $g$ carrying the coordinates of
+Lemma~\ref{projection} back to the original coordinates, and the
+free coefficients of $F,G_j,T_j$, with the monic terms fixed.
+Write $b_0=F_y$. For every fixed equation $P$ of the model and
+each auxiliary polynomial impose
+\begin{equation}\label{div}
+\begin{aligned}
+ F&\mid b_0^{\deg P}P\big(g(x,y,-G_1/b_0,\ldots,-G_{m-r-1}/b_0)\big),\\
+ F&\mid b_0^d T_j(x,-G_j/b_0).
+\end{aligned}
+\end{equation}
+Expand before dividing by the monic $F$ in $y$. Set all remainder
+coefficients equal to zero. Degenerate solutions are harmless as
+we lift only the specified special data.
+
+There are $O_{m,r}(d^{r+1})$ parameters. Each table has at most
+$\binom{d+r+1}{r+1}$ coefficients. The equation degrees and
+logarithmic coefficient bounds at infinity are at most
+$(2d)^{C_X}$. Indeed clearing denominators gives degree $O_X(d^2)$
+in $x,y$ and $O_X(d+1)$ in parameters. Each of $O_X(d^2)$ steps
+of monic division raises parameter degree by at most one and
+multiplies coefficient norm at most by
+$1+\binom{d+r+1}{r+1}$, starting with the product bound on the
+expanded forms. Homogenize in parameter space and apply
+Lemma~\ref{horizontal}. Summing \eqref{vertical} over $d\le D$
+gives \eqref{weight}.
+
+Fix a geometric special point of the data off this exceptional
+set. It lifts along a discrete valuation ring after finite extension.
+For clarity, work first over the strict henselization at the chosen
+place and take a horizontal component through the point. If its
+relative dimension is $j$, cut by $j$ hyperplanes through the
+point avoiding positive-dimensional special components successively.
+The local special intersection is zero-dimensional. The local
+dimension before cutting is $j+1$, so the principal ideal theorem
+leaves a horizontal curve through the point. Normalize and take a
+branch. All this uses finitely many data descending to an \'etale
+neighborhood and a finite extension. Henselian uniqueness of the
+extended valuation permits the chosen prolongation. The affine
+chart and the invertibility of $g$ persist under lifting.
+
+The lifted $F$ is geometrically irreducible. A factorization after
+finite extension could be scaled to primitive homogeneous factors
+of positive degree, whose reductions would contradict special
+irreducibility. Also $F_y$ stays nonzero. Form the closure of the
+graph in \eqref{data} over $F_y\ne0$ and apply $g$. The first
+line of \eqref{div} puts this integral variety in $X$. The second
+controls its degree. All the monic equations together force
+$y=z_1=\cdots=z_{m-r-1}=0$ if $x=0$, so projection to $\PP^r$
+is base point free and finite. The extension of cone function
+fields is generated by $y$ and has degree $d$. The projection
+formula thus gives precisely degree $d$.
+
+Take the schematic closure over the valuation ring. It is flat by
+torsion freeness. Where $F_y$ is invertible the relative graph
+itself is flat, since the monic hypersurface is flat and the other
+coordinates are regular there. Its reduction therefore contains
+a dense open set of $Z_0$. Constancy of total degree leaves exactly
+$[Z_0]$ with multiplicity one in the special fundamental cycle.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{lattice}]
+We spell out the integral compatibility used here. For cycle
+specialization see \cite[Section 20.3]{Fu} and for comparison with
+cycle classes see \cite[Section 3]{BS}. After finite extension
+work over a strictly henselian discrete valuation ring. Let $W$
+be a flat closure of relative codimension $c>0$ and use
+$\Lambda=\Z/\ell^j$ with twist $c$. The total space is regular
+and the special support $W_s$ has codimension $c+1$ there.
+Absolute purity and stratification give vanishing of cohomology
+with this support through degree $2c+1$. Localization thus extends
+the generic class with support uniquely in degree $2c$ with
+support in $W$. Restriction to the special fiber followed by
+forgetting supports gives the smooth proper comparison.
+
+On the special fiber, cohomology with support in degree $2c$
+is free on the top-dimensional components by purity. To obtain a
+coefficient slice transversely at general points of a reduced
+component with $r$ hyperplanes avoiding other components locally.
+We may work where the special scheme is Cohen--Macaulay and
+the quotients of its nilpotent filtration are locally free on the
+reduction. Each transverse length is the generic multiplicity.
+The total closure is Cohen--Macaulay there by flatness, so the
+lifted parameters give a finite flat intersection locally. Take
+the lifts also transverse generically. Henselian decomposition
+separates the finite blocks over the special intersection points.
+Compatibility of pullback and trace gives the number of geometric
+generic points in each block, precisely its rank. This proves
+the asserted multiplicities at every finite coefficient level,
+hence integrally by inverse limit. Codimension zero is immediate.
+
+Each generic cycle specializes with positive component multiplicities
+and unchanged total degree. This proves one inclusion of
+\eqref{integral}. Theorem~\ref{lifting} proves the other.
+\end{proof}
+
+\begin{corollary}\label{program}
+Suppose that after some linear coordinate change all projection
+data in \eqref{data} together are given by a straight-line program
+of at most $s\ge2$ binary additions, subtractions and multiplications.
+Constants may be arbitrary elements of the geometric residue field.
+Off a set of weight $\le\exp(C_Xs^2)$ every such subvariety lifts
+as in Theorem~\ref{lifting}.
+\end{corollary}
+
+\begin{proof}
+For fixed wiring introduce a parameter for each constant input,
+at most $2s+O_m(1)$ parameters. Degrees in variables and parameters
+are at most $2^s$, and logarithmic coefficient norms at most
+$2^{O_m(s)}$ by the norm inequalities at each gate. Enumerate
+$d\le2^s$ and impose homogeneity and the monic coefficients. Use
+the resulting coefficients in \eqref{div}, fixing the leading
+terms in the monic division. Including the matrix variables, there
+are $O_m(s+1)$ parameters, with equation degrees and logarithmic
+heights $2^{O_X(s)}$. Apply \eqref{vertical} to each of at most
+$\exp(O_m(s\log(2s)))$ choices of wiring and degree. The same
+open conditions and graph argument apply. This hypothesis concerns
+the projected data, which can be more complicated than a given
+presentation of the original variety.
+\end{proof}
+
+\section{A coherent subspace with no rational Betti vectors}
+
+Take the fourfold over $\Q$
+\[
+ E_1:y^2=x^3-x,\qquad E_2:y^2=x^3+1,\qquad
+ X=E_1\times E_2\times\PP^1\times\PP^1 .
+\]
+Use $H_i=\OO_{E_i}(3[0])$ and $\OO(1)$ on the lines, with
+product polarization $H$. Let $u,v$ be the last two hyperplane
+classes. For $i\ne j$ put
+\[
+ L_{ij}=H^0(E_i,\Omega^1)\otimes H^1(E_j,\OO),\qquad
+ U=(L_{12}\oplus L_{21})(u-v)\subset H^2(X,\Omega_X^2)_{\pr}.
+\]
+The coherent space $U$ is defined over $\Q$. It is primitive since
+$u^2=v^2=0$ and a degree-one class on a curve is killed by its
+polarization. The two lines pair perfectly as $(u-v)^2=-2uv$.
+The automorphisms of orders four and three split each algebraic
+de Rham $H^1$ over $\overline\Q$ into two eigenlines, one
+holomorphic and one projecting isomorphically onto $H^1(\OO)$.
+They give lifts of pure type with algebraic de Rham coordinates.
+
+The complex multiplication fields $\Q(i)$ and $\Q(\sqrt{-3})$
+are distinct. Thus the curves are not isogenous over $\C$ and
+$H^1(E_1)\otimes H^1(E_2)$ has no nonzero rational class of type
+$(1,1)$, by the correspondence with homomorphisms of elliptic
+curves. In particular the complex middle-type subspace $U_\C$
+contains no nonzero rational Betti vector. The rational K\"unneth
+projection of a Hodge class to this cross term vanishes.
+
+For a nodal section $B\in |nH|$, let $f:C\to X$ be its strict
+transform after blowing up the nodes, and define
+\begin{equation}\label{coherent}
+ E(B)=\big(\ker(f^*:H^2(X,\Omega_X^2)_{\pr}
+                       \to H^2(C,\Omega_C^2))\big)^\perp
+\end{equation}
+inside the primitive middle coherent group, using cup product
+and trace. Take geometric fibers, excluding small bad primes.
+By \cite[Proposition 1.1]{N}, in characteristic zero this is
+the complexification of the primitive rational support kernel,
+of Hodge type $(2,2)$. Consequently $U_\C\perp E(B)$ for
+every complex $B$. The same definition in positive characteristic
+is a coherent test.
+
+Fix the threshold $n_0$ of \cite[Theorems 3.2 and 5.1]{N}.
+Over $\overline{\FF}_p$ let $N_p$ be the least $n\ge n_0$ such
+that $U_{\overline{\FF}_p}\subset E(B)$ for one section with at
+most nodes. Let $\delta_p$ be the least $H$-degree of an integral
+surface whose coherent cycle class pairs nontrivially with $U$.
+Use $+\infty$ for an empty minimum.
+
+\begin{theorem}\label{jump}
+For all sufficiently large $p\equiv11\bmod12$,
+\begin{align}
+ 6\sqrt2\,p^{1/4}&\le\delta_p\le36(\sqrt2\,p^{1/4}+1),\label{surface}\\
+ c_0(\log\log p)^{1/4}&\le N_p\le2\sqrt2\,p^{1/4}+3 .\label{section}
+\end{align}
+Here $c_0>0$ is fixed. The upper bound for $N_p$ uses four smooth
+surfaces in a single section. Two differences of their classes
+have primitive projections spanning $U$. Frobenius squared fixes
+the entire corresponding four-dimensional $2$-adic block after
+Tate normalization.
+\end{theorem}
+
+\section{An isogeny estimate}
+
+\begin{lemma}\label{isog}
+For $p\equiv11\bmod12$ there is an $\FF_p$-isogeny $f:E_1\to E_2$
+of degree $d$ prime to $p$ with
+$\frac12\sqrt p\le d\le2\sqrt p$. The lower bound holds for
+every geometric isogeny.
+\end{lemma}
+
+\begin{proof}
+For $E_1$ the quadratic character sums cancel in pairs $x,-x$,
+and for $E_2$ cubing is a permutation. Both Frobenius polynomials
+are $T^2+p$, so Tate's isogeny theorem \cite[Theorem 1]{Ta}
+gives an isogeny over $\FF_p$. Take one of minimal degree $b$,
+say $g$. It is separable since otherwise it factors through source
+Frobenius $\pi$. As $\pi^2=[-p]$, there are no nonzero geometric
+$p$-torsion points. The kernel is cyclic, since otherwise it
+contains full $\ell$-torsion for some prime $\ell\ne p$ and one
+could divide by $[\ell]$. These factorizations descend by
+uniqueness.
+
+Let $\pi$ act by the integer $w$ on the cyclic kernel. The lattice
+\[
+ \{(s,\sqrt p\,t):s,t\in\Z,\ s+wt\equiv0\bmod b\}
+\]
+has covolume $b\sqrt p$. Minkowski's theorem applied to the disk
+of squared radius $2b\sqrt p$ gives a nonzero vector. The isogeny
+$s+t\pi$ has degree $s^2+pt^2$ and kills $\ker g$. Factor it
+as $h g$ and take the dual of $h$. Its degree is at most
+$2\sqrt p<p$.
+
+For the lower bound take any geometric $f$ of degree $d$. Choose
+$I$ of order four on $E_1$, $\zeta$ of order three on $E_2$,
+and put $J=f^\vee\zeta f$. On the rational $5$-adic Tate module,
+$I$ has distinct eigenvalues in $\Q_5$ by $I^2=-1$ and determinant
+one. But $J/d$ is conjugate to $\zeta$ and $T^2+T+1$ is irreducible
+there. Hence $IJ-JI\ne0$. Its differential on the one-dimensional
+tangent space is zero, so it is inseparable. The degree
+parallelogram law gives
+\[
+               p\le\deg(IJ-JI)\le2\deg(IJ)+2\deg(JI)=4d^2 .
+\]
+\end{proof}
+
+For related discriminant restrictions on complex multiplication
+embeddings see \cite[Theorems 2 and $2'$]{Ka}. On each $2$-adic
+$H^1$ the square of Frobenius acts by $-p$. It therefore fixes
+the four-dimensional K\"unneth block obtained by multiplying
+$H^1(E_1)\otimes H^1(E_2)(1)$ by the Tate-normalized line
+generated by $u-v$.
+
+\section{Detecting surfaces and a common nodal section}
+
+\begin{proof}[Proof of Theorem~\ref{jump}]
+\emph{Graph classes.}
+Let $A=E_1\times E_2$, $A_1=\{0\}\times E_2$,
+$A_2=E_1\times\{0\}$ and $H_A=3(A_1+A_2)$. For a nonzero
+isogeny $g$ write
+\[
+ G_g=\Gamma_g-(\deg g)A_1-A_2,\qquad \gamma_g=\cl(G_g)
+\]
+with $\cl$ here denoting the coherent cycle class.
+The graph has self-intersection zero, so $G_g$ is orthogonal to
+both axes and $G_g^2=-2\deg g$. Let $f$ have degree $d$ as in
+Lemma~\ref{isog}. In $L_{12}\oplus L_{21}$ both components of
+$\gamma_f$ are nonzero. Indeed the graph pairing reads off the
+pullbacks on differentials and on $H^1(\OO)$, which are nonzero
+since trace composed with pullback is multiplication by $d$.
+The distinct reciprocal eigenvalues of $I^*$ give two independent
+vectors $\gamma_f,\gamma_{fI}$. For either one,
+\[
+              \operatorname{pr}_P(2\gamma_g u)=\gamma_g(u-v),
+\]
+since $\gamma_g(u+v)=H\gamma_g$. Placing the graphs of
+$f,-f,fI,-fI$ at four different points of the first projective
+line and taking the product with the second line gives four
+disjoint surfaces. Pairwise differences give $2\gamma_g u$.
+
+\emph{Lower degree representatives.}
+Put $t=\lfloor\sqrt d\rfloor+1$ and for $g=f,fI$ let
+\[
+                 M_g^\pm=t(A_1+A_2)\pm G_g .
+\]
+These divisors have square $2(t^2-d)>0$ and positive intersection
+with $H_A$. On an abelian surface every integral curve has
+nonnegative square by translation. The positive cone property of
+the index theorem and Nakai--Moishezon imply ampleness.
+Choose smooth integral curves $C_g^\pm\in|3M_g^\pm|$ using very
+ampleness of the third power of an ample bundle on an abelian
+variety \cite{Mu}. Their ideals twisted by $2tH_A$ are generated
+since $2tH_A-3M_g^\pm=3M_g^\mp$.
+
+Place the four curves in distinct slices as above. Their products
+with the second line are disjoint smooth surfaces $Z_i$ of
+degree $2H_A\cdot3M_g^\pm=36t$. The differences give
+$6\gamma_g u$, hence span $U$ after primitive projection for
+$p>3$. Nondegeneracy on $U$ implies that some surface detects it.
+This proves the upper bound in \eqref{surface}.
+
+\emph{One section.}
+For $Z=\bigcup Z_i$ and $l=2t\ge4$ the sheaf
+$\mathcal I_Z(lH)$ is generated. Use the product of the four
+slice equations and on the $i$th slice multiply generators of
+the curve ideal by a polynomial vanishing at the other three
+points and nonzero at the $i$th. Fill the remaining degrees
+with base point free forms. These sections give both a local
+slice parameter and the curve ideal along each surface.
+
+The system $|\mathcal I_Z((l+1)H)|$ separates first jets off $Z$.
+Along $Z$ the normal derivative is a section of the twisted
+rank-two conormal bundle. At any point its tangential first jet
+is arbitrary. Indeed choose two ideal generators whose normal
+derivatives form a basis there, and multiply by sections of $H$
+with prescribed values and first derivatives. Vanishing of the
+normal derivative with singular tangential derivative thus
+imposes at least three conditions at a fixed point. The surfaces
+have dimension two, so a general equation avoids this incidence.
+The normal derivative has only transverse isolated zeros, with
+invertible mixed Hessian block. These give exactly ordinary double
+points. This argument avoids a generic smoothness assumption in
+positive characteristic.
+
+The strict transforms of the surfaces on $C$ are divisors.
+Their coherent classes push forward to the original surface
+classes. By the projection formula and Serre duality, their
+primitive projections belong to \eqref{coherent}. This gives
+$N_p\le2t+1\le 2\sqrt2\,p^{1/4}+3$ since $t$ eventually exceeds
+$n_0$ by Lemma~\ref{isog}. The graph construction itself would
+give $d+2$ in place of $2t+1$. Indeed the graph ideal is
+generated by the minors comparing plane coordinates on $E_2$
+with those of $g$ in $g^*H_2\boxtimes H_2$. Twisting up to
+$(d+1)H_A$ suffices because $H_1^{d+1}\otimes(g^*H_2)^{-1}$
+has degree three. The same interpolation and jet argument applies.
+
+\emph{Lower bound for surfaces.}
+For an integral curve $C'$ on $A$ with nonzero coherent cross
+term, put $a_1=C'\cdot A_2$, $a_2=C'\cdot A_1$. There is a
+nonzero geometric isogeny $\varphi:E_1\to E_2$ with
+\[
+             C'\equiv a_1A_1+a_2A_2+G_\varphi
+                         \quad\text{modulo algebraic equivalence}.
+\]
+Indeed normalize its line bundle by removing the two pullbacks
+of its axis restrictions. The restrictions to fibers over $E_1$
+then give a pointed morphism $E_1\to\Pic^0(E_2)=E_2$, a homomorphism
+by rigidity \cite[Corollary 1.2]{Mi}. If zero, the normalized
+bundle is trivial by the see-saw principle, contradicting the
+nonzero cross term. Otherwise compare with the graph bundle,
+whose normalized restriction at $x$ is
+$\OO([\varphi(x)]-[0])$. The same argument gives the formula.
+Translation and Lemma~\ref{isog} give
+\[
+ 0\le (C')^2=2a_1a_2-2\deg\varphi,\qquad
+ H_A C'\ge6\sqrt{\deg\varphi}\ge3\sqrt2\,p^{1/4}.
+\]
+For any integral surface $S$ detecting $U$, cut by general point
+divisors of the two lines and push to $A$, obtaining effective
+cycles $C_u,C_v$, possibly zero. By projection, their difference
+pairs nontrivially with some cross term. At least one component
+satisfies the preceding estimate. Nefness gives
+$H^2[S]\ge2H_A(C_u+C_v)\ge6\sqrt2\,p^{1/4}$. This proves the lower bound
+in \eqref{surface}.
+
+\emph{Lower bound for the section degree.}
+For each $R\ge n_0$ the sum of \eqref{coherent} over all admissible
+sections in degrees $n_0$ through $R$ is orthogonal to $U$ in
+characteristic zero. By the uniform comparison
+\cite[Theorem 5.1]{N} the same is true in reduction outside an
+exceptional set of weight at most $\exp(C_XR^4)$.
+The pairing on $U$ remains nondegenerate off a fixed finite set.
+If $R=N_p$, the prime in question must be exceptional, so
+$\log p\le\exp(C_XN_p^4)$. This proves \eqref{section}.
+\end{proof}
+
+The primes $p\equiv11\bmod12$ have relative density $1/4$.
+For these primes \eqref{surface} gives the sharp growth order
+$p^{1/4}$ for the least surface degree, while \eqref{section}
+bounds the least degree of a single nodal section supporting $U$
+in the sense of \eqref{coherent}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BS} L. Br\"unjes and C. Serp\'e,
+\emph{Uniform bounds and ultraproducts of cycles}, \arxiv{0901.4853}.
+\bibitem{DKS} C. D'Andrea, T. Krick and M. Sombra,
+\emph{Heights of varieties in multiprojective spaces and
+arithmetic Nullstellens\"atze}, \arxiv{1103.4561}.
+\bibitem{Fu} W. Fulton, \emph{Intersection Theory}, second ed.,
+Springer, 1998.
+\bibitem{N} K. Jiang,
+\emph{Nodal sections and geometric support in primitive cohomology},
+\href{https://github.com/LabmemJiang/nodal-primitive-support/blob/main/main.pdf}{preprint}, 2026.
+\bibitem{Ka} M. Kaneko,
+\href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/06supersingular_j_invariants.pdf}
+{\emph{Supersingular $j$-invariants as singular moduli mod $p$}},
+Osaka J. Math. 26 (1989), 849--855.
+\bibitem{Mi} J. S. Milne, \emph{Abelian Varieties},
+\href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{course notes}.
+\bibitem{Mu} D. Mumford, \emph{Abelian Varieties}, Tata Institute
+of Fundamental Research Studies in Mathematics 5, Oxford University
+Press, 1970.
+\bibitem{Ta} J. Tate, \emph{Endomorphisms of abelian varieties over
+finite fields}, Invent. Math. 2 (1966), 134--144.
+\end{thebibliography}
+\end{document}

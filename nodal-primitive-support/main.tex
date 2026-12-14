@@ -1,0 +1,787 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newcommand{\om}{\omega_X}
+\newcommand{\Om}{\Omega_X}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cs}{\check C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\NN}{\mathcal N}
+\title[Nodal sections and primitive cohomology]{Nodal sections and geometric support in primitive cohomology}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Nodal sections and geometric support in primitive cohomology}}
+\begin{document}
+\begin{abstract}
+For a nodal ample divisor on a smooth projective variety of even
+dimension, we compute the primitive classes supported on the divisor.
+A map into the cokernel of evaluation of adjoint forms has two
+successive losses, one from ambient differentials and one from
+primitive pushforward. On a complete intersection the answer is
+a difference of ranks of two explicit node matrices. For high powers
+of a fixed polarization two tensors suffice for all degrees, including
+coherent restriction in residue characteristics dividing the degree.
+We give a bounded-degree test without node coordinates and a necessary
+condition for vanishing in logarithmic de Rham cohomology.
+\end{abstract}
+\maketitle
+
+\section{Support and restriction}
+Let $X$ be smooth projective over $\C$, of dimension $e=2a\ge4$,
+with very ample line bundle $H$ and $h=c_1(H)$. A section $s$ of
+$L=H^n$, $n\ge1$, defines a reduced divisor $B$ whose only
+singularities are ordinary double points. Let $S$ be the finite
+node set, possibly empty. Blow it up by $\pi:Y\to X$, with
+exceptional divisor $E$. Write $C=\pi^*B-2E$ for the smooth strict
+transform, $j:C\to Y$ and $f=\pi j$. Put
+\begin{align*}
+ P&=\ker(h:H^e(X,\Q)\to H^{e+2}(X,\Q)),\\
+ P_0&=\ker(h:H^a(X,\Om^a)\to H^{a+1}(X,\Om^{a+1})),\\
+ K_s&=P\cap\ker(H^e(X,\Q)\to H^e(X\setminus B,\Q)),\\
+ \Delta_s&=\coker\big(H^0(X,\om L^a)\to H^0(S,\om L^a|_S)\big).
+\end{align*}
+Thus $P_0=P_\C\cap H^{a,a}(X)$. Orthogonality on $P_0$ uses the
+intersection pairing. A relation on the nodes is an element of
+$\Delta_s^\vee$, with coefficients in the dual fibres.
+
+The first problem is to pass from these relations to $K_s$.
+Saito \cite[Theorem 1]{Sa} relates vanishing cycles to ambient
+primitive homology. For defects in dimension three see
+\cite{Cy,Ci}, and for the Cayley construction see \cite[Proposition
+4.7]{Kl}. A weighted computation for hypersurface fourfolds with
+nonzero ambient gradient at the nodes occurs in \cite[Theorem 4]{Rs}.
+Our calculation separates the two maps involved, works on arbitrary
+polarized $X$, and permits zero gradients in the complete intersection
+formula. Finding a section supporting a prescribed class is a further
+problem.
+
+\begin{proposition}\label{support}
+The space $K_s$ is of type $(a,a)$ and
+\[
+ K_s=\operatorname{pr}_P f_*H^{e-2}(C,\Q),\qquad
+ (K_s)_\C=(\ker(f^*:P_0\to H^a(C,\Omega_C^a)))^\perp .
+\]
+\end{proposition}
+\begin{proof}
+By duality the full support kernel is the image of $H_e(B,\Q)$
+in the homology of $X$. The image comes from $C$, by strictness
+for weights and the resolution exact sequence, or directly since
+$H_{e-1}(C\cap E)=0$ for the disjoint even-dimensional quadrics.
+It contains $nhH^{e-2}(X,\Q)$ by the projection formula.
+Affineness of the complement and duality give
+$H^{e-2}(B)=H^{e-2}(X)$. Comparing $(C,C\cap E)$ with $(B,S)$
+therefore embeds the quotient of $H^{e-2}(C)$ by the ambient
+image into $\bigoplus_{z\in S}H^{e-2}(Q_z)$, where $Q_z=C\cap E_z$.
+The latter is of type $(a-1,a-1)$. Pushforward raises both indices
+by one. Duality on $C$ proves the second formula.
+\end{proof}
+
+\section{Computing the map on the original variety}
+Use a finite affine trivializing cover and ordered \v Cech cochains
+with differential $\partial$. Write $\ell_i=\dd s_i/s_i$ in local
+frames, using the first index for left exterior multiplication by
+$\ell$. For $x\in P_0$ take a cocycle $\xi_0$ representing it and
+solve, for $1\le k\le a$,
+\begin{equation}\label{rec}
+\begin{aligned}
+ \theta_k&\in\cs^{a-k+1}(\Om^{a+k}((k-1)B)),\\
+ \xi_k&\in\cs^{a-k}(\Om^{a+k}(kB)),&
+ \partial\xi_k&=\ell\wedge\xi_{k-1}-\theta_k.
+\end{aligned}
+\end{equation}
+Take $b_s(x)=[(s_i^a\xi_{a,i}|_S)_i]\in\Delta_s$. Denote by
+$R_s$ the space of all such outputs starting with the zero cochain.
+
+\begin{theorem}\label{general}
+The recursion is soluble and defines a canonical linear map
+$\Psi_s:P_0\to\Delta_s/R_s$ with
+\begin{equation}\label{kern}
+ \ker\Psi_s=\ker(f^*|_{P_0}),\qquad
+ \dim_\Q K_s=\rk\Psi_s .
+\end{equation}
+The complex support is spanned by the vectors $\nu_\rho$ defined by
+\[
+ (\nu_\rho,x)_X=\sum_{z\in S}\rho_z((s_i^a\xi_{a,i})(z)),
+ \qquad \rho\in\Delta_s^\vee,\quad \rho(R_s)=0 .
+\]
+Moreover $\dim R_s\le\sum_{k=1}^{a-1}h^{a-k}(X,\Om^{a+k}L^k)$,
+so $R_s=0$ uniformly for $n$ sufficiently large.
+\end{theorem}
+
+First solve $\partial\theta_k=\partial(\ell\wedge\xi_{k-1})$.
+The right side has pole order at most $k-1$ since $\partial\ell$
+is regular and the two successive left factors $\ell$ at the first
+index wedge to zero. For $k=1$ the obstruction is $\pm c_1(L)x=0$.
+For $k\ge2$, Kodaira--Akizuki--Nakano vanishing gives
+$H^{a-k+2}(\Om^{a+k}L^{k-1})=0$. The same theorem gives
+$H^{a-k+1}(\Om^{a+k}L^k)=0$, so $\xi_k$ exists. At the last step
+the differences of the local numerators contain $s_i$ or $\dd s_i$,
+hence vanish at $S$.
+
+\subsection{The connecting maps}
+Put $A_k=\Omega_C^{a+k}(kC)$ for $0\le k<a$ and
+$D_k=\Omega_Y^{a+k}(kC)|_C$ for $1\le k<a$. The conormal sequences
+\begin{equation}\label{con}
+ 0\longrightarrow A_{k-1}\longrightarrow D_k
+       \longrightarrow A_k\longrightarrow0
+\end{equation}
+use left multiplication by $\dd g/g$ in the highest polar part
+for a local equation $g$ of $C$. Denote their connecting maps in
+degree $a-k$ by $\partial_k$. There are identifications
+\begin{equation}\label{adj}
+ J_{a-1}:\Delta_s\simeq H^1(Y,\omega_Y(aC))
+                      \simeq H^1(C,A_{a-1}).
+\end{equation}
+Indeed $\omega_Y(aC)=\pi^*(\om L^a)(-E)$ and
+$\omega_Y((a-1)C)=\pi^*(\om L^{a-1})(E)$. The direct images
+are $\mathcal I_S\om L^a$ and $\om L^{a-1}$, with no higher
+images. Apply Kodaira vanishing to the evaluation and adjunction
+sequences. Set $J_{k-1}=\partial_k J_k$.
+
+\begin{lemma}\label{chase}
+With the residue convention just given, $J_0 b_s(x)=f^*x$.
+\end{lemma}
+\begin{proof}
+On the chart $x_1=u$, $x_i=uy_i$ of a point blowup, pullback of
+a regular $r$-form vanishes to order at least $r-1$ along $E$.
+Thus $\pi^*\xi_k$ has only the allowed pole $kC$ for $k<a$,
+since $a+k-1\ge2k$. The corresponding estimate for $\theta_k$
+holds also for $k=a$. On an affine refinement project
+$\pi^*\xi_k|_C$ to $A_k$, obtaining $v_k$. Its differential in
+$D_k$ before projection is the image of $v_{k-1}$ under
+\eqref{con}. This follows from \eqref{rec} off $E$ and extends
+by local freeness. Hence $v_k$ is closed and
+$\partial_k[v_k]=[v_{k-1}]$.
+
+At the top, $\pi^*\xi_a$ itself may have an exceptional pole.
+Its coboundary lies in $\omega_Y(aC)$ since the differences of
+numerators vanish on $S$. By the evaluation boundary this represents
+$b_s(x)$ in \eqref{adj}. Taking the highest polar part gives
+$v_{a-1}$ by \eqref{rec}. The connecting maps lead to $[v_0]=f^*x$.
+\end{proof}
+
+\subsection{All the ambiguities}
+Write $P_k=\Om^{a+k}(kB)/\Om^{a+k}((k-1)B)$.
+For $1\le k<a$ pullback of highest polar parts gives
+\begin{equation}\label{polar}
+ H^{a-k}(X,P_k)\simeq H^{a-k}(C,D_k).
+\end{equation}
+To see this let $r=a+k$ and $1\le t\le k$. In the residue sequence
+for $\Omega_Y^r(\log E)(tC)$ the middle and last terms are
+\[
+ \pi^*(\Om^r(tB))((r-2t)E),\qquad
+ \bigoplus_z\Omega_{E_z}^{r-1}(2t).
+\]
+The first identification follows from the same blowup chart.
+The last term is acyclic by the Euler sequence, as
+$0<2t\le r-1$. The exceptional twist of the middle term preserves
+cohomology since $0\le r-2t\le e-1$. Hence pullback identifies
+cohomology of ordinary forms with the indicated twists $tB,tC$.
+For $k=1,t=0$ the residue term has cohomology only in degree $a$,
+and ordinary pullback splits the map to logarithmic cohomology.
+It is thus an isomorphism in degrees $a-1,a$. Taking successive
+polar parts proves \eqref{polar}.
+
+\begin{proof}[Proof of Theorem~\ref{general}]
+Put $I_k=\ker J_k$. Starting at $I_{a-1}=0$, the successive
+quotients $I_{k-1}/I_k$ inject into the image of
+$H^{a-k}(D_k)\to H^{a-k}(A_k)$. Every such image is attained.
+Represent a preimage by \eqref{polar}, lift it cochainwise to
+$\xi_k$ and take all earlier terms zero. Then
+$\theta_k=-\partial\xi_k$ has the required lower pole order.
+Continue \eqref{rec}. The proof of Lemma~\ref{chase} shows that
+the resulting element of $R_s$ maps under $J_k$ to the desired
+class. Induction gives $I_0=R_s$. This proves independence of
+representatives and \eqref{kern}. Duality gives the asserted rows.
+
+For $k\ge2$ the cohomology of $P_k$ used here is covered by that
+of $\Om^{a+k}L^k$ by positive twist vanishing. For $k=1$ the
+additional boundary in $H^a(\Om^{a+1})$ is covered by
+\[
+ c_1(L):H^{a-1}(\Om^a)\xrightarrow{\sim} H^a(\Om^{a+1})
+\]
+by hard Lefschetz. Represent its contributions by $\ell\wedge u$
+for cocycles $u$ on the left. They project to zero in $A_1$ by
+the conormal factor. This proves the bound and Serre vanishing
+gives uniformity.
+\end{proof}
+
+For later use the same sequences identify
+\begin{equation}\label{loss}
+ \Delta_s/R_s\simeq\ker\big(j_*:H^a(C,\Omega_C^a)
+                    \to H^{a+1}(Y,\Omega_Y^{a+1})\big).
+\end{equation}
+Indeed $H^{a-k+1}(D_k)=0$ for $k\ge2$ by the preceding twist
+comparisons and vanishing. At $k=1$ the polar boundary from
+$H^a(D_1)$ is injective since $H^a(\Omega_Y^{a+1}(C))=0$.
+Its composite from $A_0$ is Gysin by the residue sequence. Dualizing
+\eqref{loss} gives the quotient of $H^{a-1}(\Omega_C^{a-1})$ by
+the image from $Y$. Its primitive pushforward may have a kernel.
+
+\begin{remark}\label{example}
+Let $Z\subset X$ be smooth connected of dimension $a$. A general
+member of $|\mathcal I_Z L|$ for $n$ large has nodes at the simple
+zeros of its normal derivative in $N_{Z/X}^\vee L$. Indeed these
+sections lift by Serre vanishing, the mixed block of the Hessian
+is invertible, and Bertini applies off $Z$ as in \cite{Th}.
+The Koszul resolution on $Z$, twisted by $\om L^a$, ends on the
+left in $\omega_Z$ by adjunction. All remaining terms have positive
+growing twists. Restriction from $X$ to $Z$ is onto for large $n$,
+so $\dim\Delta_s=h^a(\omega_Z)=1$. On each exceptional quadric
+the strict transform of $Z$ cuts a maximal linear space whose class
+is independent of the hyperplane power. All classes from $Y$
+restrict through the exceptional projective space. Thus this
+transform generates the dual quotient of \eqref{loss} and
+$K_s=\Q\operatorname{pr}_P[Z]$. On $\PP^2\times\PP^2$ with
+$h=x+y$, take either two general hyperplanes in this polarization
+or a fibre $\PP^2\times\{\mathrm{pt}\}$ as center. The former
+class is $h^2$, whereas the latter pairs to one with $x^2-xy+y^2$.
+The defects agree but the support ranks are zero and one.
+\end{remark}
+
+\section{The critical incidence and two fixed tensors}
+Write $V=H^0(X,L)$ and $M=\ker(V\otimes\OO_X\to\cP^1(L))$
+for the kernel of first jet evaluation. Its total space parametrizes
+marked singular points. Define
+\[
+ \mathcal U_n=\coker\big(H^0(\om L^a)\otimes\Sym^a V^\vee
+       \longrightarrow H^0(\om L^a\otimes\Sym^a M^\vee)\big).
+\]
+Evaluation at a nodal $s$ gives a map to $\Delta_s$.
+
+\begin{theorem}\label{incidence}
+For all sufficiently large $n$, $\mathcal U_n\simeq P_0$.
+The inverse followed by evaluation at $s$ is $\Psi_s$, up to a
+single choice of sign.
+\end{theorem}
+\begin{proof}
+Let $\cA=\cP^1(L)L^{-1}$, the extension of $\OO_X$ by $\Om^1$
+with class $\pm c_1(L)$. The degree-$a$ Koszul resolution of the
+symmetric quotient in the target has terms, starting on the right,
+\[
+ \om L^a\otimes\bigwedge^r\cP^1(L)^\vee\otimes\Sym^{a-r} V^\vee
+ \simeq\bigwedge^{e+1-r}\cA\otimes L^{a-r}\otimes\Sym^{a-r}V^\vee,
+ \quad 0\le r\le a .
+\]
+The differential is exterior multiplication by the universal jet.
+For $r<a$ the two filtration quotients have vanishing higher
+cohomology for large $n$. Connecting maps thus identify the
+cokernel with $H^a(\bigwedge^{a+1}\cA)$. The sequence
+\[
+ 0\to\Om^{a+1}\to\bigwedge^{a+1}\cA\to\Om^a\to0
+\]
+has connecting maps $\pm c_1(L)$. Hard Lefschetz gives the
+identification with $P_0$. To check evaluation start with a cocycle
+representing the lift of $x$ and solve successively
+$\partial z_j=j^1s\wedge z_{j-1}$ for cochains of degree $a-j$.
+In a frame lifting $1$ by $b_i$, write
+$j^1s=\dd s_i+s_i b_i$ and $z_j=b_i\wedge u_j+v_{j,i}$, suppressing
+line bundle frames. Projection gives
+$\partial u_j=s_i v_{j-1,i}-\dd s_i\wedge u_{j-1}$.
+Thus $(-1)^j u_j/s^j$ satisfies \eqref{rec} and the terminal
+numerator gives the claimed evaluation.
+\end{proof}
+
+\subsection{Changes of characteristic}
+For reductions take a fixed number field model, discard finitely
+many places depending on the fixed data, and use geometric residue
+fields of characteristic $p>e$. Use $P_0$ for the coherent kernel
+and spread the primitive pairing and fixed Lefschetz isomorphisms.
+Positive twist vanishing on the fixed smooth variety follows by
+duality from \cite[Corollaire 2.8]{DI}, using its lift to $W_2$.
+All comparisons of polar parts and connecting maps above are
+algebraic. For $p\nmid n$ the kernel and ambiguity calculations
+are unchanged. For $p\mid n$ the use of $nh$ to remove the first
+boundary requires a correction.
+
+\begin{theorem}\label{fixed}
+Two finite sets of cochains, independent of $n$, suffice for all
+$n\ge n_0$ in characteristic zero and on these good fibres.
+They give maps to $\Delta_s$ homogeneous of degree $a$ in $s$.
+For $n$ invertible the first gives $T_s:P_0\to\Delta_s$ with
+$\ker T_s=\ker(f^*|_{P_0})$. For $p\mid n$ put $D_0=H^a(X,\Om^{a+1})$. The second gives
+\[
+ (T_s,T_s^0):P_0\oplus D_0\to\Delta_s,
+ \qquad \ker(f^*|_{P_0})=T_s^{-1}(T_s^0D_0).
+\]
+In residue characteristic these statements compute coherent restriction.
+\end{theorem}
+\begin{proof}
+Take $\cA_1=\cP^1(H)H^{-1}$ and $\cA_0=\Om^1\oplus\OO_X$.
+Use $(\epsilon,\kappa)=(1,n)$ when $n$ is invertible, and
+$(0,1)$ otherwise. The sections
+\[
+ w(s)_i=\dd s_i+\kappa s_i b_i\in\cA_\epsilon H^n
+\]
+glue by logarithmic differentiation of the transitions. Put
+$U_j=\bigwedge^{a+1+j}\cA_\epsilon$. In $H^a(U_0)$ use the
+lift of $P_0$ above for $\epsilon=1$, and $P_0\oplus D_0$
+in the split case. Choose $m\ge2$ so that all $U_j H^{jm}$,
+$1\le j\le a$, are acyclic in positive degrees. For a basis
+of initial cocycles $z_0$ solve with a formal section $w$ of
+$\cA_\epsilon H^m$
+\begin{equation}\label{tens}
+ \partial z_j(w)=w\wedge z_{j-1}(w),\qquad
+ z_j(w)\in\cs^{a-j}(U_j H^{jm}).
+\end{equation}
+The right sides are closed by $w\wedge w=0$. Solve coefficientwise
+in degree $j$. Only finitely many identities are involved, so the
+tables spread after localization.
+
+For large $n$ represent $s$ by a form $\widetilde s$ in the embedding
+by $H$. Write $w(s)=\sum y_\nu w_\nu$ with $w_\nu$ fixed of twist
+$m$ and the $y_\nu$ forms of degree $n-m$ linear in the coefficients
+of $s$. In the first case use $\sum(\partial_i\widetilde s)j^1x_i$
+by Euler's identity and separate $m-1$ factors from each derivative.
+In the split case separate $m$ factors from $s$. For each monomial
+$x^\gamma$ choose $\gamma_i>0$ and use
+\[
+ \dd(x^\gamma)=\sum_{\substack{j\ne i\\\gamma_j>0}}
+ \gamma_j x^{\gamma-e_i-e_j}(x_i\dd x_j-x_j\dd x_i),
+ \qquad |\gamma|=n=0\text{ in the field}.
+\]
+The parentheses have twist two. Separate another $m-2$ factors.
+Substitution into \eqref{tens} commutes with the \v Cech differential,
+and homogeneity supplies the correct twist. The last values glue
+on $S$ since $w(s)$ vanishes there.
+
+The projection in Theorem~\ref{incidence} now has first term
+$\kappa s_i v_{j-1,i}$. Thus $J_0T_s=f^*$ with the same sign
+normalization. For large $n$ positive twists contribute no ambiguity.
+If $p\mid n$ the first polar boundary identifies
+$H^{a-1}(P_1)$ with $D_0$ by Serre vanishing. Starting with
+$u_0=0,v_0=\beta$ in the split case gives
+$\partial\xi_1=-\beta$. This realizes every remaining boundary.
+The proof of Theorem~\ref{general} therefore gives $R_s=T_s^0D_0$.
+\end{proof}
+
+\section{A rank difference on complete intersections}
+Now let $X=V(F_1,\ldots,F_c)\subset\PP^N$, $N=e+c$, be a smooth
+complete intersection, $H=\OO_X(1)$, $B=X\cap V(G)$.
+Write $d_i=\deg F_i$, $n=\deg G$, $b=\sum d_i-N-1$.
+At each node choose a homogeneous representative and solve
+$\dd G(z)=\sum_i\lambda_i(z)\dd F_i(z)$. Smoothness gives uniqueness.
+The vector $\lambda(z)$ may be zero. With $S_t$ the space of
+degree-$t$ forms, zero in negative degrees, put
+\begin{equation}\label{matrix}
+ V_j=\sum_{|\mathbf r|\le j}
+ \{(\lambda(z)^{\mathbf r}P(z))_{z\in S}:
+ P\in S_{b+\sum r_i d_i+(a-|\mathbf r|)n}\},\qquad 0\le j\le a.
+\end{equation}
+Each row scales by the same power $b+an$ of the chosen rescaling.
+
+\begin{theorem}\label{ci}
+For every $n>0$, over $\C$,
+\[
+ \dim_\Q K_s=\dim V_a-\dim V_{a-1},\qquad
+ b_e(B)-1=|S|-\dim V_{a-1}.
+\]
+In the good residue fields the first difference gives the rank
+of coherent primitive restriction, even for $p\mid n$.
+There is a fixed surjection
+\[
+ \Phi:H^0(X,\om\Sym^a\cN)\twoheadrightarrow P_0,\qquad
+ \cN=\bigoplus_i\OO_X(d_i).
+\]
+In its ordinary monomial basis the pullback of the restriction
+kernel is the kernel of
+\[
+ (P_{\mathbf r})_{|\mathbf r|=a}\longmapsto
+ \left[\left(\sum_{|\mathbf r|=a}\lambda(z)^{\mathbf r}
+                       P_{\mathbf r}(z)\right)_{z\in S}\right]
+                                  \in k^S/V_{a-1},
+\]
+where $k$ is the ground field.
+\end{theorem}
+\begin{proof}
+Let $\cB=\OO_X(1)^{N+1}$, $q=(\dd F_i):\cB\to\cN$,
+$g=\dd G:\cB\to L$ and $\cT=\ker q$. The Euler sequence identifies
+$\cT^\vee$ with $\cA_1$. In local frames
+$g|_{\cT}=\dd s_i+ns_i b_i$, without dividing by $n$. Consider
+the complexes with differentials given by contraction followed
+by symmetric multiplication for $(q,g)$ and $g|_{\cT}$, respectively,
+\[
+ K^{-r}=\om\bigwedge^r\cB\otimes\Sym^{a-r}(\cN\oplus L),\qquad
+ J^{-r}=\om\bigwedge^r\cT\otimes L^{a-r},\quad 0\le r\le a.
+\]
+Filter by $L$-exponent at least $m$, writing $F^m$ for this
+filtration. Then $F^mJ\to F^mK$ is a quasi-isomorphism. On each
+graded piece split $q$ locally. The positive homogeneous Koszul
+strands in the $\cN$ variables are exact and the remaining term
+is $\om L^m\bigwedge^{a-m}\cT$ in degree $m-a$.
+Because the complete intersection is arithmetically Cohen--Macaulay,
+the summands of $F^mK^{-r}$ have no intermediate cohomology and
+sections are represented by forms. As $a<e$,
+$H^0(F^mK^0)$ covers $\mathbb H^0(F^mK)$. For the zeroth graded
+piece this gives $\Phi$ by the identification
+$H^a(\bigwedge^{a+1}\cA_1)=P_0$.
+
+At the nodes $(v,w)\mapsto w-\lambda v$ on $\cN\oplus L$ kills
+the differential. Its symmetric power evaluates $\mathbb H^0(F^mK)$
+onto $V_{a-m}$, with a sign $(-1)^{|\mathbf r|}$ on each independent
+block. On $J^0$ this is ordinary evaluation. Identify
+$J^{-a+m}=U_m L^m$ using $\cA_1$. A total cocycle for $J$ then
+satisfies \eqref{tens} with $g|_{\cT}$ in place of $w$. Projection
+gives \eqref{rec}, even if the coefficient of $s_i b_i$ is zero.
+The subcomplex $F^1J$ gives $V_{a-1}/V_0\subseteq R_s$.
+
+Conversely the proof of Theorem~\ref{general} generates each
+successive ambiguity by a class in
+$H^{a-m}(\Om^{a+m}L^m)$, $1\le m<a$. Here $D_0=0$ by weak
+Lefschetz and duality on the fixed complete intersection, also
+after spreading. Each generator lifts to $H^{a-m}(U_m L^m)$ since
+$H^{a-m+1}(\Om^{a+m+1}L^m)=0$. All further obstructions
+$H^{a-l+1}(U_l L^l)$, $l>m$, vanish by the two positive twist
+quotients. Thus $F^1J$ suffices and $R_s=V_{a-1}/V_0$.
+Reading the pure $\cN$ terms of $K^0$ now gives the map in the
+theorem up to one common sign, proving the rank assertion.
+
+Over $\C$, restriction from $Y$ to $C$ in degree $e-2$ has image
+of dimension $1+|S|$. Indeed the hyperplane power and the exceptional
+powers are independent by restriction to each $Q_z$ and pairing
+with the ambient power. They are all of type $(a-1,a-1)$.
+By Proposition~\ref{support} and its proof $H^{e-2}(C)$ has only
+this type. Thus \eqref{loss} gives
+$b_{e-2}(C)=1+|S|+\dim(\Delta_s/R_s)$. By duality
+$b_e(C)=b_{e-2}(C)$. The resolution sequence subtracts $|S|$
+to give $b_e(B)$, since $H^{e-1}(Q_z)=0$ and the exceptional powers
+map onto $H^e(Q_z)$. This proves the remaining assertion.
+\end{proof}
+
+\subsection{Normalization of the directions}
+Fix the order of the equations and the projective volume form
+$\Omega$. On residue inputs
+$\Res_{F_1,\ldots,F_c} P_{\mathbf r}\Omega/\prod_i F_i^{1+r_i}$
+with $|\mathbf r|=a$, the support rows over $\C$ are precisely
+\begin{equation}\label{row}
+ (P_{\mathbf r})\longmapsto
+ \sum_{z\in S}\rho_z\sum_{|\mathbf r|=a}
+       \frac{a!}{\prod_i r_i!}\lambda(z)^{\mathbf r}P_{\mathbf r}(z),
+ \qquad \rho\in V_{a-1}^\perp .
+\end{equation}
+The annihilator here is the ordinary algebraic dual annihilator.
+These rows for different sections can therefore be stacked.
+
+To check the factor, use the complex of local cohomology sheaves
+$\HH_X^c(\Omega_{\PP^N}^q)$, with the common support degree $c$
+suppressed. In normal coordinates $t_i=F_i$ write fractions modulo
+terms missing a denominator. Filter in degree $q$ by excess pole
+order $m\le q-l$. At $m=q-l$ the symbol of
+$[\sigma/\prod t_i^{1+r_i}]$ is
+\[
+ \frac{(-1)^m}{\prod r_i!}\sigma|_X\otimes
+ (e_1\wedge\cdots\wedge e_c)\otimes e^{\mathbf r}
+ \ \in\ \Omega_{\PP^N}^q|_X\otimes\det\cN\otimes\Sym^m\cN .
+\]
+Here $e_i$ are dual to $t_i$. This follows from the finite negative
+Laurent expansion and glues under rescaling the equations.
+Differentiation on the graded pieces is
+$\sum_i\dd t_i\wedge(-)\otimes e_i$ because the new factorial
+absorbs $-(1+r_i)$. Splitting the normal sequence identifies this
+complex with the resolution of $\Om^{l-c}$ in degree $l$, inserted
+by wedging the logarithmic normal differentials. This insertion
+is inverse to the normalized iterated residue. For $l=N-a$ the Euler
+projection from $\cB$ to $T_{\PP^N}|_X$ identifies the terminal
+connecting map with $\Phi$ followed by projection to ordinary forms.
+Hence the middle graded residue is $\Phi(P_{\mathbf r}e^{\mathbf r})/
+\prod r_i!$ up to a common scalar. Higher filtration pairs trivially
+with $K_s$, proving \eqref{row} after common rescaling.
+
+\section{A bounded-degree test without ordering the nodes}
+Fix a number field model as above. For an admissible $B$ put
+$W(B)=(\ker(f^*|_{P_0}))^\perp$. We may also require transversality
+to all strata of a fixed simple normal crossing union $D$ of smooth
+hyperplanes, with nodes off $D$. Work over algebraically closed
+fields and set $W_R=\sum_{n_0\le n\le R,B} W(B)$.
+
+\begin{theorem}\label{arith}
+A vector of $W(B)$ can be specified by polynomial equations of
+bounded total degree in $O_X(n^e)$ variables including the section.
+Outside a set of finite places of total weight
+$\sum_{v}\log N v\le\exp(C_X R^e)$, the space
+$W_R$ in residue characteristic equals the reduction of its
+characteristic-zero counterpart in coherent coordinates.
+For a single section of some degree in the range the same exceptional
+bound transfers existence from residue to characteristic zero for a
+rank lower bound, a nonzero pairing with a fixed vector, or membership
+of that vector. In the last two tests fix algebraic coordinates
+for the vector and allow the constant to depend on them.
+\end{theorem}
+\begin{proof}
+Clear the denominators of the finitely many terminal cochains of
+\eqref{tens} on principal charts $X_{q_i}$. First multiply by
+fixed global generators $\eta_j$ of $\om^{-1}H^l$ for large $l$.
+Choose powers $Q_i$ of $q_i$ of common degree $l'$ sufficiently
+large to clear all denominators, represent the sections by forms,
+and make them zero off the chart. A free linear combination
+$\phi=\sum c_{ij}Q_i\eta_j$ multiplies the terminal values at the
+nodes by a common factor, which can be chosen nowhere zero on the
+finite set. Multiply the ambient evaluations by the same factor.
+They can be obtained using fixed generators of $\om H^{l_1}$
+times forms of degree $an-l_1$, by Serre vanishing applied to the
+evaluation kernel. All values now have degree $an+l+l'$.
+
+Let $A$ be the homogeneous coordinate ring. In degree $M=n+c$,
+$c$ fixed and large, generate the node ideal sheaf by pairing
+$\dd s_i+ns_i b_i$ with generators of $\cA_1^\vee H^c$, and
+$s$ with generators of $H^c$. The latter equations remain necessary
+when $p\mid n$. The Hessian makes the singular scheme reduced.
+Call the resulting homogeneous ideal $I$. For
+$T\ge(e+1)M+c_0$ with $c_0$ fixed,
+\begin{equation}\label{sat}
+ A_T/I_T=H^0(S,H^T|_S).
+\end{equation}
+Indeed $e$ general combinations cut out a finite scheme $Z$ by
+successive avoidance off $S$. They form a regular sequence locally
+on $X$. Twist its Koszul resolution in degrees $T-M,T$.
+All ambient terms have vanishing higher cohomology and come from
+forms for large $c_0$. Thus restriction in both degrees is onto
+with the expected kernels. On the finite scheme one can quotient
+by the remaining generators on global sections, proving \eqref{sat}.
+
+Choose such $T=O_X(n)$ also at least $an+l+l'$ and multiply
+all rows by one free form of complementary degree. A functional
+in $A_T^\vee$ must kill $I_T$, the modified ambient values and,
+when applicable, the $D_0$ columns. Its values on the terminal
+cochains for a basis of $P_0$ give exactly the desired covectors.
+Indeed the common factors can be chosen invertible at every node,
+and allowing vanishing factors only restricts the available weights.
+The number of variables has the asserted bound by the Hilbert
+polynomial. The degree in the parameters is bounded since there are
+only $a$ substitutions and a fixed number of further products.
+
+For completeness admissibility also admits this encoding. On fixed
+coordinate charts exclude common zeros of the local equation, its
+first derivatives and the Hessian determinant. On each boundary
+stratum exclude singular zeros of the restriction. Clear denominators
+and multiply by chart equations to extend by zero off the chart.
+The resulting fixed number of forms $P_j$ on each smooth closed
+stratum of dimension $z$ have common degree $l_2=O(n)$ after
+homogenization. They have no common zero exactly when, for all
+coordinates, there are identities
+\[
+ x_i^{(z+1)l_2+c_1}=\sum_j Q_{ij}P_j
+\]
+on that stratum, with $c_1$ fixed sufficiently large. Indeed choose
+$z+1$ general combinations and use their twisted exact Koszul
+complex. The converse follows by evaluation. This adds $O_X(n^e)$
+coefficients.
+
+For the arithmetic estimate discard the places above $p\le R$.
+Use the same first table in the remaining characteristics. Use fixed
+homogeneous standard monomials for the coordinate rings. Reduction
+by a fixed homogeneous Gr\"obner basis in degree $O(R)$ has polynomial
+logarithmic height, since the ordered list of monomials has polynomial
+length and each triangular reduction has fixed coefficients. The
+numbers and logarithmic heights of equations are polynomial in $R$.
+A bounded number of independent output rows is imposed by inverting
+one minor. A nonzero pairing is imposed by a single inverse, and
+membership by prescribing the whole covector under the primitive
+pairing. In particular the last two tests are different.
+
+After adjoining a primitive element for the coefficient field and
+clearing denominators, a system empty in characteristic zero admits
+a nonzero integer in its ideal of logarithmic size at most
+$\exp(C_X R^e)$ by \cite[Theorem 1]{KPS}. Emptiness is preserved
+by conjugation. Only primes dividing the integer can admit solutions.
+The polynomial number of degree and minor choices is absorbed into
+the constant. This proves the upper rank and single-section assertions.
+For the opposite inclusion the increasing sequence $W_R$ jumps only
+finitely often. At each jump choose finitely many algebraic witnesses
+spanning the new space and spread them and their nonzero minors.
+This discards just a fixed finite set of further places.
+\end{proof}
+
+\section{Passage from logarithmic vanishing to coherent restriction}
+On a good geometric fibre retain a nonempty $D$ as above. Allow
+finitely many nodal $B_j$ of degrees $n_j$, with each node off
+all other components, and simple normal crossings elsewhere.
+Blow up all nodes simultaneously and put
+\[
+ A=E+\pi^*D,\quad A_j=A+C_1+\cdots+C_j,\quad T=A_{\rm last},
+ \qquad \LL(Z)=\Omega_Y^\bullet(\log Z).
+\]
+Write $W_j=W(B_j)$, defined by ordinary coherent restriction,
+in every degree. We use the Hodge filtration on the fixed smooth
+source.
+
+\begin{theorem}\label{log}
+Suppose either that all $n_j$ are units or that
+$H^{a-1}(X,\Om^{a-2})=0$. Then
+\begin{equation}\label{logker}
+ \ker\big(P_0\to H^a(Y,\LL^a(T))\big)=\sum_j W_j.
+\end{equation}
+If $v\in H^e_{\rm dR}(X)$ dies in $\mathbb H^e(Y,\LL(T))$,
+its primitive projection satisfies
+$v_P\in F^a$ and $\Gr_F^a v_P\in\sum_j W_j$.
+The assertion $v_P\in F^a$ needs neither additional hypothesis.
+\end{theorem}
+
+\begin{proof}
+We give the vanishing details since neither the moving boundary
+nor its nodes are required to lift together. Set
+\[
+ F_j^u=\LL^u(A_j)(-C_j),\qquad
+ F_{j,E}^u=\LL^u(E+C_j)(-C_j).
+\]
+The first sheaf is the kernel of restriction of $\LL^u(A_{j-1})$
+to logarithmic forms on $C_j$. We will use
+\begin{align}
+ H^{v+1}(F_j^u)&=0\quad(u\le a-2,\ u+v\le e-2),\label{low}\\
+ H^a(F_{j,E}^{a-1})&\longrightarrow H^a(F_j^{a-1})
+                                      \quad\text{onto}.\label{crit}
+\end{align}
+
+Indeed, for $M=\sum k_iC_i$, $1\le\sum k_i\le a$ and $k_i\ge0$,
+the sheaf $\LL^u(A)(-M)$ is the pullback of
+$\Om^u(\log D)(-\sum k_i n_i H)$ with exceptional twists
+$u+2k_i$ at the nodes of $B_i$. By \cite[Corollaire 2.8]{DI}
+on the fixed strata and the residue filtration the downstairs
+cohomology vanishes for $u+v<e$. Adding exceptional twists has
+successive quotients of type $\OO_{\PP^{e-1}}(-t)$, $t>0$.
+In this range only $u=0,v=e-1$, with $2k_i\ge e$, can contribute.
+
+Filter $F_j^u$ by residues along the moving divisors. For an
+intersection indexed by $J$ of size $h'$ the form degree drops
+by $h'$. Resolve the remaining exterior power by the logarithmic
+conormal sequence and then use the Koszul resolution of the
+intersection. A term $w$ steps to the left in the first resolution
+and $z$ in the second contributes, for $H^b$, in bidegree
+\[
+ (u-h'-w,b+w+z),\qquad z\le h',\quad w\le u-h',
+ \quad\sum k_i=1+w+z,\quad k_j\ge1 .
+\]
+Here the conormal factors repeat $w$ indices from $J$, while the
+Koszul step uses $z$ distinct indices. The exterior resolution
+is valid since $w<p$. This proves \eqref{low}. For $u=a-1,b=a$
+the exceptional case requires $z=h'$, $k_j=a$ and $J=\{j\}$.
+It cannot occur in the quotient obtained by adding earlier $C_i$.
+Adding the components of $D$ first gives residue terms supported
+away from $E$ on fixed smooth strata. On a stratum of codimension
+$t>0$ the same calculation has form degree reduced by $t$ and
+negative twists, so the sum of degrees is at most $e-t-1$.
+This proves \eqref{crit}.
+
+Choose $D_1$ among the components of $D$ and rational functions
+with divisors $C_j+2E_j-n_j\pi^*D_1$, where $E_j$ lies over the
+nodes of $B_j$. Their logarithmic differentials $\eta_j$ are
+closed with residue one on $C_j$. Put $R_j=\LL(A_j)/\LL(A)$.
+For $r<a$, successive residues and \eqref{low} express
+$H^{e-1-r}(R_j^r)$ by classes from $\LL(A)$ wedged with products
+of the $\eta_i$. Indeed the last residue has form degree $r-1$
+on $C_j$ and lifts by restriction from $A_{j-1}$, then by wedging
+with $\eta_j$. Subtract and repeat, also for the ambient classes.
+The degree-zero quotient is zero.
+
+The pair $(Y,A)$ lifts to $W_2$ by lifting the disjoint points
+off $D$ and blowing up. Logarithmic degeneration \cite{DI} therefore
+lifts each such generator to a closed filtered total class on $T$.
+If $v$ dies on $T$, its image on $A$ is the boundary of a degree
+$e-1$ class of $\LL(T)/\LL(A)$. Successively subtract the preceding
+closed lifts for $r=0,\ldots,a-1$. The boundary is unchanged and
+the preimage now lies in $F^a$. Thus its degree-$a$ boundary comes
+from $H^{a-1}(\LL^a(T)/\LL^a(A))$. On the fixed pair $(X,D)$
+the kernel of logarithmic restriction in degree $e$ is
+$hH^{e-2}$, strictly for the filtration, by weak Lefschetz and
+weights in characteristic zero. Spread these fixed filtered maps.
+Point blowup does not change the logarithmic groups here since
+$\LL^u(A)=\pi^*\Om^u(\log D)(uE)$ for $u<e$.
+For the full complex the top term can have an extra higher direct
+image only in total degree $2e-1$, above the degrees used here.
+Thus $v_P\in F^a$.
+
+It remains to analyze the last residue, in form degree $u=a-1$.
+For a class on $C_j$ with the previous logarithmic boundary, take
+its restriction boundary in $H^a(F_j^u)$ and lift by \eqref{crit}.
+If $n_j$ is invertible, the map
+\[
+ H^a(Y,\LL^u(E))\to H^a(C_j,\Omega_{C_j}^u(\log Q_j)),
+ \qquad Q_j=E\cap C_j ,
+\]
+is injective. Ordinary restriction followed by pushforward to $X$
+is multiplication by $n_j h$, injective by fixed hard Lefschetz.
+Adding $\log Q_j$ preserves injectivity since
+$H^{a-1}(Q_j,\Omega_{Q_j}^{a-2})=0$ by the split quadric calculation.
+Hence the lift is a restriction boundary already with $E$ alone.
+
+Under the other hypothesis one only needs that the particular
+lift maps to zero in $H^a(Y,\LL^u(E))$. Its image dies upon adding
+$D$ and the preceding $C_i$. This latter map is injective.
+For $D$ the kernel on the fixed source is
+$hH^{a-1}(X,\Om^{a-2})$ by weights and strictness, then spreading.
+For earlier moving components \eqref{low} lifts the required
+residues by $\eta_i$. This proves the assertion without inverting
+$n_j$.
+
+The same quadric vanishing lifts the remaining logarithmic source
+on $C_j$ to ordinary forms. Thus each critical residue is the sum
+of an ordinary class and an ambient restriction. The latter lifts
+by $\eta_j$ and has zero boundary. The former has ordinary Gysin
+as boundary, followed by the map to logarithmic forms along $A$.
+Subtract both and iterate. Exceptional Gysin classes disappear
+when $E$ is added, and on $X$ the fixed kernel is the hyperplane
+part. By Serre duality the remaining primitive Gysin images are
+exactly $W_j$. Each is killed after adding $C_j$. This proves
+\eqref{logker} and the assertion on $\Gr_F^a v_P$.
+\end{proof}
+
+On a fourfold the extra vanishing is equivalent to irregularity
+zero. When $p\mid n$ the coherent restriction test still includes
+the $D_0$ term of Theorem~\ref{fixed}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Cy} S. Cynk, \emph{Defect of a nodal hypersurface},
+Manuscripta Math. 104 (2001), 325--331.
+\bibitem{Ci} S. Cynk, \emph{Defect formula for nodal complete
+intersection threefolds}, \arxiv{1607.08106}.
+\bibitem{DI} P. Deligne and L. Illusie, \emph{Rel\`evements modulo
+$p^2$ et d\'ecomposition du complexe de de Rham}, Invent. Math.
+89 (1987), 247--270.
+\bibitem{Kl} R. Kloosterman, \emph{Nodal complete intersection
+threefold with defect}, \arxiv{1503.05420}.
+\bibitem{KPS} T. Krick, L. M. Pardo and M. Sombra,
+\emph{Sharp estimates for the arithmetic Nullstellensatz}, \arxiv{math/9911094}.
+\bibitem{Rs} rStation, \href{https://rstation.ai/problems/hodge_conjecture/papers/225}{Hodge conjecture project, paper 225}, Theorem 4.
+\bibitem{Sa} M. Saito, \emph{Generalized Thomas hyperplane sections
+and relations between vanishing cycles}, \arxiv{0806.1461}.
+\bibitem{Th} R. P. Thomas, \emph{Nodes and the Hodge conjecture},
+\arxiv{math/0212216}.
+\end{thebibliography}
+\end{document}

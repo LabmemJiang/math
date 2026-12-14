@@ -1,0 +1,646 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\gl}[1]{\langle #1\rangle}
+\newcommand{\gr}{\operatorname{gr}^{W}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\oa}{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}
+\setlength{\emergencystretch}{1.3em}
+\title[Periods of affine cubic tenfolds]{Parallel sections of two quadrics and the periods of affine cubic tenfolds}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Parallel sections of two quadrics and the periods of affine cubic tenfolds}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\pot}{\mathrm{pot}}
+\newcommand{\disc}{\operatorname{disc}}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We determine the arithmetic and motivic groups on a rank-$62$
+cohomology group of an explicit smooth affine cubic tenfold.
+Two pencils of quadrics give punctured curves of genera four and
+three. Signed permutations of the punctures and a local torsion
+test yield all first extensions. The commutator pairing supplies
+the remaining $243$ parameters. Under a stated period orbit theorem
+the transcendence degree is $805$. For finite sets of sections in
+an infinite sequence we obtain a formula for the compositum and
+intersection of the corresponding period fields.
+\end{abstract}
+\maketitle
+\section{A congruence family}
+
+Work with rational Nori motives over $k=\overline{\Q}\subset\C$.
+For coordinates $X=(u_1,\ldots,u_8,v,w)^t$ take the symmetric
+matrix $D$ with diagonal $(0,1,2,3,4,5,6,8,9,10)$ and nonzero
+entries above the diagonal
+\[
+ D_{i,i+1}=1\quad(1\le i\le7),\qquad D_{8,9}=D_{7,10}=11.
+\]
+Put $Q_1=X^tX$, $Q_2=-X^tDX$. For $c=(c_1,c_2,c_3)$ set in the chart $w=1$
+\[
+ X_{c}:\quad
+ Q_1 z_1+Q_2 z_2+\prod_{i=1}^3(v-c_i)=0\quad\text{in }\A^{11}.
+\]
+Let $m_0=3\cdot5\cdot11\cdot13\cdot17\cdot19\cdot23\cdot31\cdot41\cdot151$.
+
+\begin{theorem}\label{ex}
+For all integer triples $c\equiv(0,11,22)\pmod{m_0}$
+the tenfold is smooth, geometrically integral and rational.
+For $M=H^{10}(X_{c})(6)$ the graded ranks in weights
+$0,-1,-2$ are $9,26,27$. Its connected arithmetic group equals
+the full motivic group after scalar extension to $\Q_2$, has
+dimension $805$, and fixes no nonzero vector. Under input P below
+the period conjecture holds for the rigid tensor category generated
+by $M$ and its period field has transcendence degree $805$ over $k$.
+\end{theorem}
+
+Here the arithmetic group is the identity component of the Zariski
+closure on the $2$-adic realization over a field of definition.
+Fixed vectors for this group are precisely vectors fixed after
+some finite extension, since a finite-index restriction preserves
+the identity component. The motivic group acts on Betti realization.
+It contains the connected arithmetic group after extension of
+scalars. Indeed a rational line in a tensor construction cutting
+out the motivic group by Chevalley's theorem is a subobject by
+Tannaka duality. Its finite data descend to a number field and the
+line is arithmetically stable there.
+
+For the period statements only, use the orbit inclusion of
+\cite[Theorem 7.3]{P}. In algebraic bases, every polynomial relation
+over $k$ on the comparison from de Rham to Betti persists along its
+left orbit under the descended connected arithmetic group. Here the
+group is explicitly rational by equality with the motivic group.
+One can apply P directly to the smooth affine top cohomology
+presentation with twist. If the group reaches our connected upper
+bound, this orbit fills the motivic comparison torsor, proving
+genericity. Comparison matrices of tensor subquotients are obtained
+by tensor operations and compatible algebraic basis changes, and
+genericity passes to their torsors by projection. We write
+$K(N)$ for the field over $k$ of the comparison matrix of $N$.
+These conventions also apply to simultaneous period statements.
+
+\section{Two residue maps per section}\label{rel}
+
+Temporarily use $\ell\ge1$ distinct affine sections and take the
+product in the equation over $1\le i\le\ell$. Put
+\[
+\begin{gathered}
+ Y=\{Q_1=Q_2=0\}\subset\PP^9,\quad H_0=\{w=0\},\quad
+ H_i=\{v=c_iw\}\quad(i>0),\\
+ D_i=Y\cap H_i,\quad S=Y\cap\{v=w=0\},\\
+ B=Y-D_0,\quad C_i=D_i-S,\quad C=\coprod_{i=1}^\ell C_i .
+\end{gathered}
+\]
+Assume $Y,D_i,S$ smooth of dimensions seven, six and five.
+The sections meet pairwise transversely in $S$. On $B$ the $C_i$
+are smooth, closed and disjoint. The projection from the affine
+hypersurface is an affine line bundle off $B$, and above $B$
+its inverse image is $C\times\A^2$. Smoothness follows from the
+independent differentials of $Q_1,Q_2$ and the product along $C$.
+The open part is dense by the dimension of its complement. Solving
+for $z_1$ on $Q_1\ne0$ gives rationality.
+
+Write $M$ for the same twisted top cohomology. We have
+\begin{equation}\label{reliso}
+ M\simeq H^7(B,C)(4).
+\end{equation}
+Indeed compare the localization triangles of the projection over
+$\A^9$ with supports in $B$ and in $C\times\A^2$. The map on
+complements is an isomorphism on cohomology. On supports purity
+gives restriction from $B$ to $C$ shifted by $[-4]$ and twisted
+by $(-2)$, since $Q_1,Q_2$ are normal parameters on both sides.
+The cone is $R\Gamma(B,C)(-2)[-3]$. The other cone gives reduced
+cohomology of the hypersurface. These operations can be made in
+geometric motives and followed by Nori realization
+\cite[Theorems 0.1 and 4.5]{Tu}. The same transverse pullbacks
+apply to the pairs below.
+
+Use the notation
+\[
+\begin{array}{lll}
+ W=H^7(Y)(4),& V=H^5(S)(3),& R_i=H^6_{\rm prim}(D_i)(3),\\
+ A_i=H^7(Y-D_i)(4),& E_i=H^6(D_i,S)(3),& L_i=R_i(1).
+\end{array}
+\]
+The Euler characteristic of a smooth intersection of two quadrics
+of dimension $d$ is $4[h^d](1+h)^{d+3}/(1+2h)^2$, giving $0,16,0$
+for $d=7,6,5$. By weak Lefschetz and duality the ranks of $W,V,R_i$
+are $8,6,9$. All ten dimensions in $H^6(D_i)(3)$ are algebraic by
+\cite[Corollary 2.1, (2.2)]{BQ}, so $R_i=\one^9$. Both $W$ and
+$V$ have perfect alternating pairings into $\one(1)$.
+The Gysin and pair sequences give
+\begin{equation}\label{basic}
+ 0\to W\to A_i\to R_i\to0,\qquad
+ 0\to V\to E_i\to R_i\to0.
+\end{equation}
+Indeed $H^5(D_i)=0$, and the kernels of Gysin to $Y$ and restriction
+to $S$ in the middle degree are both the orthogonal complement
+of the hyperplane cube. Each target is a single ambient line and
+both tests pair with the same hyperplane power. Dualizing gives
+\[
+\begin{aligned}
+ 0\to L_i\to G_i=H^7(Y,D_i)(4)&=A_i^\vee(1)\to W\to0,\\
+ 0\to L_i\to F_i=H^6(C_i)(4)&=E_i^\vee(1)\to V\to0
+ \quad(i>0).
+\end{aligned}
+\]
+The common $L_i$ is $H^6(D_i)(4)$ modulo its ambient line in both
+descriptions.
+
+\begin{lemma}\label{pair}
+For $M_i=H^7(B,C_i)(4)$ there are exact sequences
+\[
+ 0\to F_i\to M_i\to A_0\to0,\qquad
+ 0\to G_i\to M_i\to E_0\to0 .
+\]
+One has $M_i/L_i=A_0\times_{R_0} E_0$ and
+$M=\prod_{A_0,\,i} M_i$.
+\end{lemma}
+\begin{proof}
+The first sequence uses $H^6(B)=0$ by Gysin and $H^7(C_i)=0$
+by affine vanishing. For the second, apply relative Gysin to
+$(Y,D_i)$ along $D_0$, whose intersection with $D_i$ is transverse.
+The preceding $H^5(D_0,S)$ vanishes by compactly supported affine
+vanishing on $D_0-S$. The following $H^8(Y,D_i)$ vanishes since
+$H^7(D_i)=0$ and restriction identifies the two ambient lines.
+The two maps to $R_0$ agree by naturality of residue. The map
+$G_i\to A_0$ surjects onto $W$ and the map $F_i\to E_0$ onto $V$,
+the second via residue on $S$ and the boundary map of the pair.
+Choose the sign of the latter consistently. The two copies of $L_i$
+are the image of the same connecting map from $H^6(D_i)(4)$.
+They give $F_i\cap G_i$ since the kernel of $G_i\to W$ is $L_i$.
+This proves the first fibre product formula by surjectivity onto
+$V$ on the kernel over $A_0$. The second follows by comparing the
+kernels over $A_0$, since the $C_i$ are disjoint.
+\end{proof}
+
+\section{A group calculation}
+
+Choose common vector space splittings for $A_0,E_0$ and lift them
+in each $M_i$ using Lemma~\ref{pair}. In coordinates
+$R_0,W,V^{\oplus\ell},\bigoplus L_i$ the motivic group is contained in
+\begin{equation}\label{matrix}
+ \begin{gathered}
+ \GG=\left\{\begin{pmatrix}
+ I_9 &0&0&0\\
+ x&g_W&0&0\\
+ (y)_i&0&g_V^{\oplus\ell}&0\\
+ (z_i)_i&(u_i)_i&\operatorname{diag}(v_i)&\lambda I_{9\ell}
+ \end{pmatrix}\right\},\\
+ \nu(g_W)=\nu(g_V)=\lambda .\end{gathered}
+\end{equation}
+Here $g_W,g_V$ are symplectic similitudes and all displayed
+off-diagonal letters are arbitrary linear maps of the indicated
+sizes. In particular $y$ is repeated, since the target of every
+second residue is the \emph{same} $E_0$. The projections to $M_i$
+rule out cross terms from other copies of $V$ to $L_i$. The two
+pure actions cannot mix because of the two quotients. The group
+is connected, since its reductive diagonal has a section of the
+common multiplier and connected kernel $\Sp(W)\times\Sp(V)$,
+and the strictly lower blocks form a unipotent group on adjoining
+the identity. The ranks are already those of Theorem~\ref{ex}
+when $\ell=3$.
+
+\begin{proposition}\label{criterion}
+Suppose each pure connected arithmetic image contains its symplectic
+group. Suppose further that the joint extensions $\bigoplus_{i=0}^\ell A_i$
+have all translations $\bigoplus_i\Hom(R_i,W)$, and likewise the
+$E_i$ have all translations into $V$. Then the connected arithmetic
+group and the motivic group attain \eqref{matrix}. Its dimension is
+\begin{equation}\label{dim}
+ (1+36+21)+(8+6)9(\ell+1)+81\ell=184+207\ell .
+\end{equation}
+\end{proposition}
+\begin{proof}
+All extensions in \eqref{basic} are tensor subquotients of $M$
+since the Tate line occurs in $L_i$ and we can undo both dualities.
+The derived Lie algebra of the diagonal projection surjects onto the
+two nonisomorphic simple symplectic Lie algebras, hence is their
+product by the ideal argument for a subdirect product. The
+cyclotomic character has infinite image, giving the whole diagonal.
+
+The kernel over this reductive group is the unipotent radical of
+the arithmetic image. Under a surjection of connected algebraic
+groups in characteristic zero the radical of this kind maps onto
+the corresponding radical, by taking the reductive quotient.
+Modulo the central $z_i$ the two translation projections are
+$(x,(u_i)_i)$ and $(y,(v_i)_i)$, up to invertible changes from
+dualities, which act by negative transpose on a translation.
+Each is full by hypothesis. The joint image is a diagonal-group
+submodule. The element $(-I_W,I_V)$ separates the two summands by
+its signs, proving fullness on both at once. Lift in the arithmetic
+Lie algebra a pure $u_i$ and a pure $x$ modulo the center. Their
+bracket is $u_ix$ in the $i$th central block. These span all the
+maps $R_0\to L_i$ since every rank-one map factors through $W$.
+This proves equality with $\GG$ and the dimension count. The
+translation $x$, then the symplectic groups, then the multiplier
+force every fixed vector to be zero.
+\end{proof}
+
+\section{The two punctured curves}\label{curves}
+
+Write $F(t)=tI-D$, $f_{10}=\det F$, $f_8=\det F_{[1,8],[1,8]}$,
+and $d_i=\det(F|_{H_i})$, using coordinates $(u,v)$ for $H_0$ and
+$(u,w)$ for the others. The leading coefficients of the latter
+determinants are $1+c_i^2$. Let $\Gamma_j$ be the smooth projective
+model of $y^2=f_j(t)$ and $J_j$ its Jacobian, for $j=8,10$.
+Let $\Gamma_{j,i}^\circ$ omit both points over each root of $d_i$.
+Assume all determinants squarefree of full degree, with each $d_i$
+prime to both $f_j$. These conditions imply the smoothness used
+above. Indeed for a pencil with invertible first form and simple
+determinant roots, the second form has distinct eigenvalues in an
+orthogonal basis. A singular common zero would have to lie on one
+of the nonisotropic eigenlines.
+
+\begin{lemma}\label{cur}
+After a common finite number field extension the $2$-adic realizations
+of $A_i,E_i$ are, respectively,
+\[
+ H^1(\Gamma_{10,i}^\circ)(1)^-,\qquad
+ H^1(\Gamma_{8,i}^\circ)(1)^- .
+\]
+The minus sign denotes the involution on the double cover. The
+subobjects $W,V$ correspond to the respective projective curve
+groups with twist $(1)$.
+\end{lemma}
+\begin{proof}
+We use \'etale cohomology throughout this proof. All varieties and
+finite choices of signs can be defined over one number field.
+For two quadrics in $\A^d$ with common zero locus $B'$ let $Z$ be
+the incidence space of the affine pencil over $\PP^1$. Projection
+to $\A^d$ is proper, is an isomorphism off $B'$ and has fibre
+$\PP^1$ above it. The zeroth direct image is constant and the only
+other row is the second, a Tate line on $B'$. Since the ambient
+compactly supported cohomology is in degree $2d$, restriction and
+integration along the projective line give
+\[
+ H_c^d(Z)(4)\simeq H_c^{d-2}(B')(3),\qquad d=8,9 .
+\]
+
+For $d=9$ use the affine chart complementary to $H_i$. The last
+term is $A_i^\vee$ by duality. Project now to the pencil. Over
+$f_{10}d_i\ne0$ completing the square gives a nonzero level of a
+nondegenerate form in nine variables. Its compactly supported
+cohomology in degree eight, twisted by four, is the orientation
+line. All other degrees below sixteen vanish. This follows by
+compactifying to a smooth quadric and using its hyperplane section.
+The orthogonal group acts by determinant on the middle line,
+as seen by a reflection on the real sphere, or the two rulings of
+the projective quadric. The determinant of the normalized affine
+form has square class $d_i/(-f_{10}/d_i)^9$, equal to that of
+$f_{10}$ up to a constant. At a zero of $f_{10}$ the affine fibre
+is a cone over a smooth odd-dimensional quadric. It has no such
+middle cohomology, by deleting the vertex and using the punctured
+line bundle. At a zero of $d_i$ the linear term along the radical
+is nonzero, giving affine space. Thus in total degree nine compact
+support gives precisely the first compactly supported cohomology
+of the orientation system extended by zero. Filling in the branch
+points has no effect on the anti-invariant part, since the
+involution fixes them. This identifies $A_i^\vee$ with
+$H_c^1(\Gamma_{10,i}^\circ)^-$. Duality gives the first claim.
+
+For $d=8$ take $B'=D_i-S$. Let $\mathcal P$ be the projective
+incidence space for the pencil restricted to $H_i$ and $\mathcal H$
+its section at infinity. They are blowups of projective spaces
+along $D_i$ and $S$, and
+$H_c^8(Z)=H^8(\mathcal P,\mathcal H)$. Set
+$U=\PP^1-\{d_i=0\}$. Restriction of this relative group to $U$
+is an isomorphism. First delete the vertices of the singular
+fibres, lying outside $\mathcal H$. Their supports contribute
+only in degree sixteen. Each remaining singular fibre is a line
+bundle on its smooth section at infinity, with that section as
+zero section. It is a smooth divisor transverse to $\mathcal H$.
+By purity the map on supports to the section is an isomorphism in
+all degrees, so the relative supports vanish.
+
+Write $h$ for the hyperplane class. The fibres of $\mathcal P_U$
+are smooth seven-dimensional quadrics and $U$ is affine. Suppressing
+twists on powers of $h$ gives
+$H^7(\mathcal P_U)=h^3H^1(U)$ and $H^8(\mathcal P_U)=\Q_2 h^4$.
+The latter restricts injectively to $\mathcal H_U$ by a general
+fibre. Hence
+\[
+ H^8(\mathcal P_U,\mathcal H_U)
+    =H^7(\mathcal H_U)/h^3 H^1(U).
+\]
+For the six-dimensional quadric family $\mathcal H_U$ the primitive
+sixth direct image on the smooth locus is the sign line of
+$y^2=f_8(t)$ twisted by $(-3)$. The two families of maximal planes
+give the sign via the determinant of an orthogonal frame
+\cite[Appendix B]{AB}. At a simple zero the cone on an odd
+quadric has only the ambient class in degree six and no odd
+cohomology, by its vertex and complementary line bundle.
+Proper base change therefore gives extension by zero of the sign
+line modulo the ambient line. The only Leray contribution to degree
+seven is bidegree $(1,6)$, and $H^2(U)=0$. The quotient above,
+twisted by three, is $H^1(\Gamma_{8,i}^\circ)^-$ by finite
+pushforward. Restoring the fourth twist proves the claim for $E_i$.
+
+In either identification the projective part has weight $-1$
+and the residue quotient weight zero, after fixing the points.
+This identifies the subobjects, for example by the distinct
+Frobenius weights at a good place.
+\end{proof}
+
+\section{Finite tests and independent residue classes}\label{tests}
+
+The file \texttt{verify.py} is a Python 3.9 or later standard-library
+certificate. Run \texttt{python -B -I verify.py}. It forms the
+determinants over $\Z[t]$ by subsets of columns, obtains factor
+degrees by removing successive gcds with $t^{p^j}-t$, and uses
+fraction-free elimination on Sylvester matrices for resultants
+and discriminants. The following tables specify the tests.
+For the variable sections it suffices to compute at $0,11,22$,
+since all relevant primes for their reductions divide $m_0$.
+
+\subsection{Permutation and pure groups}
+For each polynomial of degree $n$ the first prime gives type $(n)$,
+the second $(1,n-1)$ and the last the indicated type. Degrees are
+preserved and every reduction in the table is squarefree.
+\[
+\begin{array}{c|rrr|c}
+ &p_1&p_2&p_3&\text{type at }p_3\\\hline
+ f_8&19&13&17&1,2,5\\
+ f_{10}&59&97&5&1,1,2,3,3\\
+ d_0&5&19&59&2,7\\
+ d_1&13&19&23&2,7\\
+ d_2&17&31&5&2,7\\
+ d_3&3&151&41&2,7
+\end{array}
+\]
+The first two permutations imply double transitivity. Powering
+the third by the least common multiple of its odd cycle lengths
+gives a transposition, proving the full symmetric group. Different
+degrees and irreducibility give the required coprimality.
+Furthermore
+\[
+ \disc f_8\equiv7\cdot59\bmod 59^2,\qquad
+ \disc f_{10}\equiv309\cdot317\bmod317^2.
+\]
+At the respective primes the gcd with the derivative has degree
+one. Thus each curve has a unique ordinary node with connected
+normalization, since the remaining simple roots make the residual
+double cover irreducible. The total model is regular there.
+Hensel factorization isolates the double root in a quadratic of
+discriminant valuation one. Completing the square after taking a
+unit square root over the strict henselization gives a smoothing
+parameter of valuation one. The two infinity points are smooth.
+Picard--Lefschetz \cite[Exp.~XV, \S3]{SG} gives a nontrivial
+symplectic transvection, as the vanishing cycle is nonseparating.
+
+For $j=2g+2$ the module $J_j[2]$ is the even-sum subspace of
+$\FF_2^j$ modulo the all-ones line. Indeed use even subsets of
+branch points minus half their cardinality times the infinity
+fibre. Complements agree by the divisor of $y$. A nonempty proper
+even subset giving a principal divisor would give a function
+$a(t)+yb(t)$ with poles of order at most $g$ at both infinities
+and no other poles. Here $a,b$ are polynomials by smoothness of
+the affine model. Taking the odd part gives $b=0$, since $y$ has
+order $g+1$ at infinity. A polynomial in $t$ has even orders at
+branch points, a contradiction. Counting proves the description.
+It is faithful on permutations by the two-element subsets and
+irreducible even on the alternating group. Indeed adding a suitable
+three-cycle translate of a nonconstant vector yields a pair
+indicator, whose translates span. A stable proper nonzero rational
+$2$-adic subspace would reduce to one of the same dimension by
+intersection with the lattice and saturation.
+
+Take all conjugates of the transvection direction under the full
+arithmetic image over $\Q$. They span and the graph connecting
+nonorthogonal directions is connected. In fact component spans
+are pairwise orthogonal and hence nondegenerate and in direct sum.
+There are at most $g$ components. The kernel of their permutation
+has mod-two image normal in $S_j$ of index at most $g!$, so contains
+the alternating group. Irreducibility gives just one component.
+Powers of each transvection give the full additive direction in
+the Zariski closure, hence all these squares in the symplectic Lie
+algebra viewed as a symmetric square. Bracketing adjacent squares
+gives the symmetric product of their vectors. Along a shortest
+path, bracketing the product of the first and penultimate vectors
+with the last square gives the product of the endpoints, since
+nonadjacent endpoints pair to zero. Thus all symmetric products
+occur. This proves both symplectic lower bounds, unchanged after
+finite extension.
+
+\subsection{The signed representations}
+For each fixed $j=8,10$ and each root $\mu$ of $d_i$ set
+\[
+ s_{i,\mu}=[(\mu,\sqrt{f_j(\mu)})-(\mu,-\sqrt{f_j(\mu)})]\in J_j(k).
+\]
+We show that the $36$ elements for each $j$ are independent
+modulo torsion over $\Q$.
+
+First, modulo eleven, $f_8$ has factor degrees $2,6$ and
+\[
+ f_{10}=f_8(t)(t-9)(t-10),\quad
+ d_0=f_8(t)(t-9),\quad d_i=f_8(t)(t-10)\quad(i>0).
+\]
+All reductions are squarefree. Lift any residue root of $f_8$
+to a root of each $d_i$ over an unramified local extension.
+The two curve points reduce to the same point and are defined
+over ramification index at most two. Their difference is nonzero
+since a positive genus curve admits no degree-one function.
+The reduction kernel of an abelian variety with good reduction
+is torsion free if the absolute ramification index $e<p-1$.
+Indeed in formal parameters with minimum valuation $h\ge1$,
+multiplication by units prime to $p$ preserves $h$. In $[p]$
+the terms of degrees two through $p-1$ have coefficients divisible
+by $p$, since invariant differentials pull back to zero modulo $p$
+and form a basis. The nonlinear terms have valuation at least
+$\min(e+2h,ph)>e+h$, while the linear part has minimum $e+h$.
+Iteration proves the assertion. Thus each group contains a
+nontorsion point.
+
+Let $L_{i,j}'$ denote the signed permutation representation over
+$\Q$ on the nine roots, with signs from the two lifts on the curve.
+For the following primes the type is $(1,8)$ and $d_i$ is prime
+to both $f_j$ modulo $p$. Write $h$ for the monic octic factor.
+\[
+\begin{array}{c|r|rr}
+ i&p&\operatorname{Res}(h,f_8)&\operatorname{Res}(h,f_{10})\\\hline
+0&19&2&3\\
+1&19&2&13\\
+2&41&13&35\\
+3&151&89&33
+\end{array}
+\]
+Every displayed residue is nonsquare modulo its prime. By the
+finite field norm criterion Frobenius to the eighth power negates
+the eight axes of the octic and fixes the ninth. Conjugation and
+the $S_9$ quotient give the projector to every axis by taking half
+the sum with the identity. Thus the representations are absolutely
+irreducible. For pairwise distinction the linear factor counts
+are
+\[
+\begin{array}{c|rrrr}
+ p&d_0&d_1&d_2&d_3\\\hline
+ 17&4&1&0&0\\
+ 23&1&0&0&1\\
+ 31&0&0&1&3
+\end{array}
+\]
+The four parity columns are distinct. Signed traces modulo two
+are precisely these parities for any Frobenius lift, even if a
+sign extension ramifies. Thus the map from $\bigoplus_i L_{i,j}'$
+to $J_j(k)\otimes\Q$ sending axes to the differences is equivariant,
+nonzero on each summand and injective by multiplicity one.
+
+\subsection{From point differences to translations}
+Over a number field fixing the punctures the residue sequence on
+each curve is
+\[
+ 0\to H^1(\Gamma_j)(1)\to H^1(\Gamma_{j,i}^\circ)(1)^-
+          \to\bigoplus_{d_i(\mu)=0}\Q_2\to0.
+\]
+The connecting classes of the displayed residue basis are the
+Kummer classes of $s_{i,\mu}$ up to a common sign. Indeed at level
+$2^n$ a degree-zero divisor on the missing points lifts by taking
+a $2^n$th root of its line bundle and trivializing the power off
+the divisor. The differences of Galois conjugates of such roots
+give the Kummer cocycle in $J_j[2^n]$. Passing to the limit yields
+the assertion. By Mordell--Weil and the Kummer injection the
+resulting classes are $\Q_2$-independent after every further finite
+extension. Here independence of finitely many rational points
+modulo torsion persists after tensoring the finitely generated
+group with $\Q_2$.
+
+For a fixed curve push out the direct sum of the sequences by
+addition of the pure kernels. In the resulting extension by a
+single standard representation the translation kernel is a
+submodule for the full symplectic similitude group. If proper,
+absolute irreducibility makes it vanish on some nonzero vector of
+the joint residue quotient. Over that vector the action factors
+through the reductive group and the extension splits. After passing
+to the preimage of the identity component this contradicts Kummer
+independence. The pushout is injective on the allowed translation
+coordinates, since a column before addition lands in its own copy
+of the pure kernel. Thus all joint translations already occur
+before pushout. Lemma~\ref{cur} identifies the extensions up to
+basis changes. The identifications of their common pure parts
+differ at most by scalars after one identification is fixed, by
+absolute irreducibility. Proposition~\ref{criterion} now proves
+Theorem~\ref{ex}, with dimension $58+504+243=805$.
+
+\section{An infinite set of parallel sections}
+
+\begin{theorem}\label{set}
+There is a recursively selectable set $\mathcal C$ of integers
+starting with $0,11,22,6116600957632$ such that for each finite
+nonempty $T\subset\mathcal C$ the motive $M_T$ in \eqref{reliso}
+using the sections in $T$ has rank $17+15|T|$ and full group
+\eqref{matrix}. Put $K_T=K(M_T)$ and $K_\varnothing=K(A_0\oplus E_0)$.
+Under P,
+\[
+ \trdeg_k K_T=184+207|T|,\qquad
+ K_T K_{T'}=K_{T\cup T'},\qquad K_T\cap K_{T'}=K_{T\cap T'}.
+\]
+This includes the empty set with the stated convention. In particular
+the two cubics with first two sections $0,11$ and respective third
+sections $22,6116600957632$ give joint transcendence degree $1012$.
+\end{theorem}
+\begin{proof}
+Write $h_c=\det(F|_{v=cw})$, $\Delta(c)=\disc_t h_c$ and for a
+previous finite set $U$ write $\mathcal H_U=\{d_0\}\cup\{h_c:c\in U\}$.
+All earlier signed representations are unramified away from the
+prime divisors of
+\[
+ b_U=2m_0\prod_{j=8,10}\disc(f_j)
+ \prod_{h\in\mathcal H_U}
+ \left(\operatorname{lc}(h)\disc(h)\prod_{j=8,10}
+                   \operatorname{Res}(h,f_j)\right).
+\]
+Indeed the roots lift unramified and the values of $f_j$ are units.
+Here the products indexed by $j$ have just two terms. The integer
+$\Delta(c)$ is a polynomial in $c$. The certificate gives
+$\Delta(2)\equiv19$ and $\Delta(21)\equiv133\bmod 19^2$.
+Thus $2$ is a simple root modulo $19$, with derivative six, away
+from $1+c^2=0$. Consequently some nonconstant irreducible factor
+over $\Q$ occurs once and is prime to $1+c^2$. For infinitely many
+primes outside $b_U$ this factor has a simple root $a$ at which
+the other factors and $1+a^2$ are units. Indeed exclude the finite
+set from contents, discriminants and resultants. A nonconstant
+integer polynomial $P_1$ has infinitely many prime divisors of
+nonzero values. Otherwise, taking their product $m$ and
+$P_1(n)\ne0$, the integer polynomial
+$P_1(n+mP_1(n)x)/P_1(n)$ is one modulo $m$ and unbounded in
+absolute value, which is impossible.
+
+At such a prime $p$ choose a lift of $a$ modulo $p^2$ avoiding
+the unique lift annihilating $\Delta$. Impose also
+$c\equiv22\bmod m_0$ and take a new solution by the Chinese
+remainder theorem. The sign of the permutation of the nine roots
+cuts out $\Q(\sqrt{\Delta(c)})$, ramified at $p$. Inertia therefore
+acts nontrivially on both new signed representations. They are
+distinct from the preceding ones for each curve. The congruence
+retains the irreducibility and nontorsion tests for $d_3$.
+For the first step the certificate gives $b_{\{0,11,22\}}\equiv20
+\bmod43$ and, at $c=22+2m_0=6116600957632$, the leading coefficient
+is a unit and $\Delta(c)\equiv8\cdot43\bmod43^2$.
+Subsequent primes and lifts can be selected by enumeration.
+The argument of Section~\ref{tests} now applies to every finite
+selection, proving the group statement.
+
+Choose simultaneous Betti and de Rham coordinates by splitting
+$A_0,E_0$ once and lifting separately in each $M_i$. The fibre
+products make these choices compatible. With symplectic bases and
+a common Tate basis, the comparison has the block form of
+\eqref{matrix}. The pure blocks with common multiplier have $58$
+rational parameters. Explicitly, for each symplectic similitude
+written in four square blocks $A,B,C,D$, use $A$ and the upper
+triangles of the symmetric matrices $A^{-1}B,CA^{-1}$, and use
+$\lambda$ once. On $\det A\ne0$ recover
+$D=CA^{-1}B+\lambda A^{-t}$. This open is nonempty and contains
+the actual point by genericity. The common entries $x,y$ add
+$72+54$ parameters. This is precisely the field $K_\varnothing$,
+by projection to $A_0,E_0$. Each section adds its own $u_i,v_i,z_i$
+of sizes $72,54,81$. By \eqref{dim} and P all these parameters
+are independent for each finite set. The fields are rational
+function fields in subsets of a single independent family.
+Taking unions and intersections of variables gives the assertions,
+the latter by comparing coefficients over the common variables.
+\end{proof}
+
+For several cubic tenfolds we take the union of their section
+sets. With more than three sections the construction uses relative
+cohomology or an affine equation of higher degree.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB} A. Auel, M. Bernardara and M. Bolognesi, \emph{Fibrations in complete intersections of quadrics, Clifford algebras, derived categories, and rationality problems}, \arxiv{1109.6938}.
+\bibitem{BQ} M. Bernardara and G. Tabuada, \emph{Chow groups of intersections of quadrics via homological projective duality and (Jacobians of) noncommutative motives}, \arxiv{1310.6020}.
+\bibitem{SG} P. Deligne and N. Katz (eds.), \emph{Groupes de monodromie en g\'eom\'etrie alg\'ebrique II}, SGA~7 II, Lecture Notes in Math. \textbf{340}, Springer, 1973, Exp.~XV.
+\bibitem{P} OpenAI, \emph{Monodromy and algebraic relations among periods}, \href{\oa}{preprint}, December 2026.
+\bibitem{Tu} S. Tubach, \emph{On the Nori and Hodge realisations of Voevodsky motives}, \arxiv{2309.11999}.
+\end{thebibliography}
+\end{document}

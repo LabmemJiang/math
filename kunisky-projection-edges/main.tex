@@ -1,0 +1,418 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\pto}{\xrightarrow{\Prob}}
+
+\title[MANOVA edges of two projections]
+      {A trace criterion for the MANOVA edges of two projections}
+\author{Kenan Jiang}
+\date{}
+\subjclass[2020]{Primary 60B20, Secondary 15B52}
+\keywords{Random orthogonal projections, MANOVA distribution, principal angles,
+  extreme eigenvalues, trace moments}
+\hypersetup{pdftitle={A trace criterion for the MANOVA edges of two projections},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+
+\begin{abstract}
+Let \(P\) and \(Q\) be random orthogonal projections for which the
+empirical spectral measure of \(PQP\) converges in probability to a
+MANOVA law. We prove Kunisky's conjecture that his trace moment bound
+implies convergence of the largest eigenvalue to the right edge for
+all limiting rank fractions in \((0,1)\). The same bound gives
+convergence of the smallest strictly positive eigenvalue to the left
+endpoint of the absolutely continuous part. On each principal-angle
+plane the product of the centered, scaled projections has determinant
+one. Its two eigenvalues leave the unit circle precisely when the
+corresponding eigenvalue of \(PQP\) lies outside the MANOVA interval.
+This gives a deterministic bound on both tails using a single even
+trace moment.
+\end{abstract}
+
+\maketitle
+
+\section{The edge criterion}
+
+An isolated eigenvalue of multiplicity one carries only \(1/N\) of
+the empirical measure of an \(N\times N\) matrix. For products of
+projections, Kunisky obtained control at this scale from traces of
+alternating products of the two centered projections. He proved
+convergence of the largest eigenvalue in the Kesten--McKay case,
+where one of the limiting rank fractions equals \(1/2\), and asked
+whether the restriction could be removed
+\cite[Theorem~1.12 and Conjecture~1.13]{Kunisky}. We prove the
+conjecture and give a sufficient condition for convergence of the
+smallest nonzero eigenvalue, as requested in
+\cite[\S 1.4, question~5]{Kunisky}.
+
+Fix \(\alpha,\beta\in(0,1)\) and put
+\begin{equation}\label{eq:parameters}
+  D=\sqrt{\alpha(1-\alpha)\beta(1-\beta)},\qquad
+  c=\alpha+\beta-2\alpha\beta,\qquad r_\pm=c\pm2D .
+\end{equation}
+Wachter's MANOVA law \cite{Wachter}, in the normalization of
+\cite[Definition~1.1]{Kunisky}, has mass \(1-\min\{\alpha,\beta\}\)
+at zero and mass \(\max\{\alpha+\beta-1,0\}\) at one. Its remaining
+part has density
+\begin{equation}\label{eq:density}
+  \frac{\sqrt{(r_+-x)(x-r_-)}}{2\pi x(1-x)},\qquad r_-<x<r_+,
+\end{equation}
+with density zero elsewhere. Write \(\mu_{\alpha,\beta}\) for this
+probability measure. The identities
+\begin{align}
+ r_\pm &=
+   \bigl(\sqrt{\alpha(1-\beta)}\ \pm\sqrt{\beta(1-\alpha)}\bigr)^2,
+       \label{eq:square-edges}\\
+ 1-r_+ &=
+   \bigl(\sqrt{(1-\alpha)(1-\beta)}-\sqrt{\alpha\beta}\bigr)^2
+       \label{eq:upper-gap}
+\end{align}
+give \(0\le r_-<r_+\le1\), with \(r_-=0\) precisely when
+\(\alpha=\beta\), and \(r_+=1\) precisely when \(\alpha+\beta=1\).
+
+Let \(N\) tend to infinity along any increasing sequence. For random
+orthogonal projections \(P_N,Q_N\) on \(\mathbb C^N\), write
+\begin{equation}\label{eq:matrices}
+  A_N=P_NQ_NP_N,\qquad
+  M_N=\frac{(P_N-\alpha I_N)(Q_N-\beta I_N)}{D}.
+\end{equation}
+For projections the unnormalized trace equals the rank.
+The centering uses the fixed parameters \(\alpha,\beta\).
+The empirical measure \(\mu_N=N^{-1}\sum_{j=1}^N
+\delta_{\lambda_j(A_N)}\) counts all eigenvalues with multiplicity,
+including the zeros on \(\ker P_N\). Since
+\(A_N=(P_NQ_N)(P_NQ_N)^*\) is a positive contraction, weak
+convergence in probability means that
+\(\int f\,d\mu_N\pto\int f\,d\mu_{\alpha,\beta}\) for every
+continuous real \(f\) on \([0,1]\). Let \(\lambda_{\min}^+(A_N)\)
+denote the smallest strictly positive eigenvalue, with value zero by
+convention when \(A_N=0\).
+
+\begin{theorem}\label{thm:edges}
+Suppose that \(N^{-1}\rank P_N\pto\alpha\),
+\(N^{-1}\rank Q_N\pto\beta\), and \(\mu_N\) converges weakly in
+probability to \(\mu_{\alpha,\beta}\). Suppose there are deterministic
+positive integers \(k_N\) such that
+\begin{equation}\label{eq:kunisky}
+  \frac{k_N}{\log N}\longrightarrow\infty,\qquad
+  \max_{1\le a\le k_N}
+     \bigl|\E\Tr(M_N^a)\bigr|\le\exp\bigl(o(k_N)\bigr),
+\end{equation}
+where \(\Tr\) is the unnormalized trace. Then
+\begin{align}
+ \lambda_{\max}(A_N)=\lVert P_NQ_N\rVert_{\mathrm{op}}^2
+   &\pto
+     \begin{cases}
+       r_+, & \alpha+\beta\le1,\\
+       1,   & \alpha+\beta>1,
+     \end{cases}                                      \label{eq:top}\\
+ \lambda_{\min}^+(A_N)&\pto r_- .                     \label{eq:bottom}
+\end{align}
+More precisely, the eigenvalues in \((0,1)\) form a nonempty set
+with probability tending to one, and its minimum and maximum converge
+in probability to \(r_-\) and \(r_+\), respectively.
+\end{theorem}
+
+The moment bound in \eqref{eq:kunisky} is equation~(13) of
+\cite{Kunisky}. Its absolute value is taken after expectation.
+The proof also gives the theorem with \eqref{eq:kunisky} replaced
+by the existence of positive even integers \(e_N\) satisfying
+\begin{equation}\label{eq:single-even}
+  \frac{1}{e_N}\log\!\left(N+
+           \bigl|\E\Tr(M_N^{e_N})\bigr|\right)\longrightarrow0 .
+\end{equation}
+The rank limits identify the parameters in Kunisky's formulation.
+The ranks may be random and the projections may be dependent. In
+fact the empirical limit and \eqref{eq:single-even}, with the fixed
+centering in \eqref{eq:matrices}, suffice for both edge limits.
+
+\section{Principal angles and even traces}\label{sec:blocks}
+
+In this section \(P,Q\) are fixed projections on \(\mathbb C^N\).
+Put \(A=PQP\) and \(M=D^{-1}(P-\alpha I)(Q-\beta I)\). For
+\(i,j\in\{0,1\}\) set
+\[
+ H_{ij}=\ker(P-iI)\cap\ker(Q-jI),\qquad h_{ij}=\dim H_{ij}.
+\]
+The following decomposition is the finite-dimensional form of
+Halmos's two-subspaces theorem \cite[p.~381 and Theorem~2]{Halmos}.
+
+\begin{lemma}\label{lem:planes}
+There is an orthogonal decomposition into the four spaces \(H_{ij}\)
+and two-dimensional reducing subspaces \(L_\lambda\) indexed by the
+eigenvalues \(\lambda\in(0,1)\) of \(A\), with multiplicity. In a
+suitable orthonormal basis of \(L_\lambda\), writing
+\(s_\lambda=\sqrt{\lambda(1-\lambda)}\), the two projections are
+\begin{equation}\label{eq:plane}
+ P_\lambda=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q_\lambda=\begin{pmatrix}\lambda&s_\lambda\\s_\lambda&1-\lambda\end{pmatrix}.
+\end{equation}
+In particular \(\ker(I-A)=H_{11}\) and
+\(\ker A=\ker P\oplus H_{10}\).
+\end{lemma}
+
+\begin{proof}
+Choose an orthonormal eigenbasis \(x_j\) of \(A\) on \(\ran P\)
+with eigenvalues \(\lambda_j\). Then \(PQx_j=\lambda_j x_j\) and
+\(\|Qx_j\|^2=\langle x_j,Qx_j\rangle=\lambda_j\). It follows that
+\(Qx_j=0\) if \(\lambda_j=0\) and \(Qx_j=x_j\) if \(\lambda_j=1\),
+the latter because \(\|(I-Q)x_j\|^2=1-\lambda_j\). For the remaining
+indices set \(w_j=(I-P)Qx_j=Qx_j-\lambda_jx_j\). Orthogonality
+of the \(x_j\) and \(Q^2=Q=Q^*\) give
+\[
+ \langle w_i,w_j\rangle
+ =\langle Qx_i,Qx_j\rangle-\langle PQx_i,PQx_j\rangle
+ =\delta_{ij}\lambda_j(1-\lambda_j).
+\]
+Thus \(y_j=w_j/s_{\lambda_j}\) form an orthonormal family in
+\(\ker P\), also for repeated eigenvalues. Since
+\(Qw_j=(1-\lambda_j)Qx_j\), one has
+\[
+ Qx_j=\lambda_jx_j+s_{\lambda_j}y_j,\qquad
+ Qy_j=s_{\lambda_j}x_j+(1-\lambda_j)y_j.
+\]
+These identities give \eqref{eq:plane} on the mutually orthogonal
+planes spanned by \(x_j,y_j\). The ranges of the two projections on
+such a plane are lines with angle \(\arccos\sqrt{\lambda_j}\).
+The orthogonal sum of the planes with \(H_{10}\) and \(H_{11}\)
+contains \(\ran P\) and reduces both self-adjoint projections. Its
+orthogonal complement lies in \(\ker P\) and is invariant under
+\(Q\). Diagonalizing \(Q\) there gives \(H_{00}\) and \(H_{01}\).
+On \(L_\lambda\) the
+matrix of \(A\) is \(\operatorname{diag}(\lambda,0)\), and on
+\(H_{ij}\) it is \(ijI\). This proves the kernel formulas.
+\end{proof}
+
+Write \(m_{ij}=(i-\alpha)(j-\beta)/D\) for the scalar by which \(M\)
+acts on \(H_{ij}\). For \(\varepsilon>0\) let \(L(\varepsilon)\)
+count, with multiplicity, the eigenvalues \(\lambda\in(0,1)\) of
+\(A\) with \(\dist(\lambda,[r_-,r_+])\ge\varepsilon\). Define
+\[
+ u(s)=\frac{s+\sqrt{s^2-4}}{2}\quad(s\ge2),\qquad
+ u_\varepsilon=u(2+\varepsilon/D)>1 .
+\]
+
+\begin{proposition}\label{prop:detector}
+For every positive even integer \(e\) and every \(\varepsilon>0\),
+the trace \(\Tr(M^e)\) is real and
+\begin{equation}\label{eq:detector}
+ u_\varepsilon^e L(\varepsilon)
+   +\sum_{i,j\in\{0,1\}}h_{ij}|m_{ij}|^e
+ \ \le\ N+\Tr(M^e).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+On \(L_\lambda\) let \(M_\lambda\) denote the restriction of \(M\).
+The determinants of \(P_\lambda-\alpha I\) and \(Q_\lambda-\beta I\)
+are \(-\alpha(1-\alpha)\) and \(-\beta(1-\beta)\). The diagonal
+entries of \(D M_\lambda\) are \((1-\alpha)(\lambda-\beta)\) and
+\(-\alpha(1-\lambda-\beta)\) by \eqref{eq:plane}. Hence
+\begin{equation}\label{eq:char}
+ \det M_\lambda=1,\qquad
+ t_\lambda=\Tr M_\lambda=\frac{\lambda-c}{D}.
+\end{equation}
+The roots of \(z^2-t_\lambda z+1=0\) are therefore reciprocal.
+Triangularization gives the trace of any power as the sum of the
+corresponding powers of the two roots, including at a double root.
+For \(e=2b\) this yields the identity
+\[
+  2+\Tr(M_\lambda^{2b})=(\Tr M_\lambda^b)^2 .
+\]
+When \(|t_\lambda|\le2\) the roots have the form
+\(\exp(\pm\mathrm i\varphi)\), where \(t_\lambda=2\cos\varphi\), and
+the square is \(4\cos^2(b\varphi)\). At \(t_\lambda=\pm2\) the
+trace of the even power is exactly two.
+
+When \(|t_\lambda|>2\), the roots are real with absolute values
+\(u(|t_\lambda|)\) and \(u(|t_\lambda|)^{-1}\). Both contribute
+positively to the even trace. In particular, if \(\lambda\) is
+counted by \(L(\varepsilon)\), then \eqref{eq:parameters} and
+\eqref{eq:char} give \(|t_\lambda|\ge2+\varepsilon/D\), so
+\(\Tr(M_\lambda^e)\ge u_\varepsilon^e\) by monotonicity of \(u\).
+Each plane thus contributes a nonnegative amount to \(N+\Tr(M^e)\),
+and each counted plane contributes at least \(u_\varepsilon^e\).
+The contribution of \(H_{ij}\) is \(h_{ij}(1+|m_{ij}|^e)\).
+Summing gives \eqref{eq:detector}.
+\end{proof}
+
+The additive term \(N\) in \eqref{eq:detector} is sharp for fixed
+projections. For even \(N\), take \(N/2\) copies of \eqref{eq:plane} with
+\(\lambda=c+2D\cos(\pi/e)\). Then \(r_-<\lambda<r_+\), and the
+two roots on every plane are \(\exp(\pm\mathrm i\pi/e)\). This
+gives \(\Tr(M^e)=-N\).
+
+\section{Excluding outliers and attaining the edges}
+
+\begin{proof}[Proof of Theorem~\ref{thm:edges}]
+Take \(e_N=2\lfloor k_N/2\rfloor\) and write the bound in
+\eqref{eq:kunisky} as \(\exp(\eta_N k_N)\), where \(\eta_N\to0\).
+Then \(e_N/k_N\to1\) and
+\[
+ \log\!\left(N+|\E\Tr(M_N^{e_N})|\right)
+ \le\log 2+\max\{\log N,\eta_N k_N\}=o(e_N).
+\]
+
+Assume henceforth \eqref{eq:single-even} and put
+\(B_N=N+|\E\Tr(M_N^{e_N})|\). Then \(e_N\to\infty\),
+\(\log B_N=o(e_N)\), and in particular \(\log N=o(e_N)\).
+Write \(L_N(\varepsilon)\) and \(H_{ij}^{(N)}\) for the count and
+the subspaces of Section~\ref{sec:blocks} for the random pair.
+Proposition~\ref{prop:detector} gives, on taking expectations,
+\begin{align}
+ \Prob\{L_N(\varepsilon)\ge1\}
+    &\le B_N u_\varepsilon^{-e_N}\longrightarrow0 ,
+                                         \label{eq:plane-tail}\\
+ \Prob\{H_{ij}^{(N)}\ne\{0\}\}
+    &\le B_N |m_{ij}|^{-e_N}\longrightarrow0
+       \qquad\text{whenever }|m_{ij}|>1. \label{eq:joint-tail}
+\end{align}
+Indeed, the indicator that an integer count is positive is at most
+the count, and \(N+\E\Tr(M_N^{e_N})\le B_N\).
+
+For the other side of each edge, fix \(\varepsilon>0\) and choose
+\(0<\eta<\min\{\varepsilon,(r_+-r_-)/2\}\). In each of
+\((r_-,r_-+\eta)\) and \((r_+-\eta,r_+)\), take a continuous
+nonnegative function \(f\) compactly supported in that interval and
+positive on a subinterval. By \eqref{eq:density},
+\(a_f=\int f\,d\mu_{\alpha,\beta}>0\).
+Weak convergence in probability gives
+\(\Prob\{\int f\,d\mu_N>a_f/2\}\to1\). Hence with probability
+tending to one both intervals contain an eigenvalue in \((0,1)\).
+Together with \eqref{eq:plane-tail}, this proves the asserted limits
+of the two extrema in \((0,1)\), assigning any fixed value to these
+extrema on the vanishing event that the set is empty. Whenever the
+set is nonempty its minimum equals \(\lambda_{\min}^+(A_N)\).
+This proves \eqref{eq:bottom}. If \(\alpha=\beta\), then
+\(r_-=0\) by \eqref{eq:square-edges}. The test function on the
+left vanishes at zero, so its positive integral detects a strictly
+positive eigenvalue in \((0,\varepsilon)\).
+
+For the largest eigenvalue, Lemma~\ref{lem:planes} identifies the
+possible eigenvalue one with \(H_{11}^{(N)}\). On this space
+\begin{equation}\label{eq:common}
+ m_{11}=\sqrt{\frac{(1-\alpha)(1-\beta)}{\alpha\beta}} .
+\end{equation}
+If \(\alpha+\beta<1\), then \(m_{11}>1\), so
+\eqref{eq:joint-tail} excludes that eigenvalue with probability
+tending to one. The maximum in \((0,1)\) then gives the limit \(r_+\).
+If \(\alpha+\beta=1\), then \(r_+=1\) by \eqref{eq:upper-gap}.
+The eigenvalues approaching \(r_+\) from below and \(A_N\le I_N\)
+give the limit one for every possible dimension of \(H_{11}^{(N)}\).
+Finally, if \(\alpha+\beta>1\), the limiting measure has a positive
+atom at one. For any \(0<\varepsilon<1\) take a continuous
+nonnegative \(g\) on \([0,1]\), supported in \((1-\varepsilon,1]\)
+with \(g(1)=1\). Its limiting integral is at least
+\(\alpha+\beta-1>0\), so an eigenvalue lies in this neighborhood
+with probability tending to one. This proves \eqref{eq:top} in the
+last case. Only the empirical and trace hypotheses entered the
+proof of the limits.
+\end{proof}
+
+\subsection*{Exact intersections}
+Suppress \(N\) in the notation for a sample, and set \(p=\rank P\),
+\(q=\rank Q\). Counting dimensions in Lemma~\ref{lem:planes} gives
+\begin{equation}\label{eq:dimension}
+ h_{11}-h_{00}=p+q-N,\qquad h_{10}-h_{01}=p-q .
+\end{equation}
+Indeed, each plane contributes one to each rank and two to \(N\).
+For \(\alpha+\beta>1\), rank convergence gives \(p+q>N\) with
+probability tending to one, and \eqref{eq:common} gives
+\(m_{00}=m_{11}^{-1}>1\). By \eqref{eq:joint-tail} and
+\eqref{eq:dimension}, with probability tending to one the top
+eigenvalue is exactly one with multiplicity \(p+q-N\).
+
+The other two scalars are
+\[
+ m_{10}=-\sqrt{\frac{(1-\alpha)\beta}{\alpha(1-\beta)}},
+ \qquad m_{01}=m_{10}^{-1}.
+\]
+When \(\alpha<\beta\), \eqref{eq:joint-tail} gives \(h_{10}=0\)
+with probability tending to one. Then \(\rank A=p\) by the kernel
+formula. When \(\alpha>\beta\), it gives \(h_{01}=0\) with
+probability tending to one, so \(h_{10}=p-q\) and \(\rank A=q\).
+At the intersection of the two equality cases,
+\(\alpha=\beta=1/2\), \(M=(2P-I)(2Q-I)\) is a product of unitary
+reflections. Thus \(|\Tr(M^a)|\le N\) for every \(a\), and the
+trace hypothesis holds for any \(k_N/\log N\to\infty\).
+
+\subsection*{Finite-dimensional summands and weak convergence}
+An explicit sequence of projection pairs illustrates the effect of
+adding a single plane. Take \(p=\lfloor\alpha N\rfloor\),
+\(q=\lfloor\beta N\rfloor\), and prescribe the joint dimensions by
+\[
+ (h_{11},h_{00},h_{10},h_{01})
+ =\bigl((p+q-N)_+,(N-p-q)_+,(p-q)_+,(q-p)_+\bigr),
+\]
+where \(t_+=\max\{t,0\}\). There is room for
+\(d=\min\{p,q,N-p,N-q\}\) further planes of the form \eqref{eq:plane}.
+The resulting projections have ranks \(p,q\), and \(A\) has
+\(N-\min\{p,q\}\) zeros and \(h_{11}\) ones. Take the \(d\) plane
+parameters at the quantiles \((j-1/2)/d\), \(1\le j\le d\), of the
+law obtained by normalizing \eqref{eq:density} to mass one.
+Since \(d/N\to\min\{\alpha,\beta\}-(\alpha+\beta-1)_+>0\),
+the corresponding midpoint sums against continuous test functions
+give \(\mu_N\to\mu_{\alpha,\beta}\) weakly. All plane roots have
+modulus one, and for all sufficiently large \(N\) the prescribed
+dimensions vanish whenever \(|m_{ij}|>1\). Consequently
+\(|\Tr(M_N^a)|\le N\) for every \(a\ge1\) at those sizes.
+This sequence satisfies \eqref{eq:kunisky}.
+
+Now adjoin by orthogonal direct sum the pair in \eqref{eq:plane}
+with \(\lambda=s\in[0,1]\). The formula gives two rank-one
+projections also at \(s=0\) and \(s=1\). The new empirical measure is
+\[
+ \frac{N\mu_N+\delta_s+\delta_0}{N+2}.
+\]
+It has the same weak limit, and the new rank fractions still tend to
+\(\alpha,\beta\). For \(\alpha+\beta<1\), taking \(s=1\) forces a
+top eigenvalue strictly above \(r_+\). For \(\alpha\ne\beta\),
+taking \(0<s<r_-\) forces a positive eigenvalue strictly below
+\(r_-\).
+
+The same construction explains what can happen on the equality lines.
+When \(\alpha+\beta=1\), adjoining the pair with \(s=1\) increases
+both \(h_{11}\) and \(h_{00}\) by one. Since \(m_{11}=m_{00}=1\),
+it adds only \(2\) to \(\Tr(M^a)\) at every order \(a\).
+When \(\alpha=\beta\), adjoining the pair with \(s=0\) increases both
+\(h_{10}\) and \(h_{01}\) by one. Here \(m_{10}=m_{01}=-1\), so
+the added trace is \(2(-1)^a\). These bounded changes preserve
+\eqref{eq:kunisky} whenever the original sequence satisfies it.
+Thus extra intersections on the equality lines are compatible with
+all the hypotheses.
+
+\begin{thebibliography}{9}
+
+\bibitem{Halmos}
+P.~R. Halmos, \emph{Two subspaces}, Trans. Amer. Math. Soc.
+\textbf{144} (1969), 381--389.
+\href{https://doi.org/10.1090/S0002-9947-1969-0251519-5}
+     {doi:10.1090/S0002-9947-1969-0251519-5}.
+
+\bibitem{Kunisky}
+Dmitriy Kunisky, \emph{Generic MANOVA limit theorems for products of
+projections}, preprint (2023),
+\href{https://arxiv.org/abs/2301.09543v1}{arXiv:2301.09543v1 [math.PR]}.
+
+\bibitem{Wachter}
+Kenneth W. Wachter, \emph{The limiting empirical measure of multiple
+discriminant ratios}, Ann. Statist. \textbf{8} (1980), no.~5,
+937--957.
+\href{https://doi.org/10.1214/aos/1176345134}
+     {doi:10.1214/aos/1176345134}.
+
+\end{thebibliography}
+
+\end{document}

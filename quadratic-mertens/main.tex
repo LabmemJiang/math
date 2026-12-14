@@ -1,0 +1,358 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\urlstyle{same}
+\renewcommand{\arraystretch}{1.18}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+
+\title[Mertens sums in two quadratic fields]
+  {Two-sided oscillation of Mertens sums in two quadratic fields}
+\author{Kenan Jiang}
+\author{Chengjian Xu}
+\date{}
+\subjclass[2020]{Primary 11N56, Secondary 11M26, 11R42}
+\keywords{Ideal Mertens function, Dirichlet $L$-functions, oscillation, ball arithmetic}
+\hypersetup{pdftitle={Two-sided oscillation of Mertens sums in two quadratic fields},
+  pdfauthor={Kenan Jiang and Chengjian Xu}}
+
+\begin{document}
+
+\begin{abstract}
+We give explicit upper and lower excursions of the ideal Mertens sum
+divided by the square root of the norm bound in the quadratic fields
+of discriminants $-3$ and $5$. Both signs exceed one in magnitude
+arbitrarily far out in each field. Together with a theorem of Hu,
+Kaneko, Martin and Schildkraut this gives failure of the na\"ive
+Mertens inequality in every quadratic field. We use a positive
+smoothing kernel and certify the zeros and residues in two finite
+windows by ball arithmetic. The argument requires neither a global
+zero hypothesis nor rational independence of ordinates.
+\end{abstract}
+\maketitle
+
+\section{The two discriminants}
+
+For a number field $K$, put
+\[
+ M_K(x)=\sum_{NI\le x}\mu_K(I),\quad
+ M_K^+=\limsup_{x\to\infty}\frac{M_K(x)}{\sqrt x},\qquad
+ M_K^-=\liminf_{x\to\infty}\frac{M_K(x)}{\sqrt x}.
+\]
+We sum over nonzero integral ideals of absolute norm $NI$.
+The ideal M\"obius function is zero on multiples of prime ideal
+squares and equals $(-1)^r$ on products of $r$ distinct prime ideals.
+In a quadratic field the number of ideals of norm $n$ is at most
+the divisor function $d(n)$, by considering each rational prime.
+Since $d(n)=o(\sqrt n)$, half weight at equality gives the same limits.
+
+Hu, Kaneko, Martin and Schildkraut \cite[p.~483]{HKMS} formulate the
+na\"ive inequality $-1\le M_K^-\le M_K^+\le1$ for a fixed field and
+predict its failure for every number field. Their Theorem~1.1 proves
+failure in the quadratic case with two exceptions to its coverage.
+They suggest a computation in the spirit of Odlyzko and te Riele
+\cite{OtR} for these two fields.
+
+\begin{theorem}\label{thm:main}
+Writing $K_D=\Q(\sqrt D)$, we have
+\[
+\begin{array}{c|rr}
+D & \multicolumn{1}{c}{M_{K_D}^+} & \multicolumn{1}{c}{M_{K_D}^-}\\ \hline
+-3 & >1.37255 & <-1.43395\\
+ 5 & >1.05477 & <-1.04982
+\end{array}
+\]
+\end{theorem}
+
+\begin{corollary}
+Every quadratic number field satisfies $M_K^+>1$ or $M_K^-<-1$.
+\end{corollary}
+
+\begin{proof}
+Combine Theorem~\ref{thm:main} with \cite[Theorem~1.1]{HKMS}.
+\end{proof}
+
+The two inequalities in each row of the theorem hold simultaneously.
+The corollary makes only a disjunctive assertion for a general field.
+We give the one-sided argument underlying the computation, following
+Ingham's smoothing method \cite{Ing} with the kernel of Jurkat and
+Peyerimhoff \cite{JP} used in \cite[pp.~497--499]{HKMS}.
+
+\section{A finite sum from a one-sided bound}
+
+Fix $D=-3$ or $5$ and put $q=|D|$. Write $\chi_D$ for the primitive
+quadratic character of discriminant $D$, and set
+\[
+ Z(s)=\zeta_{K_D}(s)=\zeta(s)L(s,\chi_D),\qquad
+ g(u)=e^{-u/2}M_{K_D}(e^u)\quad(u\ge0).
+\]
+The Euler product and termwise integration give
+\begin{equation}\label{eq:lap}
+ F(z):=\frac{1}{(z+1/2)Z(z+1/2)}
+       =\int_0^\infty g(u)e^{-zu}\,du\qquad(\Re z>1/2).
+\end{equation}
+This meromorphic function is regular on the nonnegative real axis.
+Indeed $\zeta(s)<0$ for $0<s<1$ by the alternating series, and its
+reciprocal vanishes at $1$. For real $s>0$ group the Dirichlet series
+for the character by periods. Each group for $D=-3$ is positive.
+For $D=5$ each group, with $a=5j+1$, equals
+\[
+ a^{-s}-(a+1)^{-s}-(a+2)^{-s}+(a+3)^{-s}>0
+\]
+by strict convexity. Convergence follows from bounded partial
+character sums. In particular there is no central zero.
+
+\begin{lemma}\label{lem:one}
+Let $\epsilon\in\{-1,1\}$. If $\limsup_{u\to\infty}\epsilon g(u)<+\infty$,
+then \eqref{eq:lap} holds with absolute convergence throughout
+$\Re z>0$, and $\int_0^U |g(u)|\,du=O(U)$ for $U\ge1$.
+\end{lemma}
+
+\begin{proof}
+By local boundedness choose $C>0$ with $A=C-\epsilon g\ge1$ everywhere.
+Its Laplace integral has real abscissa of convergence $b\in[0,1/2]$.
+On $\Re z>b$ it agrees by meromorphic continuation with
+$C/z-\epsilon F(z)$, all apparent poles there being removable.
+
+If $b>0$, this last function is holomorphic on a disk about $b$.
+Take a real $c>b$ so close to $b$ that the Taylor series at $c$
+converges at $c-h$ for some $h>c-b$. Its value there is
+\[
+ \sum_{j\ge0}\frac{h^j}{j!}\int_0^\infty u^j A(u)e^{-cu}\,du .
+\]
+Differentiation at $c$ is justified by convergence a little to its
+left. Monotone convergence now gives a finite integral at $c-h<b$,
+a contradiction. Thus $b=0$. Use $|g|\le C+A$ and continuation to
+obtain \eqref{eq:lap} on the stated half-plane. Finally
+\[
+ \int_0^U |g(u)|\,du\le CU+e\big(CU-\epsilon F(1/U)\big)=O(U)
+\]
+since $F$ is regular at zero.
+\end{proof}
+
+Suppose that on $\Re s=1/2$ up to height $|\Im s|\le T$ the zeros
+of $Z$ are simple, with neither endpoint a zero. For
+$\rho_\gamma=1/2+i\gamma$ a zero on this segment write
+$b_\gamma=(\rho_\gamma Z'(\rho_\gamma))^{-1}$. Define
+\[
+ w(x)=
+ \begin{cases}
+ (1-|x|)\cos(\pi x)+\pi^{-1}\sin(\pi|x|),& |x|\le1,\\
+ 0,& |x|>1,
+ \end{cases}
+\]
+\[
+ S_T(y)=2\Re\sum_{0<\gamma<T} b_\gamma w(\gamma/T)e^{i\gamma y}.
+\]
+\begin{lemma}\label{lem:smooth}
+For every $y\in\R$ we have $M_{K_D}^-\le S_T(y)\le M_{K_D}^+$.
+\end{lemma}
+
+\begin{proof}
+We prove $\limsup_{u\to\infty}\epsilon g(u)\ge\epsilon S_T(y)$
+for either sign $\epsilon$. We may suppose that
+Lemma~\ref{lem:one} applies, since otherwise the bound is immediate.
+
+Set $h(v)=\sqrt2\cos(\pi v)\mathbf1_{[-1/2,1/2]}(v)$. Then $w(x)=\int_\R h(v)h(v+x)\,dv$. Consequently
+\[
+ K_T(u)=\frac1{2\pi}\int_{-T}^T w(\tau/T)e^{i\tau u}\,d\tau
+       =\frac T{2\pi}\left|\int_\R h(v)e^{iTuv}\,dv\right|^2\ge0 .
+\]
+Its mass is $\|h\|_2^2=1$ by Plancherel. Two integrations by parts
+on the support of $h$ give $K_T(u)=O_T((1+|u|)^{-4})$ since $h$
+vanishes at both endpoints.
+
+Subtract the principal parts to obtain
+\[
+ H(z)=F(z)-\sum_{|\gamma|<T}\frac{b_\gamma}{z-i\gamma},\qquad
+ B(u)=\sum_{|\gamma|<T} b_\gamma e^{i\gamma u}.
+\]
+The function $H$ is regular in a neighborhood of $i[-T,T]$.
+For $a>0$, Fubini's theorem and \eqref{eq:lap} give
+\begin{align*}
+ &\int_0^\infty K_T(t-u)e^{-au}\big(g(u)-B(u)\big)\,du\\
+ &\hspace{20mm}=\frac1{2\pi}\int_{-T}^T w(\tau/T)H(a+i\tau)e^{i\tau t}\,d\tau .
+\end{align*}
+For fixed $t$ let $a$ decrease to zero. On the left, dyadic summation
+using Lemma~\ref{lem:one} and the decay of $K_T$ gives an integrable
+majorant. On the right there is uniform convergence of the integrand.
+The resulting right side tends to zero as $t\to+\infty$ by the
+Riemann--Lebesgue lemma. In the integral of $B$ we can extend the
+lower limit to $-\infty$ at cost $O(\int_t^\infty K_T(v)\,dv)$.
+Fourier inversion and conjugate pairing now give
+\begin{equation}\label{eq:smooth}
+ \int_0^\infty K_T(t-u)g(u)\,du=S_T(t)+o(1).
+\end{equation}
+
+For any eventual upper bound $L$ on $\epsilon g$, the limsup of
+$\epsilon$ times the left side is at most $L$. Indeed the initial
+finite interval contributes $o(1)$ and the remaining kernel mass
+tends to one. Choose increasing integers $n_j$ along which the
+finite vector $(e^{i\gamma n_j})_\gamma$ converges, using compactness.
+Then $t_j=n_{2j}-n_j\to\infty$ and $S_T(t_j+y)\to S_T(y)$.
+Apply \eqref{eq:smooth} along these times and take the infimum over
+$L$. This recurrence uses no arithmetic restriction on the ordinates.
+\end{proof}
+
+\section{Counting and isolating all the zeros in a window}
+
+Write $L_1=\zeta$, $L_3=L(\cdot,\chi_{-3})$ and $L_5=L(\cdot,\chi_5)$.
+For $r\in\{1,3,5\}$ put $a_r=\mathbf1_{r=3}$ and $\delta_r=\mathbf1_{r=1}$.
+The usual functional equations give entire functions
+\[
+ \Xi_r(s)=[s(s-1)]^{\delta_r}(r/\pi)^{(s+a_r)/2}
+           \Gamma((s+a_r)/2)L_r(s)
+\]
+with $\Xi_r(1-s)=\Xi_r(s)$ and
+$\Xi_r(\bar s)=\overline{\Xi_r(s)}$. The quadratic Gauss sums here
+are $i\sqrt3$ and $\sqrt5$, giving root number one in both cases.
+There are no real zeros, by the signs above, cancellation at $1$
+and reflection. Put
+\[
+ \theta_r(t)=\Im\log\Gamma\big((1/2+a_r+it)/2\big)
+                 +\tfrac t2\log(r/\pi),
+\]
+with $\log\Gamma$ real on the positive axis and analytic in the
+right half-plane.
+
+Count zeros with multiplicity inside the rectangle with real parts
+$-1,2$ and imaginary parts $-T,T$. On the right side $\Re L_r>0$
+since $\zeta(2)-1<1$. On the upper edge from $2+iT$ to $1/2+iT$
+the same strict sign is verified below. The two symmetries give
+nonvanishing on the entire boundary. By reflection in each axis
+of symmetry, the change of argument of $\Xi_r$ on the path
+$2\to2+iT\to1/2+iT$ is a quarter of the total positive change.
+Indeed reflection conjugates the values and reverses orientation.
+Thus the change equals $\pi N_r(T)$ where $N_r(T)$ counts the
+upper half of the rectangle. The argument of $s(s-1)$ increases
+by a net $\pi$ along the path, since the two factors end with
+arguments in $(0,\pi)$ summing to $\pi$. Hence
+\begin{equation}\label{eq:count}
+ N_r(T)=\delta_r+
+  \frac{\theta_r(T)+\arg L_r(1/2+iT)}{\pi},
+\end{equation}
+where $\arg L_r$ is principal throughout the path.
+
+The accompanying \texttt{verify\_quadratic\_mertens.py} uses
+real and complex
+ball arithmetic of Arb \cite{Arb} through \texttt{python-flint}
+version 0.9.0, with 112-bit working precision. The character indices
+for moduli $1,3,5$ are $1,2,4$ in Conrey's numbering. In residues
+$1,\ldots,r$ their values are $(1)$, $(1,-1,0)$ and
+$(1,-1,-1,1,0)$, respectively.
+
+\begin{enumerate}
+\item Cover $[1/2,2]$ by 128 intervals with centers
+$1/2+3(2j+1)/512$ and radius $3/512$, $0\le j<128$.
+Evaluate $L_r(\sigma+iT)$ on each whole interval and require a
+strictly positive real part. Enclose \eqref{eq:count} within $1/4$
+of the indicated integer.
+\item The functional equation makes
+$e^{i\theta_r(t)}L_r(1/2+it)$ real. The additional polynomial for
+$r=1$ is real and nonzero on this line. Certify signs on the grid
+$j/8$ from 0 to $T$. Bisect each interval of sign change 53 times,
+retaining opposite signs. All these test arguments are exact dyadics.
+\item The sign changes already exhaust the count with multiplicities.
+Thus each retained interval contains exactly one simple zero and
+there are no others in the upper rectangle. Enclose the final
+intervals in balls and check strict separation after merging both
+lists. This also verifies simplicity for the product $Z$.
+\end{enumerate}
+
+The counts, each equal to the respective number of sign changes, are
+\[
+\begin{array}{r|r|rr|r}
+ D&T&N_1(T)&N_{|D|}(T)&\text{combined}\\ \hline
+ -3&340&163&221&384\\
+  5&350&169&258&427
+\end{array}
+\]
+
+\section{The four evaluations}
+
+For each positive ordinate ball put $\rho=1/2+i\gamma$. Compute the
+coefficient of $X$ in
+\[
+       \zeta(\rho+X)L_q(\rho+X)\pmod{X^2}
+\]
+by complex ball power series. This encloses $Z'(\rho_\gamma)$ at the
+true zero. We check that the coefficient excludes zero and that
+$0<\gamma/T<1$ throughout the ball. All input decimals and interval
+endpoints in the following table denote exact rational numbers.
+\begin{equation}\label{eq:table}
+\begin{array}{r|r|r|c}
+ D&T&y&\text{open interval containing }S_T(y)\\ \hline
+ -3&340&84.5043     &(1.37255770,1.37255772)\\
+ -3&340&1560.5100   &(-1.43395623,-1.43395620)\\
+  5&350&139938.0163 &(1.05477394,1.05477397)\\
+  5&350&148101.9494 &(-1.04982874,-1.04982870)
+\end{array}
+\end{equation}
+The script evaluates each sum directly, enclosing the decimal inputs
+by balls and requiring strict separation from the balls for the two
+bounds. Run \texttt{python -B verify\_quadratic\_mertens.py} with the
+specified package installed. No zero tables or search files are used.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The count and separation tests verify the hypotheses of
+Lemma~\ref{lem:smooth}. Apply it at the two values of $y$ in each
+field and use \eqref{eq:table}. These $y$ specify phases.
+The excursions at unbounded arguments follow from recurrence.
+\end{proof}
+
+\subsection*{A check on the differentiation}
+We also checked the endpoint signs of the final brackets and the four
+sums at 155 bits by elementary Euler--Maclaurin summation. This check
+shares the zero count and is unnecessary for the certificate. For each
+residue $1\le a\le r$ sum the first $M=230$ terms of $(a+rj)^{-s}$
+starting at $j=0$. With $X=rM+a$, add
+\[
+ X^{-s}\left(\frac{X/r}{s-1}+\frac12+
+ \sum_{j=1}^{42}\frac{B_{2j}}{(2j)!}(s)_{2j-1}(r/X)^{2j-1}\right),
+\]
+where $(s)_k$ is the rising factorial. Differentiate the same finite
+expression. On the disk of radius $1/4$ about any point tested on the
+line, $|s+j|<375$ for $0\le j<84$. Bounding the periodic Bernoulli
+function divided by $84!$ by $4/(2\pi)^{84}$ and integrating
+$(X+rt)^{-\Re s-84}$ for $t\ge0$ gives an error at most
+\[
+ \frac{4(M+1)}{83}\left(\frac{375}{2\pi M}\right)^{84}<7\cdot10^{-49}
+\]
+per residue. Cauchy's estimate bounds the derivative error by four
+times this amount. Enlarging each component by $10^{-46}$ after
+character summation suffices. On each bracket multiply the derivative
+of the vanishing factor by the other factor. This gives the same
+strict inclusions \eqref{eq:table}.
+
+\begin{thebibliography}{9}
+\bibitem{HKMS} Daniel Hu, Ikuya Kaneko, Spencer Martin and Carl Schildkraut,
+\emph{On a Mertens-type conjecture for number fields},
+Math. Proc. Cambridge Philos. Soc. \textbf{177} (2024), no.~3, 481--523.
+\doi{10.1017/S0305004124000306}.
+
+\bibitem{Ing} A. E. Ingham,
+\emph{On two conjectures in the theory of numbers},
+Amer. J. Math. \textbf{64} (1942), 313--319.
+
+\bibitem{Arb} Fredrik Johansson,
+\emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
+\doi{10.1109/TC.2017.2690633}.
+
+\bibitem{JP} W. Jurkat and A. Peyerimhoff,
+\emph{A constructive approach to Kronecker approximations and its
+application to the Mertens conjecture},
+J. Reine Angew. Math. \textbf{286/287} (1976), 322--340.
+
+\bibitem{OtR} A. M. Odlyzko and H. J. J. te Riele,
+\emph{Disproof of the Mertens conjecture},
+J. Reine Angew. Math. \textbf{357} (1985), 138--160.
+\href{https://ir.cwi.nl/pub/1823/1823D.pdf}{Full text}.
+\end{thebibliography}
+\end{document}

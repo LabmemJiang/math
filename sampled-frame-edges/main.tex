@@ -1,0 +1,982 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\MSE}{L_{\rm M}}
+\newcommand{\Shan}{L_{\rm Sh}}
+\newcommand{\ind}{\mathbf1}
+
+\title[Sampled projections and optimal frames]
+  {Spectral edges of sampled projections and optimal frame performance}
+\author{Kenan Jiang}
+\author{Chengjian Xu}
+\date{}
+\subjclass[2020]{Primary 60B20, Secondary 42C15, 94A24}
+\keywords{Random subframes, MANOVA law, equiangular tight frames, noise amplification, spectral edges}
+\hypersetup{pdftitle={Spectral edges of sampled projections and optimal frame performance},
+  pdfauthor={Kenan Jiang and Chengjian Xu}}
+
+\begin{document}
+
+\begin{abstract}
+For uniformly chosen columns of a unit-norm frame we find the
+asymptotic optimum of the average logarithmic noise amplification
+and of the normalized log determinant. A successive application of
+the Welch bound and a column-normalized Haar construction suffice
+for these optima. Separately, we prove almost sure convergence of
+both nontrivial spectral edges for random coordinate compressions
+of projections satisfying an entrywise bound. A high-moment estimate
+for centered alternating products gives summable error probabilities.
+It implies optimal typical performance for incoherent tight frames
+away from square sampling. We show how small perturbations recover
+optimal averages, and give binary equiangular tight frames for which
+a singular subset makes an unperturbed average infinite.
+\end{abstract}
+\maketitle
+
+\section{Two optimization problems}
+
+In a frame used for analog coding, erasures leave a submatrix whose
+inverse or determinant enters the performance criterion. A single
+singular submatrix can change an average over all possible erasures.
+We first optimize two such averages, then investigate when the
+spectral behavior of a typical submatrix predicts them.
+
+Let $F$ be an $m\times N$ real or complex frame with unit columns.
+Choose $S$ uniformly among the $k$-subsets of $[N]=\{1,\ldots,N\}$,
+and let $F_S$ consist of the selected columns. Write $G_S=F_S^*F_S$.
+We use natural logarithms and the fixed-size conventions of Haikin,
+Gavish, Mixon and Zamir \cite[(3.2), (3.8), (8.1)--(8.2)]{HGMZ}.
+Define
+\begin{align}
+ \MSE(F,k)&=\E_S\log\left(\frac1k\Tr G_S^{-1}\right)
+                   &&(1\le k\le m),\label{eq:mse}\\
+ \Shan(F,k)&=\frac1m\E_S\log\det\left(\frac mk F_SF_S^*\right)
+                   &&(m\le k\le N).\label{eq:sh}
+\end{align}
+Singular matrices in the respective formulas give $+\infty$ and
+$-\infty$. The column norm constraint implies $\MSE\ge0$ and
+$\Shan\le0$ by the mean inequalities. We minimize the first and
+maximize the second.
+
+\begin{theorem}\label{thm:opt}
+Suppose $m/N\to\gamma\in(0,1)$ and $k/N\to p\in(0,1]$. In either
+field, optimizing over all unit-column frames in each dimension,
+we have for $k\le m$
+\begin{equation}\label{eq:mopt}
+ \lim_{N\to\infty}\inf_F\MSE(F,k)=
+ \begin{cases}
+ \displaystyle\log\frac{\gamma(1-p)}{\gamma-p},&p<\gamma,\\
+ +\infty,&p=\gamma .
+ \end{cases}
+\end{equation}
+For $k\ge m$ we have
+\begin{equation}\label{eq:sopt}
+ \lim_{N\to\infty}\sup_F\Shan(F,k)=
+ \log(1/p)+\frac{pH(\gamma/p)-H(\gamma)}{\gamma},
+\end{equation}
+where $H(x)=-x\log x-(1-x)\log(1-x)$ with $0\log0=0$.
+\end{theorem}
+
+At $p=\gamma$ the second answer is $(1/\gamma-1)\log(1-\gamma)$.
+Theorem~\ref{thm:opt} evaluates the optimization side of
+\cite[(11.4)--(11.5)]{HGMZ} under the fixed-size interpretation.
+The proof in Sections~\ref{sec:bounds}--\ref{sec:haar} is independent
+of the spectral results below. The sample size matters. For example,
+unrestricted Bernoulli selection with parameter in $(0,1)$ and
+$m<N$ gives positive probability to both more than $m$ columns
+and fewer than $m$ columns. Extending the column inverse and row
+log determinant indiscriminately to these outcomes introduces
+singularities.
+
+Theorem~\ref{thm:edges} concerns the spectral edges of coordinate
+compressions. It applies to every sequence of equiangular tight
+frames (ETFs) at interior aspect ratios. It treats examples in
+Kunisky's Question~2 \cite[\S1.4]{Ku} and the edge question in
+\cite[\S11.2, Question~9]{HGMZ}. We give the connection to
+Hypothesis H2 of Haikin, Zamir and Gavish \cite{HZG} with the
+forced atom at the top included. The proof extends the walk counting
+in \cite{JF} to a single random mask, variable entry magnitudes
+and loops. We prove the two-projection estimate from \cite{JP}
+here in the form needed. For the bulk law we invoke
+\cite[Theorem~1.7]{Ku}.
+
+Theorem~\ref{thm:typical} then compares typical samples with the
+optima. Section~\ref{sec:binary} treats binary frames as in
+\cite[\S11.2, Question~19]{HGMZ}, including examples that separate
+a typical value from the average over all subsets.
+
+\section{Bounds in finite dimensions}\label{sec:bounds}
+
+\begin{proposition}\label{prop:bounds}
+In the respective domains of \eqref{eq:mse} and \eqref{eq:sh},
+\begin{align}
+ \MSE(F,k)&\ge\log\frac{m(N-k+1)}{N(m-k+1)},\label{eq:welch}\\
+ \Shan(F,k)&\le\log(N/k)+\frac1m\log
+                  \frac{\binom{k}{m}}{\binom{N}{m}}.\label{eq:cb}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:welch} we may assume all $k$-subsets are independent.
+Then so are all smaller subsets. For a set $A$ of fewer than $k$
+indices, project orthogonally onto its column span by $\Pi_A$.
+For $j\notin A$ put
+\[
+ d(j,A)=\|(I-\Pi_A)f_j\|^2,\qquad
+ u(j,A)=\frac{(I-\Pi_A)f_j}{\sqrt{d(j,A)}} .
+\]
+Let $a_s$ be the mean of $\log d(j,A)$ over a uniform $s$-set $A$
+and a uniform index $j$ outside it. Thus $a_0=0$.
+
+For $s\le k-2$ choose a uniform ordered pair $i,j$ of distinct
+indices outside $A$. Projecting once more gives
+\[
+ d(j,A\cup\{i\})=d(j,A)
+     \big(1-|\langle u(i,A),u(j,A)\rangle|^2\big).
+\]
+For fixed $A$ the remaining $N-s$ unit vectors lie in dimension
+$m-s$. Their average squared inner product over ordered distinct
+pairs is at least
+\[
+                    \frac{N-m}{(N-s-1)(m-s)} .
+\]
+Indeed, the frame operator $B$ of these vectors satisfies
+$\Tr B^2\ge(\Tr B)^2/(m-s)$. Subtracting the diagonal terms gives
+this Welch bound \cite{Welch}. Since $(A\cup\{i\},j)$ has the
+sampling law defining $a_{s+1}$, concavity of the logarithm gives
+\[
+ a_{s+1}-a_s\le
+ \log\frac{(N-s)(m-s-1)}{(N-s-1)(m-s)}.
+\]
+Telescoping yields
+$a_{k-1}\le\log[N(m-k+1)/(m(N-k+1))]$.
+By the Schur complement $(G_S^{-1})_{jj}=1/d(j,S\setminus\{j\})$,
+with the diagonal indexed by $S$. Hence
+\[
+ \log\left(\frac1k\Tr G_S^{-1}\right)
+       \ge-\frac1k\sum_{j\in S}\log d(j,S\setminus\{j\}).
+\]
+The expectation of the right side equals $-a_{k-1}$.
+
+For \eqref{eq:cb}, apply Cauchy--Binet to the row Gram. Every
+$m$-subset lies in $S$ with probability $\binom{k}{m}/\binom{N}{m}$.
+Summing the squared minors and applying Cauchy--Binet again gives
+\[
+ \E_S\det(F_SF_S^*)=\frac{\binom{k}{m}}{\binom{N}{m}}\det(FF^*)
+              \le\frac{\binom{k}{m}}{\binom{N}{m}}(N/m)^m ,
+\]
+since $\Tr FF^*=N$. Jensen's inequality proves the result.
+\end{proof}
+
+\section{Attainment with normalized Haar columns}\label{sec:haar}
+
+Take the first $m$ rows $R$ of a Haar orthogonal matrix of order $N$,
+and set
+\[
+ Q=R^*R,\quad D=\operatorname{diag}(Q_{11},\ldots,Q_{NN}),\quad
+ d_*=\max_j Q_{jj},\quad F=RD^{-1/2}.
+\]
+This single real construction is admissible over both fields.
+Orthogonalizing a Gaussian matrix shows that almost surely every
+$m$-column minor is nonsingular. We record two elementary facts
+about this model.
+
+\subsection*{Diagonal control}
+For every fixed real unit vector $u$, $u^*Qu$ is distributed as
+$X/(X+Y)$ for independent chi-squares of $m$ and $N-m$ degrees of
+freedom, by rotational invariance. Write $b=m/N$. The generating
+function $(1-2s)^{-h/2}$ for $\chi_h^2$ and Chernoff's inequality
+give $\Prob(|\chi_h^2/h-1|>t)\le2e^{-c h t^2}$ for $0<t<1/2$.
+Applying this to both variables gives, for small $t>0$,
+\begin{equation}\label{eq:haar}
+ \Prob\{|u^*Qu-b|>t\}\le4e^{-c'Nt^2}
+\end{equation}
+with uniform constants for $b$ in a compact subinterval of $(0,1)$.
+By a union bound $d_*-b\to0$ in probability. Since $b\le d_*\le1$,
+we have $\E\log d_*\to\log\gamma$.
+
+\subsection*{A rectangular Haar block}
+Put $d=\min(k,m)$ and $l=\max(k,m)$, and write $B$ for the smaller
+Gram matrix of $R_S$ (the column Gram if $k\le m$, the row Gram
+otherwise). For a standard real Gaussian matrix $X$ of size $N\times d$
+let $X_1$ consist of its first $l$ rows and $X_2$ of the others.
+Set $W_i=X_i^*X_i$ and $W=W_1+W_2$. For any fixed $S$,
+\[
+                B\ \stackrel{\rm law}{=}\ W^{-1/2}W_1W^{-1/2}.
+\]
+Indeed $XW^{-1/2}$ is uniform on orthonormal $d$-frames by
+orthogonal invariance. Use coordinate permutations and, when
+$k>m$, invariance of Haar measure under transposition.
+
+For $l>d+1$ we have
+\begin{equation}\label{eq:inv}
+     \frac1d\E\Tr B^{-1}=1+\frac{N-l}{l-d-1}.
+\end{equation}
+To see this, take the trace of the inverse and use independence
+of $W_1,W_2$ with $\E W_2=(N-l)I$. Each diagonal entry of
+$W_1^{-1}$ is the reciprocal squared distance of one Gaussian
+column to the span of the others. Conditionally on those columns
+this squared distance has law $\chi^2_{l-d+1}$, whose reciprocal
+has mean $1/(l-d-1)$ by integration.
+
+\begin{proof}[Proof of Theorem~\ref{thm:opt}]
+The lower bound \eqref{eq:welch} gives the required liminf,
+including divergence at $p=\gamma$. For $p<\gamma$ and large $N$,
+$G_S^{-1}=D_S^{1/2} B^{-1}D_S^{1/2}$ with $D_S$ the principal block
+on $S$. Taking the logarithm after bounding by $d_*$ in the trace,
+and using Jensen and \eqref{eq:inv}, gives
+\[
+ \inf_F\MSE(F,k)\le\E_F\MSE(F,k)\le
+ \E\log d_*+\log\left(1+\frac{N-m}{m-k-1}\right).
+\]
+The limit is the right side of \eqref{eq:mopt}.
+
+For $k\ge m$ we have $F_SF_S^*\succeq B/d_*$. The block identity
+gives $\E\log\det B=\E\log\det W_1-\E\log\det W$. Successively
+projecting each column off the preceding ones gives the expected
+log Gram determinant of an $r\times m$ standard Gaussian matrix as
+$\sum_{j=0}^{m-1}\E\log\chi^2_{r-j}$. For $h\ge3$ Jensen applied
+to the variable and to its reciprocal gives
+\[
+          \log(h-2)\le\E\log\chi_h^2\le\log h.
+\]
+The two remaining logarithmic expectations are finite by integration.
+Summing the errors yields
+\[
+ \E\log\det B=\log\frac{\binom{k}{m}}{\binom{N}{m}}+O(\log N).
+\]
+Consequently
+\begin{align*}
+ \sup_F\Shan(F,k)&\ge \E_F\Shan(F,k)\\
+ &\ge\log(m/k)-\E\log d_*+
+      \frac1m\log\frac{\binom{k}{m}}{\binom{N}{m}}
+        -O\left(\frac{\log N}{m}\right).
+\end{align*}
+This approaches the upper bound \eqref{eq:cb}. Stirling's formula
+gives \eqref{eq:sopt}, including $p=\gamma$ and $p=1$.
+\end{proof}
+
+\section{Random coordinate compressions}\label{sec:compression}
+
+Fix the constants
+\[
+              \tau=1/32768,\qquad \kappa=1/65536 .
+\]
+Let $N$ increase through distinct integers and $Q$ be a deterministic
+orthogonal projection on $\mathbb C^N$ (real projections are allowed).
+Suppose that for $b=b_N\to\gamma\in(0,1)$ and a fixed $C$,
+\begin{equation}\label{eq:flat}
+       \max_{i,j}|Q_{ij}-b\ind_{i=j}|\le C N^{-1/2+\tau}.
+\end{equation}
+Take $P$ diagonal with independent Bernoulli$(a)$ entries,
+$a=a_N\to p\in(0,1)$, or uniform among coordinate projections of
+rank $k$, $a=k/N\to p$. Define
+\[
+ r_\pm=\left(\sqrt{p(1-\gamma)}\pm\sqrt{\gamma(1-p)}\right)^2,
+ \qquad r_{\rm top}=
+ \begin{cases}r_+,&p+\gamma\le1,\\1,&p+\gamma>1.\end{cases}
+\]
+
+\begin{theorem}\label{thm:edges}
+Under \eqref{eq:flat} the empirical law of $B=PQP$ in the full
+$N$-dimensional space converges almost surely, under any coupling
+across dimensions, to
+\begin{align}
+ \mu_{p,\gamma}={}&(1-\min(p,\gamma))\delta_0+(p+\gamma-1)_+\delta_1
+ \notag\\
+ &+\frac{\sqrt{(r_+-x)(x-r_-)}}{2\pi x(1-x)}
+        \ind_{(r_-,r_+)}(x)\,dx .\label{eq:law}
+\end{align}
+Almost surely the spectrum inside $(0,1)$ is eventually nonempty.
+Its minimum and maximum converge respectively to $r_-,r_+$. Thus
+\[
+       \lambda_{\min}^+(B)\to r_-,\qquad
+       \lambda_{\max}(B)\to r_{\rm top},
+\]
+where the superscript denotes the least strictly positive eigenvalue.
+Eventually almost surely,
+\begin{align*}
+ \rank B&=\min(\rank P,\rank Q) &&(p\ne\gamma),\\
+ \dim\ker(I-B)&=(\rank P+\rank Q-N)_+ &&(p+\gamma\ne1).
+\end{align*}
+For each $\varepsilon>0$ the probability that the interior spectrum
+is empty, that any stated edge differs from its limit by more than
+$\varepsilon$, or that an applicable dimension identity fails, is
+at most
+\begin{equation}\label{eq:tail}
+                  C_\varepsilon e^{-c_\varepsilon N^\kappa}
+\end{equation}
+for all sufficiently large $N$, uniformly over the projections in
+\eqref{eq:flat} with the given parameters.
+\end{theorem}
+
+The trace estimate below is uniform for $a,b$ in compact subintervals
+of $(0,1)$ and fixed $C$. Excluding excess intersections will also
+use the distances of the limiting parameters from the corresponding
+equality lines. We impose no rate of convergence on $a,b$.
+
+\section{A high-moment estimate}\label{sec:walks}
+
+Use independent sampling for now. Write
+\[
+ Y=\frac{P-aI}{\sqrt{a(1-a)}},\qquad
+ T=\frac{Q-bI}{\sqrt{b(1-b)}},\qquad M=YT,\qquad
+ \lambda=N^{-1/2+\tau}.
+\]
+The norm $\|T\|$ is bounded, $\max|T_{ij}|\le C_1\lambda$, and
+\begin{equation}\label{eq:rows}
+ T^2=I+\frac{1-2b}{\sqrt{b(1-b)}}T,\qquad
+ \sum_j |T_{ij}|^2\le1+C_2\lambda .
+\end{equation}
+The second bound uses the diagonal part of \eqref{eq:flat}.
+It allows a long chain of repeated edges to be summed with a bounded
+total loss.
+
+\begin{proposition}\label{prop:moment}
+For every integer $1\le n\le N^\kappa$ we have the unnormalized estimate
+\begin{equation}\label{eq:moment}
+             |\E\Tr M^n|\le C_3(8n)^{33}N^{12\tau}.
+\end{equation}
+\end{proposition}
+
+In the expansion
+\[
+ \E\Tr M^n=\sum_{i_1,\ldots,i_n}
+ \E\left[\prod_{j=1}^n Y_{i_ji_j}\right]\prod_{j=1}^n T_{i_ji_{j+1}},
+ \qquad i_{n+1}=i_1 ,
+\]
+a shape records equality of labels among the $n$ positions. Time
+order and the root at the first position are retained. Its vertices
+are the distinct labels before assigning values in $[N]$. We sum
+over injective assignments. Independence and centering require that
+each vertex $x$ be visited $r_x\ge2$ times, so the $n=1$ expectation
+is zero. For a surviving shape with $v$ vertices put
+\[
+ d=n/2-v,\qquad \sum_x(r_x-2)=2d .
+\]
+The defect $d$ can be a half-integer. Since the diagonal variables
+have variance one and are bounded by $C_4$, the mask factor has
+modulus at most $C_4^{2d}$.
+
+Count undirected traversals, including loops. A loop uses one step
+and two incidences. The underlying simple graph, obtained by dropping
+loops and multiplicities, is connected. Let $h$ count the vertices
+incident to a nonloop edge traversed exactly once. We call such
+an edge a single edge.
+
+\subsection{Counting shapes with loops}
+
+Mark the root, vertices visited at least three times, the $h$
+vertices just specified, and all vertices of simple degree at most
+one. Denote the number of marks by $w$ and the number of visits to
+them by $V$.
+
+\begin{lemma}\label{lem:shape}
+For fixed $d,h$ the number of surviving shapes is at most
+$(8n)^{150d+50h+33}$. Moreover $V\le30d+10h+6$.
+\end{lemma}
+
+\begin{proof}
+The vertices visited at least three times number at most $2d$
+and account for at most $6d$ visits. Together with the $h$ vertices
+they account for at most $6d+2h$ visits. Outside this union each
+vertex has four incidences, with each distinct neighbor consuming
+at least two. Hence the simple degree there is at most two.
+Connectedness gives
+\[
+ \#\{x:\deg x\le1\}\le2+\sum_x(\deg x-2)_+\le2+12d+4h .
+\]
+The first inequality follows from the degree sum for at least two
+vertices, and also holds for one vertex. The last uses the total
+incidences in the union. Each additional low-degree vertex or root
+costs at most two visits. This proves the bound for $V$.
+
+Every unmarked vertex has two distinct neighbors, both incident
+edges traversed twice, and no loop. The unmarked vertices therefore
+form interiors of chains between marks. A chain may return to its
+initial mark. There is no separate unmarked cycle since the graph
+is connected and the root marked. Each distinct direct edge or loop
+at marks is a length-one chain. The number $J$ of chains is at most
+$V$, by counting both ends with multiplicity among the $2V$ marked
+incidences.
+
+Between consecutive visits to marks, the walk crosses one chain
+or reverses once at an interior point and returns. A second reversal
+would traverse some edge at least three times. Number the root first
+among the marks. Record $w,V,J$, then ordered endpoints and length
+for each numbered chain. For every one of the $V$ successive segments,
+including the return to the root, record its chain, direction and
+either a crossing or the distance to reversal. This recovers the
+shape, since an interior vertex is identified by chain and position
+even for coincident endpoints. A length-one loop is a full crossing.
+There are at most $n^3$ initial choices, $n^3$ choices per chain
+and $4n^2$ per segment. The count is at most
+$(8n)^{3+5V}$, as claimed.
+\end{proof}
+
+\subsection{An induced matching}
+
+\begin{lemma}\label{lem:matching}
+The underlying simple graph of the walk contains an induced
+matching of $t$ single edges whose endpoints are all visited exactly
+twice, with
+\begin{equation}\label{eq:match}
+                  h\le14d+80t,\qquad d+t/2\ge(d+h)/160 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The vertices visited at least three times and their neighbors number
+at most $2d+12d=14d$. Each of the $h$ vertices outside this set is
+incident to a single edge with both endpoints visited twice. This
+gives at least $(h-14d)/2$ candidate edges. Select one and discard
+all candidates having an endpoint equal or adjacent to a selected
+endpoint, using adjacency in the full simple graph. The two closed
+neighborhoods have at most ten vertices altogether, each on at most
+four candidates, since candidate endpoints have only four incidences.
+Thus each selection costs at most forty candidates. The selected
+edges form the required induced matching. The second inequality
+follows from the first and $d\ge0$.
+\end{proof}
+
+\subsection{Summing the labels}
+
+Let $J_*$ count chains that have interior vertices. Set aside all
+steps joining two unmarked vertices and let $E$ count the other
+steps. Every chain with an interior accounts for four incidences
+at marks, two at each end. Direct steps at marks, including loops,
+each use two such incidences. Hence
+\begin{equation}\label{eq:cost}
+ E=V+2J_*\le2V,\qquad w+J_*-E/2=-d .
+\end{equation}
+Indeed $n-E=2(v-w-J_*)$ by summing the interior-to-interior
+steps along the chains.
+
+Fix all labels outside the $2t$ matching endpoints. These endpoints
+are marked. By inducedness the only steps involving two distinct
+free vertices are the selected edges, each used once. Loops at an
+endpoint use just its own label. Divide the remaining $E-t$ factors
+by $C_1\lambda$ and absorb the factors involving a free endpoint
+into functions of one variable bounded in modulus by one. Exclude
+all already used labels.
+
+To enforce mutual distinctness, independently color each available
+label uniformly with $2t$ colors and assign a different required
+color to each endpoint. Each injective assignment passes with
+probability $(2t)^{-2t}$ and no colliding assignment passes.
+For fixed colors the sums separate into $t$ bilinear forms, each
+bounded by
+\[
+        \left|\sum_{i,j} f(i)T_{ij}g(j)\right|
+        \le\|T\|\|f\|_2\|g\|_2\le C_1 N ,
+\]
+increasing $C_1$ if necessary. Reverse traversal uses the transpose
+with the same norm. Averaging over colors and multiplying by
+$(2t)^{2t}$ recovers the original endpoint sum. For $t=0$ use
+factor one. This estimate takes absolute values after the signed
+endpoint summation.
+
+The remaining $w-2t$ marked labels have at most $N^{w-2t}$ choices.
+We can now drop the restrictions on the other labels. On each
+interior-to-interior edge the absolute weight is $|T_{ij}|^2$,
+including when both traversals have the same orientation, by
+Hermitian symmetry. With $l\ge1$ interior vertices on a chain,
+successive row sums in \eqref{eq:rows} give at most
+$N(1+C_2\lambda)^{l-1}$. These estimates are valid after the
+endpoint sum because those interior factors were fixed throughout it.
+
+\begin{proof}[Proof of Proposition~\ref{prop:moment}]
+For each shape we obtain the bound
+\begin{align*}
+ &C_4^{2d}(2t)^{2t}(C_1N)^t(C_1\lambda)^{E-t}
+      N^{w-2t+J_*}(1+C_2\lambda)^n\\
+ &\hspace{12mm}\le C_5^{d+h+1}(2t)^{2t}
+                 N^{-d-t/2+\tau(E-t)} .
+\end{align*}
+Here $n\lambda=o(1)$ uniformly, and \eqref{eq:cost} and
+Lemma~\ref{lem:shape} give $E\le60(d+h)+12$. Write $j=d+h$.
+By \eqref{eq:match} and $1/160-60\tau>1/256$, the exponent of $N$
+is at most $12\tau-j/256$. For each $j$ there are at most $2j+1$
+pairs $(d,h)$, and $t\le h$. Using Lemma~\ref{lem:shape} gives
+\[
+ C_6(8n)^{33}N^{12\tau}
+  \sum_{j\in\{0,1/2,1,\ldots\}}(2j+1)
+       \big[C_6(8n)^{152}N^{-1/256}\big]^j
+\]
+as an upper bound for $|\E\Tr M^n|$. The bracket tends uniformly
+to zero since $152\kappa<1/256$, proving \eqref{eq:moment}.
+\end{proof}
+
+\section{From alternating traces to both edges}\label{sec:edges}
+
+\subsection{Interior mass}
+For each fixed $n$, Proposition~\ref{prop:moment} gives
+$\E\Tr(M^n)/N\to0$. Flipping one mask entry changes $M$ by a
+rank-one matrix of bounded norm. Telescope the difference of powers,
+using bounded norms of $M$ and its replacement. The normalized
+trace changes by at most $C_n/N$ since each term in the telescoping
+sum has rank at most one. Bounded differences \cite{McD} gives
+variance $O_n(1/N)$. Replacing the finite centering parameters by
+their limits changes the normalized trace of any fixed word by
+$o(1)$, by the same telescoping argument in operator norm.
+Thus, for each fixed $n\ge1$,
+\[
+ \frac1N\Tr\big((P-pI)(Q-\gamma I)\big)^n\longrightarrow0
+ \quad\text{in }L^2 .
+\]
+Also $N^{-1}\Tr P\to p$ and $N^{-1}\Tr Q\to\gamma$ in $L^2$ by the
+binomial variance and \eqref{eq:flat}. These are precisely the
+conditions (7)--(9) of \cite[Theorem~1.7]{Ku}. Hence the empirical
+measure of $B$ converges in probability to \eqref{eq:law}.
+
+For a fixed real piecewise linear $f$ on $[0,1]$, the normalized
+trace of $f(B)$ changes by at most $2\operatorname{TV}(f)/N$ on
+flipping one bit. This follows by interlacing for a rank-two change
+and integration by parts, where $\operatorname{TV}$ denotes total
+variation. Its mean tends to the limiting integral by boundedness.
+By bounded differences the probability of any fixed positive
+deviation from the mean is $O(e^{-cN})$. Apply this first to a
+countable dense family for almost sure weak convergence, and then
+to a nonnegative tent function supported on each of two fixed open
+intervals just inside the edges. The limiting integrals are positive
+since the density in \eqref{eq:law} is positive there. The probability
+of missing either interval is $O(e^{-cN})$. The convergence of the
+means is uniform over the allowed $Q$ for given parameters. Otherwise
+a deterministic violating subsequence would satisfy the very same
+moment and rank conditions.
+
+\subsection{Exterior exclusion}
+For completeness we give the deterministic argument of
+\cite[Proposition~2.2]{JP}. Use the two-subspace decomposition
+\cite{Halmos}. If $u\in\ran P$ is a unit eigenvector of $B$ with
+eigenvalue $x\in(0,1)$, let $s=\sqrt{x(1-x)}$ and $v=(Qu-xu)/s$.
+Then $v$ is a unit vector in $\ker P$, and on their plane
+\[
+ P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ Q=\begin{pmatrix}x&s\\s&1-x\end{pmatrix}.
+\]
+Indeed $PQu=xu$, $\|Qu\|^2=x$ and $Q^2=Q$. Orthogonal eigenvectors
+give orthogonal planes by these identities. The remaining eigenvectors
+in $\ran P$ have eigenvalue zero or one and are common eigenvectors,
+since $\|Qu\|^2=\langle u,Bu\rangle$. The orthogonal complement of
+these lines and planes lies in $\ker P$ and reduces $Q$, so it
+too splits into common eigenlines.
+
+On each plane, with $\Delta=\sqrt{a(1-a)b(1-b)}$, we have
+\begin{equation}\label{eq:block}
+             \det M=1,\qquad \Tr M=(x-a-b+2ab)/\Delta .
+\end{equation}
+The two roots are on the unit circle or are real reciprocals.
+The former case occurs on the interval with endpoints
+$a+b-2ab\pm2\Delta$. They tend to $r_\pm$. Thus for fixed
+$\varepsilon>0$, if $x$ has distance at least $\varepsilon$ from
+$[r_-,r_+]$, some root has modulus $\ge1+\eta$ with $\eta>0$
+uniform for large $N$. On a common eigenline with values $i,j$
+of $P,Q$ the eigenvalue of $M$ is $(i-a)(j-b)/\Delta$.
+The conditions for limiting modulus greater than one are
+\[
+ \begin{array}{c|cccc}
+ (i,j)&(1,1)&(0,0)&(1,0)&(0,1)\\ \hline
+ &p+\gamma<1&p+\gamma>1&p<\gamma&p>\gamma .
+ \end{array}
+\]
+Decrease $\eta$ if necessary for these strictly expanding types.
+
+Let $\mathcal B$ mean that such an exterior plane or one of the
+strictly expanding common lines occurs. For every even $n\ge2$,
+\begin{equation}\label{eq:even}
+           (1+\eta)^n\ind_{\mathcal B}\le N+\Tr M^n.
+\end{equation}
+In fact a unit-circle pair contributes at least $-2$, real pairs
+and common lines contribute nonnegatively, and an expanding block
+contributes at least $(1+\eta)^n$. The trace statement counts
+algebraic multiplicities even at a double root. Take the largest
+even $n\le N^\kappa$ for large $N$. By \eqref{eq:moment},
+\[
+       \Prob(\mathcal B)\le
+       \frac{N+C_3(8n)^{33}N^{12\tau}}{(1+\eta)^n}
+              \le C'e^{-c'N^\kappa}.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:edges}]
+If $h_{ij}$ denotes the dimension of the common space of type
+$(i,j)$, counting the planes and lines gives
+\begin{align*}
+ h_{11}-h_{00}&=\rank P+\rank Q-N,\\
+ h_{10}-h_{01}&=\rank P-\rank Q,\qquad
+ \rank B=\rank P-h_{10}=\rank Q-h_{01}.
+\end{align*}
+The multiplicity at one is $h_{11}$. Excluding the expanding lines
+gives the stated dimension identities. For $p+\gamma>1$ there is
+an eigenvalue one except on an event of probability $O(e^{-cN})$,
+by binomial concentration and $\rank Q/N\to\gamma$.
+For $p+\gamma<1$ the expanding type $(1,1)$ is excluded outside
+$\mathcal B$. On the equality line $r_+=1$, and when $p=\gamma$
+we have $r_-=0$. At those edges the contraction bound and the
+interior mass suffice without excluding the corresponding common
+lines. Combining the two sides proves \eqref{eq:tail} in the
+independent model.
+
+For fixed size take $a=k/N$ and condition on $\rank P=k$.
+By Stirling's formula this costs a factor $O(\sqrt N)$,
+absorbed by decreasing the exponential constant in the probability
+bounds, including those for the dense family of tests.
+Borel--Cantelli, using a countable sequence of tolerances tending
+to zero, proves all the almost sure assertions.
+\end{proof}
+
+\section{Applications and a coherence obstruction}\label{sec:apps}
+
+\subsection{Frames and random projections}
+
+Consider a tight frame $F$ with unit columns. Then $FF^*=(N/m)I$,
+so $Q=bF^*F$ with
+$b=m/N$ is a projection with diagonal $b$. Condition \eqref{eq:flat}
+holds if the coherence $\max_{i\ne j}|\langle f_i,f_j\rangle|$ is
+$O(N^{-1/2+\tau})$. For a real or complex ETF, taking the trace
+of $(F^*F)^2$ gives
+\[
+      |\langle f_i,f_j\rangle|=\sqrt{\frac{N-m}{m(N-1)}}
+                        \qquad (i\ne j).
+\]
+This suffices in the stated regime and includes Paley ETFs. The same bound holds for a fixed
+number of mutually unbiased orthonormal bases taken together.
+
+\begin{corollary}\label{cor:frames}
+For these tight frames a sample with $p<\gamma$ has eventual full
+column rank almost surely. Its Gram edges tend to $r_-/\gamma$
+and $r_{\rm top}/\gamma$. For $p>\gamma$ there is eventual full
+row rank, and the smaller Gram matrix again has these limiting
+edges. For $p=\gamma$ the least strictly positive eigenvalue
+tends to zero.
+\end{corollary}
+\begin{proof}
+On the selected coordinates $PQP=bG_S$. Apply
+Theorem~\ref{thm:edges}, using the common positive eigenvalues of
+the two Gram matrices.
+\end{proof}
+
+In the notation $k/m\to\beta<1$ of \cite{HZG}, set $p=\beta\gamma$.
+Then $r_\pm/\gamma=(\sqrt{1-\beta\gamma}\pm
+\sqrt{\beta(1-\gamma)})^2$. These are the two extreme limits in
+Hypothesis H2 when $(1+\beta)\gamma\le1$ for this class.
+Above that line the largest eigenvalue tends to $1/\gamma$ through
+the exact intersection. These limits hold for random supports.
+
+For a random $Q$ independent of $P$ one can condition on $Q$.
+For instance, the entry condition in \cite[Theorem~1.9, (10)]{Ku}
+takes the form
+\[
+ N^{j/2-C_0}\max_{i,l}\E|Q_{il}-\gamma\ind_{i=l}|^j\to0
+                      \qquad(j=1,2,\ldots).
+\]
+For any $A>0$ take a fixed $j>(A+C_0+3)/\tau$ and use Markov's
+inequality and a union bound over $N^2$ entries. Condition
+\eqref{eq:flat} with $b=\gamma$ and $C=1$ then fails with probability
+$O_A(N^{-A})$. The conclusions remain almost sure, with this term
+added to the unconditional probability bound.
+
+\subsection{Two random coordinate sets}
+Let $U$ be a deterministic unitary matrix of order $N$ with
+$\|U\|_{\max}=\max_{i,j}|U_{ij}|=N^{-1/2+o(1)}$. Sample rows and
+columns independently, each by either model, at limiting fractions
+$p,\gamma$. For the column mask $P_{\rm col}$ put $Q=UP_{\rm col}U^*$.
+With independent column sampling of mean $b$, each centered entry
+is a sum of independent centered bits with weights satisfying
+\[
+        \sum_l|U_{il}\overline{U_{jl}}|^2\le\|U\|_{\max}^2 .
+\]
+Hoeffding's inequality \cite{Hoeffding} for both components gives
+failure probability at most $4N^2\exp(-cN^{2\tau-o(1)})$ for
+\eqref{eq:flat}, with fixed $C=1$. Fixed column size costs at most
+a further factor $O(\sqrt N)$ by conditioning. Apply the theorem
+to the row mask given the columns. Since $2\tau>\kappa$,
+\eqref{eq:tail} still holds. For the rectangular restriction the
+greatest squared singular value tends to $r_{\rm top}$ and the
+least, in the list of length equal to the smaller size, tends to
+$r_-$. This includes the Fourier case of \cite{Fa,JF} and also
+allows zero entries in $U$.
+
+One consequence concerns tensor powers. Let $V_l$ be Haar unitary
+of order $l$, and take $U=V_l^{\otimes d_l}$ with arbitrary positive
+integer $d_l$ and $N=l^{d_l}$. Use masks independent of $V_l$.
+By normalizing a complex Gaussian vector each squared entry of
+$V_l$ has law $\operatorname{Beta}(1,l-1)$. Thus
+\[
+ \Prob\left\{\|V_l\|_{\max}>\sqrt{8\log l/l}\right\}
+ \le l^2(1-8\log l/l)^{l-1}
+\]
+for large $l$, a summable bound. Outside these events we have
+\[
+ \|U\|_{\max}\le(8\log l/l)^{d_l/2}=N^{-1/2+o(1)}
+\]
+uniformly in $d_l$. The preceding conditional bounds are summable in $l$ since
+$N\ge l$, giving the same limits almost surely. Farrell and
+Nadakuditi \cite{FN} study truncation by arbitrary prescribed
+projections in a range of tensor powers. The application here uses
+two independent coordinate samples.
+
+\subsection{Vanishing coherence alone}
+For $l\to\infty$ take the orthogonal direct sum of
+$B_l=\lceil e^{l^2}\rceil$ copies of $[I_l,U_l]$ with $U_l$ the
+normalized Fourier matrix. This is a unit-norm tight frame with
+coherence $l^{-1/2}$ and $\gamma=1/2$. Its projection is half its
+Gram matrix. At fixed $0<p<1/2$ the probability of retaining a
+whole block is at least
+\[
+                     1-\exp(-B_l p^{2l})\longrightarrow1 .
+\]
+Such a block forces eigenvalue one while $r_+<1$. For fixed size,
+couple to independent selection at a smaller positive fraction by
+a common random permutation. With probability tending to one the
+fixed sample contains that independent set.
+
+Nevertheless each individual block satisfies \eqref{eq:flat} in
+its own dimension $2l$. Its expected empirical law therefore tends
+to \eqref{eq:law}, and so does that of the direct sum by averaging
+in the independent model. The rank bound and concentration from
+Section~\ref{sec:edges}, with conditioning for prescribed sizes,
+give the same almost sure bulk law in both models.
+
+\section{Typical samples and the average over all subsets}\label{sec:typical}
+
+For a single $S$ write $Z(F,S)$ for the expression inside the
+expectation in \eqref{eq:mse} when $p<\gamma$, and the negative
+of the single-sample value in \eqref{eq:sh} when $p>\gamma$.
+Thus $Z$ is nonnegative. Write $z_*$ for the right side of
+\eqref{eq:mopt} in the first case and the negative of the right
+side of \eqref{eq:sopt} in the second.
+
+\begin{theorem}\label{thm:typical}
+Fix $0<p<1$ with $p\ne\gamma$ and take uniform $k$-subsets,
+$k/N\to p$. Suppose $F$ is a deterministic sequence of unit-norm
+tight frames satisfying \eqref{eq:flat} for $Q=(m/N)F^*F$ with
+$b=m/N\to\gamma$. Then $Z(F,S)\to z_*$ almost surely under any
+coupling across increasing dimensions. For each $A>0$ there exist
+unit-column frames $\widetilde F$ over the same field with
+$\|\widetilde F-F\|\le N^{-A}$ for all large $N$ such that
+\[
+                         \E_S Z(\widetilde F,S)\to z_* .
+\]
+\end{theorem}
+
+\subsection{Identifying the typical value}
+By Theorem~\ref{thm:edges} the smaller Gram matrix eventually has
+all eigenvalues in a deterministic compact interval $[c,C]$ with
+$c>0$, almost surely. Its empirical law has a deterministic limit.
+Indeed, put $d=\min(k,m)$. Remove $N-d$ zeros from the finite
+spectrum of $PQP$, give each remaining eigenvalue mass $1/d$
+and rescale its location by $1/b$. The proportion $d/N$ tends to
+$\min(p,\gamma)$. Applying continuous extensions of $x^{-1}$ and
+$\log x$ from $[c,C]$, and using the scale $m/k$ in the row case,
+shows that $Z$ converges almost surely to a constant depending
+only on $p,\gamma$.
+
+The Haar projection of Section~\ref{sec:haar} satisfies
+\eqref{eq:flat} with summable failure probabilities. Apply
+\eqref{eq:haar} to $e_i$ and $(e_i\pm e_j)/\sqrt2$, then polarize
+and take a union bound at deviation $N^{-1/2+\tau}$. The resulting
+bound is $O(N^2e^{-cN^{2\tau}})$. Thus the same spectral conclusions
+hold for this independent projection. Column normalization changes
+the column Gram $Q_{SS}/b$ to $D_S^{-1/2}Q_{SS}D_S^{-1/2}$ with
+operator norm difference $o(1)$ uniformly in $S$, since
+$\|D-bI\|\to0$ and $\|Q\|=1$. For the row Gram use
+$R_SD_S^{-1}R_S^*$ and $\|R_S\|\le1$ in the same estimate.
+Hence the normalized Haar model gives the same typical constant.
+
+In the Haar model, with the unnormalized block $B$ from
+Section~\ref{sec:haar}, we have
+\[
+     e^Z\le\max(1,k/m)\,\frac1d\Tr B^{-1}.
+\]
+For the column case use $d_*\le1$. For the row case use
+$F_SF_S^*\succeq B/d_*$ and bound the geometric mean of the inverse
+eigenvalues by their arithmetic mean. Formula~\eqref{eq:inv}
+bounds $\E e^Z$ uniformly for large $N$, so $Z$ is uniformly
+integrable along this tail. The estimates proving
+Theorem~\ref{thm:opt} squeeze its Haar expectation to $z_*$.
+This identifies the typical value without imposing any integrability
+assumption on the deterministic frames.
+
+\subsection{Controlling small singular values}
+
+\begin{lemma}\label{lem:pert}
+For any unit-column $m\times N$ matrix $F$ and fixed $A>0$, one can
+choose a unit-column $\widetilde F$ with
+$\|\widetilde F-F\|\le N^{-A}$ for large $N$ so that for every
+$1\le k\le N$, each $k$-column submatrix of $\widetilde F$ has
+all $\min(m,k)$ singular values at least
+\[
+                \frac{\sigma e^{-3N}}{2\sqrt m},
+                \qquad \sigma=N^{-A-3}.
+\]
+\end{lemma}
+\begin{proof}
+Add independent centered real or circular complex Gaussian entries
+of second moment $\sigma^2$. The expected squared Frobenius norm
+of the noise is $mN\sigma^2$. With probability tending to one
+its Frobenius norm is at most $N^{-A-1}$.
+
+In a given $m$-subset fix all perturbed columns except one. Choose
+a unit normal to the span of the others. Along that normal the last
+column is a translated scalar Gaussian of scale $\sigma$. Its
+probability of having modulus below $t=\sigma e^{-3N}$ is at most
+$C t/\sigma$ by a density bound in one real coordinate. This bounds
+the chance of distance below $t$ from the span. Take a union bound
+over at most $m\binom Nm\le N2^N$ choices. Thus some realization
+has the required norm bound and all distances at least $t$.
+
+Normalizing each column leaves all these distances at least $t/2$.
+The Frobenius cost of normalization is at most the original noise
+norm by the reverse triangle inequality column by column.
+The inverse Gram trace of each square block is at most $4m/t^2$
+by the Schur complement, giving the stated singular value bound.
+For fewer columns take a principal block of the column Gram of a
+square extension. For more columns use positivity of the extra
+summands in the row Gram.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:typical}]
+Call a subset good if its original smaller Gram spectrum lies in
+$[c,C]$, with the interval chosen wide enough that
+Theorem~\ref{thm:edges} bounds the exceptional fraction by
+$C'e^{-c'N^\kappa}$. On good subsets $Z$ is bounded, and
+Lemma~\ref{lem:pert} changes it by $o(1)$ uniformly by singular
+value perturbation. Thus the good contribution tends to $z_*$
+by the typical limit and bounded convergence, with the function
+set to zero on bad subsets. On every subset the lemma gives
+$0\le Z(\widetilde F,S)=O_A(N)$ by taking logarithms. Multiplying
+this bound by the exceptional fraction gives $o(1)$.
+\end{proof}
+
+\section{Binary frames and singular subsets}\label{sec:binary}
+
+For every $\gamma\in(0,1)$ binary frames attaining the typical
+limits exist along $N=2^s$. Select $m\sim\gamma N$ rows from the
+normalized Walsh matrix $U$. The entry bound for two random
+coordinate sets in Section~\ref{sec:apps}, applied to $U^*$, ensures
+a deterministic row set $B$ for which $U[B,:]^*U[B,:]$ satisfies
+\eqref{eq:flat}. The frame $\sqrt{N/m}\,U[B,:]$ is tight and
+has entries $\pm1/\sqrt m$. Theorem~\ref{thm:typical} applies to
+its random columns. Bounded continuous spectral tests also converge
+in mean. The continuous perturbations of Lemma~\ref{lem:pert}
+need not preserve the binary alphabet or tightness.
+
+We finish with exact binary ETFs. Dependence in small ETF subsets
+and the occurrence of regular simplices have been studied in
+\cite{FL}. The spark constraint for the average inverse is also
+noted in \cite[\S3.2]{HGMZ}. The construction below displays
+obstructions to both averages at strict proportional sizes.
+
+\begin{proposition}\label{prop:binary}
+Let $q=2^s$, $s\ge2$, $N=q^2$ and $m=q(q-1)/2$. There exists a
+binary real ETF with
+\[
+ \MSE(F,k)=+\infty\quad(q\le k\le m),\qquad
+ \Shan(F,k)=-\infty\quad(m\le k\le N-2q).
+\]
+\end{proposition}
+\begin{proof}
+Index columns by $(a,b)\in\mathbb F_2^s\times\mathbb F_2^s$ and
+rows by $B=\{(x,y):x\cdot y=1\}$ in the same group. Set
+\[
+ F_{(x,y),(a,b)}=m^{-1/2}(-1)^{x\cdot a+y\cdot b}.
+\]
+Each nonzero $x$ admits $q/2$ choices of $y$, so $|B|=m$. Row
+orthogonality gives tightness. For $(a,b)\ne(0,0)$ write
+$\ind_B=(1-(-1)^{x\cdot y})/2$ and sum first over $y$ to obtain
+\[
+ \sum_{(x,y)\in B}(-1)^{x\cdot a+y\cdot b}
+            =-\tfrac q2(-1)^{a\cdot b}.
+\]
+This proves equiangularity with coherence $1/(q-1)$.
+
+The $q$ columns with $a=0$ sum to zero because every row has
+$y\ne0$. Each set containing them has singular column Gram.
+Next fix $x_0\ne0$ and sum the $q/2$ rows with $x=x_0$. The sum
+over $x_0\cdot y=1$ of $(-1)^{y\cdot b}$ vanishes unless $b=0$
+or $b=x_0$, where it equals $q/2$ or $-q/2$, respectively. This
+row combination has exactly $2q$ nonzero coordinates. A set avoiding
+them has singular row Gram. In the stated ranges the relevant sets
+exist and each has positive sampling probability.
+\end{proof}
+
+Since $m/N\to1/2$, these obstructions coexist with the optimal
+typical limits at every fixed $0<p<1/2$ and $1/2<p<1$, respectively.
+Even without tightness, any two rows of a binary frame agree or
+are opposite on at least half of its columns. Thus for
+$2\le m\le k\le N/2$ every such frame has $\Shan=-\infty$.
+
+\begin{thebibliography}{12}
+
+\bibitem{Fa} Brendan Farrell,
+\emph{Limiting empirical singular value distribution of restrictions
+of discrete Fourier transform matrices},
+J. Fourier Anal. Appl. \textbf{17} (2011), no.~4, 733--753.
+\doi{10.1007/s00041-010-9156-z}.
+
+\bibitem{FN} Brendan Farrell and Raj Rao Nadakuditi,
+\emph{Local spectrum of truncations of Kronecker products of Haar
+distributed unitary matrices}, Random Matrices Theory Appl.
+\textbf{4} (2015), no.~1, 1550001. \doi{10.1142/S201032631550001X}.
+
+\bibitem{FL} Matthew Fickus and Evan C. Lake,
+\emph{Doubly transitive equiangular tight frames that contain
+regular simplices}, Linear Algebra Appl. \textbf{726} (2025),
+113--163. \doi{10.1016/j.laa.2025.07.023}.
+
+\bibitem{HGMZ} Marina Haikin, Matan Gavish, Dustin G. Mixon and Ram Zamir,
+\emph{Asymptotic frame theory for analog coding},
+Found. Trends Commun. Inf. Theory \textbf{18} (2021), no.~4, 526--645.
+\doi{10.1561/0100000125}. Numbering as in
+\href{https://arxiv.org/abs/2108.12618}{arXiv:2108.12618}.
+
+\bibitem{HZG} Marina Haikin, Ram Zamir and Matan Gavish,
+\emph{Random subsets of structured deterministic frames have MANOVA spectra},
+Proc. Natl. Acad. Sci. USA \textbf{114} (2017), no.~26, E5024--E5033.
+\doi{10.1073/pnas.1700203114}.
+
+\bibitem{Halmos} P. R. Halmos, \emph{Two subspaces},
+Trans. Amer. Math. Soc. \textbf{144} (1969), 381--389.
+\doi{10.1090/S0002-9947-1969-0251519-5}.
+
+\bibitem{Hoeffding} Wassily Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{JF} Kenan Jiang,
+\emph{Spectral edges of random restrictions of flat unitary matrices},
+\href{https://github.com/LabmemJiang/math/tree/main/farrell-fourier-minors}{preprint} (2026).
+
+\bibitem{JP} Kenan Jiang,
+\emph{A trace criterion for the MANOVA edges of two projections},
+\href{https://github.com/LabmemJiang/math/tree/main/kunisky-projection-edges}{preprint} (2026).
+
+\bibitem{Ku} Dmitriy Kunisky,
+\emph{Generic MANOVA limit theorems for products of projections},
+\href{https://arxiv.org/abs/2301.09543}{arXiv:2301.09543} (2023).
+
+\bibitem{McD} Colin McDiarmid, \emph{On the method of bounded differences},
+in \emph{Surveys in Combinatorics, 1989} (J. Siemons, ed.),
+London Math. Soc. Lecture Note Ser., vol.~141, Cambridge University Press,
+Cambridge, 1989, pp.~148--188. \doi{10.1017/CBO9781107359949.008}.
+
+\bibitem{Welch} L. R. Welch,
+\emph{Lower bounds on the maximum cross correlation of signals},
+IEEE Trans. Inform. Theory \textbf{20} (1974), no.~3, 397--399.
+\doi{10.1109/TIT.1974.1055219}.
+\end{thebibliography}
+\end{document}

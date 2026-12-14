@@ -1,0 +1,508 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newcommand{\ph}{\varphi}
+\newcommand{\la}{\lambda}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\tr}{\mathsf t}
+\title[Reconstructing complete intersections]{Reconstructing complete intersection cycles from second-order periods}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Reconstructing complete intersection cycles from second-order periods}}
+\begin{document}
+\begin{abstract}
+Let a nonzero primitive middle Hodge class on a smooth hypersurface
+have a complete intersection period ideal. We give a graded linear
+system which reconstructs a complete intersection cycle spanning the
+given primitive line. Except on cubic fourfolds, solvability is
+equivalent to a vanishing condition on second-order periods.
+The proof uses only the columns indexed by generators of low degree.
+For cubic sixfolds and quartic fourfolds we characterize the Hodge
+germs of least codimension without assuming the period ideal is a
+complete intersection.
+\end{abstract}
+\maketitle
+
+\section{From a period line to equations}
+Let $X=V(F)\subset\PP^{2m+1}_\C$ be smooth of degree $d\ge3$,
+$m\ge2$. Set
+\[
+ r=m+1,\quad N=2r,\quad S=\C[x_1,\ldots,x_N],\qquad
+ s=r(d-2),\quad\theta=s-d .
+\]
+Take $S_i=0$ in negative degrees. Let $\la$ be a nonzero primitive
+complex class of type $(m,m)$. With the usual projective volume form
+$\Omega$, use the cup product to define
+\begin{align*}
+ \ph(P)&=\left\langle\la,\Res\frac{P\Omega}{F^{m+1}}\right\rangle,
+          &&P\in S_s,\\
+ \psi(T)&=\left\langle\la,\Res\frac{T\Omega}{F^{m+2}}\right\rangle,
+          &&T\in S_{s+d}.
+\end{align*}
+The second pairing uses the full residue class, including terms
+arising from pole reduction. Put
+\[
+ I_i=\{f\in S_i:\ph(f S_{s-i})=0\},\qquad I=\bigoplus_i I_i,\quad R=S/I.
+\]
+By Griffiths' description \cite{Gr}, $\ph\ne0$ and $J_F\subset I$,
+where $J_F$ is the gradient ideal. Multiplication and $\ph$ pair
+$R_i$ perfectly with $R_{s-i}$ by definition. Hence $R$ is Artin
+Gorenstein with socle degree $s$.
+
+We reconstruct cycles from a given period line. For reconstruction
+from periods see Movasati and Sert\"oz \cite{MS}, and for periods
+of complete intersections see Villaflor Loyola \cite{V}. The
+algebraic hypothesis below concerns the zero-dimensional graded ring.
+
+Assume first that $I$ is a complete intersection, with minimal
+regular generators $g_1,\ldots,g_N$ of nondecreasing degrees $e_j$.
+Then
+\begin{equation}\label{sum}
+ \sum_j e_j=rd,\qquad 1\le e_j\le d-1 .
+\end{equation}
+The sum follows from the Hilbert series. If any degree exceeded
+$d-1$, the gradient ideal of height $N$ would lie in an ideal with
+fewer than $N$ generators. Choose homogeneous expressions
+\[
+ \partial_iF=\sum_j A_{ij}g_j,\qquad G_{ij}=\partial_i g_j,\qquad
+ L_0=\{\ell:e_\ell\le\max(e_r,\lfloor d/2\rfloor)\}.
+\]
+The image of $A$ in $R$ is well defined by the Koszul relations.
+
+\begin{theorem}\label{matrix}
+Under the complete intersection hypothesis, the following conditions
+are equivalent.
+\begin{enumerate}
+\item There exists a matrix over $R$ with $N$ rows and columns in $L_0$
+satisfying
+\begin{equation}\label{test}
+ AB=G_{*,L_0},\quad B_{j\ell}\in R_{e_j+e_\ell-d},\qquad
+ B_{j\ell}=B_{\ell j}\quad(j,\ell\in L_0).
+\end{equation}
+\item There are generators $f_1,h_1,\ldots,f_r,h_r$ of $I$ with
+\begin{equation}\label{pair}
+ F=\sum_{j=1}^r f_jh_j,\qquad \deg f_j+\deg h_j=d.
+\end{equation}
+\end{enumerate}
+In that case $Z=V(f_1,\ldots,f_r)$ has dimension $m$ and, for
+$H=c_1(\OO_X(1))$,
+\[
+ \C\la=\C[Z]_{\pr},\qquad [Z]_{\pr}=[Z]-\frac{\deg Z}{d}H^m .
+\]
+A rational $\la$ is a nonzero rational multiple of this primitive class.
+\end{theorem}
+
+\begin{theorem}\label{second}
+Under the same hypothesis, except when $(m,d)=(2,3)$, the test
+\eqref{test} is equivalent to
+\begin{equation}\label{secondtest}
+ \psi(g_\ell S_{\theta-e_\ell}I_d I_d)=0\qquad(\ell\in L_0).
+\end{equation}
+This holds in particular if each first-order solution of the period
+equations extends through order two. For a rational class it suffices
+that the analytic germ defined by the period equations be smooth
+and reduced.
+\end{theorem}
+
+Products of spaces mean their linear spans. Smoothness of the reduced
+support alone gives no lifting of every tangent vector. The examples
+of fake linear cycles in \cite{DF} illustrate the significance of
+second-order conditions. The final section treats least codimension
+without the complete intersection assumption.
+
+\section{The second derivative}
+On an affine neighbourhood in the space of smooth equations transport
+$\la$ horizontally. For $Q\in S_\theta$ take the equations
+\[
+ P_Q(F_t)=\left\langle\la_t,\Res\frac{Q\Omega}{F_t^m}\right\rangle=0 .
+\]
+Here $\theta\ge0$. These residues span the primitive $F^{m+1}$
+since lower poles can be raised by multiplying the numerator by
+$F_t$. For rational classes these are the local Hodge equations.
+For complex classes we discuss only this system of equations.
+Along $F_t=F+tu+t^2w$ the linear and quadratic coefficients are
+\[
+ -m\ph(Qu),\qquad -m\ph(Qw)+\frac{m(m+1)}2\psi(Qu^2).
+\]
+Thus the tangent space is $I_d$. Taking $Q\in I_\theta$ eliminates
+the term with $w$. If every tangent vector lifts, polarization
+gives $\psi(I_\theta I_d I_d)=0$, hence \eqref{secondtest}.
+
+Outside the excluded case, $e_\ell\le\theta$ for $\ell\in L_0$.
+Indeed $\theta\ge d-1$ except for the remaining small cases
+$(3,3)$ and $(2,4)$. In the first, \eqref{sum} gives four linear
+and four quadratic generators. In the second the numbers of
+linear and cubic generators agree. Thus $\max_{\ell\in L_0}e_\ell$
+is at most $\theta=1,2$ respectively. On a cubic fourfold
+$\theta=0$, so this argument has no applicable generators.
+
+\begin{lemma}\label{linear}
+In the range of Theorem~\ref{second}, \eqref{secondtest} implies
+\eqref{test}.
+\end{lemma}
+\begin{proof}
+For any $j$ and $\ell\in L_0$ the functional
+\[
+ T\longmapsto(m+1)\psi(g_jg_\ell T),\qquad
+ T\in S_{s+d-e_j-e_\ell},
+\]
+annihilates $I$ in this degree. Indeed for $T=g_kV$ write the
+degree of $V$ as
+$(\theta-e_\ell)+(d-e_j)+(d-e_k)$. Each summand is nonnegative,
+and the products of forms in those degrees span, giving the claim
+by \eqref{secondtest}. Perfect pairing gives a unique $B_{j\ell}$
+of the asserted degree with
+$\ph(B_{j\ell}T)=(m+1)\psi(g_jg_\ell T)$. A negative degree gives
+the zero functional since its dual degree exceeds the socle.
+Symmetry on the indicated block follows at once.
+Griffiths reduction gives
+$(m+1)\psi((\partial_i F)Z)=\ph(\partial_i Z)$ for $Z\in S_{s+1}$.
+Use $Z=g_\ell T$ with $\deg T=s+1-e_\ell$. Then
+\[
+ \ph\left(\sum_j A_{ij}B_{j\ell}T\right)
+ =\ph((\partial_i g_\ell)T+g_\ell\partial_i T)
+ =\ph((\partial_i g_\ell)T).
+\]
+Perfect pairing again gives the matrix equation.
+\end{proof}
+
+\section{Complementary degrees}
+Let $L,M,U$ index the degrees less than, equal to and greater
+than $d/2$, respectively.
+
+\begin{lemma}\label{blocks}
+If \eqref{test} holds, $e_j+e_{N+1-j}=d$ for every $j$.
+Consequently $L_0=L\cup M$, $|L|=|U|$ and $|M|$ is even.
+The square block $B'=B_{U\cup M,L\cup M}$ has determinant in
+$\C^\times$.
+\end{lemma}
+\begin{proof}
+First $\det G\ne0$ in $R$. By Euler's formula the comparison of
+Koszul resolutions for $R\to S/(x_1,\ldots,x_N)$ induces on top
+$\Ext_S^N(-,S)$ multiplication by $\det G/\prod e_j$, ignoring
+graded shifts. This map is injective since the kernel of the original
+surjection has finite length and vanishing lower Ext, as follows
+from a composition series and the coordinate Koszul resolution.
+
+Replace the first $r$ columns of $G$ by $AB_{*,L'}$,
+$L'=\{1,\ldots,r\}$. Multilinearity shows that some minor
+$\det B_{K,L'}$ with $|K|=r$ is nonzero. Its degree is
+\[
+ \sum_{j\in K} e_j+\sum_{\ell\in L'}e_\ell-rd\le0
+\]
+by taking the largest $r$ degrees in the first sum. It must be
+zero, so the multiset on $K$ consists of those largest degrees.
+Every factor of a nonzero determinant term now has degree zero.
+Sorting the matched degrees gives the assertion.
+
+It follows that $L_0=L\cup M$ and the $L$ rows vanish. Repeating
+the expansion for all columns in $L_0$ leaves just the indicated
+square block, again of degree zero.
+\end{proof}
+
+Lift entries of $B'$ homogeneously to polynomials, taking zero for
+negative degrees. In the displayed order it is block upper triangular.
+Its lower diagonal block is constant symmetric and the determinant of the full block
+remains a nonzero constant. For $C=(B')^{-1}$ the cofactor rule gives
+\begin{equation}\label{inverse}
+ \deg C_{\ell j}=d-e_\ell-e_j,\quad C_{M,U}=0,\quad
+ C_{M,M}=C_{M,M}^{\tr},\quad \det C_{L,U}\in\C^\times .
+\end{equation}
+We use empty blocks with the usual conventions. In $R$ we obtain
+\begin{equation}\label{grad}
+ A_{*,U\cup M}=G_{*,L\cup M}C .
+\end{equation}
+
+\section{Lifting the matrix identity}
+We first record the reducedness needed to pass from vanishing of
+derivatives to membership in a square ideal.
+
+\begin{lemma}\label{red}
+If $X$ contains the complete intersection of $r$ forms $z_j$ of
+degrees $a_j<d$, then this intersection and those of all subsequences
+are reduced.
+\end{lemma}
+\begin{proof}
+Write $F=\sum z_j u_j$. The intersection is unmixed. Suppose that
+on some component $V$ of dimension $m$ the gradients have generic
+rank $t<r$. The map
+\[
+ \mathcal E=\bigoplus_j\OO_V(d-a_j)\longrightarrow
+                \OO_V(d-1)^N
+\]
+sends the section $u$ to the nowhere zero gradient of $F$, so
+$1\le t\le m$. Resolve the closure of the graph of its generic
+rank-$t$ quotient in the relative Grassmannian. On the resulting
+$p:\widetilde V\to V$ the map factors through a rank-$t$ quotient
+$\mathcal Q$ of $p^*\mathcal E$, since it kills the kernel on a
+dense open. Thus $\mathcal Q$ has a nowhere zero section.
+But for $h=p^*H$ the bundle $\mathcal Q(-h)$ is globally generated.
+Consequently
+\[
+ \int_{\widetilde V} c_t(\mathcal Q)h^{m-t}
+ =\sum_{j=0}^t\int_{\widetilde V} c_j(\mathcal Q(-h))h^{m-j}
+ \ge\deg V>0 .
+\]
+Nonnegativity follows by representing these Chern classes by
+general degeneracy loci and intersecting with base point free
+hyperplanes. This contradicts $c_t(\mathcal Q)=0$.
+
+On a component of a shorter intersection where the rank drops
+generically it drops everywhere. Cutting by the remaining forms
+would then give a locus of dimension at least $m$ with deficient
+full rank, a contradiction. The homogeneous complete intersection
+rings have positive depth at the vertex, so there is no additional
+component supported there.
+\end{proof}
+
+\begin{proof}[Construction from \eqref{test}]
+Set $\mathcal I=(g_\ell:\ell\in L)$ and regard each $g$-block as
+a column. Let
+\[
+ Q_0=g_L^{\tr}C_{L,U}g_U+g_L^{\tr}C_{L,M}g_M+
+          \tfrac12 g_M^{\tr}C_{M,M}g_M,\qquad W=F-Q_0 .
+\]
+In \eqref{grad} the error in column $j$ lies in $I$ in degree
+$d-1-e_j<d/2$, hence lies in $\mathcal I$. In differentiating
+$Q_0$ the coefficient derivatives are killed modulo $\mathcal I$
+and the middle block is constant symmetric. Thus
+$\partial_i W\in\mathcal I$ for all $i$ and $W\in\mathcal I$
+by Euler's identity.
+
+Split the nonsingular middle quadratic form into hyperbolic pairs
+$\sum y_j z_j$ by a constant change of generators. Then $X$ contains
+the complete intersection defined by $g_L$ and the $y_j$. This is
+a subsequence of a regular sequence and has $r$ equations.
+Lemma~\ref{red} makes $\mathcal I$ radical. Write
+$W=\sum_{\ell\in L}g_\ell w_\ell$. At general smooth points of
+each component, independence of the gradients and vanishing of
+$\dd W$ force all $w_\ell$ to vanish. Hence $w_\ell\in\mathcal I$.
+If $L$ is empty, $W=0$ already. We have obtained
+\[
+ F=\sum_{\ell\in L}g_\ell(C_{L,U}g_U+C_{L,M}g_M+w)_\ell
+                           +\sum_j y_j z_j .
+\]
+The factors still generate $I$ by \eqref{inverse}. This proves
+\eqref{pair}.
+\end{proof}
+
+Conversely, in \eqref{pair} the two minimal systems of generators
+are related by an invertible homogeneous change whose equal-degree
+diagonal blocks are invertible modulo the homogeneous maximal ideal.
+Thus $F=\tfrac12g^{\tr}Pg$ for a symmetric homogeneous matrix of
+constant nonzero determinant. Differentiation in $I/I^2$ gives
+$A=GP$ in $R$. Taking the indicated columns of $P^{-1}$ gives
+\eqref{test}, including on cubic fourfolds.
+
+\section{Identifying the cycle and deforming it}
+\begin{proof}[Completion of Theorems~\ref{matrix} and~\ref{second}]
+Put $a_j=\deg f_j$. The forms $h_j$ have no common zero on $Z$.
+The normal bundle of $Z$ in $X$ is the kernel of the surjection
+$\bigoplus_j\OO_Z(a_j)\to\OO_Z(d)$. Hence
+\begin{equation}\label{self}
+ \int_X [Z]_{\pr}^2
+ =\Big(\prod a_j\Big)[t^m]\frac{\prod(1+a_jt)}{1+dt}
+            -\frac{(\prod a_j)^2}{d}
+ =\frac{(-1)^m}{d}\prod_j a_j(d-a_j)\ne0 .
+\end{equation}
+The last equality follows by evaluating the numerator at $-1/d$.
+
+Vary the pairs of forms in their respective degrees. On a neighbourhood
+where smoothness and regularity persist the cycle class is flat by
+the relative complete intersection construction. The differential of
+the map to equations has image $I_d$. Thus the period functional of
+$[Z]_{\pr}$ kills $S_\theta I_d=I_s$, where equality uses
+$e_j\le d-1$. Since $I_s$ is a hyperplane and the functional is
+nonzero by \eqref{self}, it spans the same line as $\ph$. The
+nondegenerate primitive middle pairing identifies the two class
+lines. Proportional nonzero rational vectors have rational ratio.
+All the directions in $I_d$ now lift along actual pair deformations.
+Section 2 gives \eqref{secondtest}, and Lemma~\ref{linear} proves
+the converse in the stated range.
+\end{proof}
+
+\begin{corollary}
+If $F$ and the line $[\ph]$ are defined over a number field $K$,
+a successful test constructs the cycle over an extension of degree
+at most $2^r$ over $K$. For odd $d$ it can be constructed over $K$.
+\end{corollary}
+\begin{proof}
+The period ideal, its minimal generators, the gradient expressions
+and \eqref{test} require only graded linear algebra over $K$.
+The distinguished minor is invertible for every solution by
+Lemma~\ref{blocks}. Diagonalize the constant quadratic form on
+$M$ and adjoin at most one square root per pair to split it.
+Membership in the resulting ideals is again linear algebra. There
+is no middle block for odd $d$.
+\end{proof}
+
+\begin{corollary}\label{flat}
+Let a smooth connected complex algebraic base map to the space
+of smooth equations. Suppose a global flat nonzero primitive
+rational Hodge class passes Theorem~\ref{matrix} at one point.
+On every fibre it is a rational combination of the class of a
+flat limit of complete intersections and $H^m$.
+\end{corollary}
+\begin{proof}
+Near the pair found in \eqref{pair}, the map from pairs to equations
+has constant rank since the degree-$d$ piece of the generated ideal
+has constant dimension by the Hilbert series. Its local image is
+smooth and contained in the period germ with exactly the same tangent
+space. Thus the period germ is smooth and reduced and agrees with
+this image. This local argument is related to the variational
+theorem in \cite{Kl}. Locally the class is realized by an analytic
+family of complete intersections. A component of the relative
+Hilbert scheme containing such a local family dominates the given
+base, since its image contains an analytic open. It is proper, hence
+surjective. Resolve that component after reduction. The universal
+flat family has fibre classes obtained by restriction of the total
+class, so the rational proportionality on primitive parts persists
+on the connected resolution. The complete intersection locus is
+open there and nonempty. Its limits need not be complete intersections.
+\end{proof}
+
+For example on a septic fourfold a successful test gives three
+degree pairs of types $(1,6),(2,5),(3,4)$, with repetitions allowed.
+Choosing the smaller degrees gives a surface of degree at most 27.
+In $\sum_{j=1}^3(u_j^7+v_j^7)$ split each binary form into two
+complementary factors, taking degrees $1,2,3$ for the first factors.
+The six forms have no projective common zero. The resulting surface
+has degree six and primitive square $720/7$ by \eqref{self}.
+
+\section{Minimal codimension on cubic sixfolds and quartic fourfolds}
+Here we drop the hypothesis on the generators of $I$. A branch means
+an irreducible component of the analytic germ in the full parameter
+space of smooth equations.
+
+\begin{theorem}\label{small}
+Let $\la$ be a nonzero primitive rational Hodge class. On a cubic
+sixfold every branch has codimension at least four, and on a quartic
+fourfold at least six. Equality for one branch holds precisely when
+$\la$ is a rational multiple of the primitive class of a linear
+$\PP^3$ or $\PP^2$, respectively, on the hypersurface. In the
+equality case the full period germ is smooth and reduced.
+\end{theorem}
+
+\begin{proof}
+Write $h_j=\dim R_j$ and $n=h_1$. The tangent codimension is $h_d$.
+Modulo $I_1$ the partial derivatives have no common projective
+zero in the $n$ remaining variables. Choosing $n$ general combinations
+gives a regular sequence of degree $d-1$. Its quotient has socle
+degree $n(d-2)$ and maps onto $R$, so $n\ge r$. For $n=r$
+the map is an isomorphism since any nonzero homogeneous ideal in
+the source meets the socle. Thus $I$ has $r$ linear generators
+and $r$ of degree $d-1$.
+
+For the cubic sixfold $s=4$ gives $h_3=n\ge4$.
+For the quartic fourfold $s=6$ gives $h_4=h_2$ and $h_2=6$
+if $n=3$. Suppose $4\le n\le6$ and $h_2\le6$.
+Write $I'$ for the ideal after removing the linear forms.
+Its cubics have no common projective zero.
+
+If $n=4$ there are at least four independent quadrics in $I'$.
+Two relatively prime ones together with two general cubics of $I'$
+would form a complete intersection of degrees $(2,2,3,3)$. Its
+socle degree is six, so it would give $R$, whereas its degree-two
+dimension is eight. Otherwise fix a nonzero quadric. All the quadrics
+are divisible by one of its irreducible factors, and a finite union
+of proper linear subspaces cannot cover a vector space. There is
+a common linear factor. Dimension then forces its product with
+every linear form to belong to $I'$, giving a socle in degree one.
+
+For $n=5,6$ take a general linear form $z$ and put
+$b_j=\dim(R/zR)_j$. Green's hyperplane restriction theorem
+\cite{Green} in degree five gives $b_5\le0,1$ respectively.
+Indeed $h_5=n$ has fifth binomial expansion
+$\sum_{j=1}^5\binom jj$ or $\binom65$ and one lowers each upper
+index by one. Duality of multiplication by $z$ gives
+$b_2=h_2-n+b_5\le1$. If $b_3>0$ a nonzero functional there gives
+a symmetric trilinear form whose first contractions span at most
+one dimension. Writing it as $\alpha(x)B(y,w)$, symmetry makes
+it proportional to $\alpha^3$. This yields a common projective
+zero of $I'_3$. Thus $b_3=0$, and all higher $b_j$ vanish.
+
+The two maps $R_2\xrightarrow{z}R_3\xrightarrow{z}R_4$ are now
+surjective, hence isomorphisms since $h_2=h_4$. For each linear
+$x$ define $T_x$ on $R_2$ by $zT_xv=xv$. These operators commute
+since $z^2T_xT_yv=xyv$, and $T_z=1$. Choose a common nonzero
+eigenvector in the dual, $\rho T_x=\alpha(x)\rho$. Then
+\[
+ \alpha(z)=1,\qquad
+ \rho(xy)=\alpha(x)\rho(zy)=\alpha(x)\alpha(y)\rho(z^2).
+\]
+It follows that $\rho(z^2)\ne0$. Transporting $\rho$ to $R_3$
+by the inverse of multiplication by $z$ gives evaluation at
+$\alpha$ times this nonzero constant. This again contradicts
+base point freeness.
+
+Thus the least possible tangent codimension in either case forces
+$n=r$. If an actual branch attains the bound, the analytic local
+ring has dimension equal to its embedding dimension, so it is
+regular. Theorem~\ref{second} applies, and the reconstruction pairs
+each linear generator with one of degree $d-1$, giving a linear
+space. Conversely for a linear space write $F$ in its linear
+ideal. The linear forms and their cofactors are a regular sequence
+by smoothness. The cycle argument of Section 5 shows that their
+ideal lies in the period ideal, and equality follows from identical
+socle degree. The pair deformation has the full tangent image as
+in Corollary~\ref{flat}, giving equality.
+\end{proof}
+
+The affine and projective codimensions agree since scaling the
+equation preserves the period germ. Theorem~\ref{small} treats germs of least
+codimension on smooth cubic sixfolds and quartic fourfolds. The
+determinant argument of Lemma~\ref{blocks} uses the square
+Jacobian of a regular generating sequence.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{DF} J. Duque Franco and R. Villaflor Loyola,
+\emph{On fake linear cycles inside Fermat varieties}, \arxiv{2112.14818}.
+\bibitem{Green} M. Green, \emph{Restrictions of linear series to
+hyperplanes, and some results of Macaulay and Gotzmann}, in
+\emph{Algebraic Curves and Projective Geometry}, Lecture Notes in
+Math. 1389, Springer, 1989, 76--86.
+\bibitem{Gr} P. A. Griffiths, \emph{On the periods of certain
+rational integrals. I, II}, Ann. of Math. (2) 90 (1969),
+460--495 and 496--541.
+\bibitem{Kl} R. Kloosterman, \emph{Variational Hodge conjecture
+for complete intersections on hypersurfaces in projective space},
+\arxiv{2104.14845}.
+\bibitem{MS} H. Movasati and E. C. Sert\"oz,
+\emph{On reconstructing subvarieties from their periods}, \arxiv{1908.03221}.
+\bibitem{V} R. Villaflor Loyola, \emph{Periods of complete intersection
+algebraic cycles}, \arxiv{1812.03964}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,562 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\Om}{\Omega}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\RF}{\mathcal R}
+\newcommand{\DR}{\mathrm{dR}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\bF}{\mathbb F}
+\newcommand{\supp}{\operatorname{Supp}}
+
+\title[Geometric Support I. Rational detection]{Arithmetic Theory of Geometric Support I. Foundations and Rational Detection}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support I. Foundations and Rational Detection}}
+\begin{document}
+\begin{abstract}
+A nodal divisor can detect a primitive Hodge class by restriction
+without supporting that class. We describe the rational subspace
+missed by all such restrictions, using tensors on the polarized
+variety and linear relations on the nodes. We explain how this
+formulation fits the detection criterion of Thomas, Totaro and
+Brosnan--Fang--Nie--Pearlstein. The subsequent papers address
+degree bounds for cycles and sections, specialization of the
+tests, and the pole orders of primitives in positive characteristic.
+We relate these estimates to the search for a section detecting
+a prescribed rational Hodge class.
+\end{abstract}
+\maketitle
+
+\section{Two tests on a divisor}\label{tests}
+
+Let $X$ be a smooth connected projective complex variety of dimension
+$e=2a\ge4$. Fix a very ample line bundle $H$ with $h=c_1(H)$.
+Write $H^j(X)$ for rational Betti cohomology. Define
+\begin{align*}
+ P&=\ker(h:H^e(X)\longrightarrow H^{e+2}(X)),\\
+ P_0&=P_\C\cap H^{a,a}(X),\qquad
+ \RF=P\cap H^{a,a}(X).
+\end{align*}
+We use the cup product pairing $(x,y)=\int_X xy$.
+Its restriction to $P_0$ is nondegenerate and $(-1)^a(x,x)$
+is positive for $0\ne x\in\RF$ by the Hodge--Riemann relations.
+In general the inclusion $\RF\otimes\C\subset P_0$ is strict.
+
+For a divisor $B$ we say that $B$ \emph{detects} $x\in\RF$ if
+$x|_B\ne0$. It \emph{supports} $x$ if $x|_{X\setminus B}=0$.
+The rational space of interest is
+\[
+ K(B)=\ker\big(P\longrightarrow H^e(X\setminus B)\big).
+\]
+Allow $B=(s=0)$ in $|H^n|$ with only ordinary double points,
+including the smooth case. Call such sections nodal. Blow up
+the nodes and denote the map of the smooth strict transform by
+$f:C\to X$. Denote primitive projection along $hH^{e-2}(X)$ by
+$\operatorname{pr}_P$.
+
+\begin{proposition}[{\cite[Proposition 1.1]{N}}]\label{kernel}
+For a nodal section,
+\begin{equation}\label{both}
+ K(B)=\operatorname{pr}_P f_*H^{e-2}(C)\subset\RF,\qquad
+ K(B)_\C=\big(\ker(f^*|_{P_0})\big)^\perp
+\end{equation}
+with the perpendicular taken in $P_0$. For $x\in\RF$, detection
+is equivalent to pairing nontrivially with some member of $K(B)$.
+\end{proposition}
+
+\begin{proof}
+The exceptional quadrics have no odd cohomology. The resolution
+sequence gives an injection $H^e(B)\to H^e(C)$, so restriction
+can be tested on $C$. Dually, the full support kernel in $H^e(X)$
+is $f_*H^{e-2}(C)$. It contains $nhH^{e-2}(X)$ by the projection
+formula. Weak Lefschetz gives $H^{e-2}(B)=H^{e-2}(X)$. Modulo
+this ambient image, $H^{e-2}(C)$ injects into the sum of the
+middle groups of the exceptional quadrics. These have type
+$(a-1,a-1)$, proving the assertion on type after pushforward.
+Duality and the projection formula now give both pairing statements.
+\end{proof}
+
+In particular a nonzero supported rational class is detected.
+For a fixed $B$, write $x=x_1+x_2$ in the rational orthogonal
+decomposition $\RF=K(B)\oplus K(B)^\perp_{\RF}$. Detection means
+$x_1\ne0$, whereas support means $x_2=0$. The distinction occurs
+as soon as $0<\dim K(B)<\dim\RF$. A smooth section always gives
+$K(B)=0$.
+
+\subsection{A concrete distinction}
+On $X=(\PP^1)^4$ let $h_i$ be the pullbacks of the hyperplane
+classes and take $h=\sum h_i$. The relations $h_i^2=0$ give
+$\dim\RF=2$. Put $Z=\{t_1\}\times\{t_2\}\times(\PP^1)^2$.
+A general sufficiently high degree section through $Z$ is
+smooth away from $Z$ and has nodes at the transverse zeros on
+$Z$ of two sections of $\OO_Z(n,n)$. Indeed the two linear
+terms in local defining equations of $Z$ can be prescribed
+independently, and the mixed quadratic block at a transverse
+zero is invertible. The node scheme $S$ is a complete intersection
+on $Z$. The restriction of $\omega_X H^{2n}$ to $Z$ is
+$\OO_Z(2n-2,2n-2)$ and the restriction on sections is surjective.
+The twisted Koszul resolution of $\mathcal I_{S/Z}$ has first
+two terms $\OO_Z(-2,-2)$ and $\OO_Z(n-2,n-2)^{\oplus2}$.
+Consequently evaluation on $S$ has cokernel of dimension one.
+By \cite[Theorem 2.1]{N} this bounds $\dim K(B)$ above by one.
+On the other hand $[Z]=h_1h_2$ pairs nontrivially with the
+primitive class $(h_1-h_3)(h_2-h_4)$. Thus the primitive
+projection of $[Z]$ spans $K(B)$. Adding any nonzero perpendicular
+rational direction to this projection gives the claimed distinction.
+
+\section{Rational detection and the Hodge conjecture}\label{rational}
+
+For a lower cutoff $n_0\ge1$ form the rational spaces
+\begin{equation}\label{invisible}
+ S_{\ge n_0}=\sum_{\substack{n\ge n_0\\B\in|H^n|\ \mathrm{nodal}}}
+ K(B),\qquad
+ I_{\ge n_0}=\RF\cap S_{\ge n_0}^{\perp}.
+\end{equation}
+Finite dimensionality gives a finite set of sections whose
+support spaces span $S_{\ge n_0}$. Proposition~\ref{kernel} and
+definiteness give the equivalences
+\begin{align}
+ I_{\ge n_0}=0
+ &\ \Longleftrightarrow\ S_{\ge n_0}=\RF \nonumber\\
+ &\ \Longleftrightarrow\
+ \text{every nonzero }x\in\RF\text{ is detected in this range}.
+ \label{universal}
+\end{align}
+The last condition allows the section to depend on $x$.
+
+\subsection{The geometric criterion}
+Thomas \cite{Th} treats the nodal formulation of the rational
+Hodge conjecture. Totaro's observation, recorded there, allows
+arbitrary sections. The dual restrictions appear in
+\cite[Theorem 6.5 and Remark 6.6]{BFNP}. The criterion tests
+nonzero classes on all polarized complex varieties.
+
+The universal assertion in \eqref{universal} for
+primitive classes, even with an arbitrarily prescribed lower
+cutoff for each pair $(X,H)$, is equivalent to the rational
+Hodge conjecture. In the forward direction of the construction,
+assume the conjecture. Take cycles representing a basis of $\RF$.
+By \cite[Theorem 4.2]{II}, their primitive projections are
+supported simultaneously on one nodal section of any sufficiently
+large prime degree. In the converse direction, a nonprimitive
+middle Hodge class restricts nontrivially already to a smooth
+section. Indeed its restriction followed by Gysin is multiplication
+by $nh$, which does not kill it. Primitive classes are handled by
+\eqref{universal}, and surfaces by the theorem on $(1,1)$-classes.
+This gives the nodal condition of \cite[Theorem 6.5]{BFNP}.
+Passing to a very ample power also covers an ample polarization.
+
+\subsection{Induction on dimension}
+Write $N^1H^e(X)$ for the classes vanishing on the complement
+of some divisor. Taking unions of divisors makes this a subspace.
+We have $S_{\ge n_0}\subset N^1H^e(X)$. If a rational Hodge class
+is supported on a divisor, it is a sum of pushforwards of rational
+Hodge classes of codimension $a-1$ on resolutions of its components.
+Indeed the weight of the target picks out the image from the
+resolutions by strictness, and the surjection onto this image
+splits in polarizable rational Hodge structures after a Tate twist.
+On a fourfold those lifts are divisor classes. In higher dimension
+the argument requires algebraicity for the lower-codimension
+lifts. The passage from the middle degree to all degrees in the
+universal assertion uses the dimension induction in
+\cite[proof of Theorem 6.5]{BFNP}.
+
+\section{The tensor formulation}\label{tensor}
+
+Here we describe the tests of \cite{N} in the form needed for
+\eqref{invisible}. For $L=H^n$ and the node set $\Sigma$ put
+\[
+ \Delta_s=\coker\big[H^0(X,\omega_X L^a)\longrightarrow
+                     H^0(\Sigma,\omega_X L^a|_\Sigma)\big].
+\]
+A node relation $\rho\in\Delta_s^\vee$ consists of linear
+functionals on the fibers whose sum annihilates evaluation
+of global sections. Counting these relations alone loses the
+direction of the class.
+
+\subsection{From a section to a linear functional}
+For any $n$ there is a map $\Psi_s:P_0\to\Delta_s/R_s$ with
+kernel $\ker(f^*|_{P_0})$ by \cite[Theorem 2.1]{N}. The subspace
+$R_s$ accounts for ambiguity in a recursion with meromorphic forms.
+Specifically, use local equations $s_i$ and start with a
+\v Cech $a$-cocycle $\xi_0$ for $x\in P_0$. For $1\le j\le a$
+solve
+\[
+ \partial\xi_j=\frac{\dd s_i}{s_i}\wedge\xi_{j-1}-\theta_j
+\]
+using the first index for $i$. Here $\xi_j$ is an $(a-j)$-cochain
+of $(a+j)$-forms of pole order at most $j$, and $\theta_j$ has
+one higher cochain degree and pole order at most $j-1$.
+The terminal values $s_i^a\xi_{a,i}|_\Sigma$ define a class
+in $\Delta_s$. The possible outputs starting from zero give
+$R_s$. A relation annihilating $R_s$ therefore gives a functional
+on $P_0$. Its pairing dual belongs to $K(B)_\C$, and all these
+duals span $K(B)_\C$.
+
+For large $n$ the ambiguity vanishes by Serre vanishing. Write
+$\cP^1(L)$ for principal parts of order one, $V=H^0(X,L)$ and
+$M=\ker(V\otimes\OO_X\to\cP^1(L))$. The total space of $M$
+parametrizes a section and a marked singular point. By
+\cite[Theorem 3.1]{N}, the cokernel
+\[
+ \cU_n=\coker\big[H^0(X,\omega_X L^a)\otimes\Sym^a V^\vee
+    \longrightarrow H^0(X,\omega_X L^a\otimes\Sym^a M^\vee)\big]
+\]
+is canonically identified, up to the sign convention, with $P_0$.
+Under this identification evaluation at the points $(z,s)$ for
+$z\in\Sigma$ induces $\Psi_s$. In fact the Koszul resolution
+for the dual jet sequence identifies the cokernel with
+$H^a(X,\bigwedge^{a+1}(\cP^1(L)L^{-1}))$. The connecting maps
+for the exterior power are cup products by $\pm nh$, so hard
+Lefschetz identifies the latter group with the primitive kernel.
+
+\subsection{Keeping the cochains fixed}
+By \cite[Theorem 3.2]{N}, two sets of cochains suffice for all
+large $n$. In characteristic zero one suffices.
+Put
+\[
+ \cA_1=\cP^1(H)H^{-1},\qquad \cA_0=\Om_X^1\oplus\OO_X.
+\]
+First take $\epsilon=1$. Lift a basis of $P_0$ to cocycles $z_0$
+in $\bigwedge^{a+1}\cA_1$. For a formal section $w$ of
+$\cA_\epsilon H^m$, with $m$ fixed sufficiently large, solve
+\begin{equation}\label{cochains}
+ \begin{aligned}
+  \partial z_j(w)&=w\wedge z_{j-1}(w),\\
+  z_j(w)&\in\check C^{a-j}\big(
+              \textstyle\bigwedge^{a+1+j}\cA_\epsilon H^{jm}\big),
+                 \qquad 1\le j\le a .
+ \end{aligned}
+\end{equation}
+One solves coefficientwise in homogeneous degree $j$, using
+$w\wedge w=0$ and positive twist vanishing. For $n$ large,
+the normalized jet $\dd s_i+ns_i b_i$ in a local splitting
+with $b_i$ above $1$ is a sum of fixed sections of twist $m$
+times forms of degree $n-m$. This follows by writing $s$ in
+homogeneous coordinates and applying Euler's identity.
+Substituting the forms in \eqref{cochains} and evaluating the
+last cochain at the nodes gives a map $T_s:P_0\to\Delta_s$
+of degree $a$ in the coefficients of $s$, with
+$\ker T_s=\ker(f^*|_{P_0})$. The tables of coefficients are
+fixed. The section space and the evaluation matrix still grow.
+
+\subsection{Rational nodal detection}
+Fix $n_0$ large enough for the construction. The tensor
+formulation of rational nodal detection asks whether for every
+$(X,H)$ and every $0\ne x\in\RF$ there are $n\ge n_0$,
+a nodal $s\in H^0(X,H^n)$ and $\rho\in\Delta_s^\vee$ with
+\begin{equation}\label{detect}
+                        \rho(T_s x)\ne0 .
+\end{equation}
+Indeed
+\[
+ I_{\ge n_0}=\RF\cap
+   \bigcap_{\substack{n\ge n_0\\s\ {\rm nodal}}}\ker T_s .
+\]
+Thus \eqref{detect} is a coordinate formulation of the geometric
+criterion in Section~\ref{rational}. For a fixed section, identifying
+$P_0$ with its dual gives the support condition $x\in\im T_s^\vee$
+by \eqref{both}.
+
+\section{Which vectors should one test?}\label{vectors}
+
+Suppose now that $X,H$ are defined over a number field $E$,
+with a fixed complex embedding. For $V=P(a)$, include the Tate
+factor in both realizations. Write $V_2$ for the $2$-adic
+realization and $c:V_{\mathrm B,\C}\to V_{\DR,\C}$ for comparison.
+Under Betti comparison one has
+\begin{equation}\label{fixed}
+ \bigcup_{[E':E]<\infty}V_2^{\operatorname{Gal}(\overline E/E')}
+                    =\RF(a)\otimes_\Q\Q_2 .
+\end{equation}
+For a rational $x\in V_{\mathrm B}$ one also has
+\begin{equation}\label{coordinate}
+         x\in\RF(a)\quad\Longleftrightarrow\quad
+                    cx\in V_{\DR}(\overline\Q).
+\end{equation}
+Here $\RF(a)$ denotes rational Hodge vectors with the same
+normalization. We recall the inputs to these two comparisons.
+
+\subsection{Arithmetic invariants}
+Use the systems of \cite[Definitions 6.4--6.7]{ZP} over a point.
+Choose a smooth hyperplane $D$ after finite extension. The map
+$P\to H^e(X\setminus D)$ is injective since the kernel on
+$H^e(X)$ is $hH^{e-2}(X)$ by localization and weak Lefschetz.
+The open variety is smooth affine of dimension $e$ with the
+specified compactification. The construction is compatible with
+all three realizations, giving the required subobject and twist.
+After adjoining the Tate data and $\sqrt{-1}$ and imposing level
+four on stable lattices by finite extension, \cite[Theorem 15.3]{ZP}
+identifies the connected arithmetic group with $\MT(V)_{\Q_2}$.
+Finite-index subgroups have closures containing the identity
+component, and a finite extension puts the image inside it.
+Invariants commute with scalar extension, giving \eqref{fixed}.
+
+\subsection{Period equations}
+The forward direction of \eqref{coordinate} is the algebraicity
+of de Rham coordinates at algebraic points in \cite[discussion
+following Theorem 15.5, p.~140]{ZP}. For the converse use the
+compatible presentation just described and \cite[Theorem 7.3
+and Section 8.1]{Per}. If $w=cx$ is algebraic, the equations
+$c^{-1}w=x$ have algebraic coefficients in the entries of the
+inverse comparison matrix. They hold on the entire orbit
+$G(\C)c^{-1}$ of that theorem, where $G$ is the rational form
+of the connected arithmetic group. Hence $gx=x$ for every
+$g\in G(\C)$. The group comparison gives $x\in\RF(a)$.
+
+On a number field model, \eqref{fixed} and \eqref{coordinate}
+identify the rational directions to test in \eqref{detect}.
+Section~\ref{jumps} illustrates the role of Betti rationality.
+
+\section{Two ways of measuring complexity}\label{degree}
+
+\subsection{From cycles to a single section}
+For the degree from $H$ let $C_\delta$ be the rational span of
+$\operatorname{pr}_P[Z]$ for integral $a$-folds of degree at most
+$\delta$. We keep primitive projection in this definition. In
+higher dimension its effect on algebraicity needs justification.
+By \cite[Theorems 1.1 and 4.2]{II}, if $C_\delta\ne0$, there
+exists a nodal section $B$ of prime degree $n$ with
+\[
+               C_\delta\subset K(B),\qquad
+               n\le C_X\delta^{a+1}.
+\]
+The construction replaces the original generators by smooth
+degeneracy loci with controlled ideals. It prescribes the span
+of the projected classes without requiring all the original
+subvarieties to lie on $B$.
+
+The rank certificate in \cite[Proposition 2.1 and Corollary 2.2]{II}
+uses a different meaning of relation from Section~\ref{tensor}.
+For each integral lift $\lambda\in H^{e-2}(C,\Z)$, restrict to
+each exceptional quadric. The difference between the two
+coefficients in the basis of maximal plane classes gives a
+column $w(\lambda)$. A proposed integral relation must actually
+lift in this manner. For an integral basis $u_i$ modulo torsion
+in $H^{e-2}(X,\Z)$ write
+\[
+      G_{ij}=\int_X h^2u_i u_j,\qquad
+      v_i(\lambda)=\int_C f^*h\,\lambda\, f^*u_i .
+\]
+Collect the $w$ and $v$ columns of several lifts in matrices
+$W,V$. For a prime $\ell\mid n$ with $\ell\nmid\det G$,
+\begin{equation}\label{gram}
+ \dim K(B)\ge
+ \rk_{\bF_\ell}\big((-1)^aW^tW-V^tG^{-1}V\big).
+\end{equation}
+Indeed the remaining term in the Gram matrix of the projected
+pushforwards is divisible by $n$. Here $\ell$ divides the degree
+of a complex section and the congruence concerns integral pairings.
+
+\subsection{From sections back to cycles}
+On a fourfold, a lifted column gives a projected class belonging
+to $C_{C_Xn^3(1+\|w\|_2)}$ by \cite[Theorem 5.1]{II}. If all
+entries have absolute value at most one, the $O_X(n^4)$ bound
+on the number of nodes gives $O_X(n^5)$ for the surface degree.
+If \eqref{gram} has rank $q$ on such columns, this certifies
+at least $q$ independent directions at that cost. Without
+shortness, the general inclusion from \cite[Corollary 6.1]{II} is
+\[
+       K(B)\subset C_{\exp(C_X(n+1)^{C_X})}.
+\]
+In particular on a fourfold $S_{\ge n_0}=\bigcup_\delta C_\delta$
+for every cutoff, since the forward construction works at all
+sufficiently large prime degrees for fixed generators. The
+theorem on $(1,1)$-classes takes care of the Lefschetz correction.
+The detection criterion \eqref{universal} on a fourfold thus
+takes the form $\bigcup_\delta C_\delta=\RF$.
+
+\section{Reduction and jumps in support}\label{jumps}
+
+\subsection{Coherent restriction in a range of degrees}
+For good geometric reductions of a number field model, use $P_0$
+for the corresponding primitive kernel in $H^a(X,\Om_X^a)$.
+Consider the space
+\[
+ W(B)=\big(\ker(f^*:P_0\to H^a(C,\Om_C^a))\big)^\perp .
+\]
+In characteristic zero this is $K(B)_\C$ after complex base
+change. In characteristic $p$ this definition uses coherent
+cohomology throughout. For $n\ge n_0$ prime to $p$ the first
+tensor still works. If $p\mid n$, the extension class of the
+normalized jet bundle vanishes. Use $\cA_0$ in \eqref{cochains}
+and the pair $(\dd s_i,s_i)$, with initial space
+$P_0\oplus D_0$, $D_0=H^a(X,\Om_X^{a+1})$. By
+\cite[Theorem 3.2]{N}, the two resulting blocks give
+\[
+                W(B)^\perp=T_s^{-1}(T_s^0 D_0).
+\]
+Dropping the second block would impose an extra equation.
+
+Put $W_R=\sum_{n_0\le n\le R,B}W(B)$, summing over nodal
+sections, and measure a set of places by
+$w(S)=\sum_{v\in S}\log \mathrm N v$. Away from places of total
+weight at most $\exp(C_XR^e)$ the space $W_R$ is the reduction
+of its characteristic-zero counterpart \cite[Theorem 5.1]{N}.
+In the same range, existence on a single section for either
+a nonzero pairing or membership of a fixed algebraic vector
+transfers to characteristic zero, allowing the constant to
+depend on the vector. The proof encodes the evaluations in a
+graded quotient by the singular ideal, with $O_X(n^e)$ variables
+and bounded equation degrees.
+
+A complementary estimate \cite[Theorem 1.1]{III} concerns
+ordinary cycles. For fixed dimension $r$ and degree at most
+$D\ge2$, outside places of total weight at most
+$\exp(C_XD^{r+1}\log(2D))$, every integral $r$-fold in the
+geometric special fiber lifts as a fundamental cycle after
+finite extension. The closure can acquire extra scheme
+structure of smaller dimension in the special fiber.
+
+\subsection{A space that appears at large degrees}
+For $E_1:y^2=x^3-x$ and $E_2:y^2=x^3+1$ take
+$X=E_1\times E_2\times(\PP^1)^2$ with the product polarization
+of degrees $3,3,1,1$. Write $u,v$ for the line factors' classes.
+In coherent coordinates set
+\[
+ L_{ij}=H^0(E_i,\Om^1)\otimes H^1(E_j,\OO),\qquad
+ U=(L_{12}\oplus L_{21})(u-v).
+\]
+The two complex multiplication fields differ. Thus the curves are not isogenous
+over $\C$, so $U_\C$ contains no nonzero rational Betti class.
+In fact it is orthogonal to every $K(B)$ by the rational
+K\"unneth projection onto the cross term.
+
+In characteristic $p$ let $\delta_p$ be the least degree of an
+integral surface pairing nontrivially with $U$ and $N_p$ the
+least $n\ge n_0$ for which one nodal section has $U\subset W(B)$.
+For all sufficiently large $p\equiv11\bmod12$,
+\cite[Theorem 5.1]{III} gives
+\[
+ \delta_p\asymp p^{1/4},\qquad
+ c_0(\log\log p)^{1/4}\le N_p\le2\sqrt2\,p^{1/4}+3 .
+\]
+The upper bounds use isogenies of degree comparable to $\sqrt p$.
+The exponent $1/4$ is sharp for the surface degree $\delta_p$.
+
+\section{Poles of primitives and geometric support}\label{poles}
+
+The preceding sections test a graded restriction. To test
+support directly, take $x\in\RF$ over a number field model as
+in Section~\ref{vectors}, with normalized de Rham vector $v$
+and $\eta=\Gr_F^a v$. Fix a sufficiently ample reduced simple
+normal crossing divisor $D$ as in \cite[Section 1]{IV}, so
+$\Om_X^q(\log D)(D)$ is acyclic in positive degrees for all $q$.
+Take a closed global representative $\beta$ of the image of $v$
+in this twisted logarithmic complex.
+
+\subsection{A fixed ample boundary}
+In good characteristic $p$ use a representative $\beta_p^*$
+in the same complex for the class coming from the $a$th
+Deligne--Illusie summand applied to $\bar\eta^{(p)}$ for the
+fixed lift. For a fixed ample effective divisor $A\ge D$,
+let $\mu_p(A)$ be the least ordinary pole order $m$ in
+\[
+  \dd\gamma=\beta_p^*,\qquad
+  \gamma\in H^0(X_k,\Om_{X_k}^{e-1}(mA_k)).
+\]
+By \cite[Theorem 1.1]{IV},
+\[
+ \mu_p(A)=p\tau(A)+O(1),\qquad
+ \tau(A)=0\quad\Longleftrightarrow\quad
+                         x|_{X\setminus\supp A}=0 .
+\]
+The same assertion uses $\bar\beta$ at places satisfying the
+one-step crystalline identity $\varphi v=p^a v$. A condition
+on an iterate alone does not identify the representatives.
+
+To compute $\tau$, resolve $A$ with total transform $\sum m_jT_j$
+and reduced support $T$ on $Y$. Find the first $t\in[0,1]$ where
+the pullback of $\eta$ dies in
+\[
+ H^a\big(Y,\Om_Y^a(\log T)(\textstyle\sum_j\lfloor tm_j\rfloor T_j)\big).
+\]
+These are additional orders relative to a logarithmic basis.
+The finitely many jumps give a rational slope. For moving
+boundaries the positive slopes need not be bounded away from
+zero. The irreducible auxiliary divisors in \cite[Theorem 4.1]{IV}
+with center of codimension two can have multiplicity $p$ there
+and bounded primitive orders while the original class survives
+on the chosen complements.
+
+\subsection{Moving nodal boundaries}
+Let $D$ now consist of sufficiently many general hyperplanes.
+Allow nodal $B_j\in|H^{n_j}|$ with the nodes off all other
+components and simple normal crossings elsewhere. In the setting
+of \cite[Theorem 5.1]{IV}, existence of a primitive with ordinary
+pole divisor bounded by $(p-1)(D+\sum B_j)$ implies existence
+with bound $2D+(b+1)\sum B_j$ for a fixed $b$, without a lift of
+the configuration. By \cite[Corollary 6.2]{IV}, if $x\notin N^1$,
+places allowing the first bound with $\sum n_j\le R$ have weight
+at most $\exp(C_XR^e)$ for fixed data. This implication holds
+for either representative, by separately testing their images
+modulo the fixed support space.
+
+There is also a one-way passage to the coherent test. Blow up
+the nodes, and take the full logarithmic complex for the reduced
+total boundary. If a projective de Rham class dies in this
+complex, the primitive part belongs to $F^a$. Its grade $a$
+lies in $\sum W(B_j)$ provided all $n_j$ are units or
+$H^{a-1}(X,\Om_X^{a-2})=0$ by \cite[Theorem 6.1]{N}.
+
+\newpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BFNP} P. Brosnan, H. Fang, Z. Nie and G. Pearlstein,
+\emph{Singularities of admissible normal functions}, with an appendix
+by N. Fakhruddin, \href{https://www.math.umd.edu/~pbrosnan/Papers/gg-current.pdf}{author's version}.
+\bibitem{N} K. Jiang,
+\emph{Nodal sections and geometric support in primitive cohomology},
+\href{https://github.com/LabmemJiang/nodal-primitive-support/blob/main/main.pdf}{preprint}, 2026.
+\bibitem{II} K. Jiang, \emph{Arithmetic Theory of Geometric Support II.
+Degree Bounds for Algebraic Cycles and Nodal Sections}, preprint, 2026.
+\bibitem{III} K. Jiang, \emph{Arithmetic Theory of Geometric Support III.
+Quantitative Lifting and Support Jumps}, preprint, 2026.
+\bibitem{IV} K. Jiang, \emph{Arithmetic Theory of Geometric Support IV.
+Frobenius, Pole Slopes and Geometric Support}, preprint, 2026.
+\bibitem{ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{preprint}, December 11, 2026.
+\bibitem{Per} OpenAI, \emph{Monodromy and algebraic relations among periods},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{preprint},
+December 11, 2026.
+\bibitem{Th} R. P. Thomas, \emph{Nodes and the Hodge conjecture},
+\arxiv{math/0212216}.
+\end{thebibliography}
+\end{document}

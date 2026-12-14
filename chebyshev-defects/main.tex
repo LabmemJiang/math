@@ -1,0 +1,371 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newcommand{\Def}{\operatorname{def}}
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\ct}{\operatorname{ct}}
+\title[Defects of Chebyshev hypersurfaces]{Defects of Chebyshev hypersurfaces and branched double solids}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Defects of Chebyshev hypersurfaces and branched double solids}}
+\begin{document}
+\begin{abstract}
+We compute the defect of a signed Chebyshev grid in the two
+degrees straddling the middle of its degree filtration. In a discrete
+sine basis each coordinate acts by a reflection. Grouping coordinates
+by the displacement of this reflection reduces the calculation to
+middle levels of Boolean lattices. This gives a sum of products of
+Catalan numbers and a basis indexed by noncrossing matchings.
+We deduce the coincidence threshold and defect formulas conjectured
+by Dimca and Sticlaru and the two double solid assertions of Werner.
+The rank calculation also holds in an explicit range of positive
+characteristics.
+\end{abstract}
+\maketitle
+
+\section{The node sets and their defects}
+Let $T_d(\cos\theta)=\cos(d\theta)$, $d\ge3$. In $\PP^m$,
+$m\ge2$, take the degree-$d$ homogenization of
+\begin{equation}\label{eq}
+ k+\sum_{i=1}^m\sigma_iT_d(x_i),\qquad
+ \sigma_i\in\{1,-1\},\quad k\in\Z.
+\end{equation}
+Write $B$ for the hypersurface and $\Sigma$ for its singular locus.
+We work over $\C$ until the last section. At infinity the leading
+form is a diagonal form with all coefficients nonzero, so there
+are no singularities there. In the affine chart the critical grid is
+\[
+ \Gamma^m,\qquad \Gamma=\{x(j)=\cos(j\pi/d):1\le j<d\}.
+\]
+Indeed $T'_d=dU_{d-1}$, where $U_b$ is the Chebyshev polynomial
+of the second kind. All its displayed roots are simple. The nodes
+are exactly the tuples with $\sum_i\sigma_i(-1)^{j_i}=-k$, and
+the diagonal Hessian is nonsingular at each of them.
+
+Let $\Def_l\Sigma$ denote the dimension of the cokernel of evaluation
+of polynomials of total degree at most $l$ on $\Sigma$, taking the
+source to be zero for $l<0$. This is also the defect of homogeneous
+forms of degree $l$ in projective coordinates. Write
+\[
+ D=d-2,\qquad r=\lfloor(d-1)/2\rfloor,\qquad
+ \Cat_a(r)=(2a)!\sum_{\substack{s_1+\cdots+s_r=a\\s_i\ge0}}
+                 \prod_{\nu=1}^r\frac1{s_\nu!(s_\nu+1)!}.
+\]
+In particular $\Cat_0(r)=1$. The index $A$ below records the fixed positions.
+
+\begin{theorem}\label{main}
+Suppose $mD$ is even and put $h=mD/2$. Then
+\begin{equation}\label{signed}
+ \Def_h\Sigma=0,\qquad
+ \Def_{h-1}\Sigma=\sum_{A}\Cat_{(m-|A|)/2}(r),
+\end{equation}
+where $A\subseteq\{1,\ldots,m\}$, $m-|A|$ is even and
+$\sum_{i\in A}\sigma_i=k$. If $d$ is odd, only $A=\varnothing$
+is allowed.
+\end{theorem}
+
+For the unsigned hypersurfaces $C(m,d)$ of \cite[\S3]{DS}, all
+$\sigma_i=1$, and $k$ is zero for even $m$ and one for odd $m$.
+Consequently the two cases with $mD$ even give
+\begin{equation}\label{unsigned}
+ \Def_{h-1}\Sigma=
+ \begin{cases}
+  \Cat_a(r)&m=2a,\\
+  (2a+1)\Cat_a(r)&m=2a+1,\ d\text{ even}.
+ \end{cases}
+\end{equation}
+Both numbers are positive. The distinction between the constants
+$1$ and $-1$ for odd $m$ and even $d$ will also enter the
+calculation for double solids. Sections~\ref{ds} and~\ref{werner}
+give the consequences in the numbering of the cited texts.
+
+\section{Reflections and the degree filtration}
+On $\Gamma$ use the real inner product with weights
+$w(x(j))=\sin^2(j\pi/d)$. For $0\le b\le D$ put
+\[
+ U_b(\cos\theta)=\frac{\sin((b+1)\theta)}{\sin\theta}.
+\]
+Discrete sine orthogonality makes these functions orthogonal with
+squared norm $d/2$. Evaluating at $\theta=j\pi/d$ gives
+\begin{equation}\label{flip}
+ T_d U_b=-U_{D-b}.
+\end{equation}
+Equip the grid with the product weights $w_m$. Its orthogonal basis
+consists of $U_{\mathbf b}=\prod_iU_{b_i}(x_i)$, $0\le b_i\le D$.
+The degree filtration on grid functions has $l$th step spanned by
+the basis elements with $|\mathbf b|=\sum_i b_i\le l$. Division
+in each variable by $U_{d-1}$ does not increase total degree, and
+the change of basis within the resulting box is triangular by degree.
+
+Let $R_i$ reflect the $i$th index about $D/2$. A relation among
+the evaluations on $\Sigma$ is identified with a function $f$ on
+the grid by dividing its coefficients by $w_m$ and extending by
+zero. Orthogonality and \eqref{flip} identify this space with
+\begin{equation}\label{intersection}
+ \left\{ f=\sum_{|\mathbf b|>l}c_{\mathbf b}U_{\mathbf b}:
+                  \sum_i\sigma_i R_i f=k f\right\}.
+\end{equation}
+The rank computed over the reals is unchanged over the complex numbers.
+
+\begin{lemma}\label{middle}
+For $l=h$ the space \eqref{intersection} vanishes. For $l=h-1$
+its elements are homogeneous of degree $h$ in the indicated basis.
+\end{lemma}
+\begin{proof}
+The commuting signed reflections have eigenvalues $\pm1$.
+If their sum has eigenvalue $k$, exactly $(m-k)/2$ signs are negative
+in each joint summand. If that count is impossible the space is
+zero. Otherwise the product of the signed reflections is scalar
+on the eigenspace. It exchanges the parts of degrees $j$ and $mD-j$.
+The asserted restrictions follow by intersecting the two ranges of
+degrees.
+\end{proof}
+
+Fix an orbit of the coordinate reflections. Let $A$ be the positions
+where $2b_i=D$. Group the other positions by $w=|2b_i-D|>0$.
+Each group uses just the two indices $(D-w)/2,(D+w)/2$.
+On the middle level a single reflection of displacement $w$ has
+output in degrees $h-w$ and $h+w$. Thus the equation in
+\eqref{intersection} separates into
+\[
+ \left(k-\sum_{i\in A}\sigma_i\right)f=0,\qquad
+ \sum_{i:\,|2b_i-D|=w}\sigma_iR_i f=0\quad(w>0).
+\]
+Scaling the high basis vector at position $i$ by $\sigma_i$
+removes its sign. This diagonal change preserves degree.
+A nonempty group of size $u$ can now contribute only for $u=2s$,
+by simultaneous diagonalization. The product of the reflections
+in this group acts as $(-1)^s$. Reflecting just these positions
+must therefore preserve degree on each nonzero coefficient, since
+it permutes basis vectors. The high index occurs exactly $s$ times
+in the group. In particular imbalances in different groups cannot
+compensate each other.
+
+\section{Catalan multiplicities and a basis}
+Index a group of size $2s$ by the subset of positions carrying
+the high index. Denote the span of its $j$-subsets by $A_j$.
+The sum of the reflections is $U+L$, where $U$ adds one new position
+in all possible ways and $L$ deletes one. In the orthonormal subset
+basis they are transposes, and
+\begin{equation}\label{comm}
+ [L,U]|_{A_j}=(2s-2j)I.
+\end{equation}
+The terms that swap two different positions cancel, leaving
+$2s-j$ and $j$ diagonal terms respectively. On $A_s$ the two outputs
+belong to different levels and have equal norm by \eqref{comm}.
+Consequently their common kernel is $\ker L|_{A_s}$. On $A_{s-1}$
+we have $\|Ux\|^2=\|Lx\|^2+2\|x\|^2$, so $L:A_s\to A_{s-1}$
+is onto. The dimension is
+\[
+ c_s=\binom{2s}{s}-\binom{2s}{s-1}=\frac{(2s)!}{s!(s+1)!},
+ \qquad c_0=1.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a fixed $A$ put $m-|A|=2a$. There are $r$ possible positive
+displacements. For fixed group sizes $2s_1,\ldots,2s_r$ the
+conditions act in separate tensor factors, giving dimension
+$\prod c_{s_i}$. There are $(2a)!/\prod (2s_i)!$ assignments to
+the ordered coordinate positions. Summing yields $\Cat_a(r)$.
+Adding the disjoint orbits and using Lemma~\ref{middle} proves
+\eqref{signed}.
+\end{proof}
+
+\begin{proposition}\label{basis}
+In each positive displacement group take a noncrossing perfect
+matching, in the order induced by the coordinate indices. On a
+pair $i<j$ with low index $b$ use the factor
+\[
+ \sigma_j U_b(x_i)U_{D-b}(x_j)-\sigma_i U_{D-b}(x_i)U_b(x_j).
+\]
+Multiply these factors and include $U_{D/2}$ at every fixed position.
+The products, multiplied pointwise by $w_m$, give a basis of the
+degree $h-1$ relations as the orbits and matchings vary.
+\end{proposition}
+\begin{proof}
+Each factor is killed by the signed reflection sum on its pair. The
+lexicographically largest term puts the high indices at the left
+ends. These determine the matching, since a right end must close
+the last unmatched left end. Such strings are balanced words with
+nonnegative initial balance. Reflection at the first negative balance
+counts the excluded words by $\binom{2s}{s-1}$. There are therefore
+$c_s$ distinct leading terms. The dimension calculation and the
+identification \eqref{intersection} finish the proof.
+\end{proof}
+
+\section{Coincidence thresholds and the unsigned defects}\label{ds}
+For a homogeneous equation $F$ let $\ct(B)$ be the last degree
+through which all Hilbert function values of the Jacobian quotient
+agree with those for a smooth equation of the same degree.
+For a nodal hypersurface the first degree of surjective evaluation
+is $(m+1)D-\ct(B)$ by \cite[(1.3)]{DS}.
+
+\begin{corollary}[Dimca--Sticlaru, Conjecture 3.3]
+For $m=2a$ the coincidence threshold of $C(m,d)$ is
+$(a+1)(d-2)$.
+\end{corollary}
+\begin{proof}
+By \eqref{unsigned} evaluation fails to be onto in degree $aD-1$
+and is onto in degree $aD$. The filtration is increasing, hence
+$\ct=(2a+1)D-aD$.
+\end{proof}
+
+\begin{corollary}[Dimca--Sticlaru, Conjecture 4.4(i)]
+For $C(3,2d_1)$ the defect in degree $3d_1-4$ is $3(d_1-1)$.
+\end{corollary}
+\begin{proof}
+There are three choices of the single fixed position and
+$\Cat_1(d_1-1)=d_1-1$.
+\end{proof}
+
+\begin{corollary}[Dimca--Sticlaru, Conjecture 4.4(ii)]
+For $C(4,d)$ the defect in degree $2d-5$ is $r(3r-1)$.
+\end{corollary}
+\begin{proof}
+One group of four gives $2r$ and two groups of two give
+$6\binom r2$. Their sum is the asserted value.
+\end{proof}
+
+The critical degrees in these statements also occur in the
+topological formulas of \cite[Theorem 4.1 and Remark 4.2]{DS}.
+In particular for $m=2a$ the middle excess $b_{2a}(B)-1$ is
+$\Cat_a(r)$ for the unsigned zero level.
+
+\section{Double solids}\label{werner}
+Let $d\ge4$ be even. Consider the double cover of $\PP^3$
+branched over a nodal surface \eqref{eq}. By
+\cite[Chapters IV--VI]{W} its defect $\delta$ is
+$\Def_{3d/2-4}\Sigma$. A full small resolution has second Betti
+number $1+\delta$. We use rational homology throughout.
+
+\begin{corollary}[Werner, Conjecture 5.3]\label{wthree}
+For the branch equation $T_d(x_1)-T_d(x_2)-T_d(x_3)+1=0$,
+the defect is $d/2-1$. The partial small resolution of
+\cite[Chapter V]{W} and its full small resolutions have
+$b_2=d/2$. The exceptional curves above the nodes of the third
+type are nullhomologous. There is no projective small resolution.
+\end{corollary}
+\begin{proof}
+In \eqref{signed} the only possible fixed set is $\{1\}$.
+The defect is $\Cat_1(r)=d/2-1$. Each relation contains the
+factor $U_{d/2-1}(x_1)$, which vanishes at even first indices.
+In particular the relations vanish at all triples of even indices,
+Werner's third type. Such triples exist for every $d\ge4$.
+
+Werner's graph construction resolves the first two types and
+gives a partial resolution with $b_2\ge d/2$. Contracting the
+remaining exceptional curves from a full resolution onto this
+partial one induces a surjection on $H_2$ with kernel generated
+by the classes of those curves, by the exact sequence of the pair.
+The dimension just computed forces the kernel to vanish. The
+vanishing is independent of the choices at the nodes. Indeed
+the two local small resolutions identify the class coming from
+$H_2$ of the common link with opposite generators of the local
+$H_2$. Thus the Mayer--Vietoris presentation changes only by
+signs on local generators. An ample divisor would have positive
+degree on every exceptional curve, which is impossible.
+\end{proof}
+
+\begin{corollary}[Werner, Conjecture 5.4]
+For the branch equation $T_d(x_1)+T_d(x_2)+T_d(x_3)-1=0$
+the defect is zero.
+\end{corollary}
+\begin{proof}
+There is no fixed set of sign sum $-1$. Apply \eqref{signed}.
+\end{proof}
+
+\section{Reduction of the grid calculation}
+The following assertion concerns the rank of an evaluation matrix.
+
+\begin{proposition}
+Suppose $|k|\le m$, $mD$ is even, and the characteristic $p$ is
+odd with $p>m$ and $p\nmid d$. If $m-k$ is odd, assume also
+$p>m+|k|$. Formula \eqref{signed} holds over an algebraic closure
+of the prime field.
+\end{proposition}
+\begin{proof}
+Take a primitive $2d$th root $\zeta$ and put
+$x(j)=(\zeta^j+\zeta^{-j})/2$. These points are distinct. The
+weights $1-x(j)^2$ are units and the finite geometric sum gives
+the same orthogonality with diagonal $d/2$. The possible signed
+sums $-m,-m+2,\ldots,m$ remain distinct. The extra inequality
+excludes a spurious congruence for opposite parity. The grouping
+argument now works verbatim, since degrees label integer graded
+pieces even in characteristic $p$.
+
+To replace the norm argument put $P_i=\ker(L|_{A_i})$. From
+\eqref{comm} one gets for $x\in P_i$
+\[
+ LU^t x=t(2s-2i-t+1)U^{t-1}x.
+\]
+For $1\le t\le s-i$ both factors lie between $1$ and $2s<p$.
+Starting at $A_0$, this shows inductively that $LU$ is invertible
+on $A_{j-1}$ and $A_j=P_j\oplus UA_{j-1}$ for $1\le j\le s$,
+by decomposing $A_{j-1}$ into the $U^{j-1-i}P_i$.
+In particular $L$ is onto from $A_s$. Complementation gives
+injectivity of $L$ on $A_{s+1}$. For $x\in P_s$, $LUx=0$
+by \eqref{comm}, hence $Ux=0$. This proves the same dimension.
+\end{proof}
+
+For illustration the following finite-field evaluations use
+$p\equiv1\bmod 2d$, all signs positive and $k=0$. The matrix has
+rows indexed by nodes and columns by monomials with each exponent
+at most $D$ and total degree bounded by the specified cutoff.
+The two last columns record the defects.
+\[
+\begin{array}{rrrr|rr}
+ m&d&p&|\Sigma|&h-1&h\\ \hline
+ 4&3&13&6&2&0\\
+ 4&4&17&24&2&0\\
+ 4&5&11&96&10&0\\
+ 4&6&13&216&10&0\\
+ 4&7&29&486&24&0\\
+ 6&3&19&20&5&0\\
+ 6&4&17&160&5&0
+\end{array}
+\]
+They also follow directly from \eqref{unsigned}, using
+$\Cat_3(r)=5r+30r(r-1)+90\binom r3$.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{DS}
+A. Dimca and G. Sticlaru, \emph{On the syzygies and Alexander
+polynomials of nodal hypersurfaces}, \arxiv{1111.1533v2}.
+\bibitem{W}
+J. Werner, \emph{Small resolutions of special three-dimensional varieties},
+Bonner Math. Schriften 186 (1987), English translation by
+S. Venter and N. Addington, \arxiv{2208.01383}.
+\end{thebibliography}
+\end{document}

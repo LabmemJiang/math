@@ -1,0 +1,827 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newcommand{\Cat}{\mathcal C}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Orth}{\operatorname{O}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\so}{\operatorname{so}}
+\newcommand{\Gal}{\operatorname{Gal}}
+
+\title[Cycles from Chebyshev sections]{Algebraic cycles from Chebyshev sections and Hodge classes on powers of hypersurfaces}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Algebraic cycles from Chebyshev sections and Hodge classes on powers of hypersurfaces}}
+\begin{document}
+\begin{abstract}
+We construct ordinary algebraic cycles spanning the primitive
+cohomology supported on a fixed nodal Chebyshev section of a smooth
+even-dimensional hypersurface. Residues on plane components realize
+the relations on the node grid. The section accounts for all
+rational primitive Hodge classes for very general complex coefficients
+and for a density-one set of integral coefficients. We obtain
+algebraicity on powers with fewer factors than the rank of the
+varying summand. We also give a sufficient condition on two
+Frobenius polynomials and prove existence of two simultaneous
+congruences with this property. In degree seven and dimension four
+the fixed section supplies twenty-four primitive directions.
+\end{abstract}
+\maketitle
+
+\section{A fixed section and its smooth extensions}
+
+Let $e=2a\ge4$, $d\ge3$ and $D=d-2$. With $T_d(\cos\theta)
+=\cos(d\theta)$ let $g$ be the degree $d$ homogenization in
+$x_1,\ldots,x_e,t$ of
+\begin{equation}\label{sum}
+           \sum_{i=1}^e \sigma_i T_d(x_i)+k,\qquad
+            \sigma_i=\pm1,\quad k\in\Z .
+\end{equation}
+Add a variable $y$ and let $Q$ vary over all degree $d-1$ forms
+in the $e+2$ variables. Set
+\begin{equation}\label{family}
+ X_Q=V(g+yQ)\subset\PP^{e+1},\qquad B=V(g,y).
+\end{equation}
+Write $P$ for the primitive middle cohomology of a smooth member
+over $\C$ with rational coefficients. We use
+\[
+ K(B)=P\cap\ker\big(H^e(X_Q)\longrightarrow H^e(X_Q-B)\big).
+\]
+Geometric support means vanishing on this complement. To represent
+a class by an algebraic cycle supported on $B$ requires a further
+construction.
+
+Put $r=\lfloor(d-1)/2\rfloor$ and define
+\begin{align}
+ \Cat_j(r)&=(2j)!\sum_{\substack{s_1+\cdots+s_r=j\\s_i\ge0}}
+                 \prod_{\nu=1}^r\frac{1}{s_\nu!(s_\nu+1)!},
+                    \qquad \Cat_0(r)=1,\notag\\
+ h_B&=\sum_A \Cat_{(e-|A|)/2}(r),\qquad
+ v=\frac{(d-1)^{e+2}+d-1}{d}-h_B .\label{ranks}
+\end{align}
+Here $A\subset\{1,\ldots,e\}$ has even size and
+$\sum_{i\in A}\sigma_i=k$. For odd $d$ only $A=\varnothing$
+is allowed, still subject to this sum condition. The fraction in
+\eqref{ranks} is the primitive middle Betti number.
+
+\begin{theorem}\label{fixed}
+Every smooth $X_Q$ has $\dim K(B)=h_B$. This space is spanned
+over $\Q$ by the primitive projections of complete intersection
+cycles contained in $B$, specified in Section~\ref{cycles}.
+For all signs positive and $k=0$ the rank is $\Cat_a(r)$ and the
+cycles have degree at most $2^a$.
+\end{theorem}
+
+\begin{theorem}\label{main}
+For very general complex $Q$ the full rational middle Hodge space
+is $\Q h^a\oplus K(B)$, with $h$ the hyperplane class.
+For each $1\le m<v$ all rational Hodge classes on $X_Q^m$
+are algebraic in every codimension. The same assertions hold
+simultaneously for all but
+\begin{equation}\label{box}
+ O\big(T^{m_0-1/2}\log(2T)\big),\qquad
+                      m_0=\binom{e+d}{e+1},
+\end{equation}
+of the integral $Q$ in the coefficient box of radius $T\ge1$,
+including singular members in the exceptional count. Moreover,
+there exist residue classes of the coefficients at two distinct
+odd primes such that every integral $Q$ satisfying both conditions
+gives a smooth member with these conclusions. The primes can
+avoid any prescribed finite set.
+\end{theorem}
+
+Very general means outside a countable union of proper closed
+algebraic subsets. The arithmetic statements use
+\cite[Theorem 15.3]{ZP}. The proof of Theorem~\ref{fixed} uses
+an evaluation formula for nodal hypersurfaces \cite{DS} and
+a residue vanishing result \cite{MS}. We give the grid argument
+here so the cycle construction can be read independently.
+The family argument uses two theorems of Di Gennaro and Franco
+\cite{DFm,DFn}. It applies more generally to a fixed nodal
+complete intersection, with a separate algebraicity requirement
+on its contribution. At $m=v$ an additional determinant line
+appears in the invariant space.
+
+\section{Evaluation relations on the grid}
+
+At infinity the leading diagonal form is smooth. The critical
+points in the affine chart belong to $\Gamma^e$ with
+$\Gamma=\{\cos(j\pi/d):1\le j<d\}$, since $T'_d=dU_{d-1}$,
+where $U_i$ is the Chebyshev polynomial of the second kind.
+The critical points on $B$ form the node set $\Sigma$ given by
+$\sum_i\sigma_i(-1)^{j_i}=-k$. All second derivatives in the
+diagonal Hessian are nonzero. Thus \eqref{family} has smooth
+members. Along $B$ it suffices that $Q$ be nonzero at each node,
+and off $B$ in $y\ne0$ we can prescribe first jets.
+
+Let $\ev_l$ denote evaluation at $\Sigma$ of forms of degree $l$,
+or equivalently of affine polynomials of degree at most $l$.
+
+\begin{lemma}\label{grid}
+Evaluation is surjective in degree $aD$. The relation space
+$\ker\ev_{aD-1}^t$ has dimension $h_B$. It is spanned by products
+of two-variable relations in degree $D-1$, extended by zero.
+For each admissible $A$ pair the positions in $A$ and those in
+its complement separately. For a pair $i,j$ use the plane equation
+\begin{equation}\label{pair}
+ \sigma_i T_d(u)+\sigma_j T_d(w)+
+ \begin{cases}
+   \sigma_i+\sigma_j,&i,j\in A,\\
+   0,&i,j\notin A .
+ \end{cases}
+\end{equation}
+The assertions also hold for $e=2$.
+\end{lemma}
+
+\begin{proof}
+On $\Gamma$ give $\cos(j\pi/d)$ weight $\sin^2(j\pi/d)$.
+The functions $U_b$, $0\le b\le D$, are orthogonal with the
+same norm by discrete sine orthogonality, and $T_dU_b=-U_{D-b}$
+there. In the product basis, the degree filtration is by
+$\sum b_i$, by division by $U_{d-1}$ in each variable and
+triangularity. Divide a relation by the product weights and
+extend by zero. Over the reals it becomes a grid function $f$
+with all basis degrees greater than $l$ and
+\[
+           \sum_i\sigma_i R_i f=kf,\qquad
+           R_i:\ b_i\longmapsto D-b_i.
+\]
+Indeed the latter equation prescribes its support. Scalar extension
+gives the complex relations. In any joint eigenspace contributing
+to this equation the number of negative signed eigenvalues is
+$(e-k)/2$. Thus the product of the signed reflections acts by a
+scalar whenever there is a solution. It interchanges degrees $j$
+and $eD-j$, proving surjectivity for $l=aD$ and restricting $f$
+to the middle degree for $l=aD-1$.
+
+Work on a single orbit of the reflections. The fixed indices
+$2b_i=D$ give the set $A$. Group the other positions by the
+positive displacement $w=|2b_i-D|$. A flip in such a group changes
+total degree by $\pm w$. Hence the sum on each group must vanish
+separately and $\sum_{i\in A}\sigma_i=k$. Scaling the high basis
+vector at $i$ by $\sigma_i$ removes its sign. Simultaneous
+diagonalization forces an even group size $2s$ and makes the
+product of the flips in that group act by $(-1)^s$. As the product
+permutes the basis and preserves the support of the coefficients,
+each nonzero coefficient has exactly $s$ high indices in the group.
+
+On the space of $j$-subsets of the $2s$ positions let $U$ add one
+position in all possible ways and $L=U^t$ delete one. Then
+$[L,U]=(2s-2j)I$ by cancellation of swaps. On level $s$ the common
+kernel of $U,L$ is the kernel of $L$ by equality of norms. On
+level $s-1$, $\|Ux\|^2=\|Lx\|^2+2\|x\|^2$, so $L$ from the
+middle is onto. Its kernel has dimension
+$\binom{2s}{s}-\binom{2s}{s-1}=(2s)!/(s!(s+1)!)$.
+A basis consists of products of the tensors
+$\mathrm{high}\otimes\mathrm{low}-\mathrm{low}\otimes\mathrm{high}$
+on the edges of noncrossing perfect matchings. Each product is
+killed by both operators. Its leading term with high preferred
+records the left endpoints, which determine the matching by the
+stack rule. These matchings are counted by the displayed difference
+of binomial coefficients by the ballot argument.
+
+There are $r$ positive displacements. Assigning the positions to
+their groups and multiplying these dimensions gives exactly
+\eqref{ranks} after summation. Undoing the sign changes makes each
+paired tensor a two-variable relation for \eqref{pair}. The fixed
+positions give the single fixed-index tensor on each of their pairs.
+Multiplication by the weights respects products. Conversely every
+such product of relations kills each monomial of degree at most
+$aD-1$, since some pair has degree less than $D$.
+\end{proof}
+
+\section{From relations to cycles}\label{cycles}
+
+For each pair choose a homogeneous factor $g_i$ of its polynomial
+\eqref{pair}, now numbering the pairs by $1\le i\le a$. Let $h_i$
+be the complementary factor with constants included. The allowed
+choices below give
+\begin{equation}\label{Z}
+          F=yQ+\sum_{i=1}^a g_i h_i,\qquad
+          Z=V(y,g_1,\ldots,g_a)\subset X_Q .
+\end{equation}
+We take fundamental cycles. The use of plane factors in four
+variables has a precedent in Werner \cite[Chapter V]{W}.
+
+\begin{lemma}\label{plane}
+The two-variable relations needed in Lemma~\ref{grid} are spanned
+by the vectors supported on $g_i=h_i=0$ with entries
+\[
+     \left(\det\frac{\partial(g_i,h_i)}{\partial(u,w)}\right)^{-1}
+\]
+in the affine chart. For same signs and zero constant, or for
+opposite signs, one can take the individual lines and conics
+described below. For equal signs and nonzero constant use either
+of the two factors in \eqref{fixedpair}.
+\end{lemma}
+
+\begin{proof}
+For $T_d(u)+T_d(w)$ use $\theta=(2j+1)\pi/d$, and for
+$T_d(u)-T_d(w)$ use $\theta=2j\pi/d$, modulo $2\pi$ and identifying
+opposite angles. For $\sin\theta\ne0$ take the smooth conic
+\[
+             u^2-2uw\cos\theta+w^2-\sin^2\theta=0 .
+\]
+The parametrization $u=\cos\phi$, $w=\cos(\phi+\theta)$ proves
+divisibility. At $0$ and $\pi$ take $u=w$ and $u=-w$, respectively,
+when the angle occurs. The degrees add to $d$. The components meet
+only at finite transverse double points, by the node computation,
+and each pair meets by B\'ezout. The residue theorem on a component
+applied to the residue of $P\Omega/(g_i h_i)$ for $P$ homogeneous
+of degree $d-3$ gives the displayed relation. At a node the two
+participating entries have opposite signs. Thus the only linear
+dependence is the sum over all components. The component count
+minus one is $r$ for the sum and $r+\mathbf1_{2\mid d}$ for the
+difference, exactly the corresponding dimensions of Lemma~\ref{grid}.
+
+For equal signs in $A$ we have even $d$ and, up to a common sign,
+\begin{equation}\label{fixedpair}
+ T_d(u)+T_d(w)+2=
+ 2\big(T_{d/2}(u)+iT_{d/2}(w)\big)
+  \big(T_{d/2}(u)-iT_{d/2}(w)\big).
+\end{equation}
+The common zeros form a transverse affine product grid of simple
+roots. The complete intersection residue theorem gives a nonzero
+relation in degree $d-3$, sufficient since this space has dimension
+one. Equivalently, take residues on the normalizations of the
+components of the first factor and sum, cancelling opposite residues
+at internal nodes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+By \cite[Remark 4.2(ii)]{DS}, $b_e(B)=1+h_B$ using
+Lemma~\ref{grid}. The support kernel is the image of $H_e(B)$
+under pushforward and duality. It contains $h^a$, so $\dim K(B)
+\le h_B$. For the opposite bound put $s=(a+1)D$. Associate to
+a relation $\rho$ the functional on degree $s$ forms
+\begin{equation}\label{mom}
+          P\longmapsto\sum_{z\in\Sigma}\rho_z\,P(z)/Q(z).
+\end{equation}
+Here $t=1$, $y=0$. Smoothness gives nonzero denominators and
+surjectivity in degree $aD$ makes this assignment injective.
+
+For a product of the vectors of Lemma~\ref{plane}, the functional
+annihilates the degree $s$ part of
+\[
+                  (y,Q,g_1,h_1,\ldots,g_a,h_a).
+\]
+Indeed the support kills all generators except $Q$, and
+$s-(d-1)=aD-1$ deals with $Q$. Smoothness of $X_Q$ excludes a
+projective common zero of the generators. Thus they are a regular
+sequence and their Artinian quotient has one-dimensional socle
+in degree $s$. In particular \eqref{Z} is a complete intersection
+of the expected dimension.
+
+The primitive class of $Z$ gives a period functional on the same
+forms, by pairing with the middle Griffiths residue of pole order
+$a+1$. This functional vanishes on the ideal of the defining forms
+by \cite[Proposition 2.2]{MS}. It also vanishes on the complementary
+generators. In fact exchanging a single pair, including $y,Q$,
+replaces the primitive class by its negative. The sum of the two
+cycles is the complete intersection on $X_Q$ of the other $a$
+equations, by \eqref{Z} and regularity. This also accounts for
+scheme multiplicities.
+
+Write $b_0=1$, $b_i=\deg g_i$ for $i>0$. The normal bundle
+sequence, followed by removal of the hyperplane component, gives
+\begin{align*}
+  \int_{X_Q}[Z]_{\pr}^2
+   &=\left(\prod_i b_i\right)[z^a]
+      \frac{\prod_i(1+b_i z)}{1+dz}
+       -\frac{(\prod_i b_i)^2}{d}\\
+   &=\frac{(-1)^a}{d}\prod_{i=0}^a b_i(d-b_i)\ne0 .
+\end{align*}
+The normal sequence is exact since the complementary forms
+have no common zero on $Z$. The self-intersection formula applies
+to this regular embedding even when $Z$ is singular.
+By the residue description the period functional is therefore
+nonzero. It must be proportional to \eqref{mom} on the same
+one-dimensional quotient. Products span the relation space, so
+the cycles span at least $h_B$ dimensions over $\C$, and hence
+over $\Q$. All are supported after primitive projection because
+$h^a$ is supported as well. In the positive zero-constant case
+only lines and conics occur. The factors in \eqref{fixedpair}
+can have degree $d/2$, so the degree bound is specific to the
+stated case.
+\end{proof}
+
+\section{The varying cohomology for a low degree base section}
+
+We now allow a smooth hypersurface $V(G)$ of degree $1\le k'<d$
+and a smooth $V(F_0)$ of degree $d$ in $\PP^N$, $N=e+1$.
+Suppose their complete intersection $B$ has at most ordinary
+double points. Let $S$ be the smooth parameter open set in
+\begin{equation}\label{general}
+      F=F_0+GR,\qquad R\in\mathcal A=H^0(\PP^N,\OO(d-k')).
+\end{equation}
+Every smooth degree $d$ hypersurface through $B$ occurs here,
+since a form divisible by $G$ gives a singular member. For this
+section and the next two use $h_B=b_e(B)-1$ and $v$ as in
+\eqref{ranks}. For \eqref{family} take $G=y$ and translate by
+one smooth choice of $Q$. Such a choice can be integral by
+Zariski density.
+
+\begin{proposition}\label{base}
+The spaces $K(B)$ form a constant subsystem of rank $h_B$ and
+type $(a,a)$. On the orthogonal complement $V$ of $K(B)$ in $P$
+the topological monodromy is irreducible over $\Q$.
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition 2.10]{DFn} the kernel of the middle homology
+map from $B$ to a general smooth member is identified with the
+kernel of
+$H_{e+2}(V(G))\to H_{e+2}(\PP^N)$. This last kernel vanishes
+by Lefschetz and duality. The image is given by fixed homology
+classes on $B$ and transports along $S$. It contains the
+polarization power rationally. This proves the rank assertion
+on every smooth member.
+
+Resolve the nodes of $B$ by blowing them up, with resolution
+$C$ and exceptional quadrics $E_i$. Since $H_{e-1}(E_i)=0$,
+the map $H_e(C)\to H_e(B)$ is onto. The quotient of
+$H^{e-2}(C)$ by the image from $B$ embeds in
+$\bigoplus_i H^{e-2}(E_i)$ by the resolution sequence. The image
+from $B$ is ambient by weak Lefschetz for the ample section,
+or by affineness of its complement in a smooth
+member of \eqref{general}. The quadrics have pure
+middle type. Gysin to the smooth member raises both indices by
+one, proving the claim about type. Hence $K(B)$ is nondegenerate.
+Irreducibility of its primitive complement is the monodromy
+theorem \cite[Theorem 1.1]{DFm}.
+\end{proof}
+
+When $e=4$, the relevant classes on $C$ have degree two and
+type $(1,1)$, so divisors suffice by Lefschetz.
+
+\begin{lemma}\label{lie}
+Let $V$ be a nondegenerate quadratic space in characteristic zero
+and $M\subset\Orth(V)$ an algebraic subgroup containing a reflection
+with negative line spanned by $x$. If $M^\circ$ is irreducible
+over the ground field, then $M^\circ=\SO(V)$.
+\end{lemma}
+
+\begin{proof}
+The eigenspaces of conjugation by the reflection decompose
+$\Lie M^\circ$ into $\mathcal K\subset\so(x^\perp)$ and
+$x\wedge W$ for $W\subset x^\perp$. The bracket shows that
+$\mathcal K$ preserves $W$. Thus the entire Lie algebra preserves
+the sum of the negative line and $W$. Connectedness and
+irreducibility give $W=x^\perp$. Bracketing $x\wedge u,x\wedge w$
+now supplies all of $\so(x^\perp)$.
+\end{proof}
+
+\begin{theorem}\label{mono}
+The Zariski closure of topological monodromy on $V$ is
+$\Orth(V)$, and $v\ge3$.
+\end{theorem}
+
+\begin{proof}
+\emph{Infinitude.}
+Finite monodromy would become trivial on a finite \'etale cover,
+making the whole primitive variation constant by the fixed part
+theorem \cite[Theorem 4.1.1 and Corollary 4.1.2]{D}. For
+$R_F=\C[x_0,\ldots,x_N]/J_F$, $J_F$ the Jacobian ideal, put
+$\sigma=(e+2)(d-2)$ and $q=a(d-2)-2\ge0$. Differentiating
+$P\Omega/F^a$ in \eqref{general} gives the period differential
+from type $(a+1,a-1)$ to $(a,a)$, up to a nonzero factor,
+\[
+      (R_F)_q\xrightarrow{\ \cdot G\dot R\ } (R_F)_{q+d}
+                                   =(R_F)_{\sigma/2}.
+\]
+Here we use the usual residue isomorphism \cite{Gr}.
+
+If $k'<d-1$, the class of $G$ is nonzero. For $k'=d-1$ it
+is nonzero for at least one smooth member. Otherwise there
+is a unique vector $w=w(R)$ with $\partial_w F=G$, locally regular
+in the parameters by independence of the partials. Differentiate
+in the direction of a linear form $L$. Because $G\partial_w L$
+is in the Jacobian ideal, $(\partial_w G)L$ lies in $(J_F)_{d-1}$
+for every $L$. Smoothness of $V(G)$ and $k'\ge2$ give
+$\partial_w G\ne0$. These products span $N+1$ dimensions,
+forcing a common factor of positive degree in all partials of $F$.
+This contradicts smoothness.
+
+For the chosen member the perfect socle pairing with $G$ gives
+a nonzero product with elements of degrees $d-k',q,\sigma/2$,
+as their sum is $\sigma-k'$ and the ring is standard graded.
+The differential is nonzero. Both the initial type and its
+conjugate lie in $V$, as does the nonzero middle image by
+constancy of $K(B)$. Hence $v\ge3$.
+
+\emph{Local monodromies.}
+Off $V(G)$ the incidence of singularities imposes $N+1$ independent
+linear conditions at a point, since degree $d-k'$ separates
+first jets. It is irreducible of dimension $\dim\mathcal A-1$.
+If its image closure is a divisor, projection is generically
+finite and separable. The kernel of its differential is the
+kernel of the local Hessian, so a general singularity is a node.
+The tangent hyperplane in parameter space is the kernel of
+evaluation at that point. Distinct points have distinct evaluation
+kernels, giving just one node at a general smooth point of this
+divisor. Its meridian acts by a reflection by Picard--Lefschetz
+\cite[Section 4.1]{DW}.
+
+On $V(G)$ only nodes of $B$ can be singular on a member. Each
+gives a separate affine hyperplane of parameters. Near one such
+node use coordinates $t=G$ and tangential Morse coordinates $u$.
+The equation has the form $q_2(u)+t h_R(t,u)$ with nondegenerate
+$q_2$. The hyperplane condition is $h_R(0,0)=0$. The normal
+derivative is freely variable, so the full Hessian is generically
+nonsingular there. On a transverse disk with coordinate
+$s=h_R(0,0)$, eliminating the tangential critical equations gives
+$st+b(s)t^2+O(t^3)$ with $b(0)\ne0$. Its critical value is $s^2$
+times a unit. The meridian therefore acts by a reflection squared,
+hence trivially. A divisor from outside the base cannot equal such
+a hyperplane, by the evaluation kernels.
+
+Meridians normally generate the fundamental group of the open
+set since the ambient affine space is simply connected. By
+infinitude the first divisor occurs. Thus the image $\Gamma$ is
+generated by one conjugacy class of reflections. Their negative
+lines lie in $V$ and span it by Proposition~\ref{base}. Any
+nonzero complex invariant subspace contains a vector pairing
+nontrivially with some root. Subtracting its reflected vector
+gives that root, hence all roots. This proves absolute
+irreducibility.
+
+\emph{The connected component.}
+Let $M$ be the complex algebraic closure of $\Gamma$. The
+unipotent radical of $M^\circ$ has a nonzero fixed space stable
+under $M$, hence is trivial. The isotypic components for
+$M^\circ$ are permuted transitively. If there is more than one,
+a generating reflection exchanges two, forcing both to be lines
+by the rank of its difference from the identity. All components
+would then be lines. Their distinct characters occur in inverse
+pairs, with no trivial character by transitivity and infinitude.
+An exchanging reflection fixes the remaining lines pointwise,
+so can exchange only a dual pair. Then every dual pair spans an
+invariant subspace, impossible for $v\ge3$.
+
+In the single isotypic case write $V_\C=U\otimes W$ with
+$M^\circ$ irreducible on $U$ and trivial on $W$. Each normalizing
+reflection has the form $A\otimes B$ by Schur's lemma, since
+the twisted irreducible constituent is isomorphic to $U$. Rescale
+the factors to involutions. If both dimensions exceed one, the
+negative eigenspace cannot have dimension one. If $\dim U=1$,
+the connected orthogonal scalar group is trivial. Thus $\dim W=1$.
+Lemma~\ref{lie} gives $\SO(V_\C)$ and a reflection supplies the
+other component.
+\end{proof}
+
+\section{Specialization of the invariant spaces}\label{special}
+
+Write $X$ for a smooth fiber of \eqref{general}. We first obtain
+the rank and power assertions without the congruences. We use
+$\SO(V)$-invariants in the cohomology of $X^m$, acting trivially
+on all ambient classes and on $K(B)$.
+
+\subsection{Very general complex coefficients}
+For a very general fiber every rational Hodge class on a fixed
+power extends locally as a flat section of Hodge type. Indeed,
+by algebraicity of Hodge loci \cite{CDK} one may discard the
+images of the nondominant components, for all integral classes
+and all powers. A local flat class remaining of Hodge type on an
+open set does so under continuation on the universal cover by
+analyticity. Its monodromy orbit is finite. After fixing a
+denominator it lies in a lattice and has fixed norm for a flat
+polarization, definite on this real middle type. By
+Theorem~\ref{mono} it is fixed by $\SO(V)$, since a finite-index
+subgroup has the same connected algebraic closure. In particular
+$V$ has no rational Hodge vectors on this fiber.
+
+\subsection{Integral coefficients}
+We recall the application of \cite[Definitions 6.4--6.7 and
+Theorem 15.3]{ZP} that we use. For a smooth projective variety over
+a number field, a rational Hodge vector in $H^{2i}(i)$ is fixed
+in the $2$-adic realization by an open subgroup of the absolute
+Galois group. Indeed, for a primitive summand of degree $j>0$
+at most the dimension, take a smooth linear section $Y$ of
+dimension $j$ in a very ample embedding and a smooth hyperplane
+section $D$ of $Y$. Restriction to $Y$ is injective by weak
+Lefschetz. The kernel of restriction to $Y-D$ is $hH^{j-2}(Y)$
+by localization and weak Lefschetz on $D$. The primitive image
+is orthogonal to this nondegenerate summand by the projection
+formula. Thus it embeds in the degree $j$ cohomology of a smooth
+affine $j$-fold with the required compactification. These maps
+are compatible in all three realizations. Degree zero uses finite
+points, and hard Lefschetz supplies the other summands with Tate
+twists. This gives the prescribed system over a point. After a
+finite extension one may adjoin $\sqrt{-1}$ and impose level four
+on stable lattices, including the Tate terms. The comparison of
+connected groups in \cite[Theorem 15.3]{ZP} then gives the
+assertion by taking invariants. We apply it to the smooth
+projective powers themselves.
+
+Suppose that the data of \eqref{general} are rational. Work on
+the finite direct sum of all the $2$-adic cohomology groups
+$H^{2i}(X^m)(i)$, $1\le m\le v$, and choose a stable lattice.
+Complex comparison and Theorem~\ref{mono} identify the connected
+geometric monodromy group on the varying summand with
+$\SO(V_{\Q_2})$. The fixed summands have trivial geometric
+action. For the geometric image congruent to the identity modulo
+four, choose finitely many elements $g_i$ for which
+$\bigcap_i\ker(g_i-1)$ is its full fixed space. This space is
+contained in the special orthogonal invariants. Choose $l\ge2$
+so that on each direct summand a maximal nonzero minor of the
+stacked matrices $g_i-1$ is still nonzero modulo $2^l$, ignoring
+blocks of rank zero.
+
+Use Hilbert irreducibility on the finite quotient of the
+\emph{arithmetic} fundamental group given by reduction modulo
+$2^l$. Failure of surjectivity at a rational parameter puts
+that point in the union of the rational images of the covers
+associated to maximal proper subgroups. This is a thin set.
+Outside it the $g_i$ have congruent lifts in the specialized
+Galois image after a common identification of the lattices.
+Any potentially fixed vector is fixed by each such lift. In
+fact some positive power fixes it, and all eigenvalues of a
+lift lie in $1+4\OO_{\overline{\Q}_2}$, which contains no
+nontrivial root of unity. The kernels of the lift minus one
+and of its positive powers minus one therefore coincide.
+Each retained minor bounds the dimension of potential invariants
+by the generic special orthogonal invariant dimension.
+
+By the comparison just recalled the same upper bound applies to
+Hodge classes. The quantitative Hilbert irreducibility theorem
+of Cohen, in \cite[Theorem 3.4.4]{Serre}, gives the exceptional
+bound \eqref{box} with $m_0=\dim\mathcal A$, including removal
+of the discriminant. For \eqref{family} integral translation
+changes the radius by at most a constant.
+
+\subsection{Cycles on powers}
+For one factor the lower bound from Proposition~\ref{base}
+already attains the upper bound. Suppose further that $K(B)$
+is spanned by algebraic cycles $C_i$ forming a basis. The
+inverse of their intersection matrix gives the correspondence
+projecting to $K(B)$. From the diagonal subtract this projector
+and the projectors to the hyperplane powers. The resulting
+algebraic correspondence represents the pairing tensor on $V$.
+All remaining cohomology outside the middle is generated by
+hyperplane powers, by weak Lefschetz and duality.
+
+Each K\"unneth summand has at most $m$ varying factors. For
+$m<v$, the first fundamental theorem for the special orthogonal
+group \cite[Theorems 2.1 and 3.1]{LZ} generates the invariants by
+pairings. Products and permutations of the classes just described
+realize their entire dimension by rational algebraic cycles.
+This proves the desired equality also for the integral fibers
+where we have a dimension bound. At $m=v$ the line
+$\bigwedge^v V$ is an additional rational Hodge line. Indeed
+its Hodge types sum to equal indices by conjugation, and a
+reflection negates it while fixing the pairing tensors.
+
+\section{A condition at two primes}
+
+The remaining assertion of Theorem~\ref{main} gives a way to
+restrict every coefficient to an arithmetic progression. We
+first formulate a spectral test for a nondegenerate orthogonal
+representation $V_2$ of dimension $v\ge5$ over $K=\Q_2$.
+Write
+\[
+ \mathcal U=\{z\in\overline K^\times : v_2(z-1)\ge2\},\qquad
+ c(f)=\prod_{f(\lambda)=0}(\lambda-\lambda^{-1})
+                         \pmod{K^{\times 2}}.
+\]
+We use $c(f)$ only for separable polynomials without roots
+$\pm1$. The group $\mathcal U$ is torsion free.
+
+\begin{proposition}\label{two}
+Let $F_-,F_+$ be elements of the image with simple spectra.
+Suppose $F_-$ has one eigenvalue $-1$ and all others in
+$\mathcal U$, while $F_+$ has all eigenvalues in $\mathcal U$.
+For even $v$ assume the characteristic polynomial of $F_+$ is
+irreducible over $K$. For odd $v$ assume $F_+$ has one eigenvalue
+$1$ and that after removing the specified $-1,1$ from the respective
+spectra the two remaining polynomials $f_-,f_+$ are irreducible
+over $K$ with $c(f_-)\ne c(f_+)$. Then the connected algebraic
+monodromy group is $\SO(V_2)$.
+\end{proposition}
+
+\begin{proof}
+The algebraic closure of the powers of $F_-$ contains the
+reflection in its negative line. In a diagonalizing basis every
+multiplicative relation
+$(-1)^{n_1}\prod_{j>1}\lambda_j^{n_j}=1$ has even $n_1$, since
+$-1\notin\mathcal U$. These character relations define the
+algebraic subgroup generated by a point of the diagonal torus,
+as follows also by linear independence of distinct exponential
+sequences. Thus the reflection lies in the closure and is
+defined over $K$.
+
+A subspace invariant under the identity component is stable by
+a positive power of each element. The eigenlines of $F_+$ stay
+distinct under powers by torsion freeness, so even dimension
+is immediate. In odd dimension the residual irreducible factor
+of $F_-$ excludes $1$. Its roots have no root-of-unity ratio
+with $-1$, since a square of such a ratio would force a root
+in $\mathcal U$ to be torsion. Thus for each element the only
+possible nonzero proper invariant spaces over $K$ are the
+distinguished line and its orthogonal complement. On the latter
+with Gram matrix $Q_0$ the matrix $Q_0(F-F^{-1})$ is invertible
+and alternating. Its determinant is a square, giving
+$\det Q_0\equiv c(f)$ modulo squares. Hence the complements
+cannot coincide, nor can the lines. Lemma~\ref{lie} applies
+over $K$ in both cases.
+\end{proof}
+
+\begin{lemma}\label{near}
+For any nondegenerate quadratic space of dimension $2n\ge4$
+over $K$, every neighborhood of the identity in its special
+orthogonal group contains a matrix with irreducible characteristic
+polynomial over $K$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta=(-1)^n\det Q_0$ modulo squares. Choose an extension
+$L/K$ of degree $n$ and a nonsquare $u\in L$ with norm in
+class $\delta$. If $\delta$ is a unit class take the unramified
+extension and use surjectivity of the norm on units. For the
+trivial class choose a nontrivial square class in the kernel
+of the norm on square classes, whose source and target have
+dimensions $n+2$ and three over $\mathbf F_2$. If $\delta$ has
+odd valuation choose a representative $c$ of valuation one
+and let $u$ be a root of $T^n-(-1)^{n-1}c$, an Eisenstein
+polynomial. Then $L=K(u)$ works.
+
+Put $E=L(\sqrt u)$ with involution $\iota$ over $L$. For
+$b\in L^\times$ the trace form
+\[
+                 (x,y)\longmapsto
+         \operatorname{Tr}_{E/K}(bx\iota(y))
+\]
+has determinant class $(-1)^n N_{L/K}(u)$ by the two blocks
+on $L\oplus L\sqrt u$. Changing $b$ by a nonnorm from $E/L$
+switches the Hasse invariant by the local calculation in
+\cite[Proposition 2.2.1]{BF}. The classification over $K$ thus
+realizes the given form in this way. The norm-one torus of
+$E/L$, restricted to $K$, acts by multiplication. Its $2n$
+weights over the algebraic closure are distinct. The locus of
+repeated eigenvalues is proper and contains no neighborhood of
+the identity, as is seen in the rational chart
+$x\mapsto(1+x)/(1-x)$ with $\iota(x)=-x$. An element with
+distinct images under all embeddings generates $E$ and has
+irreducible multiplication polynomial.
+\end{proof}
+
+\section{Producing the congruences}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{fixed} and Section~\ref{special} give the very
+general and density assertions. To obtain the congruences, use
+the Tate-normalized $2$-adic realization $V_2$ of the varying
+summand of \eqref{family}. It is arithmetically stable by the
+fixed inclusion of $B$, or by the cycles of Theorem~\ref{fixed}
+together with their conjugates.
+
+Here $v\ge5$. If $q=a(d-2)-2>0$, the dimension of type
+$(a+1,a-1)$ is the coefficient of $z^q$ in
+$(1+z+\cdots+z^{d-2})^{e+2}$. It is at least $e+2$ by symmetry
+and unimodality, which follow by successive convolution.
+That space and its conjugate lie in $V$. If $q=0$, we have a
+cubic fourfold and \eqref{ranks} gives $h_B\le2$, $v\ge20$.
+
+Let $\Gamma_2$ be the compact arithmetic image of the parameter
+space on $V_2$. By comparison and Theorem~\ref{mono} its
+Zariski closure is the full orthogonal group, and it contains
+an actual reflection $s_x$. On a stable lattice take the $K$-span
+of logarithms of the subgroup congruent to the identity modulo
+four. This span is nonzero by infinitude and injectivity of the
+logarithm there. It is stable by conjugation and hence is an
+ideal in $\so(V_2)$. Absolute simplicity for $v\ge5$ gives the
+whole Lie algebra. Choose a basis of actual logarithms $\log g_i$.
+The map
+\[
+            (u_i)\longmapsto\prod_i\exp(u_i\log g_i),
+                          \qquad u_i\in\Z_2 ,
+\]
+takes values in $\Gamma_2$ by approximation by integer powers
+and compactness. Its differential at zero is invertible, so
+$\Gamma_2$ contains a neighborhood of one in $\SO(V_2)(K)$.
+
+In even dimension use Lemma~\ref{near} near one on $V_2$ for
+the positive element. Near $s_x$ keep $-1$ on $Kx$, take the
+identity on one nondegenerate line in $x^\perp$, and apply
+the lemma on its even-dimensional complement there. In odd
+dimension use the lemma directly on $x^\perp$ for the negative
+element. For the positive element choose a nondegenerate line
+$Kw$ of different norm square class from $Kx$, take the identity
+there and use the lemma on $w^\perp$. Such a line exists since
+a quadratic space of dimension at least five over $\Q_2$
+contains a hyperbolic plane. The complements have different
+determinant classes. The determinant computation in
+Proposition~\ref{two} distinguishes the two residual polynomials.
+In all cases work close enough to the identity on the indicated
+blocks to put their roots in $\mathcal U$.
+
+These spectral requirements persist on open neighborhoods.
+Simple roots separate, isolated roots near the specified $\pm1$
+are fixed by inversion, irreducibility persists by Krasner's
+lemma, and nonzero square classes are locally constant. Take
+a finite congruence quotient deep enough that the inverse images
+of the two conjugacy classes retain the required properties.
+As in Section~\ref{special}, Hilbert irreducibility gives a
+rational parameter surjecting onto this finite quotient. Apply
+Chebotarev to that specialization to obtain two distinct odd
+primes of good reduction realizing the two classes for geometric
+Frobenius. We may exclude any finite set, including denominators
+and primes where the fixed cycles, their conjugates or their
+pairing do not spread out.
+
+Prescribe the reductions of this one rational parameter at those
+two primes. Every integral parameter with these reductions has
+smooth reductions and hence is smooth in characteristic zero.
+Smooth proper base change gives the same Frobenius polynomials
+on the primitive space. The fixed part has the same action by
+the spread-out cycle classes, so the polynomials on the varying
+part also agree. Proposition~\ref{two} gives the full connected
+special orthogonal group there. After a finite extension the
+fixed cycle basis is invariant. The argument on powers in
+Section~\ref{special} now gives the conclusions for every such
+parameter.
+\end{proof}
+
+\begin{remark}
+The two congruence classes come from a single specialization
+and Chebotarev density. The count in \eqref{box} is over coefficient
+vectors, including repetitions of isomorphism classes.
+\end{remark}
+
+\subsection{Septic fourfolds}
+Take $e=4$, $d=7$, all signs positive and $k=0$. Then $r=3$,
+$\Cat_2(r)=2r+6\binom r2=24$. The primitive Betti number is
+$6666$, so $v=6642$. On every smooth member the primitive
+projections of surfaces of degree at most four span $24$
+dimensions in $K(B)$. On the members of Theorem~\ref{main} the
+full middle Hodge rank is $25$ and the power assertion holds
+through $m=6641$. There are $462$ coefficients, giving an
+exceptional count $O(T^{462-1/2}\log(2T))$. The fixed equation
+here is the Chebyshev section \eqref{sum} in four variables.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BF} E. Bayer-Fluckiger, \emph{Embeddings of maximal tori
+in orthogonal groups}, \arxiv{1305.3411}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan,
+\emph{On the locus of Hodge classes}, J. Amer. Math. Soc. 8
+(1995), 483--506.
+\bibitem{D} P. Deligne, \emph{Th\'eorie de Hodge. II},
+Publ. Math. IH\'ES 40 (1971), 5--57.
+\bibitem{DW} P. Deligne, \emph{La conjecture de Weil. I},
+Publ. Math. IH\'ES 43 (1974), 273--307.
+\bibitem{DFm} V. Di Gennaro and D. Franco, \emph{Monodromy of a
+family of hypersurfaces}, \arxiv{0803.1627}.
+\bibitem{DFn} V. Di Gennaro and D. Franco, \emph{Noether--Lefschetz
+theory with base locus}, \arxiv{1205.4528}.
+\bibitem{DS}
+A. Dimca and G. Sticlaru, \emph{On the syzygies and Alexander
+polynomials of nodal hypersurfaces}, \arxiv{1111.1533v2}.
+\bibitem{Gr} P. A. Griffiths, \emph{On the periods of certain
+rational integrals. I, II}, Ann. of Math. (2) 90 (1969),
+460--495 and 496--541.
+\bibitem{LZ} G. I. Lehrer and R. B. Zhang, \emph{Invariants
+of the special orthogonal group and an enhanced Brauer category},
+\arxiv{1612.03998}.
+\bibitem{MS} H. Movasati and E. C. Sert\"oz,
+\emph{On reconstructing subvarieties from their periods}, \arxiv{1908.03221}.
+\bibitem{ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{preprint}, December 11, 2026.
+\bibitem{Serre} J.-P. Serre, \emph{Topics in Galois Theory},
+second ed., Research Notes in Mathematics 1, A K Peters, 2008.
+\bibitem{W}
+J. Werner, \emph{Small resolutions of special three-dimensional varieties},
+Bonner Math. Schriften 186 (1987), English translation by
+S. Venter and N. Addington, \arxiv{2208.01383}.
+\end{thebibliography}
+\end{document}

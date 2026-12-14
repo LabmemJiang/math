@@ -1,0 +1,531 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\gl}[1]{\langle #1\rangle}
+\newcommand{\gr}{\operatorname{gr}^{W}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\oa}{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}
+\setlength{\emergencystretch}{1.3em}
+\title[Affine cubics and motivic periods]{Smooth affine cubics and tests for motivic periods}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Smooth affine cubics and tests for motivic periods}}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We embed any rational Nori motive over the algebraic numbers into
+a Tate twist of the top cohomology of a smooth rational affine
+cubic over the rationals. We give a second construction with sparse
+coefficients and the integral homotopy type of a bouquet of spheres.
+The second construction uses the order-six action on a punctured
+elliptic curve. The general period conjecture becomes a test for a
+single vanishing integral on the indicated cubics. The reductions
+are geometric and use no numerical period orbit theorem.
+\end{abstract}
+\maketitle
+
+\section{Two classes of hypersurfaces}
+Fix $k=\overline{\Q}\subset\C$. Use rational Nori motives over $k$
+and write $H^j$ for motivic cohomology in the sense of the Nori
+cohomology object, with singular Betti realization. The integral
+topological assertions below concern complex points.
+For $a\ge1$ consider smooth geometrically integral cubic hypersurfaces
+over $\Q$ of the form
+\begin{equation}\label{form}
+ G(x)+\sum_{\nu=1}^a Q_\nu(x)z_\nu=0,\qquad
+ x\in\A^{4a+1},\quad Q_1\ne0.
+\end{equation}
+Require $\deg G\le3$, $\deg Q_\nu\le2$ and total degree three. They are rational by solving for $z_1$.
+No regularity at infinity is assumed.
+
+\begin{theorem}\label{basic}
+For every motive $M$ and every sufficiently large integer $a$ there
+is an $X$ as in \eqref{form} and a monomorphism
+$M\hookrightarrow H^{5a}(X)(3a)$. The equation can have integral
+coefficients. Over an arbitrary algebraically closed subfield of
+$\C$ the analogous conclusion holds with equations over that field.
+\end{theorem}
+
+\begin{theorem}\label{bouquet}
+For every $M$ over $k$ and every sufficiently large $a$ there is a
+polynomial
+\[
+ F=b_\star+\sum_{\nu=1}^m f_\nu(b)z_\nu,\qquad
+ b\in\A^N,\quad N+m=23a+1,\quad m\ge2
+\]
+with $b_\star$ one coordinate, such that $X=(F=1)$ is smooth over
+$\Z$, geometrically integral and rational over $\Q$, and
+\[
+ M\hookrightarrow H^{23a}(X)(12a),\qquad
+ X(\C)\simeq\bigvee_\mu S^{23a},\quad \mu>0 .
+\]
+Each $f_\nu$ has degree at most two and at most three terms. The
+coefficients of $F$ are $0,\pm1$, and its cubic monomials are
+positive squares times a multiplier, with disjoint sets of variables.
+
+In characteristic zero one may arrange that $0$ is the only critical
+value, the reduced critical locus is smooth, integral and rational,
+and the transverse singularity is of type $A_2$. Over $\mathbb G_m$
+the family trivializes after $s\mapsto s^6$, with monodromy satisfying
+$T^2-T+1=0$ on integral middle cohomology. Alternatively one may
+require no affine critical point or just one nondegenerate affine
+critical point, without the assertion on trivialization.
+\end{theorem}
+
+A finite list of objects is handled by its direct sum. In
+\S\ref{test} we explain why injections, as opposed to arbitrary
+subquotients, allow a single scalar test.
+
+\section{An affine embedding}\label{aff}
+By \cite[Theorem 6.13 and its proof]{FJ} one can embed $M$ into
+twisted relative cohomology of a smooth quasi-projective variety
+with a strict normal crossing boundary. To obtain ordinary cohomology,
+let one boundary component $D$ have equation $s$ in $\mathcal O(D)$,
+and denote the union of the others by $E$. Over the smooth base $Z$
+form $Z'$ with $uv=s$ in $\mathcal O\oplus\mathcal O(D)$.
+This is smooth and the pullback $E'$ is still normal crossing by
+local coordinates. Let $e$ replace $(u,v)$ by $(1,s)$. We claim
+\[
+ H^j(Z,D\cup E)(-1)\simeq (1-e^*)H^{j+1}(Z',E').
+\]
+Indeed over $D$ both axes contract to their intersection and
+projection to $D$ is a homotopy equivalence also for the pair with
+$E$. The projector kills this part, so we may adjoin the full
+inverse image of $D$ to the relative boundary upstairs. Restriction
+of this new pair to $u\ne0$ is a cohomology isomorphism by comparing
+relative direct images. Near $D$ scale the normal coordinate by
+$\lambda^2$ down to zero, scaling both factors by $\lambda$ upstairs,
+while on the open part keep $u$ fixed and recompute $v$. Both
+homotopies preserve the boundary and end in it, so both relative
+stalks vanish. Away from $D$ the restriction is the identity.
+On the open pair the projector retains the degree-one K\"unneth
+summand for $\mathbb G_m$. All the maps are algebraic pair maps
+or operations in cohomology, with the topological argument testing
+isomorphisms on Betti fibers.
+
+Iterate and take a Jouanolou affine space bundle to obtain
+$M\hookrightarrow H^i(U)(t)$ with $U$ smooth affine. Make the
+components equidimensional of dimension $u$ by affine factors.
+Over $k$ descend $U$ to a number field and view that scheme over
+$\Q$ by composition of structure morphisms. After base change
+this is a disjoint union of conjugates containing $U$ as a summand.
+Only the ambient scheme has been descended. Over another
+algebraically closed coefficient field omit this step.
+
+Embed the resulting scheme in $\A^N$ with ideal generated by
+quadratics and linear equations. Indeed introduce a graph variable
+for each multiplication in the original equations. Put $c=N-u\ge1$
+by adding a zero coordinate if necessary. Choose
+\[
+ r=a-2t+i-1,\qquad h=a+3t-2i+2-c
+\]
+with $r\ge1,h\ge0$. Embed $W=U\times\mathbb G_m^r$ using $r$
+equations $x_jy_j=1$ and $h$ zero coordinates. With
+$N'=N+2r+h$ and $c'=c+r+h$, purity and the long exact sequence
+for $V=\A^{N'}\setminus W$ give
+\begin{align*}
+ H^i(U)(t)&\lhook\joinrel\longrightarrow H^{i+r}(W)(t+r)\\
+ &\simeq H^{i+r+2c'-1}(V)(t+r+c')=H^{5a}(V)(3a).
+\end{align*}
+The first map uses the top torus factor. For the second one may
+deform to the normal cone and use the supported fundamental class
+as in \cite[Lemma 1.12]{HM}, testing Thom on Betti spaces. The
+degree shift includes the connecting map.
+
+With $f_1,\ldots,f_b$ the equations of $W$, set
+$Y=(\sum f_\nu y'_\nu=1)$. It is an affine space bundle over
+$V$, hence smooth geometrically integral, and the torus equation
+ensures degree three. For nonzero $M$ affine vanishing gives
+$i\le u$ and
+\[
+ k_0=\dim Y-5a=u-i+b-c'\ge0 .
+\]
+Cut by $k_0$ successive general affine hyperplanes. Restriction
+on $H^{5a}$ is injective at every step by affine weak Lefschetz
+\cite[Theorems 2.4.1--2.4.2]{DC}. Smoothness follows by Bertini
+and connectedness by degree zero. Now
+\[
+ N'=3a+u-t,\qquad b-k_0=2a+1+t-u\ge a
+\]
+for large $a$. Require simultaneously that the hyperplanes have
+full row rank on the $y'$ variables, that the cubic leading term
+survives, and that the remaining $y'$ directions are not all
+annihilated by the polynomial row $(f_\nu)$. Each condition is a
+nonempty open condition on flags, so they can be imposed over
+$\Q$. Eliminate $k_0$ variables by affine linear expressions.
+Keep $a$ of the remaining multipliers, including a nonzero
+coefficient, and put the others among the base coordinates.
+Clearing denominators proves Theorem~\ref{basic}. A zero object
+can always be replaced by the unit in the construction.
+
+For instance for $E:y^2=x^3-x+1$ with its point at infinity, take
+$u=i=1,t=0,c=2,a=2$ on the affine complement of that point.
+There are no cuts and
+\[
+ (v-x^2)z_1+(y^2-xv+x-1)z_2+
+       (p_1q_1-1)z_3+(p_2q_2-1)z_4=1
+\]
+has $H^{10}(X)(6)\simeq H^1(E)$ by K\"unneth and the single-point
+Gysin sequence. Degree three cannot be lowered in a universal
+single positive-degree embedding. A smooth affine quadric over
+$\C$ is affine space if a radical direction enters linearly, or
+an affine factor times $\sum x_i^2=1$. The latter retracts to a
+real sphere by shrinking the imaginary part and rescaling the real
+part, so positive-degree ranks never exceed one.
+
+\section{Good pairs and an integral local system}
+Choose a cubic $A/\Q$ by Theorem~\ref{basic} of dimension $d>1$
+with $M\oplus\one\hookrightarrow H^d(A)(b)$ and let $B$ be a
+general rational affine hyperplane section $g=0$. Put
+$V=H^d(A,B)$ and $W=\ker(V\twoheadrightarrow H^d(A))$.
+The surjection follows by affine vanishing. By
+\cite[Theorem 1.1.3(ii)]{HL} the relative integral homology
+vanishes below $d$. A smooth affine $j$-fold has finite CW type
+of dimension at most $j$, by the strictly plurisubharmonic Morse
+exhaustion given by squared distance to a general point.
+The critical set is discrete semialgebraic and the negative Hessian
+space contains no complex line. Thus relative homology vanishes
+above $d$, and in degree $d$ it is an extension of a subgroup of
+$H_{d-1}(B,\Z)$ by $H_d(A,\Z)$, both free. The same concentration
+and freeness hold for cohomology.
+
+Let $l=\dim W$. Wedging with a top exterior power of $W$ gives
+\[
+ (V/W)\otimes\det W\hookrightarrow\bigwedge^{l+1}V,\qquad
+ \det W\hookrightarrow\bigwedge^l V.
+\]
+By polarizations on the pure graded motives \cite{Ar},
+$(\det W)^2=\one(-e)$ up to isomorphism, where
+$e=\sum j\dim\gr_j W$. Antisymmetrization over $\Q$ gives
+\begin{equation}\label{power}
+ M\hookrightarrow V^{\otimes R}(w_0),\qquad R=2l+1,\quad w_0=b+e .
+\end{equation}
+In particular there is no need for a section of the displayed
+surjection.
+
+Put $r=R+2$. Use $R$ copies of the pair $(A,B)$ followed by two
+more pairs $(A_i,B_i)$, always with $B_i=(g_i=0)$ and $d_i=\dim A_i$.
+The first extra pair is $\A^2$ with $g_i=y^2-x^3-1$, whose zero
+set is an elliptic curve $E$ minus infinity, denoted by $E^\circ$.
+Its relative cohomology is $H^1(E)$ in degree two, by localization
+and the pair sequence. The last pair is $\mathbb G_m^h$ with
+$g_r=\sum_{j=1}^h x_j-1$, for $h\ge1$. It contributes $\one(-h)$
+in degree $h$ alone. Indeed its section is the complement of $h$
+hyperplanes in general position in $\A^{h-1}$. The ordered products
+of the coordinate logarithmic classes form an integral basis up
+to degree $h-1$: delete one hyperplane at a time and use residues
+of products containing its class to give a basis on the restriction,
+by induction on dimension. Thus restriction from the torus is an
+isomorphism below $h$. All these relative integral groups are free.
+
+Let $P=\prod A_i$, $j:P^\circ=\prod(A_i\setminus B_i)\hookrightarrow P$,
+and set
+\begin{align*}
+ U_i&=\{(a_i,t_i):t_i(t_i-g_i(a_i))\ne0\},\qquad U=\prod U_i,\\
+ q_i&=t_i/(t_i-g_i),\qquad q=\prod q_i,\qquad
+ S=\{y^2=x^3+q\}\subset U\times\A^2 .
+\end{align*}
+Write $n=\dim U=Rd+2+h+r$, $\pi:U\to P$ and $p:S\to U$.
+A sixth root $w$ of $q$ trivializes the family by
+$(x,y)=(w^2x_0,w^3y_0)$. Thus its only positive cohomology system
+is $\mathcal L=R^1p_*\Z$ with lattice $\Lambda=H^1(E,\Z)$.
+Monodromy $T$ of the $q$ coordinate satisfies
+$T^2-T+1=0$ by the action on $\dd x_0/y_0$ and its conjugate.
+In particular $(T-1)^{-1}=-T$ integrally.
+
+\begin{lemma}\label{local}
+For ordinary topological direct images,
+$R\pi_*\mathcal L=j_!\underline\Lambda[-r]$. Consequently the
+pullback from $U$ to $S$ is injective in all cohomological degrees
+with integral coefficients. Its only nonzero cokernel is in degree
+$n+1$, where it is
+$\bigotimes_i H^{d_i}(A_i,B_i;\Z)\otimes\Lambda$.
+\end{lemma}
+\begin{proof}
+Over $P^\circ$ set $s_i=t_i/g_i$. The factors become twice-punctured
+lines with $q_i=s_i/(s_i-1)$ independent of base. The two-circle
+cochain complex has differential
+$v\mapsto((T-1)v,(T^{-1}-1)v)$. The first component is invertible,
+leaving one copy of $\Lambda$ in degree one compatibly with the
+commuting actions in the other factors. Iterate.
+
+At a boundary point use $g_i$ as a coordinate for a vanishing
+factor. The inverse image of $|g_i|<\epsilon$ in that factor is
+$\{(a,b)\in(\C^\times)^2:|a-b|<\epsilon\}$ with $a=t_i,b=t_i-g_i$.
+Its inclusion into the two-dimensional torus is a homotopy
+equivalence respecting $a/b$, by scaling both coordinates by
+$\epsilon/(\epsilon+|a-b|)$ and interpolating by positive scalars.
+The first circle already has acyclic coefficient complex. Hence
+all boundary stalks vanish. This uses inverse images of neighborhoods,
+as $\pi$ is nonproper. Localization gives the asserted direct image.
+Global sections compute the product pair, with integral K\"unneth
+free of torsion. In the Leray sequence for $p$ the only entry above
+the bottom row is $(n,1)$, with zero target by affine vanishing.
+This proves the lemma.
+\end{proof}
+
+\section{Recovering the twist and the homotopy type}
+For one pair write $g=g_i$. The cover $w^6=t/(t-g)$ of $U_i$
+can be written as $W_i=Z_i\setminus\Gamma_i$ where
+\[
+ Z_i=\{g=(w^6-1)s\}\subset A_i\times\mathbb G_m\times\A^1,
+ \qquad \Gamma_i=(s=0),\quad t=w^6s .
+\]
+At $w^6=1$ smoothness follows by using $g$ as coordinate.
+Deleting these six fibers gives an isomorphism
+\[
+ H^*(Z_i,\Gamma_i)\simeq H^*((A_i,B_i)\times
+                                      (\mathbb G_m\setminus\mu_6)).
+\]
+Indeed the support terms on restricting to $\Gamma_i$ are identified
+by transverse Thom isomorphisms with restriction from
+$B_i\times\mu_6\times\A^1$ to its zero section. The relative support
+term vanishes. Write $\mathrm{nt}$ for the projector complementary to
+the average of the six deck transformations. Both ordinary and
+supported terms from $\Gamma_i$ are invariant. The relative sequence,
+localization, and the residues at $\mu_6$ thus identify the only
+nontrivial-character part as
+\[
+ H^{d_i+1}(W_i)_{\rm nt}
+     =H^{d_i}(A_i,B_i)(-1)\otimes\Q[\mu_6]_{\rm nt}.
+\]
+All these statements use rational maps of motives over $k$.
+
+On the product cover take $w=\prod w_i$ and scale $E^\circ$ as
+above. This gives a finite \'etale cover of $S$ with group $\mu_6^r$.
+Pullback identifies rational cohomology with invariants by trace.
+The degree-zero term of $E^\circ$ contributes only $H^*(U)$.
+In degree one each deck factor has no invariants on $H^1(E)$
+since $-1$ induces inversion. Thus only the displayed summands
+contribute in degree $n+1$ and one can restore each full regular
+representation before taking invariants. Projection to its identity
+component identifies $(\Q[G]\otimes D)^G$ with $D$ for any finite
+group acting on $D$. This proves the motivic identity
+\begin{equation}\label{mot}
+ H^{n+1}(S)\simeq
+ \left(\bigotimes_i H^{d_i}(A_i,B_i)\right)\otimes H^1(E)(-r).
+\end{equation}
+In particular the topological direct image calculation alone is
+not being used to read the Tate twist.
+
+\begin{lemma}\label{cay}
+Let $C\subset\A^L$ be a smooth complete intersection defined by
+$p_1,\ldots,p_m$ of codimension $m\ge2$ and $D=(G=0)$ a smooth
+divisor on $C$. Suppose restriction to $D$ is injective on integral
+cohomology in every degree. Then
+$Y=(G+\sum p_j z_j=0)$ is smooth, geometrically integral, rational
+and simply connected over $\C$. For $j>0$ its integral cohomology is
+\[
+ \operatorname{coker}\big(H^{j-2m}(C,\Z)\to H^{j-2m}(D,\Z)\big).
+\]
+For rational motives the cokernel has an additional twist $(-m)$.
+\end{lemma}
+\begin{proof}
+Off $C$ projection is an affine space bundle. On $C$ restrict the
+differential to its tangent space to obtain smoothness. The closed
+part $D\times\A^m$ has codimension $m$, so the open is dense.
+Every loop moves into it and a filling disc in $\C^L$ can avoid $C$
+by transversality. Compare localization on $\A^L$ and on $Y$.
+Pullback is an isomorphism on the opens. On supported terms it is
+restriction to $D$ under Thom since the same equations cut out the
+closed part transversely. In the upper row the boundary from open
+degree $j-1$ is onto and the one from degree $j$ is injective by
+vanishing in positive degrees on $\A^L$. In the lower row the
+second remains injective, giving the cokernel via Gysin. This last
+map with twist is motivic and can be tested on Betti spaces.
+\end{proof}
+
+Present $U$ as a complete intersection by the $R$ equations of the
+copies of $A$ and one equation
+\[
+ \lambda\left(\prod_{j=1}^h x_j\right)
+                 \prod_{i=1}^r t_i(t_i-g_i)=1 .
+\]
+Here $x_j$ denote the torus coordinates. The polynomial
+$Q=\lambda(\prod_j x_j)\prod_i(t_i-g_i)^2$ represents $q^{-1}$.
+Take $C=U\times\A^2_{x,y}$ and $G=Q(y^2-x^3)-1$, so $D=S$.
+Allow graph and zero variables raising the codimension to $m$.
+Lemma~\ref{local} verifies Lemma~\ref{cay}. In particular with
+$D'=n+1+2m$ the hypersurface $X$ has only one positive integral
+cohomology group, free of rank $\mu=4(\dim V)^R$, in degree $D'$.
+Its top motive is $H^{n+1}(S)(-m)$. In \eqref{mot} the two
+elliptic factors have exterior square summand $\one(-1)$, giving
+$V^{\otimes R}(-h-r-1-m)$ as a summand. Thus by \eqref{power},
+\[
+\begin{gathered}
+ D'=D_0+h+2m,\qquad M\hookrightarrow H^{D'}(X)(t_0+h+m),\\
+ D_0=R(d+1)+5,\qquad t_0=w_0+r+1 .
+\end{gathered}
+\]
+Take $h=a+D_0-2t_0$ and $m=11a+t_0-D_0$ for the desired degree
+and twist. Freeness and universal coefficients give the corresponding
+integral homology assertion. By simple connectivity and successive
+Hurewicz isomorphisms a basis is represented by sphere maps. Their
+wedge is a homology equivalence of simply connected CW types, hence
+a homotopy equivalence.
+
+\section{Sparsity, integral models and critical loci}
+The required computation makes $Q(y^2-x^3)$ an output coordinate
+$b_\star$. Use copies and additions for fixed coefficients, clearing
+denominators. For each product $p'=px$ use eight equations
+\[
+ \begin{array}{llll}
+ a_1=p+x,&a_2=a_1^2,&a_3=p^2,&a_4=x^2,\\
+ a_5=a_2-a_3,&a_6=a_5-a_4,&a_7=p',&a_6=p'+a_7.
+ \end{array}
+\]
+The last two equations uniquely define their outputs where two is
+invertible. The only growing computations are the sum and product
+of $h$ coordinates. The sum costs at most $h$ equations and the
+successive products at most $8h$, squaring each new variable and
+each preceding product only once. For all fixed operations use fresh
+copies when needed, in particular for repeated inputs to a sum or
+a square. A fixed nonzero denominator can be imposed by computing
+a multiple by additions. Orient each square equation with positive
+square coefficient. Thus the cost is at most $9h+O(1)$, below $m$
+for all large $a$. Pad by zero coordinates. Each equation has at
+most three signed terms and the different squares have distinct
+input and multiplier variables.
+
+Include in the fixed overhead an equation $Je=1$ expanded by copies
+and additions, where the positive integer $J$ is divisible by six,
+all fixed denominators and the bad primes of the chosen smooth model
+of $A$. Off these primes the graph operations preserve smoothness
+and conormal rank. At the excluded primes the common zero set of the
+$f_\nu$ is empty. Wherever one of them is nonzero the corresponding
+multiplier derivative is a unit locally. Otherwise on $C$ the target
+equation $Q(y^2-x^3)=1$ is smooth in the $x,y$ directions.
+This proves smoothness over $\Z$ by the relative Jacobian criterion.
+
+In characteristic zero use the graph equations themselves as
+coordinates $u_j$ in place of the new variables. This is a polynomial
+change with polynomial inverse by the triangular construction and
+constant invertible linear blocks. The old equations and output
+are restored at $u=0$, up to fixed invertible scalings of constraints.
+The discrepancy is $\sum u_j B_j$ independent of the new
+multipliers $\eta_j$ and is absorbed by translating those multipliers.
+Thus the entire function is equivalent over $\Q$ to
+\begin{equation}\label{function}
+ Q(y^2-x^3)+\sum_{\nu=1}^{R+1}p_\nu z_\nu+\sum_j u_j\eta_j ,
+\end{equation}
+where $p_\nu$ are the original equations for $U$ and both $Q,p_\nu$
+are independent of $x,y$. Its critical scheme has $p=u=\eta=z=0$
+and $y=x^2=0$, since $Q$ is then a unit and $\dd p_\nu$ independent.
+It is the product of $U$ and the dual numbers. Locally use the $p_\nu$
+as part of a coordinate system and absorb roots of $Q$ into $x,y$,
+giving the claimed transverse type. Scaling $x,y$ by $s^2,s^3$ and
+$z,\eta$ by $s^6$ multiplies \eqref{function} by $s^6$.
+At a primitive sixth root the action in \eqref{mot} is on the final
+elliptic factor by naturality of Gysin and the cover description.
+The polynomial identity for monodromy passes from rational to
+integral cohomology by freeness, and the order is six since $\mu>0$.
+
+For the first variant change the output on $C$ to $1+y^2-x^3-q$,
+using $\lambda(\prod x_j)\prod t_i^2$ for $q$. The fiber is unchanged
+on $C$, while
+\[
+ \dd\log q_i=-g_i\,\dd t_i/(t_i(t_i-g_i))+\dd g_i/(t_i-g_i)
+\]
+is nonzero everywhere by smoothness at $g_i=0$. The variables of
+different factors are disjoint. Critical points of the multiplier
+function correspond bijectively to critical points on $C$ by solving
+in the conormal basis, and the extra variables give nonsingular
+hyperbolic pairs. Thus there are none here.
+
+For the second variant replace $U$ by $U\amalg\A^n$ with a selector
+$\delta(\delta-1)=0$, interpolating between the defining equations
+and coordinate equations of the same codimension. Keep the first
+variant on the original component and use the sum of the $n+2$
+coordinate squares on the other. This gives one nondegenerate critical
+point at value zero. At value one the new affine quadric adds a single
+sphere to the cokernel of Lemma~\ref{cay}. Keep the $h$ torus
+coordinates free on the second component and compute their squares
+on both components by the same product scheme before interpolating.
+The sum of squares costs only $h+O(1)$ further equations, so even
+$10h+O(1)$ fits. The same excluded primes argument applies. This
+finishes Theorem~\ref{bouquet}.
+
+\section{A single zero integral}\label{test}
+Use $D,B$ for de Rham and Betti and $P_M:D(M)_\C\to B(M)_\C$
+for the integration comparison. Genericity refers to the full
+motivic comparison torsor, as in \cite[Conjecture 5.10]{Hu}.
+\begin{corollary}
+Choose any unbounded set of positive $a$ and either class of
+Theorem~\ref{basic} or Theorem~\ref{bouquet}, including either
+critical point variant. The general period conjecture over $k$
+is equivalent to its restriction to the stated twisted top
+cohomologies. It is also equivalent to this assertion on the same
+hypersurfaces, of dimension $d'$: for each regular algebraic top
+form $\omega$ over $k$ and piecewise smooth integral $d'$-cycle
+$\gamma$,
+\[
+ \int_\gamma\omega=0\ \Longrightarrow\
+ \exists N\subseteq H^{d'}(X),\quad
+ [\omega]\in D(N),\qquad \gamma|_{B(N)}=0 .
+\]
+\end{corollary}
+\begin{proof}
+If $P_M$ is generic and $\ell(P_M v)=0$ for rational Betti row
+$\ell$ and $v\in D(M)$, the equation holds on the entire orbit.
+The smallest rational subrepresentation containing $\ell$ in
+$B(M)^\vee$ has complexification the span of its orbit by the
+rational coaction. Its annihilator is $B(N)$ for a subobject $N$
+and comparison gives $v\in D(N)$. Tate twists preserve the test
+by a nonzero scalar.
+
+Conversely all de Rham vectors on a smooth affine variety in top
+degree have regular top form representatives. Clear denominators
+on Betti rows to use integral cycles. The test passes to subobjects
+by extending a rational row to the ambient space and intersecting
+the resulting subobject with the given one. Either embedding theorem
+therefore gives the test on every motive. Write any polynomial in
+comparison entries over $k$ as one coefficient on a direct sum of
+tensor powers, one summand per monomial including degree zero.
+Place coefficients in the de Rham vector and use rational Betti rows.
+Clear any determinant denominators. The subobject supplied by the
+test is respected by every tensor comparison, so a polynomial
+vanishing at the actual point vanishes throughout the torsor.
+Characteristic zero gives reducedness, proving genericity.
+\end{proof}
+The missing existence of such subobjects for arbitrary vanishing
+integrals remains the content of the test.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ar} D. Arapura, \emph{Motivic sheaves revisited}, \arxiv{1908.08262}.
+\bibitem{DC} M. A. de Cataldo, \href{https://www.math.stonybrook.edu/~mde/MyPublishedPapers/PCMI_2015_Lecture_Notes.pdf}{\emph{Perverse sheaves and the topology of algebraic varieties}}, PCMI lectures, 2015.
+\bibitem{FJ} J. Fres\'an and P. Jossen, \emph{Algebraic cogroups and Nori motives}, \arxiv{1805.03906}.
+\bibitem{HL} H. A. Hamm and L\^e D\~ung Tr\'ang, \emph{Lefschetz theorems on quasi-projective varieties}, Bull. Soc. Math. France \textbf{113} (1985), 123--142.
+\bibitem{Hu} A. Huber, \emph{Galois theory of periods}, \arxiv{1811.06268}.
+\bibitem{HM} A. Huber and S. M\"uller-Stach, \emph{On the relation between Nori motives and Kontsevich periods}, \arxiv{1105.0865}.
+\end{thebibliography}
+\end{document}

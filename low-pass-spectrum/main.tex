@@ -1,0 +1,380 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+
+\title[Random columns of low-pass Fourier frames]
+  {Random columns of low-pass Fourier frames}
+\author{Kenan Jiang}
+\author{Chengjian Xu}
+\date{}
+\subjclass[2020]{Primary 60B20, Secondary 42C15, 47B35}
+\keywords{Fourier frames, random subframes, Toeplitz operators, spectral measure, MANOVA}
+\hypersetup{pdftitle={Random columns of low-pass Fourier frames},
+  pdfauthor={Kenan Jiang and Chengjian Xu}}
+
+\begin{document}
+
+\begin{abstract}
+We determine the limiting empirical spectral distribution of random
+columns of a discrete Fourier frame with a fixed consecutive band of
+rows. The limit is the mean spectral measure of a Bernoulli
+compression of a band projection on the integer line, conditioned on
+retaining the origin. We prove full interval support, compute both
+endpoint masses, and exhibit a strictly positive fourth-moment
+difference from the MANOVA law. The conclusions hold for independent
+selection and for uniform samples of fixed size.
+\end{abstract}
+\maketitle
+
+\section{One band and a random set of columns}
+
+Question~10 of Haikin, Gavish, Mixon and Zamir
+\cite[\S11.2]{HGMZ} asks for a limiting empirical spectral
+distribution for random subframes of the low-pass Fourier frame
+\cite[(2.7)]{HGMZ}. Here the band is prescribed. Independent
+randomization of both coordinate sets gives the MANOVA model
+studied in \cite{Fa,JF}. We will see a difference even in the fourth
+moment. In the final section we address the mixture part of
+Question~13 of \cite[\S11.2]{HGMZ} for general unit-norm frames.
+
+Let $U_N=(N^{-1/2}e^{-2\pi i j k/N})_{j,k=0}^{N-1}$ and let $B_N$
+be a cyclic interval of $m_N$ row indices with $b_N=m_N/N\to b\in(0,1)$.
+Set
+\[
+ F_N=b_N^{-1/2}U_N[B_N,:],\qquad Q_N=U_N^*P_{B_N}U_N ,
+\]
+where $P_B$ denotes coordinate projection. Translation of the band
+multiplies the columns by phases, up to row permutation. We may use
+$B_N=\{0,\ldots,m_N-1\}$. Select $R$ by independent Bernoulli
+trials of parameter $p_N\to p\in(0,1)$, or uniformly at size $k_N$
+with $k_N/N\to p$. Write $P_N=P_R$ and let $G_R$ be the Gram matrix
+of the selected columns of $F_N$. All empirical measures count
+multiplicities and divide by the matrix size.
+
+On $\ell^2(\Z)$ let $Q_b$ be the orthogonal projection given in
+Fourier variables by multiplication by $\mathbf1_{[0,b]}$ on the
+unit circle $\mathbb R/\Z$. Thus
+\[
+ (Q_b)_{ij}=q_{i-j},\qquad q_h=\int_0^b e^{2\pi iht}\,dt.
+\]
+Let $D$ be a diagonal projection with independent Bernoulli$(p)$
+entries on $\Z$. For $A=DQ_bD$ define $\mu_{p,b}$ by
+\begin{equation}\label{eq:law}
+ \int f\,d\mu_{p,b}=\E\langle e_0,f(A)e_0\rangle
+       \qquad(f\in C[0,1]).
+\end{equation}
+Let $\nu_{p,b}$ use the conditional expectation given $D_{00}=1$.
+Then $\mu_{p,b}=(1-p)\delta_0+p\nu_{p,b}$.
+
+\begin{theorem}\label{thm:lp}
+In either sampling model, almost surely under any coupling across
+increasing dimensions, the empirical measure of $P_NQ_NP_N$ converges
+weakly to $\mu_{p,b}$. That of $G_R$ converges to the image of
+$\nu_{p,b}$ under $x\mapsto x/b$. Moreover
+\begin{equation}\label{eq:atoms}
+ \supp\nu_{p,b}=[0,1],\quad
+ \nu_{p,b}\{0\}=\frac{(p-b)_+}{p},\quad
+ \nu_{p,b}\{1\}=\frac{(p+b-1)_+}{p}.
+\end{equation}
+The smallest and largest eigenvalues of $G_R$ tend to $0$ and $1/b$,
+respectively. The smallest strictly positive eigenvalue tends to zero
+as well.
+\end{theorem}
+
+In particular, for $p<b$ this last limit occurs with eventual full
+column rank. Indeed, whenever $|R|\le m_N$ the first $|R|$ band rows
+give a nonsingular Vandermonde minor, up to column phases. The same
+argument with $m_N$ columns gives full row rank when $|R|\ge m_N$.
+
+\section{Convergence on the integer line}
+
+Use the representatives $-\lfloor N/2\rfloor\le j<\lceil N/2\rceil$
+and extend matrices by zero. For fixed indices the entries are Riemann
+sums converging to $q_{i-j}$. Thus $Q_Ne_j$ converges
+weakly to $Q_be_j$, by boundedness and testing on finitely supported
+vectors. For large $N$,
+\[
+          \|Q_Ne_j\|^2=b_N\longrightarrow b=\|Q_be_j\|^2.
+\]
+Thus convergence on basis vectors is in norm. By density and uniform
+boundedness $Q_N\to Q_b$ strongly.
+
+For Bernoulli sampling use a common independent uniform variable at
+each integer, with thresholds $p_N$ and $p$. Almost surely $P_N\to D$
+strongly, first on basis vectors and then on the whole space.
+Products of these bounded sequences converge strongly. Uniform
+polynomial approximation gives strong convergence of their continuous
+functional calculi for the positive contractions $P_NQ_NP_N\to A$.
+By cyclic stationarity and bounded convergence,
+\begin{equation}\label{eq:mean}
+ \frac1N\E\Tr_{\mathbb C^N} f(P_NQ_NP_N)
+ =\E\langle e_0,f(P_NQ_NP_N)e_0\rangle\to\int f\,d\mu_{p,b}.
+\end{equation}
+Only the expectation uses this particular coupling.
+
+Changing one bit changes the compression by rank at most two.
+Interlacing and integration by parts bound the change of its
+normalized trace against a piecewise linear $f$ by
+$2\operatorname{TV}(f)/N$, where $\operatorname{TV}$ is total
+variation. The bounded differences inequality \cite{McD} bounds
+the probability of each fixed positive deviation from the mean
+by $2e^{-cN}$ for nonconstant $f$. For fixed size take $p_N=k_N/N$
+and condition on $|R|=k_N$, an event of probability
+$\asymp N^{-1/2}$ by Stirling's formula. The deviation probability
+about the same Bernoulli mean is still summable.
+Borel--Cantelli applied to a countable dense family proves weak
+convergence. Also $|R|/N\to p$ almost surely by the same concentration
+or by the prescribed size. The padded matrix has the spectrum of
+$b_NG_R$ together with $N-|R|$ extra zeros. Subtracting this zero
+mass proves the selected-coordinate assertion of
+Theorem~\ref{thm:lp}.
+
+\section{Full support from a half-line compression}
+
+Let $P_+$ project onto the coordinates indexed by nonnegative integers.
+We give the relevant special case of the Hartman--Wintner theorem
+\cite{HW} to explain the role of the jump of the band symbol.
+
+\begin{lemma}
+The spectrum of $P_+Q_bP_+$ on $\ran P_+$ is $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+Identify the half-line with the Hardy space of nonnegative Fourier
+frequencies, reflecting the band if necessary. Write $a$ for the
+characteristic function of this band minus $x$, where $0<x<1$.
+If the compression minus $xI$ were invertible, then for some
+$g\in H^2$ we would have $P_+(ag)=1$. Consequently $ag$ has only
+nonpositive frequencies. The same holds for $\bar g$, so
+$a|g|^2=(ag)\bar g\in L^1$ has only nonpositive frequencies, by
+$L^2$ polynomial approximation of the factors. This function is
+real and hence constant almost everywhere. Since $a$ has both signs
+on sets of positive measure, the constant is zero. But $a$ never
+vanishes, forcing $g=0$, a contradiction. Closedness and positivity
+of the contraction complete the proof.
+\end{proof}
+
+Fix $x\in(0,1)$ and $\varepsilon>0$ so small that
+$J=(x-3\varepsilon,x+3\varepsilon)\subset(0,1)$. By self-adjointness
+and density, take a finitely supported unit vector $v\in\ran P_+$
+with $\|(P_+Q_bP_+-xI)v\|<\varepsilon$. Take $L$ with $\supp v\subset[0,L]$ and
+$\|Q_bv\|_{\ell^2(\Z\setminus[-L,L])}<\varepsilon$.
+With probability $p^{L+1}(1-p)^L$ the masks $D$ and $P_+$ agree
+on $[-L,L]$. On this event $Dv=v$ and $\|Av-xv\|<2\varepsilon$.
+For the spectral projection $E=\mathbf1_J(A)$ it follows that
+$\langle v,Ev\rangle\ge1-(2/3)^2$. Since the trace of its compression
+to $\supp v$ dominates this quadratic form, stationarity gives
+\[
+ |\supp v|\,\mu_{p,b}(J)
+ =\E\sum_{j\in\supp v}\langle e_j,Ee_j\rangle
+ \ \ge\ \tfrac59 p^{L+1}(1-p)^L>0.
+\]
+Here \eqref{eq:law} extends to Borel sets by uniqueness of measures.
+The interval avoids zero, so $\nu_{p,b}(J)>0$ as well.
+This proves full support. Weak convergence puts eigenvalues in
+arbitrarily small interior intervals next to each endpoint. Together
+with $0\le b_NG_R\le I$ this proves all the asserted extreme
+limits, including the one for strictly positive eigenvalues.
+
+\section{No excess endpoint mass}
+
+Finite ranks alone do not rule out accumulation at an endpoint.
+We use a density bound for sequences with a spectral gap.
+
+\begin{lemma}\label{lem:density}
+Suppose a nonzero sequence in $\ell^2(\Z)$ has Fourier transform
+supported on an arc of length $\ell<1$. If it vanishes on a set of
+integers of two-sided density $d$, then $d\le\ell$.
+\end{lemma}
+\begin{proof}
+Modulate to center the arc. Up to these phases the coordinates are
+the integer values of an entire function
+\[
+ H(z)=\int_{-\ell/2}^{\ell/2} h(t)e^{2\pi izt}\,dt,\qquad
+ |H(z)|\le\|h\|_1e^{\pi\ell|\Im z|}.
+\]
+Choose an integer $j_0$ where $H$ is nonzero. Let $n(t)$ count its
+zeros within distance $t$ of $j_0$ with multiplicities. Jensen's
+formula, using the mean $2/\pi$ of $|\sin\theta|$, gives
+\[
+             \int_0^R n(t)\frac{dt}{t}\le2\ell R+O(1).
+\]
+The prescribed zeros give $n(t)\ge2dt+o(t)$ because shifting the
+center by a fixed integer preserves density. Integration gives the
+claim.
+\end{proof}
+
+The mean spectral measures at $e_0$ of $A=DQ_bD$ and
+$C=Q_bDQ_b$ coincide. Indeed their finite versions are the two Gram
+matrices of $P_NQ_N$, and \eqref{eq:mean} applies to both products.
+For a closed subspace $V$ write $\Pi_V$ for its projection. Put
+\[
+ u=\E\langle e_0,\Pi_{\ran D\cap\ker Q_b}e_0\rangle,\qquad
+ v=\E\langle e_0,\Pi_{\ran Q_b\cap\ker D}e_0\rangle .
+\]
+The kernel of $A$ is the orthogonal sum of $\ker D$ and
+$\ran D\cap\ker Q_b$, and likewise with the projections interchanged
+for $C$. Equating masses at zero gives
+\begin{equation}\label{eq:index}
+           1-p+u=1-b+v,\qquad p\,\nu_{p,b}\{0\}=u .
+\end{equation}
+Almost surely the selected and omitted sets have respective
+densities $p$ and $1-p$. If $p<b$, any vector in the first
+intersection vanishes on a set of density $1-p>1-b$ and has
+Fourier support in the complementary arc of length $1-b$.
+Thus $u=0$ by Lemma~\ref{lem:density}. If $p>b$, a vector in the
+second intersection vanishes on a set of density $p>b$ with
+band length $b$, so $v=0$. At $p=b$ use common uniforms to
+couple masks in increasing order of $p$. The first intersection
+increases with $p$, whence $0\le u(b)\le u(b+\eta)=\eta$ for
+$0<\eta<1-b$. This proves the zero mass in \eqref{eq:atoms}.
+
+On $\ran D$, replacing $Q_b$ by $I-Q_b$ reflects the spectrum
+by $x\mapsto1-x$. Translation of the complementary arc is a
+diagonal modulation, commuting with $D$ and preserving its
+coordinate spectral measures. Apply the zero formula with $1-b$
+to obtain the mass at one. This proves Theorem~\ref{thm:lp}.
+
+\section{The first difference from MANOVA}
+
+Let $\mu^{\rm M}_{p,b}$ be the law of the compression of two free
+projections of traces $p,b$ in the full tracial space. This is the
+MANOVA normalization in \cite[(3) and Proposition~2.4]{Ku}, with
+mass $1-\min(p,b)$ at zero.
+
+\begin{proposition}\label{prop:four}
+The moments of $\mu_{p,b}$ and $\mu^{\rm M}_{p,b}$ agree through
+order three. With $c=\min(b,1-b)$ their fourth moments satisfy
+\[
+ \int x^4\,d(\mu_{p,b}-\mu^{\rm M}_{p,b})(x)
+      =[p(1-p)]^2\big(\tfrac23c^3-c^4\big)>0 .
+\]
+For selected columns in the unit-norm convention divide this
+difference by $p b^4$.
+\end{proposition}
+
+\begin{proof}
+Use Bernoulli selection and write $Y=P_N-p_NI$, $T=Q_N-b_NI$.
+In the cyclic expansion of $\E\Tr(YT)^j$, a surviving label must
+occur at least twice by centering. Consecutive labels must differ
+also across the closing edge because $T$ has zero diagonal.
+Thus the first three traces have zero mean. The only fourth-order
+pattern is $i,j,i,j$ with $i\ne j$. By cyclic stationarity,
+\[
+ \frac1N\E\Tr(YT)^4
+    =[p_N(1-p_N)]^2\sum_{h\ne0}|(Q_N)_{h0}|^4 .
+\]
+Expanding the centered alternating product at order $j$ gives
+$\Tr(P_NQ_N)^j$ with coefficient one. Every other word reduces,
+by cyclicity and idempotence, to a lower such power or a trace
+of $I,P_N,Q_N$. The first trace is $\Tr(P_NQ_NP_N)^j$.
+For free projections all the centered alternating traces vanish.
+Induction therefore identifies the first difference of raw moments
+with the limit of the displayed expression.
+
+Strong convergence on $e_0$ implies convergence in $\ell^4$ as
+well. For nonzero $h$ the complementary band has Fourier coefficient
+$-q_h$, so we may use a band of length $c$. The overlap with its
+translate by $t\in[-1/2,1/2]$ is $(c-|t|)_+$ and its Fourier
+coefficients are the squared moduli of the band coefficients.
+Parseval, subtracting the term at zero, gives
+\[
+             \sum_{h\ne0}|q_h|^4=2\int_0^c(c-t)^2\,dt-c^4 .
+\]
+The last normalization follows by removing the padded zeros and
+scaling by $1/b$.
+\end{proof}
+
+For $p=b=1/2$ the differences are $1/768$ and $1/24$, respectively.
+For even $N$ with $p_N=b_N=1/2$, the overlap at cyclic distance
+$d\le N/2$ contains $N/2-d$ sites. The same Parseval calculation
+gives the finite centered fourth trace divided by $N$, in expectation,
+as $1/768+1/(96N^2)$.
+
+\section{Mixtures at fixed limiting ratios}
+
+We now allow arbitrary deterministic frames with unit columns.
+There is a simple closure property at fixed limiting dimension
+ratio $b$ and sampling fraction $p$.
+
+\begin{proposition}
+If finitely many probability laws arise as deterministic weak
+limits in probability of the selected Gram measures at these ratios,
+then each convex combination arises as an almost sure weak limit
+under either sampling scheme, along a sequence of dimensions.
+\end{proposition}
+
+\begin{proof}
+Work with the padded Gram matrices $P_NF_N^*F_NP_N$ so that the
+operation on measures is $\nu\mapsto(1-p)\delta_0+p\nu$ in the
+limit. For each input family the expected padded measures converge
+weakly by boundedness of integrals of bounded tests. They have the
+same limit for Bernoulli$(p)$ sampling and for uniform samples of
+any sizes $k_N/N\to p$. Indeed couple the two sets as initial
+segments of a common random permutation, using an independent
+binomial length for the former. The expected size of the symmetric
+difference is $o(N)$, and the rank bound is twice that difference.
+This argument also permits Bernoulli parameters tending to $p$.
+
+For two families choose a block of each at each stage, with both
+column counts tending to infinity. Take sufficiently many copies
+in orthogonal direct sum that the proportions of all columns in the
+two families tend to the prescribed weights. The total dimension
+ratio tends to $b$. For independent sampling the expected padded
+measure is the column-weighted mixture of the block expectations.
+For every compactly supported piecewise linear test the same rank
+bound and bounded differences argument as in \eqref{eq:mean}
+give almost sure convergence along increasing total sizes, including
+after conditioning at the target size. A countable dense family of
+such tests suffices, since the normalized trace of the padded matrix
+is $|R|/N\le1$, giving uniform tightness. Remove the padding and
+iterate for finitely many laws.
+\end{proof}
+
+When every input block is tight with exactly the same dimension
+ratio, these direct sums preserve tightness.
+
+\begin{thebibliography}{9}
+\bibitem{Fa} Brendan Farrell,
+\emph{Limiting empirical singular value distribution of restrictions
+of discrete Fourier transform matrices},
+J. Fourier Anal. Appl. \textbf{17} (2011), no.~4, 733--753.
+\doi{10.1007/s00041-010-9156-z}.
+
+\bibitem{HGMZ} Marina Haikin, Matan Gavish, Dustin G. Mixon and Ram Zamir,
+\emph{Asymptotic frame theory for analog coding},
+Found. Trends Commun. Inf. Theory \textbf{18} (2021), no.~4, 526--645.
+\doi{10.1561/0100000125}. Numbering as in
+\href{https://arxiv.org/abs/2108.12618}{arXiv:2108.12618}.
+
+\bibitem{HW} Philip Hartman and Aurel Wintner,
+\emph{The spectra of Toeplitz's matrices},
+Amer. J. Math. \textbf{76} (1954), no.~4, 867--882.
+\doi{10.2307/2372661}.
+
+\bibitem{JF} Kenan Jiang,
+\emph{Spectral edges of random restrictions of flat unitary matrices},
+\href{https://github.com/LabmemJiang/math/tree/main/farrell-fourier-minors}{preprint} (2026).
+
+\bibitem{Ku} Dmitriy Kunisky,
+\emph{Generic MANOVA limit theorems for products of projections},
+\href{https://arxiv.org/abs/2301.09543}{arXiv:2301.09543} (2023).
+
+\bibitem{McD} Colin McDiarmid, \emph{On the method of bounded differences},
+in \emph{Surveys in Combinatorics, 1989} (J. Siemons, ed.),
+London Math. Soc. Lecture Note Ser., vol.~141, Cambridge University Press,
+Cambridge, 1989, pp.~148--188. \doi{10.1017/CBO9781107359949.008}.
+\end{thebibliography}
+\end{document}

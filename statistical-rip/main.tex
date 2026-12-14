@@ -1,0 +1,393 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+
+\title[Statistical restricted isometry for tight frames]
+  {The statistical restricted isometry threshold for unit norm tight frames}
+\author{Kenan Jiang}
+\date{}
+\subjclass[2020]{Primary 42C15, Secondary 15B52, 60B20, 94A12}
+\keywords{Tight frame, statistical restricted isometry, principal submatrix, spectral edge}
+\hypersetup{pdftitle={The statistical restricted isometry threshold for unit norm tight frames},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+
+\begin{abstract}
+We determine the asymptotically optimal fraction of column sets with
+prescribed Gram distortion among real or complex unit norm tight frames,
+away from the critical distortion. For sampling fraction $p$ and redundancy
+$c$ with $0<p<1/c<1$, the threshold is
+$2\sqrt{p(1-p)(c-1)}+p|c-2|$. Below it the fraction is exponentially
+small, uniformly over the frames. A truncated Schur complement forces a
+positive proportion of the eigenvalues beyond each interior test point,
+without any hypothesis on coherence or on a limiting spectral measure.
+The obstruction persists under an $o(n)$ trace norm defect in tightness.
+Above the threshold, a real Fourier construction and a spectral edge
+theorem for sampled projections give success probabilities tending to one.
+\end{abstract}
+\maketitle
+
+\section{The optimization problem}
+
+Let $F$ have $n$ unit columns in $\mathbb K^m$, where $\mathbb K$ is
+$\mathbb R$ or $\mathbb C$. Choose a uniform $k$-element subset $S$ of
+$[n]=\{1,\ldots,n\}$, and set $G_S=F_S^*F_S$. We measure success by
+\begin{equation}\label{eq:success}
+ L(F,k,\delta)=\Pr\{\|G_S-I_k\|\le\delta\}
+ =\Pr\{1-\delta\le\lambda_{\min}(G_S),\
+                \lambda_{\max}(G_S)\le1+\delta\},
+\end{equation}
+where $\delta\ge0$ and the norm is the operator norm. A frame is tight
+if $FF^*=c_n I_m$, $c_n=n/m$. Let $L_{\mathbb K}^{\rm tight}(n,m,k,\delta)$
+be the supremum of \eqref{eq:success} over these unit norm tight frames.
+
+This is the success fraction of Haikin, Gavish, Mixon and Zamir
+\cite[(3.10)--(3.11)]{HGMZ}, with their optimization restricted to
+tight frames. There is a discrepancy in \cite[(11.3)]{HGMZ}. The
+display there gives success below the smaller of two deviations.
+By \eqref{eq:success} the fraction is nondecreasing in $\delta$ and
+both endpoint conditions must hold. For convergent extreme eigenvalues
+the transition is therefore at the larger deviation, with success on
+the high side. The largest eigenvalue must also account for any forced
+intersection of subspaces.
+
+Suppose throughout the asymptotic statements that
+\[
+ \frac mn\longrightarrow\gamma,\qquad
+ \frac kn\longrightarrow p,\qquad 0<p<\gamma<1 .
+\]
+Define $c=1/\gamma$ and
+\begin{align}
+ \ell_\pm&=\big(\sqrt{1-p}\pm\sqrt{p(c-1)}\big)^2,\qquad
+ U=\begin{cases}\ell_+,&p+\gamma\le1,\\ c,&p+\gamma>1,\end{cases}
+ \label{eq:edges}\\
+ \delta_*&=\max\{U-1,1-\ell_-\}
+    =2\sqrt{p(1-p)(c-1)}+p|c-2| .\label{eq:critical}
+\end{align}
+Indeed, $\ell_+\le c$ by Cauchy--Schwarz, with equality at
+$p=1-\gamma$. When $p+\gamma>1$ we have $c<2$. At $p=1-\gamma$,
+$1-\ell_-\ge c-1$, and $1-\ell_-$ increases up to $p=\gamma$.
+This proves \eqref{eq:critical} also in the presence of an atom at $c$.
+
+\begin{theorem}\label{th:main}
+For either scalar field there is a sharp transition in the strict regimes.
+For each fixed $0\le\delta<\delta_*$ and all sufficiently large $n$,
+\[
+ L_{\mathbb K}^{\rm tight}(n,m,k,\delta)\le e^{-b n}
+\]
+for some $b>0$. For every fixed $\delta>\delta_*$,
+$L_{\mathbb K}^{\rm tight}(n,m,k,\delta)\to1$.
+\end{theorem}
+
+The obstruction is a statement about many eigenvalues. For a Hermitian
+matrix $H$, write $N_I(H)=\tr\ind_I(H)$, counting multiplicities. Denote
+a principal submatrix by $H_S$.
+
+\begin{theorem}\label{th:mass}
+For every $\varepsilon>0$ there exist $\eta,b>0$ such that for all
+large $n$ and every orthogonal projection $Q$ of rank $m$ in dimension
+$n$, with probability at least $1-e^{-bn}$ both
+\begin{align}
+ N_{(-\infty,\ell_-+\varepsilon)}((c_n Q)_S)&\ge\eta n,\notag\\
+ N_{(U-\varepsilon,\infty)}((c_n Q)_S)&\ge\eta n.\label{eq:mass}
+\end{align}
+The same conclusion holds with $G_S$ in place of $(c_nQ)_S$ for any
+sequence of unit column matrices satisfying
+\begin{equation}\label{eq:defect}
+ D_n(F):=n^{-1}\tr|FF^*-c_nI_m|\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+The MANOVA predictions for structured frames in \cite{HZG} concern
+typical spectra. The erasure Welch bounds of \cite{EWB} control certain
+low moments. Our converse uses a different feature of tightness, namely
+the identity $G^2=c_nG$ for the full Gram matrix. We derive an inequality
+for each interior spectral parameter by comparing the two possible
+states of a single coordinate. Only the attainment argument in
+Section~\ref{sec:attain} uses the companion edge theorem \cite{J}.
+The transition here concerns tight frames in the two strict
+regimes. The optimization in \cite[(11.6)]{HGMZ} ranges over
+all unit norm frames.
+
+\section{A finite inequality for spectral counts}\label{sec:finite}
+
+In this section use the \emph{finite} ratios $c=n/m$ and $p=k/n$
+with $0<k<m<n$. Let $G=cQ$ with $Q$ as in Theorem~\ref{th:mass}.
+Thus $\tr G=n$ and $G^2=cG$. The diagonal of $G$ may vary.
+Let $J$ include each coordinate independently with probability $p$.
+Choose a sign $s\in\{1,-1\}$, $0<z<c$ and $d>0$. Put
+\[
+ B=\begin{cases}(z-d,\infty),&s=1,\\
+                  (-\infty,z+d),&s=-1,\end{cases}\qquad
+ h(x)=\begin{cases}0,&x\in B,\\(z-x)^{-1},&x\notin B.\end{cases}
+\]
+For each subset $A$ put $E_A=\ind_B(G_A)$ and $R_A=h(G_A)$,
+including zero-dimensional matrices for $A=\varnothing$. Then
+\[
+ (zI-G_A)R_A=I-E_A,\qquad sR_A\ge0,\qquad \|R_A\|\le1/d .
+\]
+In particular, an eigenvalue equal to $z$ presents no singularity.
+
+\begin{proposition}\label{prop:bound}
+Let $\rho=n^{-1}\E N_B(G_J)$ and put
+\begin{align*}
+ B_0&=(1-2p)z-1+cp,& t&=s\sqrt{pz(c-z)/(1-p)},\\
+ A_0&=z+c+c^2/d,& L_0&=\frac{1+c/d}{\sqrt p}+
+                           \frac{c}{d\sqrt{1-p}} .
+\end{align*}
+If $\ell_-<z<\ell_+$ with the finite parameters
+in \eqref{eq:edges}, then
+\begin{equation}\label{eq:bound}
+ \rho\ge
+ \left(\frac{2\sqrt{p(1-p)z(c-z)}-sB_0}
+ {c+(1-p)(A_0+2|t|)L_0}\right)^2>0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Independently choose $i$ uniformly from $[n]$ and put
+$S=J\setminus\{i\}$, $T=S\cup\{i\}$. These two coupled sets are
+used only within this proof. Write
+\[
+ a=z-G_{ii}-G_{iS}R_SG_{Si},\qquad b=(R_T)_{ii},\qquad v=\E b .
+\]
+We have $|a|\le A_0$ and $sb\ge0$. In the order $i,S$, take
+$u=(1,R_SG_{Si})^{\mathsf T}$ and $w=(0,E_SG_{Si})^{\mathsf T}$,
+where the second entries denote column blocks. Block multiplication
+gives $(zI-G_T)u=ae_i-w$. Multiplying by $e_i^*R_T$ yields
+\begin{equation}\label{eq:schur}
+ ab=1-e_i^*E_Tu+e_i^*R_Tw .
+\end{equation}
+For the included coordinate,
+$\E(E_T)_{ii}=\rho/p$ and $\E\tr R_J=npv$.
+For the excluded coordinate use
+$G_{J,J^c}G_{J^c,J}=cG_J-G_J^2$ to get
+\begin{align*}
+ n(1-p)\E\|w\|^2
+ &=\E\sum_{i\notin J}G_{iJ}E_JG_{Ji}\\
+ &=\E\tr E_J(cG_J-G_J^2)\le c^2n\rho .
+\end{align*}
+As $\|u\|\le1+c/d$, $\|E_Te_i\|^2=(E_T)_{ii}$ and
+$\|R_T\|\le1/d$, Cauchy--Schwarz in \eqref{eq:schur} gives
+\begin{equation}\label{eq:error}
+                       \E|ab-1|\le L_0\sqrt{\rho}.
+\end{equation}
+
+A second average over excluded coordinates gives
+\[
+ (1-p)\E a=(1-p)(z-1)-n^{-1}\E\tr R_J(cG_J-G_J^2).
+\]
+Use $x(c-x)=z(c-z)+(x-z)(c-x-z)$ and
+$\E|J|=\E\tr G_J=np$. We obtain
+\begin{align}
+ (1-p)\E a&=B_0+pz(z-c)v+e,\label{eq:mean}\\
+ e&=-n^{-1}\E\tr E_J((c-z)I-G_J),\qquad |e|\le c\rho .\notag
+\end{align}
+Now
+\[
+ a-2t+t^2 b=b(a-t)^2-(a-2t)(ab-1).
+\]
+Multiply by $s$ and take expectations. By \eqref{eq:error} the result
+is bounded below by $-(A_0+2|t|)L_0\sqrt{\rho}$. The choice of $t$
+cancels $v$ in \eqref{eq:mean}, leaving
+\begin{equation}\label{eq:obstacle}
+ 2\sqrt{p(1-p)z(c-z)}-s B_0
+ \le c\rho+(1-p)(A_0+2|t|)L_0\sqrt{\rho}.
+\end{equation}
+The left side is positive for either sign since
+\begin{equation}\label{eq:disc}
+ B_0^2-4p(1-p)z(c-z)=(z-\ell_-)(z-\ell_+)<0 .
+\end{equation}
+Since $\rho\le1$, this proves \eqref{eq:bound}.
+\end{proof}
+
+\section{Fixed size and trace norm stability}\label{sec:transfer}
+
+For any half-line $B$, adding or deleting one coordinate changes
+$N_B(G_J)$ by at most one, by principal submatrix interlacing.
+If $\rho\ge\rho_0>0$, bounded differences \cite{McD} gives
+\begin{equation}\label{eq:tail}
+ \Pr\{N_B(G_J)<n\rho_0/2\}\le \exp(-n\rho_0^2/2).
+\end{equation}
+Conditional on $|J|=k$, $J$ is a uniform $k$-set. For $p=k/n$
+bounded away from zero and one, Stirling's formula gives
+$\Pr\{|J|=k\}\gg n^{-1/2}$. Thus the right side of \eqref{eq:tail}
+need only be multiplied by $C\sqrt n$ after conditioning.
+
+\begin{proof}[Proof of Theorem~\ref{th:mass}]
+Return to the limiting parameters in \eqref{eq:edges}. Choose $z$
+strictly inside $(\ell_-,\ell_+)$ sufficiently close to $\ell_-$ and
+$d>0$ such that $z+d<\ell_-+\varepsilon$. Apply
+Proposition~\ref{prop:bound} with $s=-1$ and these fixed $z,d$.
+By continuity in the finite ratios, \eqref{eq:bound} gives a common
+positive lower bound for all large $n$. For $p+\gamma\le1$ choose
+another interior $z$ and $d>0$ with $z-d>\ell_+-\varepsilon$ and
+use $s=1$. This includes $p+\gamma=1$, where $\ell_+=c$.
+For $p+\gamma>1$ the coordinate subspace on $S$ intersects the range
+of $Q$ in dimension at least $k+m-n$. This gives at least $k+m-n$
+eigenvalues exactly $c_n$, and $(k+m-n)/n\to p+\gamma-1>0$.
+Combining these estimates with \eqref{eq:tail} proves the assertion
+for projections, after decreasing the constants.
+
+For a general $F$, take $Q$ to project onto any $m$-dimensional space
+containing the range of $F^*$. Singular value decomposition gives
+\[
+ \|F^*F-c_nQ\|_1=\tr|FF^*-c_nI_m|=nD_n(F),
+\]
+where $\|\cdot\|_1$ is the trace norm. Compression cannot increase this
+norm. For two Hermitian matrices the sum of the absolute differences
+of corresponding ordered eigenvalues is at most the trace norm of
+their difference. Indeed one can add its positive part and subtract
+its negative part successively, using monotonicity and the trace at
+each step. Apply the projection result with $\varepsilon/2$ and
+constant $\eta_0$. Moving half the $\eta_0 n$ counted eigenvalues
+out of the enlarged half-line costs at least $\eta_0n\varepsilon/4$
+in trace norm. Thus $D_n(F)<\eta_0\varepsilon/4$ suffices for
+\eqref{eq:mass} with $\eta=\eta_0/2$.
+\end{proof}
+
+For $\delta<\delta_*$ choose $0<\varepsilon<\delta_*-\delta$.
+On the event in \eqref{eq:mass} at least one endpoint condition
+in \eqref{eq:success} fails. This proves the first assertion of
+Theorem~\ref{th:main}, and yields the same exponential bound under
+\eqref{eq:defect}. More generally, if $L(F,k,\delta)\ge\exp(-o(n))$
+for a sequence of unit column matrices, the preceding argument forces
+$D_n(F)\ge\eta_0\varepsilon/4$ for all sufficiently large $n$.
+For $\exp(o(n))$ tight frames of the same dimensions, a union bound
+also supplies a single $k$-set violating the prescribed distortion for
+all of them, even after individual column permutations fixed in advance.
+
+\begin{corollary}\label{cor:rate}
+Let $(k/n,m/n)$ range in a compact subset of $0<p<\gamma<1$ and
+compute $\delta_*$ from these finite ratios. There exist
+$a,C,\varepsilon_0>0$ depending only on the compact set such that,
+for $0<\varepsilon<\varepsilon_0$,
+\begin{equation}\label{eq:rate}
+ L_{\mathbb K}^{\rm tight}(n,m,k,\delta_*-\varepsilon)
+ \le C\sqrt n\,\exp(-an\varepsilon^{12}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+If $c\ge2$, then $p+\gamma<1$ and $\ell_+=1+\delta_*$.
+Use $s=1$, $z=\ell_+-\varepsilon/2$. If $c<2$, then
+$\ell_-=1-\delta_*$ and we use $s=-1$, $z=\ell_-+\varepsilon/2$.
+In both cases $d=\varepsilon/2$ makes every eigenvalue in $B$ a
+strict violation. The length $\ell_+-\ell_-$ is uniformly positive.
+For small $\varepsilon$ the two positive factors
+$2\sqrt{p(1-p)z(c-z)}\pm B_0$ are bounded above and, by
+\eqref{eq:disc}, their product is bounded below by a positive
+constant times $\varepsilon$. The denominator inside the square
+in \eqref{eq:bound} is $O(\varepsilon^{-2})$. Thus
+$\rho\gg\varepsilon^6$, and \eqref{eq:tail} with conditioning gives
+\eqref{eq:rate}.
+\end{proof}
+
+In particular a fixed positive success fraction requires a distortion
+of at least $\delta_*-O((\log n/n)^{1/12})$.
+
+\section{Attainment by real frames}\label{sec:attain}
+
+We state explicitly the input from
+\cite[Theorem~4.1 and Corollary~7.1]{J}.
+For deterministic projections $Q$ of rank $m$ satisfying
+\begin{equation}\label{eq:flat}
+ \max_{i,j}\big|Q_{ij}-(m/n)\ind_{i=j}\big|
+       \le C n^{-1/2+1/32768},
+\end{equation}
+the extreme eigenvalues of $(c_nQ)_S$ converge in probability
+to $\ell_-$ and $U$ for the uniform $k$-set in our range of ratios.
+Indeed, the projection edges there are $\gamma\ell_\pm$, with top
+edge $1$ when $p+\gamma>1$. The rank assertion for $p<\gamma$
+removes any zero eigenvalue on the selected coordinates with
+probability tending to one. For each fixed positive tolerance the
+exceptional probability is at most $C'e^{-b'n^{1/65536}}$ for large
+$n$. This is the only step requiring a result on edge convergence.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:main}]
+In the Fourier matrix of order $n$, take the constant row if $m$
+is odd. From $j=1,\ldots,\lfloor(n-1)/2\rfloor$ choose
+$\lfloor m/2\rfloor$ distinct frequencies. For each, take the two
+real rows
+\[
+ \sqrt{2/n}\cos(2\pi jh/n),\qquad
+ \sqrt{2/n}\sin(2\pi jh/n),\qquad 0\le h<n .
+\]
+There are enough frequencies for all large $n$. The resulting real
+matrix $V$ has orthonormal rows and every column has squared norm
+$m/n$. For a nonzero difference $h$ modulo $n$, the corresponding
+entry of $Q=V^*V$ is the sum of $2\cos(2\pi jh/n)/n$ over the
+chosen frequencies, plus the possible constant term $1/n$.
+The sum over all eligible frequencies is $O(1/n)$ by the complete
+geometric sum, which omits at most two self-inverse frequencies here.
+
+Select the frequencies independently with common probability equal
+to the prescribed fraction. It tends to $\gamma$. By Hoeffding's
+inequality \cite{Hoeffding}, the probability of a deviation larger
+than $A\sqrt{\log n/n}$ from the mean for any given difference is
+$O(n^{-3})$ for a sufficiently large constant $A$. Conditioning on
+the prescribed number costs at most $O(\sqrt n)$ as before. A union
+bound over the differences gives a deterministic selection satisfying
+\eqref{eq:flat} for each large $n$. Now $F=\sqrt{c_n}\,V$ is a real
+unit norm tight frame, also admissible over $\mathbb C$. The quoted
+edge theorem gives $L(F,k,\delta)\to1$ for every $\delta>\delta_*$.
+\end{proof}
+
+For example, $\gamma=1/2$ and $p=1/10$ give $[\ell_-,U]=[0.4,1.6]$
+and $\delta_*=0.6$ for a random support of fixed positive density.
+
+\subsection*{An exact finite check}
+For three rank-four projections of order eight, the script
+\texttt{verify\_statistical\_rip.py} uses rational arithmetic to check
+\eqref{eq:schur} on all $6{,}144$ pairs of masks and excluded
+coordinates across the six tests. It also checks \eqref{eq:mean}
+and \eqref{eq:bound}. Each test takes $p=d=1/4$, with $z=1/2$
+for the lower test and $z=3/2$ for the upper test.
+The examples include nonconstant diagonals and eigenvalues exactly
+at $z$. This check is independent of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{HGMZ} Marina Haikin, Matan Gavish, Dustin G. Mixon and Ram Zamir,
+\emph{Asymptotic frame theory for analog coding},
+Found. Trends Commun. Inf. Theory \textbf{18} (2021), no.~4, 526--645.
+\doi{10.1561/0100000125}. Numbering as in
+\href{https://arxiv.org/abs/2108.12618}{arXiv:2108.12618}.
+
+\bibitem{HZG} Marina Haikin, Ram Zamir and Matan Gavish,
+\emph{Random subsets of structured deterministic frames have MANOVA spectra},
+Proc. Natl. Acad. Sci. USA \textbf{114} (2017), no.~26, E5024--E5033.
+\doi{10.1073/pnas.1700203114}.
+
+\bibitem{EWB} Marina Haikin, Ram Zamir and Matan Gavish,
+\emph{Frame moments and Welch bound with erasures},
+in \emph{2018 IEEE International Symposium on Information Theory},
+IEEE, 2018. \doi{10.1109/ISIT.2018.8437468}.
+\href{https://arxiv.org/abs/1801.04548}{arXiv:1801.04548}.
+
+\bibitem{Hoeffding} Wassily Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), no.~301, 13--30.
+\doi{10.1080/01621459.1963.10500830}.
+
+\bibitem{J} Kenan Jiang,
+\emph{Spectral edges of sampled projections and optimal frame performance},
+companion manuscript, 2026.
+
+\bibitem{McD} Colin McDiarmid, \emph{On the method of bounded differences},
+in \emph{Surveys in Combinatorics, 1989} (J. Siemons, ed.),
+London Math. Soc. Lecture Note Ser., vol.~141, Cambridge University Press,
+Cambridge, 1989, pp.~148--188. \doi{10.1017/CBO9781107359949.008}.
+\end{thebibliography}
+\end{document}

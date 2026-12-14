@@ -1,0 +1,576 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+
+\title[Hodge classes on chain hypersurfaces]{The Hodge conjecture for chain hypersurfaces and explicit cycles on septic fourfolds}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={The Hodge conjecture for chain hypersurfaces and explicit cycles on septic fourfolds}}
+\begin{document}
+\begin{abstract}
+In every positive even dimension the chain hypersurface of degree
+$d$ has middle Hodge rank $d$, with two corrections of size four
+and eight in specified congruence classes. We prove this by comparing
+successive dimensions and classifying the diagonal characters whose
+whole rational orbit has middle type. We give algebraic representatives
+by joins of points and explicit differences of curves. For septic
+fourfolds a basis consists of seven planes and eight surface
+differences. We compute their intersection matrix and carry it to
+a family of smooth deformations. A separate argument at split primes
+gives an exact rank criterion in that family.
+\end{abstract}
+\maketitle
+
+\section{The fixed equation}
+
+Let $d\ge3$, $r=d-1$, and let $s$ be even and nonnegative. Write
+\begin{equation}\label{chain}
+ Z_s=\{x_0^r x_1+x_1^r x_2+\cdots+x_s^r x_{s+1}
+                  +x_{s+1}^{d}=0\}\subset\PP^{s+1}.
+\end{equation}
+If the first nonzero coordinate is $x_i$, $i\le s$, vanishing of
+the $i$th partial forces $x_{i+1}=0$, so the next partial is
+$x_i^r\ne0$. The last coordinate point does not lie on $Z_s$.
+This proves smoothness over $\C$ and in characteristic prime to $r$.
+We use rational cohomology, and write $\Hdg^m(X)$ for the rational
+classes of type $(m,m)$ in $H^{2m}(X)$.
+
+\begin{theorem}\label{main}
+For $s=2m\ge2$ the rational Hodge conjecture holds in all
+codimensions on $Z_s$. The full middle rank is
+\[
+ \dim\Hdg^m(Z_s)=d+\eps(d),\qquad
+ \eps(d)=4\,\mathbf 1_{d\equiv3\pmod 8}
+                 +8\,\mathbf 1_{d\equiv7\pmod {24}}.
+\]
+A basis consists of $d$ linear spaces and, in the two exceptional
+cases, the iterated cones over the $\eps(d)$ curve differences
+of Section~\ref{curves}.
+\end{theorem}
+
+The surface numbers agree with the Delsarte surface calculation
+of Heijne \cite[Appendix, entry 69]{He}. The issue in larger
+dimension is whether further rational orbits can occur. The
+hyperplane $x_1=0$ cuts out a cone over $Z_{s-2}$. We compute its
+pairing, remove the corresponding summand, and show that no new
+orbit contributes once $s\ge4$. For the geometry of joins and
+their periods see also \cite{JV}. Only the last section uses an
+arithmetic comparison theorem. The proof for the fixed complex
+hypersurface uses the classical residue description \cite{Gr}.
+
+\section{The cone correspondence}
+
+For a smooth hypersurface of dimension $2m$ write $P_X$ for the
+orthogonal complement of $h_X^m$ in middle cohomology, where $h_X$
+is the hyperplane class. We suppress the Tate twists of Gysin maps.
+
+\begin{lemma}\label{cone}
+Suppose that a linear section of codimension $c$, $1\le c\le m$,
+of a smooth degree $d$ hypersurface $X^{2m}$ is the cone with
+vertex $L=\PP^{c-1}$ over a smooth degree $d$ hypersurface $Y^{2b}$,
+$b=m-c$. With the convention of lines, put
+\[
+ Y\xleftarrow{p}\widetilde D=\PP_Y(\OO^{\oplus c}\oplus\OO_Y(-1))
+  \xrightarrow{f} X,\qquad C=f_*p^*,\quad C^t=p_*f^* .
+\]
+Then $Ch_Y^b=h_X^m$, $C^t h_X^m=h_Y^b$ and
+$C^t C|_{P_Y}=(1-d)^c\,\mathrm{id}$. In particular $C$ is
+injective and takes a middle-dimensional subvariety to its join
+with $L$. This includes the case of $d$ points on a line.
+\end{lemma}
+
+\begin{proof}
+Cutting by $b$ further hyperplanes through $L$ gives the first
+identity. Write $H=f^*h_X$, $h=p^*h_Y$. The projective bundle
+formula gives $p_*H^{c+i}=h_Y^i$, hence the second identity and
+preservation of primitive parts in both directions.
+
+Blow up the ambient projective space along $L$ with exceptional
+divisor $E$. The strict transform $\pi:\widehat X\to X$ has
+divisor class $dH-E$. In the blown-up ambient space the strict
+transform $\widetilde D$ is cut out by $c$ divisors of class
+$H-E$ and one of class $d(H-E)$, by projection from the vertex.
+This description removes the extra exceptional component of
+the scheme intersection with $\widehat X$. On $\widetilde D$ one
+has $H-E=h$. For $j:\widetilde D\hookrightarrow\widehat X$ the
+normal bundle sequence thus gives
+\[
+ c(N_j)=\frac{(1+h)^c(1+dh)}{1+(d-1)H+h}.
+\]
+For $\alpha\in P_Y$ we have $j_*p^*\alpha=\pi^*C\alpha$. Indeed,
+pushforward gives the claimed component pulled back from $X$.
+The remaining blowup summands are generated by exceptional
+pushforwards of products from $L$ and powers of the relative
+hyperplane. The intersection with $\widetilde D$ is the reduced
+divisor $L\times Y$, on which $H,h$ come from the two factors.
+Every such pairing contains $\int_Y\alpha h_Y^b=0$. This proves
+the assertion by the orthogonal blowup decomposition.
+For $\alpha,\beta\in P_Y$, self-intersection now gives
+\[
+ (C\alpha,C\beta)_X
+ =\int_{\widetilde D}p^*(\alpha\beta)c_c(N_j)
+ =(1-d)^c(\alpha,\beta)_Y ,
+\]
+since only the coefficient of $H^c$ survives. Nondegeneracy
+finishes the proof.
+\end{proof}
+
+\section{Characters contributed in one dimension step}
+
+For the section $x_1=0$ use Lemma~\ref{cone} with $c=1$, and set
+\[
+ P_{Z_s}=C_sP_{Z_{s-2}}\perp W_s,\qquad M=r^{s+1},
+ \qquad A=\sum_{j=0}^s(-r)^j .
+\]
+The group $\mu_M$ acts with weights $(1,-r,\ldots,(-r)^s,0)$.
+Its subgroup $\mu_r$ scales only $x_0$ and fixes the image of
+$C_s$ pointwise.
+
+\begin{proposition}\label{chars}
+The summand $W_s$ consists of one line for each exponent $a$
+modulo $M$ with $r\nmid a$. Write $a/M=u/e$ in lowest terms.
+Then $e\mid r^{s+1}$ and $e\nmid r^s$. The Hodge type of the
+line, up to interchanging the two indices by inverting characters,
+is $(s+1-B(u),B(u)-1)$, where
+\begin{equation}\label{balance}
+ B(u)=\sum_{j=0}^s\left\{\frac{(-r)^ju}{e}\right\}
+                  +\left\{\frac{-Au}{e}\right\}.
+\end{equation}
+Braces denote fractional part. A rational orbit contributes its
+full dimension precisely when $B(u)=s/2+1$ for all units modulo
+$e$. Otherwise it contributes zero.
+\end{proposition}
+
+\begin{proof}
+Stratify the coordinate boundary by its vanishing coordinates.
+If $x_0=0$, the subgroup $\mu_r$ acts trivially. Otherwise, up to
+the first zero $x_j$ the weights $1,-r,\ldots,(-r)^{j-1}$ and
+zero weights thereafter extend its action to a connected torus.
+Such an action is trivial on compactly supported cohomology,
+by constancy of the induced action in a connected family.
+Localization therefore identifies the nontrivial $\mu_r$-part
+with that of the open torus section, using compact supports.
+
+Set $x_{s+1}=1$ and $y_i=x_i^r x_{i+1}$. This torus isogeny of
+degree $M$ has kernel $\mu_M$ and the target section is
+$1+\sum y_i=0$. A covering Fermat open set is given by $y_i=z_i^M$.
+Solving backwards gives Laurent monomials with integral exponents,
+in particular
+\[
+ x_0=\prod_{i=0}^s z_i^{(-1)^i r^{s-i}} .
+\]
+The last exponent is a unit modulo $M$. By finite \'etale trace
+the desired character pulls back to the Fermat character which,
+after reversal and homogenization, has fractional coordinates
+\[
+          \frac{u}{e}(1,-r,\ldots,(-r)^s,-A).
+\]
+All are nonzero modulo one, since $e\nmid r^s$ and $A$ is a unit.
+There is no such character on the Fermat boundary, where scaling
+a vanishing coordinate fixes the stratum.
+
+For positive residues $b_i<M$ with $\sum b_i=Mk$, the Fermat
+Jacobian ring has one monomial $\prod z_i^{b_i-1}$ of this
+character after multiplication by the projective volume form.
+Its residue of pole order $k$ has type $(s+1-k,k-1)$ by \cite{Gr}.
+Here $k=B(u)$. We get $M-M/r$ lines. The primitive Betti number
+is $r(r^{s+1}+1)/(r+1)$ by the Euler class and weak Lefschetz.
+Its difference from the preceding even dimension is exactly
+$M-M/r$, proving the assertion about $W_s$. Finally the character
+projectors have cyclotomic coefficients. For a rational vector a
+nonzero projection forces all its conjugate projections to be
+nonzero. Conversely an entire orbit of middle type is cut out
+by a rational idempotent.
+\end{proof}
+
+\section{Classification of the balanced orbits}
+
+\begin{lemma}\label{classify}
+For $s\ge2$ even and $e\mid r^{s+1}$, $e\nmid r^s$, the sum
+\eqref{balance} is constant on the units exactly in the following
+cases:
+\[
+\begin{array}{c|c|c|c}
+s&e&r&\varphi(e)\\ \hline
+2&8 &2\bmod 8 &4\\
+2&24&6\bmod 24&8
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Opposite units have sums adding to $s+2$. Choose a prime $\ell$
+with $a=v_\ell(r)$ and $b=v_\ell(e)>sa$, so $b\ge3$. Replacing
+$u$ by $u+ke/\ell$, $0\le k<\ell$, preserves units and all terms
+except the first and last. Since $A\equiv1\bmod\ell$, constancy
+requires the fractional parts of $u/e+k/\ell$ and $Au/e+k/\ell$
+to wrap around at the same step. Thus
+\[
+ \lfloor\ell\{u/e\}\rfloor=\lfloor\ell\{Au/e\}\rfloor .
+\]
+Every power of $A$ preserves each of these intervals on units.
+For $q\mid e$ prime, $A\equiv1\bmod q$, so its order on the
+$q$-primary part is a power of $q$. Also $v_\ell(A-1)=a$.
+If $\ell$ is odd or $a\ge2$, the binomial theorem gives
+$v_\ell(A^{\ell^j}-1)=a+j$. Raise $A$ to the power
+$\ell^{b-a-1}$ times the product of its orders on the other
+primary parts. The result is $1+te/\ell\bmod e$ with
+$0<t<\ell$, moving $1$ out of its interval.
+
+It follows that $\ell=2$, $a=1$, $b=s+1$. Write $e=2^b w$ with
+$w$ odd. An odd power $A_0$ of $A$ is one modulo $w$ and three
+modulo four. It preserves the two halves modulo $e$. If $w\ge5$,
+write $u=x+jw$ with $x=2,4$ and $j$ odd modulo $2^b$. These are
+units. For either $x$, multiplication induces
+\[
+          j\longmapsto A_0 j+(A_0-1)x/w .
+\]
+Both permutations preserve the lower half of the odd residues.
+Composing one with the inverse of the other gives a translation
+by $2(A_0-1)/w$, of valuation two. A consecutive proper half
+of the cyclic sequence of odd residues has no such period.
+
+Put $M'=2^{b-1}$. An affine permutation $j\mapsto a'j+c'$ of
+$\Z/M'$ preserving $I=[0,M'/2)$ has $a'=\pm1\bmod M'$. Indeed
+$|I\cap(I+a')|=|I\cap(I+1)|=M'/2-1$. If $a'\equiv3\bmod4$,
+then $a'=-1$ and $c'=M'/2-1$ modulo $M'$.
+
+For $w=3$, $3\mid r$ and $A\equiv1\bmod3$. Apply this observation
+to $u=1+6j$, with affine map $Aj+(A-1)/6$. We obtain
+$A\equiv-1\bmod 2^{b-1}$ and $A\equiv3\cdot2^{b-1}-5\bmod 2^b$,
+so $2^{b-1}\mid4$. Thus $b=3$, $s=2$ and $A\equiv7\bmod8$.
+Since $(1+r)A=1+r^{s+1}$, we find $r\equiv6\bmod24$.
+
+For $w=1$ use $u=1+2j$ and $Aj+(A-1)/2$. This gives
+$A\equiv2^{b-1}-1\bmod 2^b$, a self-inverse residue. Consequently
+$-r\equiv 2+2^{b-1}\bmod 2^b$. At $u=1$ the residues are
+\[
+ 1,\quad 2+2^{b-1},\quad 4,8,\ldots,2^{b-1},\quad 1+2^{b-1}.
+\]
+Their sum is $2\cdot2^b$, forcing $s=2$ and $r\equiv2\bmod8$.
+Conversely the tuples $(1,6,4,5)$ modulo eight and $(1,18,12,17)$
+modulo twenty-four have residue sums $16$ and $48$ after multiplying
+by $1,3$ and $1,5,7,11$, respectively. Negation covers all
+remaining units.
+\end{proof}
+
+\section{Ordinary cycle representatives}\label{curves}
+
+By Proposition~\ref{chars} and Lemma~\ref{classify}, only the
+surface can contribute classes in addition to the iterated images
+of the $d$ points of $Z_0$. The latter give $d$ independent
+$m$-planes by Lemma~\ref{cone}. We give explicit representatives
+for the remaining classes instead of appealing to the Lefschetz
+theorem on divisors.
+
+Write $d=2k+1$ in an exceptional case. Take $k_0=1$ if
+$d\equiv3\bmod8$, and $k_0=3$ if $d\equiv7\bmod24$. Thus
+$k=k_0 l$ with $l=4j+1$. Write the surface $Z_2$ as
+\[
+ Y_k:\quad z^{2k}a+a^{2k}b+b^{2k}c+c^{2k+1}=0 .
+\]
+On its torus open set $c=1$, $zab\ne0$, the formulas
+\begin{equation}\label{cover}
+ U=b^{-2j}a^k,\qquad V=b^j z^k/a^{(k-1)/2},\qquad B=b^l
+\end{equation}
+give a finite \'etale surjection onto the torus surface
+$UV^2+U^2B+B^{2k_0}+1=0$. This is a base change of a torus
+isogeny of degree $k^2l$. Use the two signs in the appropriate row
+of the following table, with $\eta^2=-1/\lambda$:
+\[
+\begin{array}{c|c|c|c}
+ k_0&U&V&\text{constants}\\\hline
+ 1&\lambda&\pm\eta(B+1)&\lambda^2=2\\
+ 3&\lambda(B^2+1)&\pm\eta(B^2+\rho B+1)&
+          \rho^2=-3,\quad\lambda^2=2\rho
+\end{array}
+\]
+Let $\delta_k$ be the difference of the closures of the inverse
+images. The involution $z\mapsto-z$ exchanges the curves.
+
+\begin{proposition}\label{basis}
+For a diagonal generator $\tau$ of order $r^3$ on $Y_k$,
+the classes $\tau_*^i\delta_k$ for $0\le i<\eps(d)$ give a
+basis of the new rational Hodge classes.
+\end{proposition}
+
+\begin{proof}
+Every irreducible boundary curve is stable under the involution.
+For $z=0$ or $a=0$ this is immediate. At $b=0$ the equation
+$z^{2k}a+c^{2k+1}=0$ is irreducible, and at $c=0$ the two factors
+are $a$ and $z^{2k}+a^{2k-1}b$. Irreducibility follows by
+primitivity in the linear variable. Since the kernel of restriction
+in degree two is generated by boundary divisor classes, restriction
+is injective on the negative eigenspace.
+
+For $k=k_0=1$ the two curves are distinct lines of self-intersection
+$-1$. For $k=k_0=3$ they are
+\begin{equation}\label{septiccurves}
+ A^\pm:\qquad a^3=\lambda c(b^2+c^2),\qquad
+ z^3=\pm\eta a(b^2+\rho bc+c^2).
+\end{equation}
+Substitution works since
+$(b^2+\rho bc+c^2)^2=b^4-b^2c^2+c^4+2\rho bc(b^2+c^2)$.
+The monic equations give a free algebra of rank nine over the
+chart $c=1$ of the base $[b:c]$, and likewise at infinity.
+Over $\C(b)$ we get
+\[
+ z^9=(\pm\eta)^3\lambda(b^2+1)(b^2+\rho b+1)^3 .
+\]
+The simple zero at $b=\sqrt{-1}$ gives irreducibility by
+Eisenstein. The complete intersections are integral of degree
+nine and genus ten. Adjunction with $K_{Y_3}=3h$ gives
+$(A^\pm)^2=18-27=-9$. In both cases the difference is nonzero
+by nonnegativity of the intersection of distinct integral curves.
+It remains nonzero on the torus, so the difference downstairs in
+\eqref{cover} is nonzero. Finite \'etale trace now gives the same
+conclusion for every $k$ in the corresponding progression.
+
+The involution is $\tau^{r^3/2}$. It fixes the old lines, whereas
+the exponents $(r^3/e)u$ of the exceptional orbit are odd, for
+$e=8$ or $24$. The negative rational Hodge space is thus the single
+irreducible cyclotomic representation of order $e$. Any nonzero
+vector in it and its first $\varphi(e)-1$ translates form a basis.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Iterate Lemma~\ref{cone} on the basis just constructed. The rank
+calculation shows that these classes exhaust the middle Hodge
+space. Weak Lefschetz and duality give only hyperplane powers in
+the other even degrees.
+\end{proof}
+
+\section{Seven planes and eight surface differences}
+
+In $\PP^5$ choose linear forms $v,a,b,c,W$, a sextic $H$, and a
+cubic $Q$. Assume $v,a,b,c$ independent and
+\begin{equation}\label{deform}
+ X:\quad vH+aQ^2+b(aW^2)^2+b^6c+c^7=0
+\end{equation}
+smooth. In coordinates $u,v,z,a,b,c$ we obtain $Z_4$ by taking
+$H=u^6+v^5z$, $Q=z^3$, $W=a$. Let $L_\nu$ be the planes cut out
+by $v=a=0$ and one of the seven linear factors of $c(b^6+c^6)$.
+Fix a primitive $216$th root $\xi$. For $0\le j\le7$ put
+\[
+ (Q',a',W',b',c')=(\xi^{-3j}Q,\xi^{6j}a,\xi^{6j}W,\xi^{-36j}b,c).
+\]
+Using the constants of \eqref{septiccurves}, define $B_j^\pm$ by
+\begin{equation}\label{surfaces}
+ v=0,\qquad a'(W')^2=\lambda c'((b')^2+(c')^2),\qquad
+ Q'=\pm\eta W'((b')^2+\rho b'c'+(c')^2).
+\end{equation}
+Use fundamental cycles with multiplicities and put
+$E_j=[B_j^+]-[B_j^-]$.
+
+\begin{theorem}\label{gram}
+For all smooth members of \eqref{deform}, order the classes by
+the seven planes followed by the pairs $(E_j,E_{j+4})$, $0\le j<4$.
+With $J$ the all-ones matrix of size seven their Gram matrix is
+\[
+ \mathcal G=(36I_7-5J)\ \oplus\
+           \bigoplus_{j=0}^3 216\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+Thus the classes are independent. The inverse blocks are
+$(I_7+5J)/36$ and $\frac1{648}\left(\begin{smallmatrix}
+2&-1\\-1&2\end{smallmatrix}\right)$. For any class in this span
+its coordinates are obtained by applying $\mathcal G^{-1}$ to
+its integrals over the listed cycles.
+\end{theorem}
+
+\begin{proof}
+First take the chain member. Its surfaces are cones over the
+curves $A_j^\pm=\sg^j A^\pm$, where
+$\sg(z,a,b,c)=(\xi z,\xi^{-6}a,\xi^{36}b,c)$. Set $t=\xi^9$ of
+order $24$. Over $[b:c]$ the equations are
+\begin{align*}
+ a^3&=R_j=\lambda c\,t^{-2j}(t^{-8j}b^2+c^2),\\
+ z^3&=\pm a M_j,\qquad
+ M_j=\eta t^j(t^{-8j}b^2+\rho t^{-4j}bc+c^2).
+\end{align*}
+For $1\le j\le7$ the intersection $A_0^+\cap A_j^\epsilon$ is
+cut on $A_0^+$ by $R_0-R_j$ and $a(M_0-\epsilon M_j)$,
+$\epsilon=\pm1$. The former, divided by $\lambda$, is
+$c(Ab^2+Bc^2)$ with $A=1-t^{-10j}$, $B=1-t^{-2j}$ nonzero.
+At each of its three simple roots the length is nine if
+$M_0=\epsilon M_j$, three if this fails but $R_0=0$, and zero
+otherwise. This follows by first imposing the equation in the
+monic cubic algebra for $a$ and then adjoining $z$.
+
+At infinity the length is three since $1-\epsilon t^{-7j}\ne0$.
+At the two finite roots, if $3\mid j$, then $b^2=-1$ and
+$M_0-\epsilon M_j=\eta\rho b(1-\epsilon t^{-3j})\ne0$ in the chart
+$c=1$. Otherwise $R_0\ne0$ and $M_0^2=M_j^2$ by the surface
+equation. They cannot both vanish, as the ratio of the roots of
+$x^2+\rho x+1$ plus its inverse is $-5$ and $t^{-4j}\ne1$.
+Each root therefore selects exactly one sign. Substituting
+$b^2=-B/A$ leaves linear coefficient $\eta\rho(1-\epsilon t^{-3j})$
+in the difference. For $j\ne4$ in this case each sign selects one
+root. For $j=4$ the negative sign has zero linear coefficient and
+must select both. We obtain
+\[
+\begin{array}{c|rrrrrrr}
+ j&1&2&3&4&5&6&7\\\hline
+ A_0^+\cdot A_j^+&12&12&9&3&12&9&12\\
+ A_0^+\cdot A_j^-&12&12&9&21&12&9&12
+\end{array}
+\]
+For $j=0$ the opposite signs give length
+$3\deg(R_0M_0^3)=27$, by taking the determinant of multiplication
+by $aM_0$ and then adjoining $z$. With the self-intersection $-9$
+this gives diagonal $-72$, entries $-36$ at distance four and zero
+elsewhere for the differences. The involution gives zero mixed
+pairings with the seven lines. Those lines have self-intersection
+$-5$ and meet pairwise transversely in one point. Their matrix is
+$J-6I_7$. Subtract $J/7$ for the hyperplane part, multiply the
+primitive pairing by $-6$ by Lemma~\ref{cone}, and add back $J/7$.
+The asserted blocks follow.
+
+For the general member set $D=a'(W')^2$ and
+$P=(b')^2+\rho b'c'+(c')^2$. Modulo the equations for $v,Q'$,
+the defining polynomial reduces to
+$-DP^2/\lambda+b'D^2+(b')^6c'+(c')^7$, zero on substituting
+the equation for $D$. Thus the polynomial lies in the ideal of
+\eqref{surfaces}. Write it as $\sum_{i=1}^3 f_i g_i$ with the
+three defining forms $f_i$ and complements of positive degree.
+A projective common zero of all six forms would be a singular
+point of $X$. They therefore form a regular sequence, and the
+surfaces are complete intersections of type $(1,3,3)$. Their
+Hilbert polynomials are constant on the connected smooth parameter
+open set, giving flat families. The classes are parallel and the
+calculation carries over.
+\end{proof}
+
+\section{A rank test by reduction}
+
+\begin{proposition}\label{split}
+For a prime $p\equiv1\bmod 2r^{s+1}$, $s=2m\ge2$, the total
+algebraic multiplicity of roots of unity on
+$H^s_{\mathrm{\acute et}}(Z_{s,\overline{\mathbf F}_p},\Q_2)(m)$
+under geometric Frobenius is $d+\eps(d)$.
+\end{proposition}
+
+\begin{proof}
+The cone and torus arguments of Lemma~\ref{cone} and
+Proposition~\ref{chars} work with compactly supported \'etale
+cohomology. Smooth proper base change gives the dimensions of
+the projective Fermat lines with their group action. Fix a
+multiplicative character $\chi$ of order $M$ and an additive
+character $\psi(x)=\zeta_p^x$. Put
+$G(\lambda)=\sum_{x\ne0}\lambda(x)\psi(x)$. For the positive
+residues $b_i$ above, the untwisted eigenvalue is, up to
+simultaneously inverting the characters,
+\[
+                   \lambda_b=p^{-1}\prod_{i=0}^{s+1}G(\chi^{b_i}).
+\]
+Indeed, the trace sum on $1+\sum y_i=0$ weights a point by the
+product of its first $s+1$ characters. Expand the constraint by
+$p^{-1}\sum_t\psi(t(1+\sum y_i))$. The zero term vanishes, and
+the $t$-sum supplies the final Gauss sum. Only degree $s$
+contributes and $s$ is even.
+
+For the Teichm\"uller lift $\omega$, the valuation of
+$G(\omega^{-k})$ is $k/(p-1)$ for $1\le k\le p-2$. In the expansion
+in $\zeta_p-1$ the coefficient of order $j$ reduces to
+$\sum_{x\ne0}x^{-k}\binom{x}{j}$ modulo $p$. It is zero for
+$j<k$ and $-1/k!$ for $j=k$, giving a unique term of least
+valuation. Varying the embedding so that $\chi$ corresponds to
+$\omega^{-t(p-1)/M}$ for all units $t$ yields the valuations
+$B(tu)-1-s/2$ of $\lambda_b/p^{s/2}$. The units modulo $M$
+surject onto those modulo $e$. All valuations vanish exactly for
+the balanced orbits. In that case the normalized eigenvalue is
+integral also away from $p$ and has every complex absolute value
+one by the Gauss sum formula. Kronecker's theorem applies.
+Conversely any nonzero valuation excludes roots of unity.
+Iterate the cone decomposition down to the $d$ points, using
+Lemma~\ref{classify}.
+\end{proof}
+
+We recall the application of \cite[Definitions 6.4--6.7 and
+Theorem 15.3]{ZP} that we use. For a smooth projective variety over
+a number field, a rational Hodge vector in $H^{2i}(i)$ is fixed
+in the $2$-adic realization by an open subgroup of the absolute
+Galois group. Indeed, for a primitive summand of degree $j>0$
+at most the dimension, take a smooth linear section $Y$ of
+dimension $j$ in a very ample embedding and a smooth hyperplane
+section $D$ of $Y$. Restriction to $Y$ is injective by weak
+Lefschetz. The kernel of restriction to $Y-D$ is $hH^{j-2}(Y)$
+by localization and weak Lefschetz on $D$. The primitive image
+is orthogonal to this nondegenerate summand by the projection
+formula. Thus it embeds in the degree $j$ cohomology of a smooth
+affine $j$-fold with the required compactification. These maps
+are compatible in all three realizations. Degree zero uses finite
+points, and hard Lefschetz supplies the other summands with Tate
+twists. This gives the prescribed system over a point. After a
+finite extension one may adjoin $\sqrt{-1}$ and impose level four
+on stable lattices, including the Tate terms. The comparison of
+connected groups in \cite[Theorem 15.3]{ZP} then gives the
+assertion by taking invariants.
+
+\begin{corollary}
+If a member of \eqref{deform} over a number field has good reduction
+isomorphic to the chain member over a finite extension of the
+residue field at $p\equiv1\bmod 2\cdot6^5$, the fifteen classes of
+Theorem~\ref{gram} form a basis of $\Hdg^2(X)$. For instance take
+$p=77761$, an arbitrary integral sextic $H_6$ and linear form $L$
+with integral coefficients, and use
+\[
+ H=u^6+v^5z+pH_6,\qquad Q=z^3+pu^3,\qquad W=a+pL .
+\]
+\end{corollary}
+
+\begin{proof}
+Smooth proper base change identifies the local action with a
+power of the indicated Frobenius after finite extension. Every
+Hodge vector is fixed by some further power by the comparison
+above. Proposition~\ref{split} gives an upper bound of fifteen.
+The lower bound is Theorem~\ref{gram}. In the example the reduction
+is the smooth chain equation and $77761=5\cdot2\cdot6^5+1$ is
+prime. Smoothness follows also on the generic fiber.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{JV} J. Duque Franco and R. Villaflor Loyola,
+\emph{Periods of join algebraic cycles}, \arxiv{2312.17222}.
+\bibitem{Gr} P. A. Griffiths, \emph{On the periods of certain
+rational integrals. I, II}, Ann. of Math. (2) 90 (1969),
+460--495, 496--541.
+\bibitem{He} B. Heijne, \emph{Picard numbers of complex Delsarte
+surfaces with only isolated ADE-singularities}, \arxiv{1212.5006}.
+\bibitem{ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{preprint}, December 11, 2026.
+\end{thebibliography}
+\end{document}

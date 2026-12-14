@@ -1,0 +1,556 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\gl}[1]{\langle #1\rangle}
+\newcommand{\gr}{\operatorname{gr}^{W}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\oa}{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}
+\setlength{\emergencystretch}{1.3em}
+\title[Betti leaves and monodromy]{Betti leaves, monodromy and descent for normal functions}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Betti leaves, monodromy and descent for normal functions}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\VV}{\mathbb V}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\BS}{\mathcal B}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\zar}{\mathrm{Zar}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\Dom}{\mathcal D}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+For an admissible extension of a constant weight-zero variation by
+one of weight $-1$, we express local Betti leaf dimensions through
+the translation parts of geometric monodromy. A finite collection
+of algebraic subsets with determinantal parameter conditions
+describes the strata for all real Hodge vectors at once. For normal
+functions of cycles we deduce descent over the field of definition
+and construct points of order two outside the first positive-dimensional
+stratum. For the relative cohomology of smooth hyperplane sections,
+a positive-dimensional leaf forces a primitive rational Hodge class
+to be supported on a divisor.
+\end{abstract}
+\maketitle
+
+\section{Leaf dimensions}
+
+Let $S$ be a smooth connected complex quasi-projective variety.
+Consider an admissible graded-polarizable variation of rational mixed
+Hodge structures with integral lattice and an exact sequence
+\begin{equation}\label{seq}
+ 0\longrightarrow\VV\longrightarrow\EE\longrightarrow P_S
+          \longrightarrow0
+\end{equation}
+where $\VV$ is pure of weight $-1$ and $P_S$ is constant of weight
+zero. Write $E,V$ for reference fibres. Take
+$A=P_{\RR}\cap F^0P_{\C}$, the space of real vectors of type
+$(0,0)$. It need not be spanned by rational Hodge vectors. Each
+$v\in A$ has a unique real lift $e_v(s)\in F^0E_{s,\C}$ since
+$V_{s,\RR}\to V_{s,\C}/F^0$ is a real isomorphism.
+In a flat frame put
+\[
+ \BS_t=\{(s,v)\in S(\C)\times A:
+     \dim_{\C,s}\{x:e_v(x)=e_v(s)\}\ge t\},\qquad t\ge0.
+\]
+We take integer $t$. The germ is complex analytic, defined by
+$e_v(s)\in F^0 E_{x,\C}$. In particular we use the dimension of
+the fibre germ, which can be smaller than its tangent dimension.
+For $P=\Q$ and $v=1$ this gives the Betti strata of the admissible
+normal function $\nu$ in \cite[(1.3)]{GZ}, after clearing denominators.
+Multiplication on the real torus by a nonzero integer is a local
+isomorphism.
+
+For irreducible closed $Y\subset S$ take the connected Zariski
+closure $H_Y$ of geometric monodromy on a smooth dense open,
+meaning the identity component of the closure. Define
+\[
+ U_Y=\ker(H_Y\to\GL(V))\subset\Hom(P,V),\qquad
+ b_Y(v)=\tfrac12\dim_{\RR} U_Y(\RR)v .
+\]
+A smaller smooth dense open has the same group since its fundamental
+group surjects. The rank does not depend on the choice of frame.
+
+\begin{theorem}\label{family}
+If a maximal-dimensional irreducible leaf branch through $s$ has
+Zariski closure $Y$, its complex dimension is $\dim Y-b_Y(v)$.
+The maximum real rank of $e_v$ on the smooth locus of $Y$ is
+$2b_Y(v)$, and the real subvariation $U_Y(\RR)v$ has only types
+$(-1,0),(0,-1)$ when nonzero.
+For any countable algebraically closed field of definition
+$k_0\subset\C$ of $S$ there is one finite list of irreducible closed
+$k_0$-subvarieties $Z_i$, integers $d_i$ and matrices $M_i(v)$
+of rational linear forms in the coordinates of $P$, such that
+\begin{align}
+ \BS_t
+ &=\bigcup_Y Y(\C)\times\{v\in A:\dim Y-b_Y(v)\ge t\}
+           \label{eq:all}\\
+ &=\bigcup_i Z_i(\C)\times\{v\in A:\rk M_i(v)\le 2(d_i-t)\}.
+           \label{eq:list}
+\end{align}
+The first union is over all irreducible closed subvarieties.
+A negative rank bound gives the empty set. The integers $d_i$
+can be smaller than $\dim Z_i$.
+\end{theorem}
+
+\begin{theorem}\label{descent}
+For an admissible normal function write $S^{\rm Betti}(t)$ for
+the fibre of $\BS_t$ at $1$, and $[\nu]$ for the extension class
+of rational local systems. Then
+\[
+ S^{\rm Betti}(t)=
+ \overline{\bigcup_{\dim T\ge t,\;[\nu]|_T=0}T}^{\,\an}
+\]
+where $T$ ranges over smooth irreducible locally closed algebraic
+subvarieties. The same formula holds for Zariski closure.
+If the local system extension admits a compatible lisse
+$\Q_\ell$-realization over a number field of definition $K$ of $S$,
+the reduced strata are defined over $K$.
+\end{theorem}
+
+The descent assertion applies to the algebraic cycles of
+\cite[\S7]{GZ}, giving Conjecture 7.1 there under its stated
+geometric hypotheses. We also give counterexamples to Question 7.2
+with its quantifier over all complex points. Gao and Zhang already
+prove algebraicity of the usual strata and give a Betti rank formula.
+Our use of functional transcendence is the mixed Ax--Schanuel
+theorem of Gao and Klingler \cite{GK}.
+
+\section{Translations on the smallest weak domain}\label{weak}
+
+Work on the smooth locus of $Y$ with the generic Mumford--Tate
+group $G$ computed there. Put $H=H_Y$, $U=U_Y$. By the fixed
+part theorem and monodromy normality
+\cite[\S5]{AD}, \cite[Theorem 3.4]{GK}, $H$ is normal in $G$.
+The graded monodromy is reductive. Hence the vector group $U$ is
+the unipotent radical of $H$. It is preserved by $G$ and also by
+the full monodromy by normality of the identity component. It gives
+a subvariation in $\Hom(P_S,\VV)$. Evaluation at the constant
+real Hodge vector $v$ gives a real morphism of Hodge structures
+and a subvariation $U(v)$ in $\VV_{\RR}$. It is polarizable,
+so $\dim_{\RR}U(v)=2b_Y(v)$ is even. This argument does not
+require $G$ to fix $v$.
+
+To see all translation directions at once use the associated
+extension
+\[
+ \Hom(P_S,\EE)\times_{\End(P_S)}\Q\,1_P
+\]
+with kernel $\Hom(P_S,\VV)$. We can suppose $P\ne0$.
+Its real Hodge lift of one is precisely a real Hodge splitting
+$\sigma(F)$ of \eqref{seq}. Uniqueness follows from the
+weight-$-1$ isomorphism for the Hom kernel, and $e_v=\sigma(F)v$.
+The induced monodromy on this extension still has translation
+kernel $U$, since $P_S$ is constant.
+
+Choose a rational Levi subgroup of $G$ and a rational splitting
+$\sigma_*$ fixed by it. Its graded image has a central weight
+element acting as $\lambda\ne1$ on $V$ and trivially on $P$.
+Write $W$ for the kernel on the graded pieces, a translation
+subgroup in $\Hom(P,V)$. It is the unipotent radical of $G$,
+since the graded image is reductive. The real weight action at a
+flag in the Mumford--Tate domain has the same graded action and
+fixes $\sigma(F)$. Comparing with the Levi element gives
+$(1-\lambda)(\sigma(F)-\sigma_*)\in W(\RR)$.
+This is the splitting argument of \cite[Lemma 2.4]{GZ} applied
+to the Hom extension. Conjugating an element of $H$ by the Levi
+weight element shows its translation part relative to $\sigma_*$
+is in $U$. Commuting it with $W$ shows that its graded action
+on $W$ is trivial modulo $U$. Thus the $H(\RR)^+$ orbit of a
+flag has splitting coordinates in one affine space
+$\sigma_0+U(\RR)$.
+
+By \cite[Theorem 7.2 and Remark 7.3]{GK} the smallest weak
+Mumford--Tate domain $\Dom_Y$ of a lifted period image is the
+$H(\RR)^+U(\C)$ orbit. Over each graded flag the $U(\C)$ orbit
+is already the real translation orbit by
+$U_{\RR}\simeq U_{\C}/F^0$. In particular the splitting coordinates
+over each such flag fill the same real affine space. The flag on
+$P$ stays fixed. For $a=e_v(s_0)$ from this orbit the equation
+\begin{equation}\label{inc}
+                    a\in F^0 E_{\C}
+\end{equation}
+therefore imposes $b_Y(v)$ independent complex conditions along
+each translation fibre. Indeed the map
+\[
+ U_{\C}/F^0\longrightarrow U(v)_{\C}/F^0
+\]
+is surjective by strictness of evaluation. The condition is
+algebraic in the compact dual. Since the weak domain is open in
+the corresponding complex algebraic orbit, the Zariski closure
+of its slice has dimension at most $\dim\Dom_Y-b_Y(v)$.
+One can see the bound on each algebraic component meeting the
+domain, by the dimension of its open analytic piece. We use no
+holomorphic product assertion about real splitting coordinates.
+
+On the smooth base the class of the constant $a$ in $E_{\C}/F^0$
+lies in the holomorphic subbundle $U(v)_{\C}/F^0$, because
+$a-e_v(x)$ always lies in $U(v)$. Thus \eqref{inc} cuts out a
+leaf by $b_Y(v)$ holomorphic equations there. The dimension is
+at least $\dim Y-b_Y(v)$. The lower bound for the ambient leaf
+extends to every point of $Y$. Indeed in a flat chart the incidence
+of pairs $(x,a)$ satisfying \eqref{inc} is analytic with complex
+parameter $a$. Local fibre dimension for projection to $a$ is
+upper semicontinuous on this incidence, and $x\mapsto (x,e_v(x))$
+is continuous.
+
+\section{The dimension formula and rational splitting}
+
+Take a maximal-dimensional branch through $s$ and let its dimension
+be $e$. Its irreducible Zariski closure $Y$ has dimension $d$.
+Choose a smooth piece of an irreducible representative in the
+smooth part of $Y$. This piece remains Zariski dense by the
+identity theorem. Lift to the period graph, after passing if
+necessary to a finite level cover. In the pullback of the flag
+cover choose an irreducible analytic component $Z$ of
+\eqref{inc} containing the lifted piece. Its first projection is
+dense in the Zariski topology and $\dim Z\ge e$. A finite cover
+does not change $U$ or these dimensions. By mixed Ax--Schanuel
+\cite[Theorem 1.1 and Remark 7.3]{GK} and the preceding slice bound,
+\[
+ e+\dim\Dom_Y\le\dim Z^{\zar}\le d+\dim\Dom_Y-b_Y(v).
+\]
+Here closure is taken in the product of the base and compact dual.
+The opposite inequality for $e$ follows from Section~\ref{weak}
+and maximality. This proves the first assertion and \eqref{eq:all}.
+
+The derivative of $e_v$ modulo $F^0$ is complex linear. Differentiate
+the projection of a locally constant lift with value $e_v(x)$ at
+$x$ to the holomorphic quotient, changing sign. Its values lie in
+$U(v)_{\C}/F^0$, and Griffiths transversality puts them in
+$F^{-1}U(v)_{\C}/F^0$. Real rank is twice the complex rank under
+the real isomorphism. If the maximal real rank were less than
+$2b_Y(v)$, the real constant rank theorem on a dense open would
+give complex leaf dimension greater than $e$. Upper semicontinuity
+would give the same at $s$, a contradiction. Surjectivity then
+forces $F^{-1}U(v)_{\C}=U(v)_{\C}$ and conjugation leaves just the
+two stated types.
+
+For $P=\Q$, $v=1$, project by the rational polarization splitting
+to the subvariation $U(1)$, where the argument $1$ denotes
+evaluation. After clearing denominators the projected normal
+function has integral lattice and is admissible. In the open set
+of maximal rank its local Betti map to the corresponding real
+torus is a submersion. Rational lattice values modulo the lattice
+are dense there by openness. Near any such preimage the zero
+locus of some positive integer multiple of the projection is
+smooth of complex dimension $e$, and is algebraic by the zero-locus
+theorem \cite{BPS}. Take a smooth irreducible locally closed piece
+$T$ through the point. If the translation space is zero, take
+the whole smooth locus. On $T$ the projected Betti lift is locally
+flat, as is its orthogonal complement by the affine-space description.
+The unique real Hodge lift therefore gives a global flat real
+section. Monodromy invariance with value one in the quotient is a
+system of rational linear equations in finitely many unknowns,
+so it has a rational solution. Hence $[\nu]|_T=0$. The union of
+such pieces is analytically dense in $Y$, without any requirement
+that one of them contain $s$. Conversely a rational splitting on
+$T$ kills the translation kernel there, so its closure satisfies
+the lower bound with $b=0$. This proves the analytic closure
+assertion in Theorem~\ref{descent}.
+
+\section{A finite list for real parameters}
+
+\subsection{Spreading the monodromy condition}
+Choose a rational basis $u_1,\ldots,u_b$ of $U_Y$ in flat
+coordinates and put
+\[
+ M_Y(v)=[u_1(v)\ \cdots\ u_b(v)],\qquad
+ \Sigma_{Y,t}=\{v\in A:\rk M_Y(v)\le2(\dim Y-t)\}.
+\]
+Only countably many such conditions occur, as all matrices are
+rational in fixed rational coordinates. We explain why the varieties
+can also be taken from a countable list without changing the union.
+
+Spread a smooth dense open of $Y$, including its locally closed
+embedding into $S$, over an irreducible smooth parameter variety
+$B$ over $k_0$. Use a model of the field generated by finitely
+many coefficients and the given embedding into $\C$. The original
+parameter is generic over $k_0$. After a finite extension if needed
+and shrinking $B$, there is a smooth family $\mathcal Y\to B$
+with geometrically integral fibres, a simultaneous smooth projective
+compactification and relative simple normal crossing boundary.
+Indeed compactify and resolve the generic fibre first and spread
+out the resulting finite diagram. These shrinkings preserve the
+given complex parameter. The open family is locally topologically
+trivial. Lift coordinate vector fields on small base balls in the
+compactification, tangent to all boundary strata, and patch by a
+partition of unity. Properness allows their flows to trivialize
+the pair locally.
+
+Along a path in $B(\C)$ the maps of the fibres to $S$ are therefore
+homotopic in the transported trivializations. The monodromy kernels
+are conjugate, and conjugation changes the evaluated columns by
+a common invertible map since $P_S$ is constant. Thus the same
+$\Sigma_{Y,t}$ works on every fibre. Set
+$Z=\overline{\im(\mathcal Y\to S)}^{\,\zar}$, irreducible over
+$k_0$ after the above choices. The constructible image is also
+analytically dense in $Z$. By upper semicontinuity for every $v$,
+\[
+ Y(\C)\times\Sigma_{Y,t}
+ \ \subset\ Z(\C)\times\Sigma_{Y,t}\ \subset\ \BS_t .
+\]
+The matrix retained is $M_Y$, even if the monodromy grows on $Z$.
+Since $k_0$ is countable this writes $\BS_t$ as a countable union
+of closed algebraic products on realifying affine charts. Equations
+for the real linear subspace $A$ may use real parameters.
+
+\subsection{From countably many products to finitely many}
+The set $\BS_t$ is definable with parameters in
+$\RR_{\rm an,exp}$. Indeed take a smooth projective compactification
+with normal crossing boundary and a finite covering by smaller
+polydiscs in coordinate charts. Near the boundary pass to finite
+powers for unipotent monodromy. Use $q_j=\exp(2\pi i z_j)$ on
+open strips of bounded real part, of width greater than one.
+These maps are definable and locally biholomorphic. The lifted
+period maps are definable there by
+\cite[Propositions 4.3 and 5.2]{BB}. Ordinary disc parameters can
+be retained by the holomorphic extension after removing the
+nilpotent exponential, or covered locally using an auxiliary
+puncture away from the point. Interior charts use restricted
+analytic functions. The equations for the unique real lift now
+give joint definability of $e_v(x)$ in $x,v$. The local real fibre
+dimension of $(x,v)\mapsto(e_v(x),v)$ is definable by taking
+intersections with small balls. It is twice the complex dimension
+of the analytic germ. This proves the assertion in each chart
+and hence on the base.
+
+By analytic cell decomposition \cite{VM}, split the definable set
+into finitely many connected real analytic cells. A cell is a Baire
+space. One member of the countable closed algebraic cover must
+contain a relatively open part of the cell. Its polynomial equations
+then vanish identically on that cell by analytic continuation.
+Choosing one such member per cell and taking a finite affine
+cover proves \eqref{eq:list} for fixed $t$. Take the union of the
+lists for $0\le t\le\dim S$. The spreading inclusion holds for all
+$t$ simultaneously, so this introduces no extra points at any
+threshold. Larger thresholds give empty sets. This finishes
+Theorem~\ref{family} and proves Zariski closedness needed for the
+second closure statement of Theorem~\ref{descent}.
+
+\subsection{An isolated torsion bound}
+Fix compatible exact lattices in \eqref{seq} and a norm on $P_{\RR}$.
+For $v\in A\cap P_{\Z}$ let $\nu_v$ be the associated normal
+function. Uniformly in such $v$ and integers $N\ge1$,
+\begin{equation}\label{bound}
+ \#\{s:(s,v)\notin\BS_1,\ N\nu_v(s)=0\}
+                 \ll (1+N\|v\|)^{2\dim S}.
+\end{equation}
+To see boundedness in the chosen frames use the splitting bound
+of Brosnan and Pearlstein in \cite[Theorem 5.4]{BB}. In adjacent
+weights the real Hodge splitting is unique and agrees with the
+$\mathrm{sl}_2$ splitting. On the strips above its difference from
+a fixed integral splitting of the lattice sequence is therefore
+bounded as a linear map. Ordinary parameters can be treated by
+puncturing a slightly larger disc away from the center of the
+smaller chart. We obtain Betti lift coordinates bounded by
+$C\|v\|$ in finitely many frames. Definability alone would not
+give this bound.
+
+Off $\BS_1$ the fibres in the base of each lift map at fixed $v$
+are discrete, hence uniformly finite by o-minimality. The images
+at fixed $v$ have dimension at most $2\dim S$. Use cylindrical
+cell decomposition with $v$ first. Each fibre cell is projected
+injectively onto at most $2\dim S$ of its real coordinates, since
+each nonfree coordinate is a graph over the preceding ones.
+At a point counted in \eqref{bound} all coordinates lie in
+$N^{-1}\Z$. Counting the possible free coordinates in the bounded
+box, then summing over cells and frames, proves the bound.
+
+\section{Descent and algebraic cycles}
+
+If the comparison of Theorem~\ref{descent} is available over $K$,
+for $\sigma\in\operatorname{Aut}(\C/K)$ one has
+$b_{Y^\sigma}(1)=b_Y(1)$. Indeed the Zariski closure of rational
+matrices commutes with extension to $\Q_\ell$, since testing
+polynomials of each bounded degree is rational linear algebra.
+The topological fundamental group maps densely to the geometric
+\'etale fundamental group. Thus the latter gives the same algebraic
+closure on the local system after comparison. Conjugation identifies
+the two geometric \'etale representations, preserving the dimensions
+of the kernels on the graded pieces. Formula \eqref{eq:all} now
+gives invariance of the closed stratum. On an affine chart over
+$K$ take the spaces of equations of bounded degree in the reduced
+ideal. Their unique reduced row echelon bases are fixed by all such
+$\sigma$, so have coefficients in $K$. This proves descent without
+assuming continuity of $\sigma$.
+
+\subsection{The setting of Gao and Zhang}
+Consider the smooth projective family $f:X\to S$ of relative
+dimension $d$, polarization $N$ and family of homologically trivial
+codimension-$n$ cycles $Z$ of \cite[\S7]{GZ}, all defined over $K$,
+with $2n\le d+1$ and the specified primitive condition. The
+coefficient system is the kernel of the Lefschetz power
+$c_1(N)^{d+2-2n}$ on $R^{2n-1}f_*\Q(n)$.
+Over a dense open defined over $K$ arrange flatness of the cycle
+components and base change for the localization sequence with
+supports $D_s=|Z_s|$. Suppressing the common twist $(n)$, it reads
+\[
+ 0\to H^{2n-1}(X_s)\to H^{2n-1}(X_s-D_s)
+   \to H^{2n}_{D_s}(X_s)\to H^{2n}(X_s).
+\]
+The initial zero follows from the support codimension. Pull back
+the boundary map along the supported class of $Z_s$. Homological
+triviality gives surjectivity onto that copy of the unit in the
+pullback, even when the whole support group does not map to zero.
+This is the local system extension of the Abel--Jacobi normal
+function, with its compatible \'etale extension obtained by the
+same construction \cite[\S\S2.1--2.2]{FC}. Push out by primitive
+projection, which is compatible with comparison by hard Lefschetz
+and the algebraic polarization.
+
+For a smooth geometrically connected base the fundamental groups of
+the dense open surject onto those of the base, both geometrically
+and arithmetically. The kernel of the arithmetic surjection is
+contained in the geometric group by the exact sequences over $K$.
+On this geometric group the representation is the continuous
+extension of the topological one by comparison. The latter already
+exists on the full base by the normal function and preserves an
+integral lattice. Its completion therefore factors through the
+geometric fundamental group of the base, killing the kernel above.
+This extends the arithmetic realization and proves the required
+compatibility even for $Y$ entirely outside the chosen open.
+
+One may work componentwise over the fields of the components and
+then take the Galois-stable union. For a singular base stratify over
+$K$ by smooth locally closed pieces and restrict the geometric
+families. The holomorphic incidence condition and continuous real
+lift give upper semicontinuity on the original analytic space.
+Each maximal leaf branch has a dense open piece in some smooth
+stratum, where it gives the same lower bound for the fibre dimension.
+Consequently the desired locus is the union of the closures of
+the corresponding loci in the strata. These are algebraic closures
+since each stratum locus is locally closed. This gives the assertion
+of \cite[Conjecture 7.1]{GZ}.
+
+\subsection{An order-two point in every codimension}
+Let $g\ge2$ and let $C$ be the smooth projective model of
+$y^2=\prod_{j=0}^{2g}(x-j)$ with point $o$ at infinity and $a=(0,0)$.
+Over $S=C-\{o\}$ take the constant family with fibre
+$X_0=C\times(\PP^1)^{2n-2}$. Write $h_i$ for the point class
+on the $i$th projective line and put
+\[
+ D=\prod_{j=1}^{n-1}(h_{2j-1}-h_{2j}),\qquad
+ Z_s=([s]-[o])\boxtimes D.
+\]
+These cycles are defined by the graph and constant sections, with
+empty product one. They are homologically trivial and primitive
+even in the Chow group, since $([o]+\sum h_i)Z_s=0$. Indeed
+products of two divisor classes on $C$ vanish and
+$(h_i+h_j)(h_i-h_j)=0$ for each pair. Here $d=2n-1$ and this
+polarization is ample.
+
+The normal function is the Abel map tensored with $[D]$, as one
+sees by taking a path from $o$ to $s$ times the fixed cycle.
+Multiplication by $\prod_j h_{2j}$ followed by projection to $C$
+is a left inverse. In the constant Jacobian the Abel map has
+discrete fibres, so $S^{\rm Betti}(1)$ is empty. Yet
+$\operatorname{div}(x)=2[a]-2[o]$, and $[a]-[o]$ is nonzero
+because $C$ has no degree-one function. The same left inverse makes
+$Z_a$ of order exactly two in the integral Chow group. It is zero
+with rational coefficients. This disproves the all-points assertion
+in \cite[Question 7.2]{GZ}. The example uses an algebraic point.
+
+\section{Support on a hyperplane family}
+
+Let $X$ be smooth projective and connected of dimension $2p$,
+$p\ge1$, with very ample class $\eta$. Over the smooth hyperplane
+locus use the sequence, written before the twist $(p)$,
+\[
+ \begin{gathered}
+ 0\longrightarrow
+ \frac{H^{2p-1}(D_s)}{H^{2p-1}(X)}
+ \longrightarrow H^{2p}(X,D_s)\longrightarrow P\longrightarrow0,\\
+ P=\ker(\eta:H^{2p}(X)\to H^{2p+2}(X)).\end{gathered}
+\]
+Weak Lefschetz and its dual identify the quotient and kernel
+as written. After twisting, a primitive rational Hodge class $v$
+defines an admissible normal function by pullback and clearing
+denominators.
+
+\begin{proposition}
+If this normal function has any positive-dimensional Betti leaf,
+then $v$ vanishes on a dense Zariski open of $X$. For $p=2$
+the class is algebraic.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{descent} there exists a positive-dimensional
+algebraic locus on which the underlying extension splits.
+Take a nonconstant smooth connected affine curve $C$ in this
+locus. Let $D_C\subset X\times C$ be the incidence and
+$f:D_C\to X$ projection. The following kernel computation is
+related to \cite[Proposition 1]{SN}. A flat lift of any $v\in P$
+on $C$ lifts by relative Leray to a class in
+$H^{2p}(X\times C,D_C)$, since the base has cohomological dimension
+one for local systems. Its absolute image is $v\otimes1+u$ with
+$u\in H^{2p-1}(X)\otimes H^1(C)$. This image restricts to zero
+on the incidence, hence multiplies to zero by its class
+$\eta\otimes1$, since $H^2(C)=0$. Hard Lefschetz forces $u=0$.
+Thus $f^*v=0$. Conversely this vanishing supplies a global relative
+lift by the pair sequence. The entire kernel on $P$ is consequently
+a sub-Hodge structure.
+
+Compactify $C$ smoothly, extend the map to the complete linear
+system, and resolve the compactified incidence to $g:W\to X$,
+unchanged on $D_C$, with normal crossing boundary $\bigcup F_i$.
+The map is generically finite of positive degree $e$. Indeed the
+moving system pulls back the parameter hyperplane bundle to
+positive degree, and evaluation at a general point of $X$ gives
+a nonzero section with zeros off the finite boundary of the curve.
+By the weight spectral sequence for the smooth open complement
+\cite{DH}, the kernel of restriction from $H^{2p}(W)$ is the
+sum of the Gysin images from the boundary divisors. Applying
+$g_*g^*=e$ gives
+\[
+ v\in\sum_i (g|_{F_i})_* H^{2p-2}(F_i)(-1).
+\]
+Every image on the right is supported on the finite union of omitted
+members. The category of polarizable pure Hodge structures is
+semisimple, so a Hodge class in this sum has a Hodge preimage. For $p=2$ the Lefschetz $(1,1)$ theorem
+makes these preimages divisor classes and proper pushforward gives
+algebraicity.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AD} Y. Andr\'e, \emph{Mumford--Tate groups of mixed Hodge structures and the theorem of the fixed part}, Compos. Math. \textbf{82} (1992), 1--24.
+\bibitem{BB} B. Bakker, Y. Brunebarbe, B. Klingler and J. Tsimerman, \emph{Definability of mixed period maps}, \arxiv{2006.12403}.
+\bibitem{BPS} P. Brosnan, G. Pearlstein and C. Schnell, \emph{The locus of Hodge classes in an admissible variation of mixed Hodge structure}, C. R. Math. Acad. Sci. Paris \textbf{348} (2010), 657--660, \arxiv{1002.4422}.
+\bibitem{FC} F. Charles, \href{https://www.imo.universite-paris-saclay.fr/~francois.charles/rnp184v1.pdf}{\emph{On the zero locus of normal functions and the \'etale Abel--Jacobi map}}, Int. Math. Res. Not. IMRN \href{https://doi.org/10.1093/imrn/rnp184}{doi:10.1093/imrn/rnp184}.
+\bibitem{DH} P. Deligne, \emph{Th\'eorie de Hodge. III}, Publ. Math. IH\'ES \textbf{44} (1974), 5--77.
+\bibitem{VM} L. van den Dries and C. Miller, \emph{On the real exponential field with restricted analytic functions}, Israel J. Math. \textbf{85} (1994), 19--56, \href{https://doi.org/10.1007/BF02758635}{doi:10.1007/BF02758635}.
+\bibitem{GK} Z. Gao and B. Klingler, \emph{The Ax--Schanuel conjecture for variations of mixed Hodge structures}, \arxiv{2101.10938v3}.
+\bibitem{GZ} Z. Gao and S.-W. Zhang, \emph{Rank of normal functions and Betti strata}, \arxiv{2601.11805v2}.
+\bibitem{SN} C. Schnell, \emph{Two observations about normal functions}, \arxiv{0904.0235}.
+\end{thebibliography}
+\end{document}

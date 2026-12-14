@@ -1,0 +1,397 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Res}{\operatorname*{Res}}
+
+\title[Large Mertens sums over a cubic field]{Large Mertens sums over
+  \(\Q(\sqrt[3]{2})\)}
+\author{Kenan Jiang}
+\date{}
+\subjclass[2020]{11N56, 11R42}
+\keywords{Mertens function, Dedekind zeta function, cubic field}
+\hypersetup{pdftitle={Large Mertens sums over Q(cube root of 2)},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+\begin{abstract}
+Let \(M_K(t)\) sum the ideal M\"obius function up to norm \(t\) in
+\(K=\Q(2^{1/3})\). We prove that
+\(\limsup_{t\to\infty}|M_K(t)|/\sqrt t>1.053\). At two half-integers the
+sum rises from \(-247\) to \(283\). In the limit-point theorem of
+Hu, Kaneko, Martin and Schildkraut, the contribution of the pole at
+zero to the correcting term increases in the same direction. We bound
+the remaining residues and certify the two sums by an Euler product
+and a weight-one eta product.
+\end{abstract}
+\maketitle
+
+\section{The fixed-field bound}
+
+Let \(K=\Q(\alpha)\), where \(\alpha\) is the real cube root of \(2\).
+For a nonzero integral ideal \(I\) of \(K\), let
+\(\mu_K(I)\) be zero if a prime ideal square divides
+\(I\), and \((-1)^r\) if \(I\) is a product of
+\(r\) distinct prime ideals, including the empty product. Write
+\[
+ b(n)=\sum_{N(I)=n}\mu_K(I),\qquad
+ M_K(t)=\sum_{n\le t}b(n),\qquad
+ m=\limsup_{t\to\infty}\frac{|M_K(t)|}{\sqrt t},
+\]
+where \(N(I)=|\mathcal O_K/I|\).
+
+\begin{theorem}\label{thm:main}
+For \(K=\Q(\sqrt[3]{2})\), one has \(m>1.053\).
+\end{theorem}
+
+In particular, \(|M_K(t)|>1.053\sqrt t\) for arbitrarily large \(t\).
+Write \(M_K^-\) and \(M_K^+\) for the lower and upper limits of
+\(M_K(t)/\sqrt t\). Hu, Kaneko, Martin and Schildkraut formulate the
+na\"ive Mertens-type inequality \(-1\le M_K^-\le M_K^+\le1\) for a
+fixed number field and predict that it fails for every number field.
+Their Theorem~1.2 proves failure for all sufficiently large absolute
+discriminants in each fixed signature.
+Its statement gives no numerical cutoff for signature \((1,1)\).
+The Galois closure of this nonnormal cubic field has group \(S_3\)
+and falls under their Corollary~2.11 \cite{HKMS}.
+
+Here the polynomial \(P(T)=T^3-2\) has discriminant \(-108\), one
+real root and two nonreal roots. The only possible index primes of
+\(\Z[\alpha]\) are \(2\) and \(3\). The polynomials \(P(T)\) and
+\(P(T-1)=T^3-3T^2+3T-3\) are Eisenstein at \(2\) and \(3\),
+respectively. In each case the root is a uniformizer \(\varpi\) in a
+totally ramified cubic extension of \(\Q_p\). It generates the local
+integer ring, since the valuations of \(c_i\varpi^i\) for
+\(c_i\in\Q_p^\times\), \(0\le i<3\), are distinct modulo \(3\).
+Thus \(\mathcal O_K=\Z[\alpha]\), the signature is \((1,1)\), and the
+absolute discriminant is \(D=108\).
+
+\section{From a finite value to a limit point}
+
+Write \(Z(s)=\zeta_K(s)\). In signature \((1,1)\) the Dedekind
+functional equation \cite[Theorem~2.1]{HKMS} takes the form
+\begin{equation}\label{eq:fe}
+ Q(s)Z(s)=Q(1-s)Z(1-s),\qquad
+ Q(s)=\left(\frac{\sqrt D}{2\pi^{3/2}}\right)^s
+       \Gamma(s/2)\Gamma(s).
+\end{equation}
+We use the trivial-zero correction of \cite[(3.2)]{HKMS},
+\begin{equation}\label{eq:completion}
+ M_K^*(t)=-\sum_{k=0}^{\infty}
+       \Res_{s=-k}\frac{t^s}{sZ(s)} .
+\end{equation}
+We shall need it only for \(t\ge1\). Its convergence on this range
+also follows from Lemma~\ref{lem:residues}.
+
+\begin{lemma}\label{lem:bridge}
+If \(m<\infty\), then, for each noninteger \(t>1\),
+\((M_K(t)+M_K^*(t))/\sqrt t\) is a limit point of
+\(M_K(u)/\sqrt u\) as \(u\to\infty\). In particular it lies between
+\(M_K^-\) and \(M_K^+\).
+\end{lemma}
+
+\begin{proof}
+Partial summation in the absolutely convergent series for \(1/Z\)
+gives
+\[
+ F(s)=\frac{1}{sZ(s)}
+     =\int_1^\infty M_K(u)u^{-s-1}\,du\qquad(\Re s>1).
+\]
+If \(m<\infty\), the integral is holomorphic for \(\Re s>1/2\).
+Hence \(Z\) has no zeros there, and \eqref{eq:fe} puts all its
+nontrivial zeros on \(\Re s=1/2\). For every real \(\gamma\),
+\begin{equation}\label{eq:abel}
+ \limsup_{\epsilon\downarrow0}
+ \epsilon\,|F(1/2+\epsilon+i\gamma)|\le m .
+\end{equation}
+Indeed, given \(\delta>0\), choose \(U\) so that
+\(|M_K(u)|\le(m+\delta)\sqrt u\) for \(u\ge U\).
+After multiplication by \(\epsilon\), the integral up to \(U\) tends
+to zero and the tail has modulus at most \((m+\delta)U^{-\epsilon}\).
+At a zero \(\rho=1/2+i\gamma\), \eqref{eq:abel} rules out a pole of
+\(F\) of order greater than one and gives
+\[
+              \frac{1}{|\rho Z'(\rho)|}\le m .
+\]
+In particular all the zeros in the open critical strip are simple.
+A central zero would have even order by \eqref{eq:fe}, since \(Q\)
+is regular and nonzero at \(1/2\). Hence \(Z(1/2)\ne0\).
+
+These are the hypotheses of \cite[Proposition~3.3]{HKMS}, which gives
+the asserted limit point. Each \(t\) here is a continuity point of
+the completed sum by local constancy of \(M_K\) and the locally uniform
+convergence of the integral for \(R\) in Lemma~\ref{lem:residues}.
+That lemma also gives \(M_K^*(u)/\sqrt u\to0\) at infinity.
+The cited paper assigns half weight to \(b(n)\) at \(t=n\). Its sum
+agrees with ours at nonintegers. At integers the difference is
+\(b(n)/2=o(\sqrt n)\). Indeed, the local factors
+in \eqref{eq:factors} give \(|b(n)|\le3^{\omega(n)}\ll n^{1/3}\),
+where \(\omega(n)\) counts distinct prime divisors and
+\(3\le p^{1/3}\) for every prime \(p\ge27\). Thus both conventions
+have the same normalized limit points at infinity.
+\end{proof}
+
+\section{The correction from the nonpositive integers}
+
+\begin{lemma}\label{lem:residues}
+There are real constants \(A>0\) and \(B\) such that, for \(t\ge1\),
+\begin{equation}\label{eq:remainder}
+ M_K^*(t)=A\log t+B+R(t),\qquad |R(t)|\le4\pi^3t^{-1/2}.
+\end{equation}
+Here \(R(t)\) is the negative of the sum of the residues in
+\eqref{eq:completion} at the strictly negative integers.
+\end{lemma}
+
+\begin{proof}
+Let \(\kappa=\Res_{s=1} Z(s)\). It is positive because the pole is
+simple and \(Z(s)>0\) for real \(s>1\). As \(s\to0\), we have
+\(Q(s)\sim2/s^2\), \(Q(1)=\sqrt D/(2\pi)\), and
+\(Z(1-s)\sim-\kappa/s\). Equation~\eqref{eq:fe} therefore gives a
+simple zero with \(a=Z'(0)=-\sqrt D\,\kappa/(4\pi)<0\). Expansion at
+this zero gives
+\[
+ -\Res_{s=0}\frac{t^s}{sZ(s)}
+    =-\frac{\log t}{a}+\frac{Z''(0)}{2a^2}.
+\]
+In particular the logarithmic slope \(A=-1/a\) is positive.
+
+Put \(H(s)=Q(s)/Q(1-s)\), so that
+\(1/Z(s)=H(s)/Z(1-s)\). For \(\Re s\le-1/2\), the Euler product
+gives \(|1/Z(1-s)|\le Z(1-\Re s)\le\zeta(3/2)^3<27\).
+Here at most three prime ideals lie over each rational prime, and
+\(\zeta(3/2)<1+\int_1^\infty u^{-3/2}\,du=3\).
+The gamma recurrence gives
+\begin{equation}\label{eq:step}
+ Q(s+2)=\frac{D}{(2\pi)^3}s^2(s+1)Q(s).
+\end{equation}
+For \(s=-1/2+iv\) we have \(1-s=\overline{s+2}\) and
+\(|s+1|=|s|\). Consequently
+\begin{equation}\label{eq:gamma}
+ |H(-1/2+iv)|=\frac{8\pi^3}{D(v^2+1/4)^{3/2}} .
+\end{equation}
+
+To identify the tail of the residue sum, let \(I_j(t)\) denote the
+upward integral of \(t^s/(sZ(s))\) on \(\Re s=-1/2-j\), divided by
+\(2\pi i\). By \eqref{eq:step}, at points on these lines,
+\[
+ \left|\frac{H(s-2)}{H(s)}\right|
+ =\frac{(2\pi)^6}{D^2|s-1|^3|s-2|^3}
+ \le \frac{(2\pi)^6}{108^2(3/2)^3(5/2)^3}=:\theta<1 .
+\]
+On every fixed vertical strip, Stirling's formula gives
+\(|H(\sigma+iv)|\ll (1+|v|)^{3(\sigma-1/2)}\) for \(|v|\ge1\),
+with a strip-dependent constant. Thus the first two integrals converge
+absolutely. Iterating the last ratio from each of their lines and using
+\(t\ge1\) gives \(I_j(t)\ll t^{-1/2}\theta^{\lfloor j/2\rfloor}\).
+The same Stirling bound makes the horizontal sides between consecutive
+lines tend to zero as their heights tend to infinity. By \eqref{eq:fe}
+the only pole of the integrand between these lines is at \(s=-j-1\).
+It is simple at odd negative integers and double at even negative
+integers. Its residue is \(I_j(t)-I_{j+1}(t)\). This proves absolute
+convergence of the residue sum over \(k\ge1\) and gives \(R(t)=-I_0(t)\).
+
+Finally, \eqref{eq:gamma} and \(|-1/2+iv|=(v^2+1/4)^{1/2}\) give
+\[
+ |I_0(t)|\le
+ \frac{t^{-1/2}}{2\pi}\,\frac{8\pi^3\cdot27}{108}
+ \int_{-\infty}^\infty\frac{dv}{(v^2+1/4)^2}
+ =4\pi^3t^{-1/2},
+\]
+since the integral equals \(4\pi\).
+\end{proof}
+
+\section{The two finite values}
+
+\begin{lemma}\label{lem:values}
+At the two half-integers the full-weight sums, with their final
+jumps, are given by
+\begin{equation}\label{eq:values}
+ \begin{array}{r|rrr}
+ t & M_K(\lfloor t\rfloor-1) & b(\lfloor t\rfloor) & M_K(t)\\ \hline
+ 42958.5 & -244 & -3 & -247\\
+ 86921.5 &  280 &  3 &  283
+ \end{array}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a rational prime \(p\) let \(F_p\) be the list of residue degrees
+of the distinct prime ideals above \(p\), and put
+\(B_p(X)=\prod_{f\in F_p}(1-X^f)\). Then
+\(1/Z(s)=\prod_p B_p(p^{-s})=\sum_{n\ge1} b(n)n^{-s}\) for \(\Re s>1\).
+The lists and factors are
+\begin{equation}\label{eq:factors}
+ \begin{array}{lcc}
+ \text{condition on }p & F_p & B_p(X)\\ \hline
+ p=2,3 & (1) & 1-X\\
+ p>3,\ p\equiv2\pmod3 &(1,2)&(1-X)(1-X^2)\\
+ p\equiv1\pmod3,\ 2\in(\mathbb F_p^\times)^3 &(1,1,1)&(1-X)^3\\
+ p\equiv1\pmod3,\ 2\notin(\mathbb F_p^\times)^3 &(3)&1-X^3
+ \end{array}
+\end{equation}
+The first line follows from total ramification. At every other prime
+the degrees are those of the irreducible factors of \(T^3-2\) modulo
+\(p\). Cubing is bijective on \(\mathbb F_p^\times\) for \(p\equiv2
+\pmod3\). For \(p\equiv1\pmod3\), cyclicity gives
+\(2\in(\mathbb F_p^\times)^3\) exactly when
+\(2^{(p-1)/3}\equiv1\pmod p\). Multiplying the factors in \eqref{eq:factors}
+through norm \(86921\) gives \eqref{eq:values} by the integer
+calculation in Appendix~\ref{app:code}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It suffices to consider \(m<\infty\). Put \(x=42958.5\) and
+\(y=86921.5\). Use the upper limit in Lemma~\ref{lem:bridge} at \(y\)
+and the lower limit at \(x\). By Lemmas~\ref{lem:residues}
+and~\ref{lem:values},
+\begin{align*}
+ m(\sqrt y+\sqrt x)
+ &\ge M_K^+\sqrt y-M_K^-\sqrt x\\
+ &\ge (M_K(y)+M_K^*(y))-(M_K(x)+M_K^*(x))\\
+ &=530+A\log(y/x)+R(y)-R(x)\\
+ &>530-4\pi^3(1/\sqrt y+1/\sqrt x).
+\end{align*}
+The unknown constant \(B\) cancels and \(A\log(y/x)>0\).
+For a strict rational comparison, squaring gives
+\(207<\sqrt x<207.265\) and \(294<\sqrt y<294.825\), while
+\(\pi<22/7\) gives \(4\pi^3<125\). Hence
+\[
+ m>\frac{530-125(1/207+1/294)}{502.09}
+   >\frac{528.97}{502.09}>1.053 .\qedhere
+\]
+\end{proof}
+
+\appendix
+\section{Integer certificate}\label{app:code}
+
+The two blocks form one Python~3 program (version 3.8 or later).
+The first multiplies by one factor \(1-X^f\) at a time. A descending
+loop reads each coefficient before that factor can change it.
+
+{\small
+\begin{verbatim}
+from itertools import accumulate
+from math import isqrt
+
+N = 86921
+
+def degrees(p):
+    if p <= 3:
+        return (1,)
+    if p % 3 == 2:
+        return (1, 2)
+    if pow(2, (p-1)//3, p) == 1:
+        return (1, 1, 1)
+    return (3,)
+
+prime = [True] * (N+1)
+b = [0] * (N+1)
+b[1] = 1
+for p in range(2, N+1):
+    if not prime[p]:
+        continue
+    for k in range(p*p, N+1, p):
+        prime[k] = False
+    for f in degrees(p):
+        norm = p**f
+        for n in range(N//norm, 0, -1):
+            b[n*norm] -= b[n]
+\end{verbatim}
+}
+
+For an independent calculation, Kato \cite[p.~416, (2)]{Kato}
+records \(Z(s)=\zeta(s)L(s,f)\), where
+\(L(s,f)=\sum_{n\ge1}a(n)n^{-s}\) belongs to the weight-one form
+\[
+ f(z)=\eta(6z)\eta(18z)
+     =q\prod_{j\ge1}(1-q^{6j})(1-q^{18j})
+     =\sum_{n\ge1}a(n)q^n,\qquad q=e^{2\pi iz}.
+\]
+One can also verify the identity locally. The prime-power formulas
+in \cite[Proposition~5.1, \(i=18\)]{Huber} give the reciprocal
+Euler polynomial of \(L(s,f)\) as \(1-X^2\) for \(p>3\) with
+\(p\equiv2\pmod3\). For \(p\equiv1\pmod3\) they give \((1-X)^2\)
+or \(1+X+X^2\) according as \(p\) is or is not of the form
+\(u^2+27v^2\) for integers \(u,v\). In this congruence class that
+representation is equivalent to \(2\) being a cube modulo \(p\)
+\cite[Theorem~4.15]{Cox}. At \(2,3\) the polynomial is \(1\) by
+the support of the eta product. Multiplication by \(1-X\) gives
+\eqref{eq:factors} in every case.
+
+The coefficients of \(Z\) are \(c(n)=\sum_{d\mid n}a(d)\).
+Set \(P(j)=j(3j-1)/2\). Euler's pentagonal number theorem gives
+\[
+ a(n)=\sum_{\substack{i,j\in\Z\\1+6P(i)+18P(j)=n}}(-1)^{i+j}.
+\]
+In the second block, \(P(j)\ge j^2\) bounds the indices. The last
+double loop solves \(\sum_{dh=n}b(d)c(h)=\mathbf{1}_{n=1}\) in
+increasing order, using \(c(1)=1\). The two arrays are compared at
+every index through \(86921\).
+
+{\small
+\begin{verbatim}
+def terms(step):
+    r = isqrt((N-1)//step)
+    return [(step*j*(3*j-1)//2, -1 if j % 2 else 1)
+            for j in range(-r, r+1)]
+
+a = [0] * (N+1)
+right = terms(18)
+for u, sign in terms(6):
+    for v, other in right:
+        n = 1 + u + v
+        if n <= N:
+            a[n] += sign * other
+
+c = [0] * (N+1)
+for d in range(1, N+1):
+    for n in range(d, N+1, d):
+        c[n] += a[d]
+
+inverse = [0] * (N+1)
+inverse[1] = 1
+for d in range(1, N+1):
+    for h in range(2, N//d+1):
+        inverse[d*h] -= inverse[d] * c[h]
+
+assert inverse == b
+M = list(accumulate(b))
+values = tuple(M[n] for n in (42957, 42958, 86920, 86921))
+assert values == (-244, -247, 280, 283)
+print(values)
+\end{verbatim}
+}
+
+\begin{thebibliography}{9}
+
+\bibitem{Cox}
+David A. Cox,
+\href{https://doi.org/10.1002/9781118400722}{\emph{Primes of the form
+\(x^2+ny^2\): Fermat, class field theory, and complex multiplication}},
+second ed., John Wiley \& Sons, Hoboken, NJ, 2013.
+
+\bibitem{HKMS}
+Daniel Hu, Ikuya Kaneko, Spencer Martin, and Carl Schildkraut,
+\emph{On a Mertens-type conjecture for number fields},
+Math. Proc. Cambridge Philos. Soc. \textbf{177} (2024), no.~3, 481--523.
+\href{https://doi.org/10.1017/S0305004124000306}{doi:10.1017/S0305004124000306}.
+
+\bibitem{Huber}
+Tim Huber, Chang Liu, James McLaughlin, Dongxi Ye, Miaodan Yuan,
+and Sumeng Zhang, \emph{On the vanishing of the coefficients of CM eta
+quotients}, Proc. Edinb. Math. Soc. (2) \textbf{66} (2023), no.~4,
+1202--1216.
+\href{https://doi.org/10.1017/S0013091523000627}{doi:10.1017/S0013091523000627}.
+
+\bibitem{Kato}
+Kazuya Kato, \emph{Some topics in recent developments in number
+theory}, S\=ugaku \textbf{69} (2017), no.~4, 413--428 (in Japanese).
+\href{https://doi.org/10.11429/sugaku.0694413}{doi:10.11429/sugaku.0694413}.
+
+\end{thebibliography}
+\end{document}

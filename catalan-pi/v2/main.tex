@@ -1,0 +1,735 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{Comparison input}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ghat}{\widehat{\Gamma}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\R}{\mathbb R}
+\newcommand{\col}{\mathcal C}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\code}[1]{{\normalfont\fontsize{10}{12}\selectfont\ttfamily\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\upstream}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\src}[2]{\href{\upstream/lean/OAI/NumberTheory/Transcendence/#1.lean}{\code{#2}}}
+\title[A nine-sheeted cover and Catalan's constant]{A nine-sheeted cover and the algebraic
+independence of Catalan's constant and $\pi$}
+\author{Kenan Jiang}
+\date{Version 2, December 13, 2026}
+\subjclass[2020]{Primary 11J85, Secondary 11G55, 11M35, 14F35}
+\keywords{Catalan's constant, algebraic independence, iterated integrals,
+Galois action, Magnus expansion, Lean}
+\hypersetup{pdftitle={A nine-sheeted cover and the algebraic independence of Catalan's constant and pi (version 2)},
+pdfauthor={Kenan Jiang}}
+
+\begin{document}
+\begin{abstract}
+We prove that Catalan's constant and $\pi$ are algebraically
+independent over the algebraic numbers. Two linear forms on a
+matrix of iterated integrals give $\pi$ and a multiple of the
+dilogarithm at $\ii$. We construct a Galois element that fixes the
+first coordinate and moves the second. The calculation uses a
+nine-sheeted cover and detects a third-order coefficient modulo
+three for any path basis normalized in degree one. A theorem on
+transport of polynomial relations then excludes every nonzero
+relation between the two coordinates. The accompanying Lean
+formalization proves the assertion for the defining real series,
+using a fixed revision of the OpenAI mathematical library.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $\Qb$ be the algebraic closure of $\Q$ in $\C$. Write
+\[
+ G=\sum_{n=0}^\infty\frac{(-1)^n}{(2n+1)^2},\qquad
+ T=2\pi\ii,\qquad K=\Q(\ii).
+\]
+The odd terms of the dilogarithm series at $\ii$ give $\ii G$.
+We use this observation to place $G$ in a comparison matrix whose
+entries are iterated integrals of length at most three.
+
+\begin{theorem}\label{thm:main}
+The numbers $\pi$ and $G$ are algebraically independent over $\Qb$
+in $\C$. As real numbers they are algebraically independent over
+$\Q$. In particular, $G$ is transcendental.
+\end{theorem}
+
+The difficulty is to vary the dilogarithm coordinate without
+changing $\pi$. We work over $K$ on the affine line punctured at
+$0$ and $-\ii$, with base point $1$. A Galois element fixing all
+roots of unity preserves the winding numbers of loops. We construct
+such an element and compute its action on the nine points above $1$
+in the cover
+\[
+                       s^3=t,\qquad v^3=s-\ii .
+\]
+This finite calculation detects the change of a length-three
+integral after division by $T^3$. The resulting orbit in the
+second coordinate is a nonconstant polynomial in the exponent
+of the Galois element.
+
+\subsection*{Comparison matrices and transport}
+We use the Lean library at the revision specified in \cite{OAI}.
+It supplies the construction of the comparison matrix, the
+Galois action, logarithmic gauges at the two poles, and the
+transport theorem stated in Section~\ref{sec:matrix}. The central
+arithmetic input is \code{DQual.assembled}. The formal proof also
+uses the $\pi$ coordinate of \code{PiOddIndependent.assembled}
+to obtain the classical transcendence of $\pi$ \cite{Lindemann}.
+We construct the loops and the automorphism, compute the
+displacement on the cover and pass to the Catalan series.
+For the irrationality of $G$ see also \cite{Five}.
+Appendix~\ref{app:lean} lists the formal statements and the
+kernel replay checks.
+
+\begin{corollary}\label{cor:hurwitz}
+The numbers $\zeta(2,1/4)$ and $\zeta(2,3/4)$ are algebraically
+independent over $\Qb$. In particular the strong Chowla--Milnor
+conjecture of Gun, Murty and Rath \cite[p.~1342]{GMR} holds for
+$(k,q)=(2,4)$.
+\end{corollary}
+
+\begin{proof}
+By adding and subtracting the two series one obtains
+\[
+ \zeta(2,1/4)=\pi^2+8G,\qquad \zeta(2,3/4)=\pi^2-8G .
+\]
+The two values generate $\Qb(\pi^2,G)$ over $\Qb$. This field
+has transcendence degree two by Theorem~\ref{thm:main}, since
+adjoining $\pi$ is algebraic. In particular the two values and
+$1$ are linearly independent over $\Q$.
+\end{proof}
+
+\subsection*{Relation to the first version}
+This revision follows the formal proof. We use the word order of
+the library throughout. The word $XXY$ here corresponds to $YXX$
+in the chronological notation of the first version. We obtain
+ordinary loops from logarithmic gauges and use two commutators
+in place of the calculation with Frobenius elements above $13$.
+The loops used for evaluation need not coincide with the chosen
+free generators. Equation~\eqref{eq:shift} retains the resulting
+integer correction.
+
+\section{The comparison matrix and its action}\label{sec:matrix}
+
+Put
+\[
+ U=\operatorname{Spec}K[t,1/(t(t+\ii))],\qquad
+ \Gamma=\pi_1(U(\C),1).
+\]
+The forms indexed by $X,Y$ are respectively
+$\omega_X=\dd t/t$ and $\omega_Y=\dd t/(t+\ii)$.
+Write $p\star q$ for traversal of $p$ followed by $q$.
+All products of path columns use the later path on the left.
+
+\subsection{The two path columns}
+For a commutative ring $R$, write
+\[
+ \cB_R=R\langle X,Y\rangle/(\text{words of length at least four}).
+\]
+The word basis $\cW$ has size $1+2+4+8=15$. We identify a vector
+with its series in this basis and denote its $w$ coefficient by
+$f_w$. Thus $(ff')_w=\sum_{w=uv}f_u f'_v$. Let $I$ be the ideal
+of series with zero constant term.
+
+Choose free generators $\gamma_X,\gamma_Y$ with
+$\int_{\gamma_L}\omega_J=T\mathbf 1_{L=J}$. Such generators
+exist by taking positive meridians, or by
+\code{poleLine_normal} in \cite{OAI}. The only normalization
+we impose is this one on periods of length one. The integral
+Magnus column $\beta(p)\in 1+I\subset\cB_{\Z}$ is specified by
+\[
+ \beta(\gamma_L)=1+L,\qquad
+ \beta(p\star q)=\beta(q)\beta(p).
+\]
+Inverses are finite geometric series. These columns span the
+word algebra since each word is a product of differences
+$\beta(\gamma_L)-1$. Equivalently this algebra is the group
+algebra, with the indicated product convention, modulo the
+fourth power of its augmentation ideal.
+
+For an ordinary loop $p$, let $h(p)$ be the holonomy column with
+constant term one. If $p^*\omega_L=f_L(u)\,\dd u$, then
+\begin{equation}\label{eq:chen}
+ h(p)_{L_j\cdots L_1}
+    =\int_{0<u_1<\cdots<u_j<1}
+      \prod_{\nu=1}^j f_{L_\nu}(u_\nu)\,\dd u_1\cdots\dd u_j .
+\end{equation}
+Here one may choose any piecewise smooth representative.
+Successive primitives on the universal cover give homotopy
+invariance. Splitting the simplex at the joining time gives
+$h(p\star q)=h(q)h(p)$ \cite{Chen}. Each factor in a product of
+augmentation elements must receive a nonempty subword, so the
+series through length three kills the fourth power of that ideal.
+Consequently
+\[
+                       H\beta(p)=h(p)
+\]
+defines a unital algebra map on $\cB_\C$. On $I^j/I^{j+1}$ it is
+multiplication by $T^j$. In particular $H$ is invertible.
+
+\subsection{Profinite paths}
+Let $\Ghat$ be the profinite completion of the loop group.
+Reduction modulo $3^r$ realizes the Magnus columns in a finite
+group $1+I$. Taking inverse limits gives continuous columns
+$\beta_3(p)\in\cB_{\Z_3}$ on $\Ghat$ agreeing with ordinary
+ones. The rational base point gives an action of
+$G_K=\Gal(\Qb/K)$. For every finite \'etale cover defined over
+$K$, write $\tau_p$ for transport on the fiber at $1$. The
+conventions are
+\begin{equation}\label{eq:transport}
+ \tau_{p\star q}=\tau_q\circ\tau_p,\qquad
+ \tau_{gp}(g u)=g\,\tau_p(u).
+\end{equation}
+The second equality is the fiber clause of \code{GalRel}. An
+extension of $g$ to $\C$ acts on algebraic fiber points by $g$.
+
+Let $\rho_3(g)$ be the matrix taking $\beta_3(p)$ to
+$\beta_3(gp)$. On the word algebra it is the substitution
+$L\mapsto\beta_3(g\gamma_L)-1$ for $L=X,Y$. Indeed the rule
+holds on ordinary words by concatenation and on profinite paths
+by continuity. This proves multiplicativity and
+$\rho_3(g^n)=\rho_3(g)^n$. Choose an embedding
+$e\colon\Z_3\hookrightarrow\C$ and put $M_g=e(\rho_3(g))$
+entrywise. Such an embedding is obtained by embedding a
+transcendence basis of $\Q_3$ into one of $\C$ and extending
+algebraically. The library supplies \code{stdEmbInt}. All
+continuity arguments with profinite paths are made before
+applying $e$.
+
+\begin{inputthm}[Transport of polynomial relations]\label{input:move}
+For every polynomial $F$ over $K$ in the entries of a matrix
+indexed by $\cW\times\cW$ and every $g\in G_K$,
+\begin{equation}\label{eq:move}
+                  F(H)=0\quad\Longrightarrow\quad F(HM_g)=0 .
+\end{equation}
+\end{inputthm}
+
+To obtain this specialization of \code{DQual.assembled}, take the
+pole line with \code{false} indexing $0$ and \code{true} indexing
+$-\ii$. Both endpoints are $1$, and the length bound is three.
+The identity cover supplies \code{Ready False} by the density of
+$\Q+\Q\ii$ in $\C$ and \code{CoverReady.ready}. The continuity
+condition on the integral representation follows from
+\code{continuous_gal}. Projecting its coefficients from
+$\widehat{\Z}$ to $\Z_3$ gives the action described above.
+In \code{Catalan15.lean} the identities \code{holonomy_check},
+\code{action_check} and \code{cover_check} identify the matrices
+and the fiber action on actual paths. The theorem \code{transport}
+then gives \eqref{eq:move}. The comparison matrix is the left
+factor throughout.
+
+\section{Two ordinary loops from logarithmic gauges}\label{sec:gauge}
+
+For $\lvert z\rvert\le1$ define
+\[
+ D(z)=\sum_{n=1}^{\infty}\frac{z^n}{n^2}.
+\]
+The series converges uniformly on the closed disk. The Catalan
+series is absolutely convergent by comparison with the sum of
+reciprocal squares. Splitting into even and odd terms gives
+\begin{equation}\label{eq:dilog}
+ D(\ii)=\tfrac14D(-1)+\ii G=-\pi^2/48+\ii G=T^2/192+\ii G.
+\end{equation}
+For $0<t<1$ we have
+\begin{equation}\label{eq:dilog-deriv}
+           \frac{\dd}{\dd t}D(\ii t)=-\frac{\log(1-\ii t)}t .
+\end{equation}
+Indeed, on $0<a\le t\le b<1$ the derivative of the $n$th term
+is bounded by $b^n/a$. Termwise differentiation and the Taylor
+series of the principal logarithm prove \eqref{eq:dilog-deriv}.
+In \code{Dilog15.lean} the dilogarithm sum starts at zero, where
+the summand is zero by the convention for division by zero in Lean.
+
+\subsection{The monodromy identity}
+Put $R_0=X$, $R_{-\ii}=Y$ and
+$\Omega(t)=X/t+Y/(t+\ii)$. For $a\in\{0,-\ii\}$ let $F_a(t)$
+be the normalized holomorphic gauge at $a$. We use the construction
+in \src{Curves/Integrals/PoleGauge}{PoleGauge} of \cite{OAI},
+truncated to length three. On the domain where
+$(t-b)/(a-b)$ avoids the nonpositive real axis for the other
+pole $b$, it satisfies
+\begin{equation}\label{eq:gauge}
+ F_a(a)=1,\qquad F_a'(t)=\Omega(t)F_a(t)-\frac{F_a(t)R_a}{t-a}
+                    \quad(t\ne a).
+\end{equation}
+In particular its $R_b$ coefficient is
+$\log((t-b)/(a-b))$ for $b\ne a$. Both domains contain $1$.
+For $a=0$ the entire segment $[0,1]$ lies in the domain because
+the ratio is $1-\ii t$.
+
+For the tangent direction $1-a$ take logarithmic coordinates
+$0$ and $T$ at the ordinary point $1$. Both are allowed because
+$\exp(T)=1$. The corresponding frames are $F_a(1)$ and
+$F_a(1)\exp(T R_a)$. The theorem \code{Anchor.transport}
+gives an ordinary loop $p_a$ from $1$ to $1$ with
+\begin{equation}\label{eq:frame}
+                    h(p_a)F_a(1)=F_a(1)\exp(T R_a).
+\end{equation}
+One can see the sign directly by continuing
+$F_a(t)\exp(\log((t-a)/(1-a))R_a)$ along a positive turn about
+$a$. By \eqref{eq:gauge} this is a solution of $S'=\Omega S$.
+The logarithm increases by $T$ and transport acts on the left.
+
+\begin{lemma}\label{lem:loops}
+Let $A=p_0$, $B=p_{-\ii}$ and, for a column of constant term one,
+put
+\[
+                       \col(f)=(f-1)-\tfrac12(f-1)^2 .
+\]
+Then
+\begin{equation}\label{eq:loops}
+\begin{array}{c|ccc}
+       & X & Y & XX\\ \hline
+ h(A)  & T & 0 & T^2/2\\
+ h(B)  & 0 & T & 0
+\end{array}
+\qquad
+\begin{aligned}
+ \col(h(A))_{XXY}&=TD(\ii),\\
+ h(B)_{XY}&=T^2/4 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The coefficients of length one in \eqref{eq:frame} are those of
+$T R_a$. The $XX$ coefficient of the same identity gives the
+third column of the table, since the two cross terms coincide.
+For the second pole we have
+$(F_{-\ii}(1))_X=\log(1/(-\ii))=\log\ii=T/4$. The $XY$
+coefficient of \eqref{eq:frame} therefore gives $h(B)_{XY}=T^2/4$.
+
+At the first pole the $XY$ coefficient in \eqref{eq:gauge} has
+derivative $(F_0(t))_Y/t=\log(1-\ii t)/t$. Its sum with $D(\ii t)$
+has derivative zero on $(0,1)$ and is continuous on $[0,1]$.
+At zero the sum vanishes. Thus $(F_0(1))_{XY}=-D(\ii)$.
+Writing $r=(F_0(1))_Y$, comparison of $XY$ and $XXY$ in
+\eqref{eq:frame} gives
+\[
+ h(A)_{XY}=-Tr,\qquad
+ h(A)_{XXY}=-T(F_0(1))_{XY}-\tfrac12T^2 r .
+\]
+Since $h(A)_Y=0$, we have
+\[
+ \col(h(A))_{XXY}=h(A)_{XXY}-\tfrac12 T h(A)_{XY}=T D(\ii).
+ \qedhere
+\]
+\end{proof}
+
+In particular $u=\col(\beta(A))$ is a rational column. For any
+matrix $Z$ on the word basis define the two $K$-linear forms
+\begin{equation}\label{eq:read}
+        x(Z)=-\frac{\ii}{2}(Zu)_X,\qquad y(Z)=(Zu)_{XXY}.
+\end{equation}
+Since $H$ is a unital algebra map, $Hu=\col(h(A))$ and hence
+\begin{equation}\label{eq:initial}
+                    x(H)=\pi,\qquad y(H)=T D(\ii).
+\end{equation}
+
+\section{Two commutators}\label{sec:galois}
+
+Let $\zeta=\exp(T/3)$. We need an element of $G_K$ whose action
+on all nine points of a particular fiber has a prescribed form.
+
+\begin{lemma}\label{lem:element}
+There exists $g\in G_K$ fixing all roots of unity and satisfying
+\begin{equation}\label{eq:target}
+          g(v)=sv\quad\text{whenever }s^3=1,\quad v^3=s-\ii .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work first in $\Aut(\C/\Q)$, with multiplication by composition.
+Define $[b,h]=(hb)^{-1}bh$. Every such commutator fixes all
+roots of unity since the automorphism group of each cyclic
+group of roots of unity is abelian.
+
+Choose $v^3=\zeta-\ii$, write $c$ for complex conjugation and put
+$x_0=v\bar v$ and $s_0=x_0+x_0^{-1}$. Direct multiplication gives
+\[
+ x_0^3=2+(\zeta-\zeta^2)\ii,\qquad x_0^3(4-x_0^3)=1,\qquad
+ s_0^3=3s_0+4.
+\]
+The polynomial $Z^3-3Z-4$ has no rational root. A rational root
+would be integral and reduction modulo five rules it out.
+A real root satisfies $(Z-2)(Z+1)^2=2$ and hence exceeds two.
+The polynomial is strictly increasing there, so $s_0$ is the
+unique real root.
+
+If $[c,\sigma]v=v$ for every $\sigma\in\Aut(\C/\Q)$, then
+$\sigma(\bar v)=\overline{\sigma(v)}$. Thus every $\sigma(s_0)$
+is a real root and equals $s_0$. Every automorphism of $\Qb$
+over $\Q$ extends to $\C$, so the algebraic number $s_0$ would be
+rational. This contradiction provides a commutator $b$ moving
+$v$. In particular $r=b(v)/v$ is a nontrivial cube root of unity.
+
+Choose $h$ acting on $\mu_{12}$ by the seventh power, using the
+cyclotomic character modulo twelve. It fixes $\zeta$ and sends
+$\ii$ to $-\ii$. We claim that $g_0=[b,h]$ has
+\[
+             g_0(v)=rv,\qquad g_0(u_0)=u_0
+                         \quad\text{for every }u_0^3=1-\ii .
+\]
+Indeed, $(h(v)v)^3=(\zeta+\ii)(\zeta-\ii)=-\zeta$, so $b$
+fixes $h(v)v$. Hence
+\[
+          b(h(v))=r^{-1}h(v)=r^2h(v)=h(b(rv)),
+\]
+which proves the first equality in the stated commutator
+convention. For $u_0$, the cube of $h(u_0)/u_0$ is $\ii$. Thus
+$b$ fixes this ratio, and $h$ fixes $b(u_0)/u_0\in\mu_3$.
+It follows that $b(h(u_0))=h(b(u_0))$.
+
+Replace $g_0$ by its square if needed to make the multiplier
+on $v$ equal to $\zeta$. If $w^3=\zeta^2-\ii$, then
+$(wv)^3=\ii$. The product is fixed, so the multiplier on $w$ is
+$\zeta^2$. The multipliers are independent of root choices because
+$\mu_3$ is fixed. Restriction to $\Qb$ gives $g$ as required.
+All coordinates in \eqref{eq:target} are algebraic, so the same
+identities hold for any lift of $g$ to $\C$.
+\end{proof}
+
+\section{Reading a word of length three on a finite cover}\label{sec:cover}
+
+Keep $g$ as in Lemma~\ref{lem:element}. For a profinite loop $p$
+write $p_J=\beta_3(p)_J$ for its coefficient at a word $J$.
+
+\subsection{Winding numbers and the fiber}
+For an ordinary loop the coefficients $p_X,p_Y$ are the winding
+numbers about $0,-\ii$, respectively. This follows on comparing
+the degree-one part of $H\beta(p)=h(p)$. On the cover obtained by
+taking an $N$th root of $t$ or $t+\ii$, transport thus multiplies
+a root by $\exp(Tp_L/N)$ with $L=X$ or $Y$, respectively.
+For $N=3^r$ this formula depends only on $p_L\bmod 3^r$ and
+extends to profinite loops by continuity. Since $g$ fixes the
+multipliers, \eqref{eq:transport} shows that $(gp)_L=p_L$ modulo
+every $3^r$, hence in $\Z_3$.
+
+Consider now the cover of $U$ defined by
+\begin{equation}\label{eq:cover}
+                       s^3=t,\qquad v^3=s-\ii .
+\end{equation}
+In the first extension $(s-\ii)(s^2+\ii s-1)=t+\ii$ is a unit.
+Both extensions adjoin cube roots of units in characteristic
+zero, so each is finite \'etale of degree three. Choose
+$v_j^3=\zeta^j-\ii$ for $j\in\F_3$. The map
+\[
+                (j,k)\longmapsto(\zeta^j,\zeta^k v_j)
+\]
+labels the fiber over $1$ by $\F_3^2$. During transport the ratio
+of two first coordinates stays constant, since it is continuous
+with values in $\mu_3$. The same holds for the ratio of two second
+coordinates with the same first coordinate. These identities
+extend to profinite paths since the fiber is finite.
+
+Suppose $\tau_p(s,v)=(cs,v')$ with $c\in\mu_3$.
+By \eqref{eq:target} and \eqref{eq:transport},
+$\tau_{gp}(s,sv)=(cs,cs v')$. Removing the multiplier $s$ from
+the second coordinate gives $\tau_{gp}(s,v)=(cs,cv')$.
+Consequently $\tau_{(gp)\star p^{-1}}(s,v)=(s,cv)$.
+For $p=A$ the winding numbers are $1,0$, so $c=\zeta$. Set
+\begin{equation}\label{eq:w}
+              w=(gA)\star A^{-1}.
+\end{equation}
+Then $w_X=w_Y=0$ in $\Z_3$ and
+$\tau_w(j,k)=(j,k+1)$ in the chosen labeling.
+
+\subsection{The coefficient calculation}
+The two winding numbers do not determine the permutations on
+the second layer. We compute the required coefficients without
+choosing special permutations for the generators.
+
+\begin{lemma}\label{lem:word}
+We have $w_{XX}=0$ in $\Z_3$. The two elements
+$a=w_{XY}$ and $b=w_{XXY}$ of $\Z_3$ satisfy
+\[
+                       a\equiv0,\qquad b\equiv1\pmod 3.
+\]
+\end{lemma}
+
+\begin{proof}
+For any $p$, putting $Y=0$ in the Magnus column gives
+$(1+X)^{p_X}$ through degree three on ordinary loops. Thus
+$2p_{XX}=p_X(p_X-1)$, also for profinite loops by continuity.
+This proves the assertion about $w_{XX}$.
+
+Work now in $\F_3$. Put $\epsilon_X=1$, $\epsilon_Y=0$.
+For $L=X,Y$, define $d_L$ using the \emph{terminal} sheet by
+\[
+ \tau_{\gamma_L}(j-\epsilon_L,k)=(j,k+d_L(j)).
+\]
+For a function $d$ on $\F_3$ put
+$\Delta d(j)=d(j-1)-d(j)$ and $S(d)=\sum_{j\in\F_3}d(j)$.
+Then $\Delta^2d$ is constant with value $S(d)$, and
+\begin{equation}\label{eq:sums}
+                       S(d_X)=0,\qquad S(d_Y)=1 .
+\end{equation}
+Indeed, lift the same path starting with all three first
+coordinates and one second coordinate over each. The product
+of the latter three coordinates is a cube root of $t+\ii$, since
+\[
+                 (s-\ii)(\zeta s-\ii)(\zeta^2s-\ii)=t+\ii .
+\]
+On return the sheets have merely been permuted and this product
+has acquired the factor $\zeta^{S(d_L)}$. The winding number
+about $-\ii$ gives \eqref{eq:sums}.
+
+Write $f$ for the reduction of $\beta_3(p)$ modulo three.
+We claim that transport by $p$ adds to the second index, on
+arrival at $j$, the exponent
+\begin{equation}\label{eq:rec}
+ R_f(j)=\sum_{L=X,Y}
+ \bigl(f_L d_L(j)+f_{XL}\Delta d_L(j)+f_{XXL}S(d_L)\bigr).
+\end{equation}
+The identity path has exponent zero. Appending $\gamma_L$
+changes $f$ to $(1+L)f$. Direct substitution gives
+\[
+ R_{(1+L)f}(j+\epsilon_L)=R_f(j)+d_L(j+\epsilon_L).
+\]
+For $L=Y$ only the first-order term changes. For $L=X$
+the terms besides $d_X$ give $(1+\Delta)R_f$ at $j+1$, by
+$\Delta^2d=S(d)$ and $\Delta S(d)=0$. This is exactly the rule
+for successive transports. It works backwards as well, since
+each generator acts by a permutation and $1+L$ is invertible.
+The formula follows on all ordinary words and then by continuity.
+
+For $p=w$ we know $f_X=f_Y=f_{XX}=0$ and $R_f(j)=1$ for every
+$j$. Equations \eqref{eq:sums} and \eqref{eq:rec} reduce to
+\[
+                   1=f_{XY}\Delta d_Y(j)+f_{XXY}.
+\]
+Applying $\Delta$ gives $0=f_{XY}S(d_Y)=f_{XY}$. Substitution
+gives $f_{XXY}=1$, as claimed.
+\end{proof}
+
+\section{The displacement and the polynomial orbit}\label{sec:motion}
+
+Write $M=M_g$ and apply $e$ coefficientwise to $3$-adic columns.
+Both $H$ and $M$ preserve the augmentation filtration. Their
+actions in degree one are scalar multiplication by $T$ and $1$,
+respectively, by Section~\ref{sec:matrix} and the winding
+calculation in Section~\ref{sec:cover}.
+
+\begin{lemma}\label{lem:tri}
+Let $L$ be a unital augmentation-preserving algebra map on
+$\cB_\C$ inducing the scalar $\lambda$ on $I/I^2$. Suppose that
+$(LY)_{XX}=0$. If $f_X=f_Y=f_{XX}=0$, the same three coefficients
+of $Lf$ vanish and
+\begin{equation}\label{eq:tri}
+ \begin{aligned}
+ (Lf)_{XY}&=\lambda^2 f_{XY},\\
+ (Lf)_{XXY}&=\lambda^3 f_{XXY}
+   +\lambda\bigl((LY)_{XY}+(LX)_{XX}\bigr)f_{XY}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The action in degree $j$ on the associated graded algebra is
+multiplication by $\lambda^j$. For the extra terms of length three
+we need only consider the images of $XY,YX,YY$. In
+$(LX)(LY)$ the two splittings $X\mid XY$ and $XX\mid Y$
+give the two stated contributions. In products starting with
+$LY$ both splittings give zero since $(LY)_X=(LY)_{XX}=0$.
+\end{proof}
+
+\subsection{The effect of the choice of generators}
+For $L=X,Y$ we have $ML=e(\beta_3(g\gamma_L))-1$.
+By the winding calculation, $(g\gamma_L)_X$ is either zero or
+one. The binomial identity of Lemma~\ref{lem:word} gives
+\begin{equation}\label{eq:mxx}
+                        (MX)_{XX}=(MY)_{XX}=0.
+\end{equation}
+For $H$ we evaluate the columns of the ordinary loops $A,B$.
+Their Magnus columns have linear parts $X,Y$, respectively,
+and both $XX$ coefficients vanish by the same binomial identity.
+Put $m=\beta(B)_{XY}\in\Z$. Since $H$ acts by $T^2$ on
+$I^2/I^3$, equation~\eqref{eq:loops} yields
+\begin{equation}\label{eq:hxx}
+ (HX)_{XX}=T^2/2,\quad (HY)_{XX}=0,\quad
+ (HY)_{XY}=T^2(1/4-m).
+\end{equation}
+In particular we may apply Lemma~\ref{lem:tri} to both maps.
+The integer $m$ need not be specified.
+
+\subsection{A single step}
+Recall $u=\col(\beta(A))$. Put $\alpha=\beta(A)$,
+$W=e(\beta_3(w))$ and $d=Mu-u$. By \eqref{eq:w} and the order of
+multiplication, $\beta_3(w)=\beta(A)^{-1}\beta_3(gA)$, so
+\[
+                  M\alpha=\alpha W,\qquad
+                  d=\col(\alpha W)-\col(\alpha).
+\]
+Now $W-1$ has no terms of degree less than two, and its $XX$
+coefficient vanishes. The same holds for $E=\alpha(W-1)$.
+Using $\alpha_X=1$ and $\alpha_Y=0$, we get
+\[
+   E_{XY}=e(a),\qquad E_{XXY}=e(b)+e(a),\qquad
+   d=E-\tfrac12\bigl((\alpha-1)E+E(\alpha-1)\bigr).
+\]
+Here $E^2=0$ by truncation. Thus
+\[
+ d_X=d_Y=d_{XX}=0,\qquad
+ d_{XY}=e(a),\qquad d_{XXY}=e(b)+\tfrac12 e(a).
+\]
+Inserting these values and \eqref{eq:hxx} in \eqref{eq:tri} gives
+\begin{equation}\label{eq:shift}
+             (Hd)_{XXY}
+             =T^3\bigl(e(b)+(5/4-m)e(a)\bigr)\ne0 .
+\end{equation}
+Indeed, if this vanished, the injectivity of $e$ would imply
+$4b+(5-4m)a=0$ in $\Z_3$. The left side is $1$ modulo three
+by Lemma~\ref{lem:word}.
+
+\subsection{Iteration}
+Using \eqref{eq:mxx} in Lemma~\ref{lem:tri} and iterating gives
+\[
+ (M^n d)_{XY}=d_{XY},\qquad
+ (M^n d)_{XXY}=d_{XXY}+n(MY)_{XY}d_{XY}.
+\]
+The $X,Y,XX$ coefficients remain zero. Apply $H$ and sum the
+differences $M^{j+1}u-M^ju=M^j d$ for $0\le j<n$. By
+\eqref{eq:initial} and \eqref{eq:tri} this gives
+\begin{equation}\label{eq:orbit}
+ \begin{aligned}
+ x(HM^n)&=\pi,\qquad y(HM^n)=q(n),\\
+ q(n)&=TD(\ii)+n(Hd)_{XXY}
+              +\binom{n}{2} T^3(MY)_{XY}d_{XY}.
+ \end{aligned}
+\end{equation}
+In particular $q\in\C[Z]$ has degree at most two and
+$q(1)\ne q(0)$ by \eqref{eq:shift}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $P\in K[U,V]$ satisfies $P(\pi,TD(\ii))=0$. The function
+$Z\mapsto P(x(Z),y(Z))$ is a polynomial over $K$ in the matrix
+entries by \eqref{eq:read}, since $u$ is rational. It vanishes
+at $H$. Apply Comparison input~\ref{input:move} to $g^n$ for
+each $n\ge0$. Since $M_{g^n}=M^n$, \eqref{eq:orbit} gives
+\[
+                         P(\pi,q(n))=0\qquad(n\ge0).
+\]
+A nonconstant complex polynomial takes infinitely many values
+on the nonnegative integers. Hence $P(\pi,V)$ is the zero
+polynomial. The number $\pi$ is transcendental over $K$, since
+$K/\Q$ is algebraic and $\pi$ is transcendental over $\Q$.
+Every coefficient of $P$ as a polynomial in $V$ thus vanishes
+identically in $U$.
+
+It follows that $TD(\ii)$ is transcendental over $K(\pi)$.
+Indeed, clearing denominators in any relation over this field
+would give a nonzero polynomial $P$ as above, using
+$K[U]\simeq K[\pi]$. By \eqref{eq:dilog},
+\[
+                         TD(\ii)=T(T^2/192+\ii G).
+\]
+Since $T=2\pi\ii$ is nonzero and belongs to $K(\pi)$, it follows
+that $G$ is transcendental over $K(\pi)$. Therefore $\pi,G$
+are algebraically independent over $K$ and over $\Q$.
+Independence persists under the algebraic extension $\Qb/\Q$.
+The inclusion of $\R$ in $\C$ preserves the two real constants,
+so the real assertions follow as well.
+\end{proof}
+
+\appendix
+\section{Formal statements and replay}\label{app:lean}
+
+The companion directory \code{lean/} contains twelve proof
+modules, a file of independent statements and a replay driver.
+Its guide specifies the build order and its SHA-256 manifest
+identifies all fourteen source files. The theorem names in
+\code{CatalanIndependent.lean} and the corresponding definitions
+in \code{CatalanSpec.lean} are listed below without their
+namespace prefixes.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\code{Cyclotomic15} & \code{CatalanSpec}\\ \hline
+\code{pi_catalan_series} & \code{complexPair}\\
+\code{pi_catalan_real} & \code{realPair}\\
+\code{catalan_real_transcendental} & \code{realTranscendence}
+\end{tabular}
+\end{center}
+Each theorem states the corresponding part of
+Theorem~\ref{thm:main} with the real sum for $G$ written out
+and no additional hypotheses. The specification file imports
+only Mathlib.
+
+\subsection*{Proof dependencies}
+Both inputs are proved in
+\src{Proofs/HoffmanBasis}{HoffmanBasis} at the revision of
+\cite{OAI}. The definition of the transport property is in
+\src{MixedTate/LoopD/Qual}{Qual}. The module \code{Catalan15}
+specializes it to the present matrix and proves the abstract
+orbit criterion. The modules \code{Dilog15} and \code{Gauge15}
+give the initial coordinates. The element of
+Lemma~\ref{lem:element} is constructed in \code{Kummer15}.
+The modules \code{Cover15}, \code{Winding15} and \code{Readout15}
+establish Lemma~\ref{lem:word} using the actual fiber action.
+The operator identities and \eqref{eq:shift} are proved in
+\code{Operators15}, \code{Tri15} and \code{Motion15}. Finally
+\code{Poly15} supplies the four inputs to \code{orbitCriterion}.
+These are transcendence and constancy of the first coordinate, polynomial
+dependence of the second, and the inequality at zero and one.
+The module \code{CatalanIndependent} changes variables and fields.
+
+\subsection*{Kernel replay}
+In the recorded build with Lean 4.34.1 the three final theorems
+together depended on $134\,506$ distinct declarations. The driver
+\code{ReplayCatalan.lean} checked the presence of thirteen
+specified dependencies in this set. Adding the three
+specifications and the cardinality checks for the word basis and
+the fiber gave eight targets with $134\,516$ declarations in all.
+The driver replayed these declarations into an empty kernel
+environment using
+\href{https://github.com/leanprover/lean4/blob/v4.34.1/src/Lean/Replay.lean}{\code{Lean.Kernel.Environment.replay}}.
+It compared the target and specified dependency types before and
+after replay, and checked definitional equality with the three
+independent statements in both environments. The only axioms
+encountered were \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Chen}
+K.-T. Chen, \emph{Iterated path integrals},
+Bull. Amer. Math. Soc. \textbf{83} (1977), no.~5, 831--879.
+\doi{10.1090/S0002-9904-1977-14320-6}.
+
+\bibitem{GMR}
+S. Gun, M. Ram Murty, and P. Rath,
+\emph{On a conjecture of Chowla and Milnor},
+Canad. J. Math. \textbf{63} (2011), no.~6, 1328--1344.
+\doi{10.4153/CJM-2011-034-2}.
+
+\bibitem{Lindemann}
+F. Lindemann, \emph{Ueber die Zahl $\pi$},
+Math. Ann. \textbf{20} (1882), no.~2, 213--225.
+\doi{10.1007/BF01446522}.
+
+\bibitem{OAI}
+OpenAI, \emph{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}{Math, Lean sources for the transcendence theorems}},
+GitHub repository \code{openai/math}, commit
+\code{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+
+\bibitem{Five}
+OpenAI, \emph{\href{\upstream/lean/docs/005.md}{Irrationality of Catalan's constant}},
+formalization scope, \code{lean/docs/005.md}, revision of \cite{OAI}.
+
+\end{thebibliography}
+\end{document}

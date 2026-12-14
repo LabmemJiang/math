@@ -1,0 +1,1184 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\GR}{\Gamma_{\R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cN}{\mathcal N}
+
+\title[Signed zero tables for Artin functions]{Signed zero tables for Artin $L$-functions and oscillation of a reciprocal Dirichlet series}
+\author{Kenan Jiang}
+\date{}
+\subjclass[2020]{Primary 11M41, Secondary 11Y35, 11M26, 11N37}
+\keywords{Artin L-function, inverse Mellin transform, numerical verification, complex derivative, oscillation}
+\hypersetup{pdftitle={Signed zero tables for Artin L-functions and oscillation of a reciprocal Dirichlet series},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+
+\begin{abstract}
+Two non-self-dual plane representations of conductors 52 and 68
+have 763 and 785 nontrivial zeros, respectively, through absolute
+height 256. We certify simplicity, critical-line location and
+complex derivatives, keeping both signs of the ordinates.
+For the product with the two dual functions, the reciprocal
+coefficient sum divided by $\sqrt x$ has upper limit greater
+than $41.45044$ and lower limit less than $-41.45044$.
+The proof tests a finite set of differences of ordinates.
+We also give zero tables in degrees three and four and an
+arithmetic cost bound for preparing rotated Mellin evaluations
+in fixed degree.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A zero of a non-self-dual Artin function need not have a companion
+at the opposite ordinate. This affects both a count by the argument
+principle and any sum of residues involving the dual. We study
+two examples from ray class characters of $\Q(\ii)$.
+For $(p,r,g,m)=(13,5,2,3)$ or $(17,4,3,4)$, let $\chi$ be the
+character modulo $p$ with $\chi(g)=\exp(2\pi\ii/m)$, extended
+by zero. Define
+\[
+ L_{4p}(s)=\frac14\sum_{(a,b)\in\Z^2\setminus\{(0,0)\}}
+               \frac{\chi(a+rb)}{(a^2+b^2)^s}\qquad(\Rea s>1).
+\]
+Write $L^\vee(s)=\overline{L(\bar s)}$. Our first result concerns
+the real coefficients defined by
+\[
+ Z=L_{52}L_{52}^\vee L_{68}L_{68}^\vee,\qquad
+ Z(s)^{-1}=\sum_{n\ge1}b_n n^{-s},\qquad B(x)=\sum_{n\le x}b_n .
+\]
+
+\begin{theorem}\label{th:osc}
+We have the unconditional inequalities
+\[
+ \limsup_{x\to\infty}\frac{B(x)}{\sqrt x}>41.45044,\qquad
+ \liminf_{x\to\infty}\frac{B(x)}{\sqrt x}<-41.45044 .
+\]
+\end{theorem}
+
+The coefficients in the theorem are those of the reciprocal
+of the full degree-eight direct sum $Z$. Three close zeros near
+height $66.28$ give large residues. Using two short differences as coordinates
+lets us place long progressions inside a prescribed bandwidth.
+We verify every difference that the resulting positive
+trigonometric polynomial can use. This gives the two signs without
+any assumption on rational independence. Compare the finite
+oscillation tests discussed in \cite[Theorem~2]{BT}.
+
+For two further examples write $E=\Q[X]/(X^4-X-1)$ and
+$E_5=\Q(\sqrt[5]2)$, and put $L_{283}=\zeta_E/\zeta$ and
+$L_{50000}=\zeta_{E_5}/\zeta$. Subscripts on these four functions
+are Artin conductors.
+
+\begin{theorem}\label{th:tables}
+For each row of Table~\ref{tab:zeros} all nontrivial zeros in
+$|\Ima s|\le T$ are simple and lie on the critical line. There is
+no zero at the center or at height $\pm T$. The two counts refer
+to negative and positive ordinates. The final column bounds the
+modulus of the derivative with respect to $s$ of the uncompleted
+function at each zero.
+\end{theorem}
+
+\begin{table}[ht]
+\caption{Counts with multiplicity and strict derivative bounds.}
+\label{tab:zeros}
+\centering
+\begin{tabular}{lcrrrrc}
+\hline
+Function&Shifts&$T$&Negative&Positive&Total&$|L'|$\\\hline
+$L_{52}$&$0,1$&256&381&382&763&$(0.46,38)$\\
+$L_{68}$&$0,1$&256&393&392&785&$(1.05,44)$\\
+$L_{283}$&$0,0,1$&96&165&165&330&$(1.22,49)$\\
+$L_{50000}$&$0,0,1,1$&64&164&164&328&$(3.51,33)$\\
+$\zeta$&$0$&256&111&111&222&$(0.79,6)$\\\hline
+\end{tabular}
+\end{table}
+
+The positive ordinates of each product below are distinct, all
+zeros in the indicated strip being simple. If $g$ is their minimum
+positive spacing, the last entry is the integer $a$ for which
+$a<10^8g<a+1$.
+\[
+\begin{array}{lrrr}
+ &T&\#\text{ positive}& a\\\hline
+ \zeta Z&256&1659&3164\\
+ \zeta ZL_{283}&96&654&12586\\
+ \zeta_E&96&193&527546\\
+ \zeta_{E_5}&64&178&452816
+\end{array}
+\]
+By a nontrivial zero we mean a zero of the completed function
+after removal of its known poles.
+
+Inverse Mellin algorithms for gamma products and derivatives are
+classical in numerical work on $L$-functions \cite{Dok}.
+Booker \cite[\S5]{Booker} treats the real phase, exponential
+scaling, periodization, logarithmic grouping and Fourier evaluation
+in general degree. Our $\alpha$ corresponds to $\pi d\eta/4$
+there. For fast algorithms in degree two see \cite{Then}.
+For completeness tests one can use Turing's method as in
+\cite{Booker} or an explicit formula as in \cite{Buthe}. Here
+the heights allow a direct proof of nonvanishing along the
+horizontal sides. We give reproducible error bounds for the
+signed tables, computations by different integral formulas, and
+an application of the tables to Theorem~\ref{th:osc}. The last
+section separates the cost of preparing evaluations from the
+additional work of isolating zeros.
+
+\section{Representations and functional equations}\label{sec:arith}
+
+Use arithmetic Frobenius. We take the usual induction and product
+rules for Artin functions, reciprocity for abelian characters and
+the functional equation and entireness of the completion of a
+nontrivial finite order Hecke character as classical inputs
+\cite{Milne,Booker}. All four representations are monomial.
+We give a direct theta proof for the two used in
+Theorem~\ref{th:osc}.
+
+\subsection*{The two Gaussian characters}
+Write $\varpi=a+b\ii$ for $3+2\ii$ and $1+4\ii$, respectively.
+Reduction modulo $\varpi$ sends $\ii$ to $r$. The primitivity
+of $g$ modulo $p$ and $p-1=4m$ show that $\chi$ is trivial on
+the four Gaussian units. Thus $\psi((u+\ii v))=\chi(u+rv)$ is
+a well-defined ideal character, since $\Z[\ii]$ is principal.
+It has conductor $(\varpi)$, a prime modulus, since it is
+nontrivial. Conjugation of the base field changes the conductor
+to $(\bar\varpi)$, so the two conjugates are distinct and
+induction to $\Q$ is irreducible. Taking inverses cannot preserve
+this pair since $m>2$ and the conductors differ. Complex
+conjugation interchanges the two coordinates, giving shifts 0 and 1.
+
+The conductor is $4p$ by induction, or by the unramified twist
+of $1\oplus\chi_{-4}$ at 2 and a single tame ramified line at $p$.
+The local denominators with $X=\ell^{-s}$ are
+\[
+\begin{array}{c|l}
+\ell& P_\ell(X)\\\hline
+2&1-\chi(1+r)X\\
+p&1-\chi(a-rb)X\\
+\ell\equiv3\bmod4&1-\chi(\ell)X^2\\
+\ell=u^2+v^2,\ \ell\ne2,p&
+ (1-\chi(u+rv)X)(1-\chi(u-rv)X)
+\end{array}
+\]
+by prime ideal factorization. Expansion through 1024 agrees
+termwise with enumeration of $u>0,v\ge0$ at norms at most 1024.
+
+Set $\lambda=\pi/\sqrt p$ and write $a_n$ for the coefficients.
+For $t>0$ put
+\[
+ \Theta_\chi(t)=\sum_{n\ge1}a_n\e^{-\lambda nt}
+ =\tfrac14\sum_{u,v\in\Z}\chi(u+rv)
+        \e^{-\pi t(u^2+v^2)/\sqrt p}.
+\]
+Sum over $v$ at fixed $u+rv$. The finite Fourier sum modulo
+$p$ at $(h,k)$ with positive exponential is
+\[
+ p\mathbf{1}_{k\equiv rh}\bar\chi(h)\tau(\chi),\qquad
+ \tau(\chi)=\sum_{j\bmod p}\chi(j)\e^{2\pi\ii j/p}.
+\]
+Poisson summation on residue classes introduces the factor
+$\sqrt p/(p^2t)$ and the Gaussian of exponent
+$-\pi(h^2+k^2)/(p^{3/2}t)$. The indicated frequency lattice is
+$\varpi\Z[\ii]$ by $b\equiv ra\bmod p$ and equality of indices.
+Putting $h+\ii k=\varpi(u+\ii v)$ gives $h\equiv a(u-rv)$.
+Reversing $v$ now gives
+\[
+ \Theta_\chi(t)=\eps t^{-1}\Theta_{\bar\chi}(1/t),\qquad
+ \eps=\bar\chi(a)\tau(\chi)/\sqrt p.
+\]
+Orthogonality gives $|\tau(\chi)|^2=p$. Rapid decay at both
+ends gives an entire Mellin transform
+$\lambda^{-s}\Gamma(s)L_{4p}(s)$ and its functional equation.
+The two root numbers are approximately
+$0.71162607-0.70255842\ii$ and $0.61541221+0.78820544\ii$.
+
+\subsection*{The standard representation of the symmetric group}
+The quartic is irreducible modulo 2 by testing linear factors
+and $X^2+X+1$. Modulo 7 it is
+$(X+4)(X^3+3X^2+2X+5)$ with rootless cubic. Thus the group
+contains a four-cycle and a three-cycle, and must be $S_4$ since
+its order is divisible by 12 and it is not contained in $A_4$.
+The discriminant $-283$ is squarefree, so the power basis is
+integral. The signature is $(2,1)$. The standard representation
+is irreducible by double transitivity. It permutes the three
+orthogonal lines spanned by permutations of $(1,1,-1,-1)$.
+Its action on a fixed line by the stabilizer is a nontrivial
+linear character inducing the representation.
+
+At each prime with distinct prime ideals of residue degrees $f_j$
+the local factor is $(1-X)\prod_j(1-X^{f_j})^{-1}$. At 283 the
+factorization $(X+18)(X+168)(X+190)^2$ gives $(1-X)^{-2}$.
+The program also counts roots directly, using the discriminant
+symbol at unramified odd primes with no roots to distinguish
+cycle types $(2,2)$ and $(4)$. Both expansions agree through
+19000. Taking the quotient of Dedekind completions gives sign
+one, conductor 283 and, up to a positive constant,
+\[
+ G(s)=\lambda^{-s}\Gamma(s)\Gamma(s/2),\qquad
+ \lambda=2\pi^{3/2}/\sqrt{283}.
+\]
+
+\subsection*{The affine group on five points}
+The splitting field of $X^5-2$ has degree 20 by Eisenstein at 2
+and coprimality with the cyclotomic degree. Its group acts as
+the full affine group of $\mathbb F_5$. The complement of the
+constant line is induced from a nontrivial character of the
+translations, with four distinct conjugates. The polynomial
+discriminant is $2^4 5^5=50000$. At 5 the polynomial after
+translation by 2 is Eisenstein as its constant is 30. Thus
+at both ramified primes a uniformizer generates the local
+integer ring. Both primes are totally ramified and their quotient
+factors equal one. Signature $(1,2)$ and the zeta quotient give
+sign one and
+\[
+ G(s)=\lambda^{-s}\Gamma(s)^2,\qquad
+ \lambda=4\pi^2/\sqrt{50000}.
+\]
+For $\ell\equiv1\bmod5$ the Frobenius is a translation.
+The local factor is $(1-X)^{-4}$ if $2^{(\ell-1)/5}\equiv1\bmod\ell$,
+and $(1-X)/(1-X^5)$ otherwise. In the other classes the affine
+map has one fixed point and the multiplier determines the remaining
+cycles. The factor is $(1-X^2)^{-2}$ for class 4 and $(1-X^4)^{-1}$
+for classes 2 and 3 at unramified primes. Explicit polynomial
+factorization gives the same coefficients through 420000.
+
+\section{Rotation, truncation and the argument principle}
+\label{sec:trans}
+
+Let $\rho$ have finite image, degree $d$, conductor $N$, shifts
+$\mu_j\in\{0,1\}$ from the signs of complex conjugation and
+Dirichlet coefficients $a_n$. Use
+\[
+ \GR(s)=\pi^{-s/2}\Gamma(s/2),\qquad
+ G(s)=N^{s/2}\prod_j\GR(s+\mu_j),\qquad \Lambda=GL .
+\]
+One may rescale $G$ by a common positive constant for a pair of
+dual functions. The Euler eigenvalues have modulus one on the
+inertia invariants. Padding by zeros gives
+$|a_n|\le d_d(n)$, where $d_d$ has series $\zeta^d$.
+We assume the functional equation
+$\Lambda(s)=\eps\overline{\Lambda(1-\bar s)}$, $|\eps|=1$,
+and a known real polynomial $Q(1-s)=Q(s)$ such that
+$Q\Lambda$ is entire and $QL$ has at most polynomial growth
+at large heights in each fixed vertical strip. These conditions
+hold in Section~\ref{sec:arith} with $Q=1$ by the finite order
+Hecke theory and Phragm\'en--Lindel\"of between Euler and reflected
+bounds. For $\zeta$ take $Q=s(s-1)$. Unidentified poles would
+invalidate the contour shift.
+
+Take a unit $q$ with $q\eps=\bar q$, and phase $\bar q$ for the
+dual. Set $F=qQ\Lambda$, $A=d\pi/4$ and
+\[
+ h(z)=\frac1{2\pi\ii}\int_{(c)}F(s)\e^{-(s-1/2)z}\,\dd s
+ \qquad(c>1).
+\]
+
+\begin{proposition}\label{prop:kernel}
+The function $h$ is holomorphic on $|\Ima z|<A$, with
+$h(-\bar z)=\overline{h(z)}$ and double exponential decay at
+both ends of every narrower closed strip. For $0\le\alpha<A$
+and complex $w$,
+\begin{equation}\label{eq:rot}
+ H_\alpha(w)=\e^{\alpha w}F(1/2+\ii w)
+   =\int_{\R}h(x+\ii\alpha)\e^{\ii wx}\,\dd x .
+\end{equation}
+At a zero $s=1/2+\ii w$ with $QG$ regular and nonvanishing,
+\begin{equation}\label{eq:slope}
+ L'(s)=-\ii\,\frac{\e^{\ii\alpha(s-1/2)}}{q Q(s)G(s)}
+                    H'_\alpha(w).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Stirling's formula gives $\e^{-A|\Ima s|}$ times a polynomial
+on vertical strips at large heights. This proves holomorphy and
+permits translation to the critical line, on which $F$ is real.
+This proves reflection of the inverse transform.
+
+For $Q=1$ in the standard normalization put
+$g_j(u)=2\exp(\mu_j u-\pi\e^{2u})$ and let $K$ be their
+convolution in the logarithmic variable. Their bilateral Laplace
+transforms are the indicated gamma factors. Hence
+\begin{equation}\label{eq:kernel}
+ h(z)=q\e^{z/2}\sum_{n\ge1} a_n K(z+\log(n/\sqrt N)).
+\end{equation}
+Write the arguments in $K(X+\ii y)$ as $t_j+\ii y/d$ with
+$\sum t_j=X$, integrating over the first $d-1$ real variables.
+For $|y|\le\beta<A$, $0<r<1$, $\sigma>1$, put
+$c_0=\pi\cos(2\beta/d)$, $c_1=(1-r)c_0$ and
+\[
+ a_j^*=(\sigma+\mu_j)/2,\qquad
+ C=2\left(\frac{a_d^*}{\e c_1}\right)^{a_d^*}
+       \prod_{j<d}\frac{\Gamma(a_j^*)}{c_1^{a_j^*}}.
+\]
+After extracting $\e^{-\sigma X}$, use
+$\sum\e^{2t_j}\ge d\e^{2X/d}$ on the fraction $r$ of the decay.
+On the rest take the supremum in the last factor and integrate
+the others. This proves
+\[
+ |K(X+\ii y)|\le C\e^{-\sigma X}
+                  \exp(-r c_0 d\,\e^{2X/d}).
+\]
+The formula is holomorphic by using $t_j=X/d+v_j$ with real
+$v_j$ of sum zero and local uniform domination, hence agrees with
+continuation from the real axis. At $x=\Rea z\ge0$ the tail after
+$n=M$ in \eqref{eq:kernel} is bounded by
+\begin{equation}\label{eq:coeffcut}
+ C N^{\sigma/2}\zeta(\sigma)^d
+ \e^{-(\sigma-1/2)x}
+ \exp\left(-r c_0 d \left((M+1)\e^x/\sqrt N\right)^{2/d}\right).
+\end{equation}
+For general $Q$ apply $Q(-\partial_z)$ to the sum before
+multiplying by $q\e^{z/2}$. Differentiating the last factor
+introduces a polynomial in $\e^{2u_d}$. For each degree $j$
+replace $a_d^*$ by $a_d^*+j$ in the supremum and sum with
+absolute coefficients. Taking $M=0$ and reflecting proves the
+decay. Fourier inversion, shifting $x$ up by $\ii\alpha$ and
+analytic continuation give \eqref{eq:rot}. The chain rule gives
+\eqref{eq:slope}.
+\end{proof}
+
+At a forced central zero with all derivatives below order $r$
+known to vanish, $H_\alpha^{(r)}(0)=q\ii^rG(1/2)L^{(r)}(1/2)$
+when $Q=1$. A ball excluding zero then proves the order. A
+self-dual root number of $-1$ forces vanishing but does not by
+itself prove simplicity. For instance the phase $-\ii$ makes
+$H_\alpha'(0)=G(1/2)L'(1/2)$ in that case. The reflection of the
+spatial kernel is valid even for complex coefficients. It does
+not imply evenness in the height variable.
+
+\subsection*{Quadrature in the convolution}
+For use also in Section~\ref{sec:cost}, take $d\ge2$ and
+approximate the first $d-1$ integrals on a mesh of step $\tau$
+with $|t_j|\le R$, $R>|X|$. For $\eta>0$ with
+$|y|/d+\eta<\pi/4$ replace $c_0$ above by
+$\pi\cos(2(|y|/d+\eta))$ and reset $c_1$.
+For $f_j(t)=2\e^{(\sigma+\mu_j)t-c_1\e^{2t}}$ define
+\[
+ S_j=\sup f_j,\qquad U_j=\int_{\R} f_j(t)\,\dd t+\tau S_j,\qquad
+ D_X=\e^{-\sigma X} S_d\prod_{j<d}U_j .
+\]
+Unimodality bounds each infinite grid mass, with any offset,
+by $U_j$. Replacing one integral at a time by Poisson summation
+moves just that variable by $\pm\ii\eta$ and the last by the
+opposite amount. Summing the resulting geometric bounds over
+variables gives discretization error at most
+\[
+ \frac{2(d-1)D_X}{\exp(2\pi\eta/\tau)-1}.
+\]
+If any $|t_j|>R$, some coordinate is at least
+$(R-|X|)/(d-1)$ by the sum constraint. Thus the error in
+truncating the infinite grid is at most
+\[
+ D_X\exp\{-r c_0\exp(2(R-|X|)/(d-1))\}.
+\]
+
+\subsection*{The two directions in the outer sum}
+Take $\Delta=2\pi/P$, $0\le t\le T<P$, $w=t-\ii u$,
+$|u|\le U$, $\alpha<\beta<A$ and
+$p_+=\beta-\alpha$, $p_-=\beta+\alpha$. Suppose that
+\[
+ \int_\R |h(x+\ii y)|\e^{U|x|}(1+|x|+p_-)\,\dd x\le B_0
+ \qquad (|y|\le\beta).
+\]
+The infinite trapezoidal sum in \eqref{eq:rot} has error at most
+\begin{equation}\label{eq:poisson}
+ B_0\left(\frac{\e^{-p_+(P+t)}}{1-\e^{-p_+P}}+
+          \frac{\e^{-p_-(P-t)}}{1-\e^{-p_-P}}\right)
+\end{equation}
+for the value and the first derivative. Indeed the nonzero
+Poisson terms are $H_\alpha(w+kP)$ for $k\ne0$. For $k>0$ shift
+up by $p_+$ and for $k<0$ down by $p_-$. The displaced factor
+$\ii x$ on differentiation is covered by the integral bound.
+The strip estimates and Cauchy's estimates justify summation
+and differentiation. With $\delta=A-\alpha$ and the error
+multiplied by $\e^{\delta t}$, the numerators can be bounded by
+$\exp((A-\beta)T-p_+P)$ and $\exp(\delta T-p_-(P-T))$.
+This distinction matters for large $\alpha$.
+
+If the error of a spatial sample at $x_j=j\Delta$ is $e_j$, add
+$\Delta\sum_j e_j(1+|x_j|)\e^{U|x_j|}$ for the finite grid.
+Use absolute sample bounds in this formula for any deleted tail.
+Let $M_0$ bound the sum of absolute finite weights including
+$\Delta$, and suppose $|x_j|\le X$. With $v=X|w-t_0|$, the
+degree-$D$ Taylor error about a real center $t_0$ and the error
+after differentiating that polynomial are bounded by
+\begin{equation}\label{eq:tay}
+ M_0\e^v v^{D+1}/(D+1)!,\qquad M_0X\e^v v^D/D! .
+\end{equation}
+Reflection gives real coefficients. To obtain them at $t_0=k/4$,
+give the origin half weight, multiply the nonnegative weights by
+$(\ii x_j)^h/h!$ at order $h$, and take twice the real part of
+the DFT at $-k\bmod 4P$ with negative-exponential convention.
+At height $T$ compute a longer series directly. Complex
+displacements use the full complex value of this polynomial.
+
+\subsection*{Counting with signs}
+Take $b_0>1$ with $d\log\zeta(b_0)<\pi$ so that the Euler
+logarithm at $b_0+\ii t$ gives the principal argument of $L$.
+Write $\varphi_\rho(T)$ for this argument continued to
+$1/2+\ii T$ along the horizontal segment, and use the same
+definition for the dual. Assume both segments are zero free.
+For $Q=1$ the count with multiplicity is
+\begin{equation}\label{eq:count}
+ \cN(T)=
+ \frac{2\Ima\log G(1/2+\ii T)+\varphi_\rho(T)
+                +\varphi_{\rho^\vee}(T)}{\pi}.
+\end{equation}
+Use the gamma logarithm continued from the positive real axis.
+Indeed in $[1-b_0,b_0]+\ii[-T,T]$ the path from the lower
+midpoint to the upper midpoint around the right has the same
+argument increment for $F$ as the rest of the boundary, by
+$F(s)=\overline{F(1-\bar s)}$. The bottom argument of $L$
+is the negative of the top argument for the dual. The constant
+phase cancels. The exterior half-planes are zero free by the
+Euler product and reflection. With a pole-clearing polynomial
+add the increment of $\arg Q$ along that path divided by $\pi$,
+assuming it has no boundary zeros. This counts the zeros of $F$,
+so any excess factors introduced by $Q$ must be deducted.
+
+Here $b_0=2$. Bisect each segment until the ball for the whole
+image of $L$ stays in an open coordinate half-plane. The
+increment is then the principal argument of the final value
+times the conjugate of the initial one. The count is certified
+within $1/4$ of the claimed integer. Independently, on the real
+$t$-axis scan $H_\alpha$ at step $1/128$. A strict sign change
+is bisected 57 times, retesting both ends. At negative heights
+one can instead use the dual at positive heights and conjugate
+the derivative. Each integer triple $(k,a,b)$ certifies
+\begin{equation}\label{eq:record}
+ \begin{gathered}
+ k<2^{64}\gamma<k+1,\quad \rho_\gamma=1/2+\ii\gamma,\\
+ |2^{34}\Rea L'(\rho_\gamma)-a|<1,\qquad
+ |2^{34}\Ima L'(\rho_\gamma)-b|<1 .
+ \end{gathered}
+\end{equation}
+The change to the dual sends $(k,a,b)$ to $(-k-1,a,-b)$.
+Equality of the count and the number of disjoint sign changes
+plus any proven central order proves completeness and simplicity
+off the center. A shortfall would leave the test inconclusive.
+
+\section{Numerical proof of Theorem~\ref{th:tables}}\label{sec:tables}
+
+The next table specifies the grids. A pair of numbers
+in the first column denotes two separate runs. The two plane
+functions and their duals are computed independently on the
+positive half of the height interval. For the other functions
+negative ordinates follow by conjugation. All error comparisons
+use real or complex balls \cite{Arb}, with analytic radii added
+separately to each coordinate. A midpoint selected for convenience
+is followed by a check on the full input enclosure.
+\[
+\renewcommand{\arraystretch}{1.14}
+\begin{array}{r|rrrrrrrrrr}
+ N&T&\delta&A-\beta&P&J&X&D&B&M_0&\text{Bits}\\\hline
+ 52,68&256&1/4&1/256&360&420&7.5&54&136&50&224\\
+ 283&96&3/4&1/64&192&320&11&68&160&10^{12}&240\\
+ 50000&64&1&1/32&144&360&16&78&184&10^{10}&288\\
+ 1&256&1/4&1/256&384&224&4&60&112&10^{12}&224
+\end{array}
+\]
+Here $J$ is the last positive spatial index, $J\Delta<X$,
+and $B$ is the degree at the top edge. Use the principal
+$q=\overline{\sqrt\eps}$ for the Gaussian examples and $q=1$
+otherwise. With $U=3/2$ the constant in \eqref{eq:poisson} can
+be taken as $2M(2+2\beta)$ for an envelope
+$M\e^{-5|x|/2}$ on $|\Ima z|\le\beta$. Write $S=\e^{\delta T}$.
+Use \eqref{eq:tay} with $v=0.126X$ for the line derivative and
+$v=1.5X$ with degree $B$ for the top value, multiplying by $S$.
+The line bound also covers values. Each integer $k$ below
+denotes an upper bound $10^{-k}$ after amplification by
+$\e^{\delta t}$. The inner cuts include omitted coefficients.
+\[
+\begin{array}{c|rr|rr|rr}
+ &\multicolumn{2}{c|}{\text{Outer}}&
+ \multicolumn{2}{c|}{\text{Inner}}&\multicolumn{2}{c}{\text{Taylor}}\\
+ N&\text{Aliases}&\text{Tail}&\text{Aliases}&\text{Cuts}
+ &\text{Line}&\text{Edge}\\\hline
+ 52,68&27&60&-&37&34&37\\
+ 283&45&85&31&31&40&39\\
+ 50000&29&60&44&35&48&36
+\end{array}
+\]
+After adding any grouping error, the radii used before
+amplification are $10^{-26}\e^{-\delta t}$, or
+$10^{-28}\e^{-\delta t}$ for conductor 50000. For a complex
+argument $t-\ii u$, $t$ here denotes the real part.
+
+\subsection*{Conductors 52 and 68}
+The kernel is $q\e^{z/2}\Theta_\chi(\e^z)$. We have
+$\lambda\cos\beta>c=0.0029$, $\lambda\cos\alpha>r=0.18$.
+For $y>0$,
+\[
+ \sum_{n\ge1}n\e^{-ny}=(4\sinh^2(y/2))^{-1}
+ \le\min(y^{-2},10y^{-3}),
+\]
+by $\sinh v\ge v+v^3/6$. Thus $M=10/c^3$ suffices and
+$M_0$ follows from $(\Delta+4/3)/r^2<50$.
+Put $d_0=1-\e^{-r}$. As $r\e^{J\Delta}>260$, the majorant
+$(1+x)\e^{2x-r\e^x}/d_0^2$ for the tail has logarithmic
+derivative less than $-257$. At a retained point keep
+$\lceil184/(\lambda\e^{x_j}\cos\alpha)\rceil\le1024$ coefficients.
+The grid and coefficient tails respectively are bounded by
+\[
+ \frac{2S\Delta(1+X)\e^{2X-260}}{d_0^2(1-\e^{-257\Delta})},
+ \qquad
+ S(2J+1)\Delta(1+X)\e^{2X-184}
+ \left(\frac{1025}{d_0}+\frac1{d_0^2}\right).
+\]
+The latter follows by a weighted geometric sum and $|a_n|\le n$.
+
+\subsection*{Conductor 283}
+Combining a pair of real gamma factors leaves two convoluted
+kernels. With $\xi=\e^{2\ii\alpha/3}$ and $c=\Rea\xi$ the kernel
+at $z=x+\ii\alpha$ equals
+\[
+ 2\e^{z/2}\sum_{n\ge1}a_n\int_\R
+    \exp(-\xi(\lambda n\e^{x-v}+\e^{2v}))\,\dd v .
+\]
+Here $2\alpha/3$ and $\alpha/3$ are the angles assigned to
+the two logarithmic variables. The other evaluation substitutes
+$w=x+\log(\lambda n)-v$ and uses
+$\e^w+(\lambda n\e^{x-w})^2$ in the exponent. This changes
+the offset of the inner grid for each $n$.
+
+Take $m=0.01$, $\tau=\Delta/4$, $\eta=15/64$ and $M=10^{11}$.
+On the outer strip and under either inner shift $\pm\ii\eta$
+the damping coefficients exceed $m$ since
+$2\alpha/3+2\eta\le2\beta/3$ and $\cos(2\beta/3)>m$.
+Using $\e^{-y}\le2y^{-3}$ and $\zeta(3)^3<2$, a sufficient
+constant for the continuous or shifted grid envelope is
+\[
+ \frac{8}{(\lambda m)^3}
+ \left(\frac{\sqrt\pi}{4m^{3/2}}+
+       \tau(3/(2m\e))^{3/2}\right)<M.
+\]
+The parentheses give integral plus step times maximum for
+$\exp(3v-m\e^{2v})$. The bound also holds in the reversed
+calculation by translating back for each $n$. For $x\ge J\Delta$
+half the real exponent is at least
+$(3c/2)(\lambda/2)^{2/3}\e^{2x/3}>330$ by minimization.
+Thus the outer tail is bounded by
+$2S\Delta M(1+X)\e^{-330}/(1-\e^{-\Delta/2})$.
+
+Use $-832\le k\le384$ for $v=k\tau$, and $-440\le k\le768$
+for $w=k\tau$ in the second run. Beyond either window the
+damping exponent is at least 240, by substitution at the endpoints
+using $x\ge0,n\ge1$. For $u=j\Delta-k\tau$ take terms through
+$\lceil(240/c)^{1/l}/(\lambda\e^u)\rceil\le19000$, with
+$l=1,2$ in the two orders. On every omitted term discard three
+quarters of the decay and use $c/4>m$ on the rest. With
+$V=S(2J+1)\Delta(1+X)M$ the two inner bounds are
+$2V/(\e^{4P\eta}-1)$ and $V\e^{-180}$. Reusing sums indexed by
+$4j-k$ requires 2497 and 2489 long sums, respectively.
+Both grids produce identical integer rows. As a further check
+the 97 values at $2+\ii t$, $t=0,\ldots,96$, agree with the
+direct Dirichlet polynomials within the tail bound
+$\zeta(2)^3-\sum_{n\le19000}d_3(n)/n^2<0.005$.
+
+\subsection*{Conductor 50000}
+For $G(s)=\lambda^{-s}\Gamma(s/l)^2$ the kernel is
+\begin{equation}\label{eq:double}
+ ql^2\e^{z/2}\sum_n a_n\int_\R
+ \exp\{-\xi[(\lambda n\e^{x-v})^l+\e^{lv}]\}\,\dd v,
+ \qquad \xi=\e^{\ii l\alpha/2}.
+\end{equation}
+This follows from the bilateral transform of
+$l\exp(-\e^{lv})$. Here $l=1$, $q=1$. Set $m=0.01$, $c=\Rea\xi$,
+$\tau=\Delta/4$, $\eta=p_+/2$, $M=10^{16}$.
+The damping on the outer strip or after the inner shifts by
+$\pm\ii\eta$ is at least $\cos(\beta/2)>m$. Extracting the
+inverse third power in the first exponential and using
+$\zeta(3)^4<3$ gives an envelope constant
+\[
+ \frac{6}{(\lambda m)^3}
+ \left(\frac2{m^3}+\tau(3/(m\e))^3\right)<M
+\]
+by the same unimodality argument. Since
+$c\sqrt{\lambda\e^{J\Delta}}>260$, half the decay suffices
+to bound the outer tail by
+$2S\Delta M\e^{-260}/(1-\e^{-\Delta/2})$.
+
+Take $v=(k+e/2)\tau$ with $L-e\le k\le R$, $L=-744$,
+$R=584$, $e=0,1$. Then $c\e^{R\tau}>260$ and
+$c\lambda\e^{-L\tau}>260$. For $w=x-v$ use $v\ge-w$.
+Omit the sum if $c\e^{-w}\ge260$, otherwise keep through
+$\lceil(260/c-\e^{-w})/(\lambda\e^w)\rceil$. The two inner
+errors with $V$ as above are $2V/(\e^{4P\eta}-1)$ and
+$V\e^{-195}$ since $c/4>m$. A third computation uses $e=0$
+and a uniform cutoff 420000,
+$2c\sqrt{\lambda\cdot420001}>260$. Its grouped sum is
+justified in Section~\ref{sec:bins}. All three computations give
+the same root and derivative table.
+
+\subsection*{The Riemann zeta check}
+For $Q=s(s-1)$ the differential operator on the sum in
+\eqref{eq:kernel} is $\partial_z^2+\partial_z$. Thus
+\[
+ h(z)=2\e^{z/2}\sum_n (4Y_n^2-6Y_n)\e^{-Y_n},
+ \qquad Y_n=\pi n^2\e^{2z}.
+\]
+With $c=0.007$ we have $\cos(2\beta)>c$ and
+$\cos(2\alpha)/2>c$. For $x\ge0$ use
+$2|4Y^2-6Y|\le12|Y|^2$ and $\e^{-v}\le5/v^4$ to bound the
+kernel by $M\e^{-7x/2}$ with
+$M=10^{10}>60\zeta(4)/(\pi^2 c^4)$. Keep $n\le16$. For
+$n>16$ or $x>J\Delta$ half the damping exponent exceeds 210,
+so the combined tail is at most
+$2S M\Delta\e^{-210}/(1-\e^{-\Delta})$.
+Adding \eqref{eq:poisson} and \eqref{eq:tay} gives less than
+$10^{-26}$ after amplification. The argument of $Q$ increases
+by $2\pi$ on the right half-boundary, contributing two to the
+total count. Neither removed pole leaves a zero. FLINT's zeta
+count, root isolation and first-order zeta series check every row.
+
+\subsection*{Completion of the count}
+The continuous arguments for the two non-self-dual cases are
+\[
+\begin{array}{r|rr}
+ N&\varphi_\rho&\varphi_{\rho^\vee}\\\hline
+ 52&0.870645&-1.491961\\
+ 68&-1.207782&1.025923
+\end{array}
+\]
+to six decimals. For 283, 50000 and 1 the corresponding arguments
+are about $-0.838457$, $-0.101782$ and $-0.566639$, respectively.
+The integer counts in \eqref{eq:count} with the indicated
+correction for $\zeta$ agree with the sign changes in
+Table~\ref{tab:zeros}. Thus every bracket contains a unique
+simple zero and there are no others. Equation \eqref{eq:slope}
+on the full bracket gives \eqref{eq:record}. For the lower
+modulus bound use the Euclidean norm of
+$(\max(|a|-1,0),\max(|b|-1,0))$ divided by $2^{34}$, and
+for the upper bound use $(|a|+1,|b|+1)$ at the same scale.
+Sorting the positive intervals after adjoining the duals gives
+the claimed joint counts and spacings by taking adjacent integer
+differences plus or minus one in units of $2^{-64}$.
+This proves Theorem~\ref{th:tables}.
+
+\section{A finite difference set for the reciprocal series}
+\label{sec:osc}
+
+The inverse Euler product gives real coefficients $b_n$ with
+$|b_n|\le d_8(n)$. Put $g(u)=\e^{-u/2}B(\e^u)$ for $u\ge0$.
+For $\Rea z>1/2$ its Laplace transform is
+\[
+ \mathcal F(z)=\frac1{(z+1/2)Z(z+1/2)} .
+\]
+This expression is regular along the nonnegative real axis by
+Theorem~\ref{th:tables} and the Euler product. In $|\xi|\le256$
+let $R(\xi)$ be its residue at $\ii\xi$, zero at regular points.
+All poles there on the imaginary axis are simple. In particular
+$R(0)=0$ and $R(-\xi)=\overline{R(\xi)}$.
+
+\begin{lemma}\label{lem:test}
+For distinct real frequencies $\lambda_\nu$ of diameter at most
+256, a nonzero vector $c$ and $\eta=\pm1$,
+\begin{equation}\label{eq:test}
+ \limsup_{u\to\infty}\eta g(u)\ge
+ \frac{\eta\sum_{\nu,\mu}c_\nu\bar c_\mu
+        R(\lambda_\nu-\lambda_\mu)}{\sum_\nu|c_\nu|^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If the upper limit is $+\infty$ the claim holds. Otherwise
+$C-\eta g$ is nonnegative for some $C$ and its transform
+$C/z-\eta\mathcal F(z)$ is regular on the positive real axis.
+Its abscissa of convergence cannot be $a>0$. In that case expand
+about a real $b>a$ close enough to $a$ that the Taylor disk
+contains $b-v<a$, $v>0$. The coefficients in $v$ are the
+nonnegative moments of $\e^{-bu}(C-\eta g(u))$ divided by
+factorials. Monotone convergence gives convergence at $b-v$,
+a contradiction. Thus $g$ has an absolutely convergent Laplace
+integral for $\Rea z>0$, equal to $\mathcal F$ by continuation.
+
+For any eventual upper bound $\eta g\le Y$, multiply by
+$\sigma\e^{-\sigma u}|\sum c_\nu\e^{-\ii\lambda_\nu u}|^2$
+and integrate. The fixed initial interval costs $O(\sigma)$.
+As $\sigma\downarrow0$ the left side gives the numerator by
+$\sigma\mathcal F(\sigma+\ii\xi)\to R(\xi)$, whereas only
+diagonal terms remain on the right. Take the infimum over $Y$.
+\end{proof}
+
+\begin{table}[ht]
+\caption{The ten ordinates. A negative conductor label means to
+use the dual at the positive ordinate, reading a negative row
+in the original signed table. Indices start at zero. Values of
+$\gamma_j$ are approximate, and the $r_j$ are strict rational
+lower bounds for $|R(\gamma_j)|$.}\label{tab:freq}
+\centering
+\begin{tabular}{rrrcrrr}
+\hline
+$j$&Label&Row&$\gamma_j$&$r_j$&Parent $p_j$&$m_j$\\\hline
+0&$-52$&310&66.2807899562&9.96712623&---&4\\
+1&52&451&66.2781687793&6.86157754&0&20\\
+2&68&465&66.2859539946&3.13031823&0&16\\
+3&$-52$&301&72.8744492522&1.48247217&0&5\\
+4&$-68$&310&72.8743233870&1.47913844&3&10\\
+5&68&393&4.2256406122&1.09592662&---&7\\
+6&$-52$&380&4.1616836029&0.59408834&5&5\\
+7&$-68$&391&4.2987839581&0.52049593&5&5\\
+8&52&381&3.0521238555&0.53562715&5&4\\
+9&$-68$&392&3.0354415726&0.53377436&8&5\\\hline
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{th:osc}]
+Use the ordinates of Table~\ref{tab:freq}. The bounds in its
+fifth column are proved in Section~\ref{sec:split}.
+Put $\omega_j=\gamma_j-\gamma_{p_j}$, subtracting zero at
+the two roots of the forest. Let $v_j$ be the indicator vector
+of the path from $j$ to its root, including both endpoints.
+Thus $v_j\cdot\omega=\gamma_j$. Use frequencies
+$\lambda_\nu=\nu\cdot\omega$ with $0\le\nu_j<m_j$ integral.
+
+We first check the possible relations. In units $2^{-65}$ the
+1548 positive ordinates have integer centers $|2k+1|$ of
+radius one. Take these centers, their negatives and zero as
+targets. Write $u_j$ for the corresponding center of $\omega_j$
+and $e_j$ for its error bound, one at a root and two otherwise.
+Then
+\[
+ 2^{-65}\sum_j(m_j-1)(|u_j|+e_j)<254.835,\qquad
+ 1+\sum_j(m_j-1)e_j=134 .
+\]
+For $|h_j|\le m_j-1$ any true relation with target $a$ must
+satisfy $|h\cdot u-a|\le134$. Split the coordinates into
+$\{1,2,4,9\}$ and its complement. Enumerate both lists of
+partial sums with repetitions, of lengths 206739 and 464373.
+Sort the first. For each sum $b$ in the other list, take every
+target between $b+\min(\text{first})-134$ and
+$b+\max(\text{first})+134$. Two binary searches count the
+entries in $[a-b-134,a-b+134]$. The number of pairs of a
+vector and a target is 21 over all $96004009647$ vectors.
+We already have 21 identities, namely zero and the ten
+$\pm v_j$ with the corresponding $\pm\gamma_j$. A second
+program splits at $\{1,2,4,6\}$ and enlarges the tolerance to
+$2^{16}$. It sorts the first sums into integer intervals of
+that width and examines the interval of $a-b$ and its two
+neighbors. Exact comparison of the coordinates gives precisely
+the same identities. This proves distinctness of the
+$\lambda_\nu$ and excludes every unwanted pole.
+
+Choose
+\[
+ c_\nu=\e^{\ii\nu\cdot\varphi}
+          \prod_j\sin\frac{\pi(\nu_j+1)}{m_j+1}.
+\]
+The path matrix is lower triangular with diagonal one, so we
+can make $\eta\e^{\ii v_j\cdot\varphi}R(\gamma_j)$ positive for
+all $j$. These phases belong to the test coefficients and require
+no simultaneous recurrence of the ordinates. For the length-$m$
+sine vector the sum of adjacent products divided by its squared
+norm is $\cos(\pi/(m+1))$, by the addition formula. In
+\eqref{eq:test} the sums factor by coordinates. For either choice
+of $\eta$, with $w_j=\prod_{l:(v_j)_l=1}\cos(\pi/(m_l+1))$,
+the result is
+\[
+ \limsup_{u\to\infty}\eta g(u)\ge
+ 2\sum_j |R(\gamma_j)|w_j > 2\sum_j r_j w_j.
+\]
+The final expression is between $41.45044368$ and $41.45044369$.
+The full residue enclosures in the alternative check below
+give a test value between $41.45044375$ and $41.45044377$.
+These intervals concern the finite tests alone.
+\end{proof}
+
+\section{Two checks without rotation}\label{sec:split}
+
+The following calculations verify the signed plane tables by
+different evaluations. They use the same ball arithmetic library.
+For each $\rho=\rho_{\gamma_j}$ the residue modulus equals
+$1/|\rho Z'(\rho)|$. In differentiating $Z$ one takes the
+derivative of the sole vanishing factor and the other three
+values. Evaluation for a dual takes the negative ordinate before
+conjugation. All bounds below apply on the entire interval
+containing the true ordinate.
+
+\subsection*{Split integrals and rational bounds}
+From the Gaussian lattice sum through 1024, with $v=\e^{-\lambda}$
+and remaining tail at most
+$v^{1025}(1025/(1-v)+v/(1-v)^2)$, we have
+$|\Theta_\chi(1)|>1/10$. This determines
+$\eps=\Theta_\chi(1)/\overline{\Theta_\chi(1)}$ and phase
+$q=\overline{\Theta_\chi(1)}/|\Theta_\chi(1)|$.
+Splitting at one gives
+$\Lambda(s)=B_0(s)+\eps\overline{B_0(1-\bar s)}$, where
+\[
+ B_0(s)=\sum_n a_n J(s,\lambda n),\qquad
+ J(s,y)=\int_1^\infty\e^{-yt}t^{s-1}\,\dd t .
+\]
+Expanding $\e^{-yt}=\e^{-y}\e^{y(1-t)}$ on $[0,1]$ and using
+the beta integral gives, by continuation,
+\[
+ J(s,y)=y^{-s}\Gamma(s)-\e^{-y}\sum_{k\ge0}
+                       \frac{y^k}{s(s+1)\cdots(s+k)} .
+\]
+For $n\le700$ precompute $C_k=\sum a_n\e^{-\lambda n}(\lambda n)^k$
+through $K=2048$. The second term summed against $a_n$ is
+approximated by $v_0$, using
+\[
+ v_k=(C_k+v_{k+1})/(s+k),\quad v'_k=(v'_{k+1}-v_k)/(s+k)
+\]
+backwards from two zeros at $K+1$. On the critical line the
+derivative of the second half of the split integral is
+$-\eps\overline{B_0'(s)}$. Divide by $G$ with logarithmic
+derivative $\Gamma'/\Gamma-\log\lambda$. This computation
+uses 832 bits to accommodate cancellation.
+
+Use disks of radius $1/4$ about the critical-line midpoints
+and of radius 2 about $5/4\pm256\ii$. For $w=s,1-s$ there,
+$\Rea w\le13/4$, and $\lambda>0.76$. For $n>700$,
+$|J(w,\lambda n)|\le\e^{-\lambda n}/(\lambda n-3)$ by
+$\log t\le t-1$. For $k>K$ the denominator has modulus at
+least $(k-3)!$ by bounding the first four factors together
+by one from below and using $j-3$ thereafter. Indeed on the
+large disks $|\Ima w|\ge254$, and on the small ones
+$\Rea w\ge1/4$. Since $y\le Y=620$ for retained terms, bounds
+on the two errors for each half are
+\[
+ E_n=\frac{2\e^{-532}}{1-\e^{-0.76}},\qquad
+ E_k=\frac{700^2\e^{-Y}Y^{K+1}}{(K-2)!(1-Y/(K-1))}.
+\]
+For $1\le u\le2$ Euler's gamma product gives
+$|\Gamma(u+\ii t)|\ge\e^{-2}|\Gamma(1+\ii t)|
+\ge\e^{-2-\pi|t|/2}$, using the gamma integral on $[1,2]$
+for the real factor. By recurrence on the specified disks
+$1/|G(s)|\le2\cdot265^2\e^{2+129\pi}<\e^{422}$.
+Thus the error on $L$ is at most
+$2\e^{422}(E_n+E_k)<10^{-46}$, and the derivative error
+at a critical-line midpoint is at most $4\cdot10^{-46}$.
+
+On $-1\le\Rea s\le2$ we have $|L(s)|\le8|s+4|^3$.
+Use the Euler bound at 2 and the reflected gamma ratio
+$\lambda^{-3}|t|(1+t^2)$ at $-1$, where
+$\lambda^{-3}\zeta(2)^2<8$. Apply the strip principle to
+$L(s)/(s+4)^3$, or first multiply by $\e^{\epsilon s^2}$
+and then let $\epsilon\downarrow0$. Thus $M=8\cdot270^3$
+works on the unit disks at the critical-line midpoints and the
+large disks above, using the Euler bound also to the right of 2.
+For a root interval of half-width $h=2^{-65}$ centered at $s_0$,
+Cauchy's estimate yields, for $|z|\le h$,
+\begin{align*}
+ |L(s_0+z)-L(s_0)-zL'(s_0)|&\le Mh^2/(1-h),\\
+ |L'(s_0+z)-L'(s_0)|&\le 2Mh/(1-h)^2 .
+\end{align*}
+These bounds verify the signs after multiplying by $qG$ at
+$z=\pm\ii h$ and the derivative rectangles. For each nonvanishing
+factor in the residue calculation add
+$h|L'(s_0)|+Mh^2/(1-h)$ to each coordinate of the value at
+the midpoint. Applying the second bound to the vanishing factor
+gives the ten rational lower bounds in Table~\ref{tab:freq} by
+\code{frequency_check.py}.
+
+For the count, expand the truncated $L$ to degree 54 at the
+centers of the large disks. The ratio of radii is $r=3/8$,
+so Cauchy's estimate gives total error
+$(Mr^{55}+10^{-46})/(1-r)$ for the Taylor tail and the
+coefficient errors. The real part is positive on all 512
+equal subintervals of each half-edge. For $s=1/2+256\ii$,
+$z=s+32$, compute $\Ima\log\Gamma(s)$ by
+\[
+ \Ima((z-1/2)\log z-z)-\sum_{j=0}^{31}\arg(s+j)
+ \quad\text{with error at most }1/(12\Rea z).
+\]
+This follows from Binet's integral \cite{Binet}, since
+$0<1/(\e^t-1)-1/t+1/2<t/12$ for $t>0$, by the power series
+of the hyperbolic functions. The two counts are within $0.002$
+of 763 and 785. The sign intervals exhaust both.
+
+\subsection*{Direct polynomial evaluation of the real transform}
+A further program, \code{audit_again.py}, imports no other
+verification code. It counts all Gaussian lattice points with norm
+through 1200 and divides by four, evaluating the character via
+$g^{4j}\mapsto\e^{2\pi\ii j/m}$ on fourth powers. Take the phase
+from $\Theta_\chi(1)$ with tail $5000\e^{-900}$ and use 896 bits.
+Take $\Delta=2\pi/640$, $J=740$, $\alpha=0$. With $x_j=j\Delta$
+form the polynomial $P$ whose coefficients are
+$q\Delta\e^{x_j/2}\Theta_\chi(\e^{x_j})$ with the origin
+halved. At signed $t$ put $z=\e^{\ii t\Delta}$ and use
+\[
+ 2\Rea P(z),\qquad 2\Rea(\ii\Delta zP'(z))
+\]
+for $H_0(t)$ and $H'_0(t)$. On the two edges expand the paired
+exponentials in $\Rea s-1/2$ to degree 320.
+
+The following four errors together are below $10^{-220}$.
+On $|\Ima x|\le1.5$, $\lambda\cos(\Ima x)>1/20$, giving
+envelope $10\cdot20^3\e^{-5|\Rea x|/2}$. Hence the alias
+error is at most $2\cdot10^6/(\e^{1.5(640-256)}-1)$.
+Since $J\Delta<7.5$ and $\lambda\e^{J\Delta}>1000$, use
+$\sum n\e^{-n\lambda\e^x}\le4\e^{-\lambda\e^x}$ there.
+The logarithmic derivative of $(1+x)\e^{2x-\lambda\e^x}$ is
+below $-900$, giving a bound $72\Delta\e^{15-1000}/(1-\e^{-900\Delta})$.
+Keep $\lceil600/(\lambda\e^{x_j})\rceil\le800$ terms at each
+point, giving a geometric tail bound
+$16\cdot9\e^{15}\cdot5000\e^{-600}$ after weighting.
+The weight norm is below 100, so the edge remainder is at most
+$100\e^{45/4}(45/4)^{321}/321!$.
+
+For variation within a bracket shift the integral to height
+$\eta=\pi/2-1/256$ with the sign of $t$. Since
+$\lambda\cos\eta>1/400$ and
+$(2/\e)^2\zeta(2)^2<2$, for $j=1,2$ we obtain
+\[
+ |H_0^{(j)}(t)|\le
+ 4\cdot400^2\e^{-\eta|t|}
+ \int_0^\infty(2+x)^2\e^{-3x/2}\,\dd x
+ <4\cdot10^6\e^{-\eta|t|}.
+\]
+Add $4\cdot10^6h\e^{-\eta(|t_0|-h)}$ to a midpoint value or
+derivative before removing $qG$ on the whole bracket. Use
+\eqref{eq:slope} at the root. This proves the derivative boxes
+again and gives the full-residue test interval in
+Section~\ref{sec:osc}.
+
+For this count follow the completed function on each horizontal
+half-edge in 256 pieces. On each piece its product with the
+conjugate of its initial value has positive real part.
+Let $a_\pm$ be the Euler argument of $L$ at $2\pm256\ii$ plus
+the increment of $\arg(qGL)$ moving left. The count is now
+\[
+ (2\Ima\log G(2+256\ii)+a_+-a_-)/\pi,
+\]
+since the gamma contribution along the vertical line is taken
+at 2. The result differs from the number of rows by less than
+$0.01$ in both cases. Direct opposite signs at all row endpoints
+and disjointness after taking absolute ordinates complete the check.
+
+\section{Grouped convolution and evaluation cost}\label{sec:cost}
+
+\subsection*{Finite operation counts}\label{sec:bins}
+For \eqref{eq:double} put $u=4j-k$ and
+$w=(u-e/2)\tau$, where $e$ is the offset indicator. The long
+sums are
+\[
+ B_u=\sum_n a_n\exp(-\xi(\lambda n\e^w)^l).
+\]
+Compute each once and combine with
+$A_k=\exp(-\xi\e^{l(k+e/2)\tau})$ as a linear convolution
+at $4j$. When $e=0$ we can group on $\log n$, as in the
+convolution approach of \cite[(5.18)]{Booker}. Write
+\[
+ b_n^*=\operatorname{nint}(\log n/\tau),\quad
+ t_n=\frac{(n\e^{-b_n^*\tau})^l-1}{c},\quad
+ Z_v=\xi(\lambda\e^{v\tau})^l,\qquad c=\Rea\xi .
+\]
+The bin choices need only satisfy the checked inequality
+$|t_n|<1/64$. Since $|\exp(-Z_v(1+ct))|\le1$ on $|t|\le1$,
+Cauchy's inequality gives
+\[
+ B_u=\sum_{k=0}^{53}\sum_b
+       \left(\sum_{b_n^*=b}a_n t_n^k\right)
+       \e^{-Z_{u+b}}\frac{(-cZ_{u+b})^k}{k!}+E_u
+\]
+with $|E_u|\le (64^{-54}\cdot64/63)\sum_n|a_n|$ for the
+fixed finite cutoff. Reverse the first array and use
+zero padding to length at least $4J+R-L+1+2\max b_n^*$.
+The moment products can be added in the frequency domain before
+one inverse transform. For conductor 50000 the added analytic
+error after amplification is bounded by
+\[
+ S(2J+1)\Delta(1+X)\e^{2X}l^2\tau(R-L+1)
+       \frac{64^{-54}\cdot64}{63}\sum_{n\le420000}|a_n|
+ <10^{-32}.
+\]
+Here $\e^{2X}$ accounts for the factor $\e^{x/2}$ and the
+horizontal displacement. The counts below come from the three
+runs for the same output table.
+\[
+\begin{array}{lrrr}
+ &\#B_u&\text{Largest index }n&\text{Long-sum exponentials}\\\hline
+ \text{Direct}&2769&416450&2351680\\
+ \text{Half step}&2770&416456&2351761\\
+ \text{Grouped}&2769&420000&3956
+\end{array}
+\]
+There are 564 nonempty bins with largest index 1187. Grouping
+adds real logarithms, 54 moments per bin, and 109 transforms
+of length 8192 before the final convolution. The count of
+exponentials alone does not measure the speedup.
+
+\begin{proposition}\label{prop:cost}
+Under the hypotheses of Section~\ref{sec:trans} with $Q=1$ and
+standard $G$, fix $d$ and the horizontal width $U$. Suppose the
+coefficients, the phase and the gamma data are given. For
+$T,p\ge1$ set $H=1+p+\log(2NT)$, $Y=T+H$ and choose
+\[
+ M\asymp\sqrt N\,Y^{d/2},\qquad W\asymp Y\log(2NY).
+\]
+With suitable implied constants one can prepare Taylor
+polynomials for $H_\alpha(t)$ and its first derivative on
+$0\le t\le T$ and for $H_\alpha(T-\ii u)$ on $|u|\le U$.
+For $\delta=\min(A/2,H/T)$, $\alpha=A-\delta$, the analytic
+errors multiplied by $\e^{\delta t}$ are at most $2^{-p}$.
+The cost is
+\[
+ O_{d,U}(MH+WH^2+WH\log(2W))
+\]
+scalar operations and $O_{d,U}(M+WH)$ scalars of storage.
+The model counts arithmetic, elementary exponentials, logarithms
+and roots of unity at unit cost, separating precision from the
+number of operations.
+\end{proposition}
+
+\begin{proof}
+Set $\beta=A-\delta/2$. Then $\delta T\le H$ and
+$H/\delta\asymp_d Y$. Use fixed $\sigma>1+U$, $r=1/2$ in
+\eqref{eq:coeffcut}. Select $P$ a power of two comparable to
+$Y$ with sufficiently large constant, and $\tau=\Delta/q_0$
+for a sufficiently large fixed integer $q_0$. At the outer
+shift and each inner shift $\eta=\delta/(2d)$ the damping
+coefficients are $\gg_d\delta$. Hence all prefactors in the
+bounds of Section~\ref{sec:trans} are bounded by fixed powers
+of $NY$ after summation with $n^{-\sigma}$ and the outer
+spatial decay. The exponents $p_+ P$, $p_-(P-T)$ and
+$2\pi\eta/\tau$ can each exceed any prescribed constant times
+$H$. This absorbs $\e^{\delta T}$, polynomial prefactors and
+the requested accuracy.
+
+Choose $X_0=O_{d,U}(\log(2NY))$ with $\e^{X_0}\ge M$ and
+take the constant in $M$ sufficiently large. Both exponent
+savings in \eqref{eq:coeffcut}, for $n>M$ and for $x>X_0$,
+can then be made any fixed multiple of $H$. It suffices to
+compute the nonnegative spatial points. For retained terms
+$|X|=|x+\log(n/\sqrt N)|\le X_0+\log M+\tfrac12\log N$.
+Choose the inner half-window $R$ larger than this bound by
+a sufficiently large multiple of $\log(2NY)$. The omitted
+grid estimate then has the same saving. For $d=1$ omit the
+inner quadrature.
+
+With $y=\alpha/d$ convolve the $d-1$ arrays
+$\tau g_j(k\tau+\ii y)$, $|k\tau|\le R$, and the single array
+\[
+ B_u=\sum_{n\le M}a_n g_d(u\tau+\log(n/\sqrt N)+\ii y).
+\]
+The result at $q_0 j$ is the desired finite sum at $x=j\Delta$
+before the external factor in \eqref{eq:kernel}. Only indices
+$u=q_0j-\sum_{i<d}k_i$ are required, and the lengths including
+zero padding are $O_{d,U}(W)$.
+
+Choose $b_n^*$ with
+$\log(n/\sqrt N)=b_n^*\tau+\epsilon_n$, $|\epsilon_n|\le\tau$.
+A logarithm accurate within $\tau/4$ followed by nearest-integer
+rounding suffices. Approximate $B_u$ by
+\[
+ \sum_{k<m}\sum_b
+ \left(\sum_{b_n^*=b} a_n(\epsilon_n/\tau)^k\right)
+ \frac{\tau^k}{k!} g_d^{(k)}((u+b)\tau+\ii y).
+\]
+This takes $m$ linear convolutions. Require
+$2\tau\le\delta/(2d)$. On the circles of radius $2\tau$ about
+the expansion points the last kernel is bounded by
+$O_d(1+\delta^{-1/2})$ by maximizing
+$2\exp(\mu_d x-c_d\delta\e^{2x})$ for a constant $c_d>0$.
+Thus each Taylor tail is $O_d((1+\delta^{-1/2})2^{-m})$.
+All further factors, including
+$\sum_{n\le M}|a_n|\le M^2\zeta(2)^d$, absolute masses of the
+other finite arrays and outer weights, are bounded by powers of
+$NY$ before amplification. Taking $m=O_{d,U}(H)$ with a
+sufficient constant suffices. Moment formation costs $O(Mm)$.
+The identity $g'_d(z)=(\mu_d-2\pi\e^{2z})g_d(z)$ generates
+the series in $O(m^2)$ operations per index. Transforms add
+$O(mW\log(2W))$.
+
+Finally \eqref{eq:tay}, the factorial bound and
+$X_0=O_{d,U}(H)$ permit degrees $O_{d,U}(H)$ for both the line
+and edge. At centers spaced by $1/4$, fold indices modulo $4P$
+only after multiplying by the appropriate Taylor powers.
+Compute the expansion at $T$ directly. These costs and the
+array lengths give the assertion, dividing the error allowance
+among the finitely many estimates.
+\end{proof}
+
+The cost bound measures the arithmetic operations for preparing
+the transformed values to a prescribed absolute accuracy, given
+the coefficients. Precision selection, relative error control
+near zeros and boundary subdivision are separate steps.
+
+\section{Reproduction}
+Use Python 3.13.1 with \code{python-flint} 0.9.0 and FLINT 3.6.0.
+From the accompanying \code{certificate} directory run
+\begin{verbatim}
+python -B verify.py
+python -B verify_round2.py
+python -B frequency_check.py
+\end{verbatim}
+The first command generates and checks the signed tables, the
+degree-three and zeta rows, and the first difference search.
+The second includes the degree-four affine calculation and
+\code{audit_again.py}, the separate polynomial and difference
+checks. It also runs the quaternion example used in the companion
+paper on multiple central zeros. The last command checks the
+ten rational bounds from the split integral. For the oscillation
+result alone one may check the supplied signed tables directly
+with \code{unrotated.py}, \code{audit_again.py} and
+\code{frequency_check.py}. Each \code{zeros-N.txt} records
+\eqref{eq:record}, with signed heights for 52 and 68 and only
+positive heights for the self-dual rows. All scripts read local
+files. The general-degree cost analysis describes an algorithm,
+while the programs implement the specific kernels above.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{BT} D. G. Best and T. S. Trudgian,
+\emph{Linear relations of zeroes of the zeta-function},
+Math. Comp. \textbf{84} (2015), no.~294, 2047--2058.
+\doi{10.1090/S0025-5718-2014-02916-5}.
+
+\bibitem{Booker} Andrew R. Booker, \emph{Artin's conjecture, Turing's
+method, and the Riemann hypothesis}, Experiment. Math. \textbf{15}
+(2006), no.~4, 385--407. \doi{10.1080/10586458.2006.10128976}.
+
+\bibitem{Then} Andrew R. Booker and Holger L. Then,
+\emph{Rapid computation of $L$-functions attached to Maass forms},
+Int. J. Number Theory \textbf{14} (2018), no.~5, 1459--1485.
+\doi{10.1142/S1793042118500896}.
+
+\bibitem{Buthe} Jan B\"uthe, \emph{A method for proving the completeness
+of a list of zeros of certain $L$-functions}, Math. Comp.
+\textbf{84} (2015), no.~295, 2413--2431.
+\doi{10.1090/S0025-5718-2015-02922-6}.
+
+\bibitem{Binet} NIST Digital Library of Mathematical Functions,
+\emph{Binet's formula},
+\href{https://dlmf.nist.gov/5.9#E10_2}{Eq.~5.9.10$_2$}.
+
+\bibitem{Dok} Tim Dokchitser,
+\emph{Computing special values of motivic $L$-functions},
+Experiment. Math. \textbf{13} (2004), no.~2, 137--149.
+\doi{10.1080/10586458.2004.10504528}.
+
+\bibitem{Arb} Fredrik Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66}
+(2017), no.~8, 1281--1292. \doi{10.1109/TC.2017.2690633}.
+
+\bibitem{Milne} J. S. Milne, \emph{Class Field Theory}, version 4.03,
+2020. \href{https://www.jmilne.org/math/CourseNotes/CFTc.pdf}{Course notes}.
+
+\end{thebibliography}
+\end{document}

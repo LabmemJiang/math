@@ -1,0 +1,2 @@
+*.lean -text
+SHA256SUMS text eol=lf

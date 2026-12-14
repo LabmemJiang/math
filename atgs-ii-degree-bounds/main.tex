@@ -1,0 +1,635 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\Pp}{\operatorname{pr}_P}
+\newcommand{\bF}{\mathbb F}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\bW}{\mathcal W}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\title[Geometric Support II. Degree bounds]{Arithmetic Theory of Geometric Support II. Degree Bounds for Algebraic Cycles and Nodal Sections}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support II. Degree Bounds for Algebraic Cycles and Nodal Sections}}
+\begin{document}
+\begin{abstract}
+On a fixed smooth polarized complex variety of dimension $2a$, we
+place the primitive projections of all middle-dimensional cycles of
+degree at most $\delta$ on a single nodal section of prime degree
+$O_X(\delta^{a+1})$. The two rulings of each exceptional quadric
+supply integral coordinates for a pairing congruence. The construction
+achieves full rank on the given span with at most two nonzero entries
+at each node, all of absolute value one. Conversely, on a fourfold
+an integral relation of norm $L$ yields a surface degree bound
+$O_X(n^3(1+L))$ for a section of degree $n$. Short relations give
+a polynomial bound, and unrestricted support admits a weaker
+exponential bound. We formulate a single-section criterion for the
+rational Hodge conjecture on a fourfold.
+\end{abstract}
+\maketitle
+
+\section{Two degree filtrations}
+
+Let $X$ be a connected smooth projective complex variety of dimension
+$e=2a\ge4$, with very ample divisor $H$. Use the same symbol for
+its class and its pullbacks. Cohomology is singular cohomology with
+rational coefficients unless a lattice is indicated. Put
+\[
+ P=\ker(H:H^e(X)\to H^{e+2}(X)),\qquad
+ \Pp:H^e(X)\longrightarrow P
+\]
+for the projection along $H H^{e-2}(X)$. Fix, if desired, a simple
+normal crossing divisor $D$ with smooth components in positive
+multiples of $H$. A section $B\in|nH|$ is admissible if its only
+singularities are ordinary double points off $D$ and its smooth part
+is transverse to all strata of $D$. We allow $D$ and the node set
+to be empty. Define
+\begin{align*}
+ C_\delta&=\operatorname{span}_{\Q}\{\Pp[Z]:Z\subset X
+   \text{ integral},\ \dim Z=a,\ H^a Z\le\delta\},\\
+ K(B)&=\ker\big(P\to H^e(X\setminus(D\cup B))\big),\\
+ K_R&=\sum_{\substack{1\le n\le R\\ B\in|nH|\ {\rm admissible}}}K(B).
+\end{align*}
+Here and below real bounds for degrees may be rounded up.
+Constants denoted by $C_X$ depend on the polarized variety and may
+increase. The auxiliary transversality conditions cost no degree.
+
+\begin{theorem}\label{intro}
+If $C_\delta\ne0$, a single admissible $B$ of prime degree
+$n\le C_X\delta^{a+1}$ satisfies $C_\delta\subset K(B)$.
+The integral test in Theorem~\ref{forward} certifies the dimension
+of this subspace. If $X$ is a fourfold, then
+\[
+ C_\delta\subset K_{C_X\delta^3},
+ \qquad K_R\subset C_{\exp(C_X(R+1)^{C_X})}.
+\]
+For the directions certified by short integral relations on a
+fourfold the reverse degree bound improves to $C_Xn^5$.
+\end{theorem}
+
+Thomas \cite{Th} uses nodal sections through smooth centers to
+study the Hodge conjecture. For the restriction criterion see also
+\cite[Theorem 6.5]{BFNP}. The calculation of geometric support
+by coherent evaluation in \cite{N} is useful even in the absence
+of algebraic representatives. Here we ask how large a section
+is needed to contain a given span in its support kernel and how
+to pass back to bounded-degree cycles. The projection $\Pp[Z]$
+is rational of type $(a,a)$. On a fourfold the Lefschetz
+correction is algebraic by the theorem on $(1,1)$-classes.
+
+\section{Integral restrictions and the pairing}
+
+Write $\Sigma=\operatorname{Sing} B$. Blow up $X$ at $\Sigma$,
+with exceptional divisors $E_i$, and denote by
+$j:Y\hookrightarrow\widetilde X$ the smooth strict transform of $B$.
+Let $f:Y\to X$ be the composition and $Q_i=E_i|_Y$.
+Each $Q_i$ is a smooth quadric of dimension $2a-2$.
+The section $B$ is connected by ampleness, and two distinct
+components would meet in positive dimension if they met at all.
+In particular $B$ is integral.
+
+Choose a basis $u_1,\ldots,u_b$ of the free part of
+$H^{e-2}(X,\Z)$ and set, for $\lambda\in H^{e-2}(Y,\Z)$,
+\[
+ G_{ij}=\int_X H^2 u_i u_j,\quad
+ v_j(\lambda)=\int_Y H\lambda f^*u_j,\quad
+ \alpha(\lambda)=\Pp f_*\lambda .
+\]
+Hard Lefschetz gives $\det G\ne0$. With an ordering of the two
+families of maximal planes on $Q_i$, use their integral classes
+$U_i,V_i$ to write
+\[
+ \lambda|_{Q_i}=a_i U_i+b_i V_i,\qquad w_i(\lambda)=a_i-b_i .
+\]
+An \emph{integral relation} means an element of the image
+$\bW=w(H^{e-2}(Y,\Z))\subset\Z^\Sigma$. Thus a proposed column
+must admit an integral cohomology lift. It is called short if
+every entry has absolute value at most one.
+
+\begin{proposition}\label{pair}
+The rational image of $\alpha$ equals $K(B)$. For any two lifts
+we have
+\begin{equation}\label{formula}
+\begin{aligned}
+ (\alpha(\lambda),\alpha(\mu))_X
+  ={}& n\int_Y H\lambda\mu+(-1)^a w(\lambda)^t w(\mu)\\
+     &{}-v(\lambda)^tG^{-1}v(\mu).
+\end{aligned}
+\end{equation}
+Both $\alpha(\lambda)$ and $v(\lambda)\bmod n$ depend only on
+$w(\lambda)$. Moreover, with
+$\bW^{\rm sat}=\Z^\Sigma\cap\bW_\Q$,
+\[
+            [\bW^{\rm sat}:\bW]\ \mid\
+                      \# H^{e-1}(X,\Z)_{\tors}.
+\]
+\end{proposition}
+
+\begin{proof}
+By duality the full support kernel is the image of
+$H_e(D\cup B)\to H_e(X)$. This image is the sum of the images of
+the components. Indeed in Mayer--Vietoris the homology in degree
+$e-1$ of a proper intersection has weights at least $-e+1$, so
+strictness gives the assertion in weight $-e$. Each component of
+$D$ supplies only the Lefschetz part by weak Lefschetz and the
+projection formula. The image from $B$ already contains it.
+The contraction of the quadrics gives a surjection
+$H_e(Y)\to H_e(B)$ since $H_{e-1}(Q_i)=0$. Apply duality on $Y$.
+
+In the middle cohomology of the blowup the new classes $E_i^a$
+are mutually orthogonal, of square $-1$, and orthogonal to the
+pullback from $X$. Since $E_i|_{Q_i}$ has class minus the
+hyperplane class,
+\[
+ \int_{\widetilde X} j_*\lambda\, E_i^a=(-1)^{a-1}(a_i+b_i).
+\]
+Self-intersection and the class $nH-2\sum E_i$ of $Y$ give
+\begin{equation}\label{pre}
+ (f_*\lambda,f_*\mu)_X
+ =\int_Y (nH-2\textstyle\sum Q_i)\lambda\mu+
+       \sum_i(a_i+b_i)(a_i'+b_i'),
+\end{equation}
+where primes denote the coefficients of $\mu$. The middle pairing
+of the two rulings is the identity matrix for $a-1$ even and the
+exchange matrix for $a-1$ odd, as seen by intersecting general
+maximal planes. The local term in \eqref{pre} is therefore
+$(-1)^a(a_i-b_i)(a_i'-b_i')$. Subtracting the projection onto
+the span of $H u_j$ proves \eqref{formula}.
+
+Retain integral torsion in the contraction sequence
+\[
+ H^{e-2}(B)\longrightarrow H^{e-2}(Y)
+ \longrightarrow\bigoplus_i H^{e-2}(Q_i)
+ \longrightarrow H^{e-1}(B).
+\]
+The diagonal $\Z(U_i+V_i)$ lifts, up to sign, via $Q_i^{a-1}$.
+After dividing out the diagonals the restriction is $w$.
+The smooth affine complement has the homotopy type of a CW
+complex of real dimension at most $e$. Thus
+$H^j(X,B;\Z)\simeq H_{2e-j}(X-B;\Z)$ vanishes for $j<e$
+and is torsion free for $j=e$. In particular the restriction
+from $X$ is an isomorphism in degree $e-2$ and on torsion in
+degree $e-1$. Hence the kernel of $w$ is generated by the
+pullbacks from $X$ and the indicated exceptional powers. On this
+kernel $\alpha=0$ and $v$ is divisible by $n$. Finally
+$\Z^\Sigma/\bW$ embeds in $H^{e-1}(B,\Z)$, proving the index
+bound.
+\end{proof}
+
+\begin{corollary}\label{mod}
+For integral lifts $\lambda_j$ assemble the columns $w(\lambda_j)$
+and $v(\lambda_j)$ into $W$ and $V$. For a prime $\ell\mid n$
+with $\ell\nmid\det G$ put
+\begin{equation}\label{test}
+ T_\ell=(-1)^a W^tW-V^tG^{-1}V\pmod\ell .
+\end{equation}
+Then $\dim K(B)\ge\rk_{\bF_\ell} T_\ell$. Without the restriction
+on $\det G$ the bound $\rk_{\bF_\ell}(W^tW)-b$ still holds.
+\end{corollary}
+\begin{proof}
+Reduce the Gram matrix \eqref{formula} over $\Z_{(\ell)}$.
+For the weaker bound use \eqref{pre} before projecting, and lose
+at most $b$ dimensions. The rank of $W$ alone would ignore
+isotropic vectors modulo $\ell$.
+\end{proof}
+
+For a fourfold of degree $d$ in $\PP^5$, $G=(d)$. If $\ell\nmid d$
+and $d\sum w_i^2$ is a nonsquare, one column suffices for a
+nonzero lower bound. For instance a smooth quartic containing a
+plane admits a general quintic section through that plane. The
+nodes are transverse zeros of the twisted conormal section. Since
+$c(N_{\PP^2/X})=(1+h)^3/(1+4h)$, their number is $25+5+7=37$.
+Generation of the plane ideal by linear forms gives transversality
+and smoothness off the plane. The plane contributes $37$ entries
+of absolute value one, and $4\cdot37\equiv3\bmod5$.
+
+\section{A uniform polarization and a norm inequality}
+
+Choose $c\ge1$ with $T_X(cH)$ globally generated and
+$H^1(X,\OO_X(cH))=0$. This choice is independent of $n$.
+The first jet of an equation of $B$ cuts out $\Sigma$ with
+reduced structure by the invertible Hessians. The sequence
+\[
+ 0\to\OO_X(cH)\to
+ (J^1\OO_X(nH))^\vee((n+c)H)\to T_X(cH)\to0
+\]
+gives a bounded number of generators of
+$\mathcal I_{\Sigma/X}((n+c)H)$ by pairing with this jet.
+Hence $\widetilde X$ embeds as a graph in $X\times\PP^l$
+with $l$ bounded in terms of $X,H$. On $Y$ write
+$Q=\sum Q_i$ and $T=(n+c)H-Q$ for the second polarization.
+In particular $A_*=(n+c_*)H-Q$ is very ample for $c_*=c+1$.
+
+\begin{proposition}\label{norm}
+Every $\alpha(\lambda)$ has type $(a,a)$, and
+\[
+ 0\le(-1)^a\int_X\alpha(\lambda)^2
+ \le\left(1-\frac{n}{2(n+c_*)}\right)\|w(\lambda)\|_2^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\eta=\sum_j(G^{-1}v(\lambda))_j u_j$ and correct the lift by
+\[
+ \lambda_0=\lambda-\frac1n f^*\eta
+       -\frac{(-1)^{a-1}}2\sum_i(a_i+b_i)Q_i^{a-1}.
+\]
+Then $v(\lambda_0)=0$, $f_*\lambda_0=\alpha(\lambda)$, and
+$\lambda_0|_{Q_i}=w_i(U_i-V_i)/2$. The conditions
+$Hf_*\lambda_0=0$ and restriction to the difference lines
+define a Hodge substructure. Restriction is injective on it
+by the contraction sequence and nondegeneracy of $G$. It thus
+has type $(a-1,a-1)$.
+
+The corrected class is primitive for $A_*$. Indeed
+$H^{e-4}(Y)$ is generated by ambient pullbacks and, if $a>2$,
+by $Q_i^{a-2}$. This follows by the same contraction sequence,
+as quadric cohomology below the middle is generated by hyperplane
+powers. Pair $A_*^2\lambda_0$ with these generators. The ambient
+term vanishes by $H f_*\lambda_0=0$ and each exceptional term
+vanishes by orthogonality of the difference to hyperplane powers.
+Set $t=(-1)^{a-1}\int_Y H\lambda_0^2$. Hodge--Riemann on $Y$
+gives
+\[
+ 0\le(-1)^{a-1}\int_Y A_*\lambda_0^2
+     =(n+c_*)t-\tfrac12\|w\|_2^2 .
+\]
+By \eqref{formula}, $(-1)^a\int_X\alpha^2=\|w\|_2^2-nt$.
+Hodge--Riemann on $X$ completes the proof.
+\end{proof}
+
+\section{Smooth representatives with controlled ideals}
+
+We first control the twist needed for a globally generated ideal.
+The original subvariety need not be smooth.
+
+\begin{lemma}\label{bundle}
+Fix $c\ge1$ such that $\OO_X$ is $c$-regular for $H$, and put
+$h_c=h^0(X,\OO_X(cH))$. For an integral $a$-fold $Z\subset X$
+of degree $\delta$ there is a globally generated bundle $E$ of
+rank at least $a$ with
+\begin{align*}
+ \det E&=\OO_X(LH),&
+       0\le L&\le c h_c^{2a-1}\binom{\delta+a}{a+1},\\
+ c_a(E)&\equiv(-1)^{a-1}(a-1)![Z]\pmod{\Q H^a}.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For a projective resolution $\rho:\widehat Z\to Z$ extend
+$\mathcal F_0=\rho_*\omega_{\widehat Z}$ to $X$ by zero.
+It has generic rank one on $Z$. Grauert--Riemenschneider
+vanishing and Kawamata--Viehweg vanishing show that $\mathcal F_0$
+is $(a+1)$-regular, since $\rho^*((a+1-i)H)$ is big and nef
+for $1\le i\le a$.
+
+Project generally onto $\PP^{a+1}$. The restriction to $Z$ is
+finite by ampleness and birational onto an integral hypersurface
+$T$ of degree $\delta$. Indeed, the cone of secants from a fixed
+general point has dimension at most $a+1$ and misses the general
+center. Write $g:\widehat Z\to T$ for the composite. For $j>0$,
+the support of $R^jg_*\OO_{\widehat Z}$ has dimension at most
+$a-j-1$, since fibers there have dimension at least $j$ and their
+union lies in a proper closed subset. Also
+$g_*\OO_{\widehat Z}/\OO_T$ has support of dimension less than $a$.
+Leray therefore gives a surjection
+\[
+ H^a(T,\OO_T(-a-1))\longrightarrow
+ H^a(\widehat Z,g^*\OO_T(-a-1)).
+\]
+Serre duality on the right and the hypersurface sequence on the
+left bound $b_0=h^0(\mathcal F_0((a+1)H))$ by
+$\binom{\delta+a}{a+1}$.
+
+Set $t_j=a+1+jc$, $\mathcal E_j=\mathcal F_j(t_jH)$,
+$b_j=h^0(\mathcal E_j)$ and take successive evaluation sequences
+\[
+ 0\to\mathcal F_{j+1}(t_jH)\to\OO_X^{b_j}\to\mathcal E_j\to0.
+\]
+Inductively $\mathcal E_j$ is zero-regular and the kernel is
+$c$-regular. For the degree-one cohomology condition use the
+surjectivity of multiplication of sections of $\mathcal E_j$ by
+ambient forms of degree $c-1$. The higher conditions follow from
+the long exact sequence. Thus $b_{j+1}\le h_c b_j$. After $2a$
+steps the syzygy is locally free by regularity of the local rings.
+Take $E=\mathcal E_{2a}$ and add trivial summands if needed.
+
+The initial determinant is trivial by codimension. Later terms
+are torsion free and generated. Writing
+$\det\mathcal E_j=\OO_X(L_jH)$ gives
+$0\le L_{j+1}=c\,\rk\mathcal F_{j+1}-L_j\le c b_j$.
+Finally the Chern character of $\mathcal E_0$ vanishes below
+codimension $a$ and has component $[Z]$ in codimension $a$
+by the leading term formula \cite[Chapter 18]{Fu}. The recursion
+changes this component modulo $\Q H^a$ by a sign at each step,
+all lower terms being powers of $H$ up to scalars. There are
+$2a$ steps. Newton's identities give the claimed Chern class.
+\end{proof}
+
+\begin{theorem}\label{forward}
+Let $q=\dim C_\delta>0$. There exist a prime $n\nmid\det G$ with
+$n\le C_X\delta^{a+1}$, an admissible $B\in|nH|$ and $q$ integral
+lifts on its resolution such that
+\begin{enumerate}
+\item their primitive pushforwards form a basis of $C_\delta$,
+\item every row of $W$ has one or two nonzero entries, each
+equal to $\pm1$, with product $(-1)^a$ in the two-entry case,
+\item $T_n$ in \eqref{test} is invertible.
+\end{enumerate}
+For fixed choices of the original generators the construction works
+at every sufficiently large prime degree.
+\end{theorem}
+
+\begin{proof}
+Choose $Z_1,\ldots,Z_q$ giving a projected basis. For the bundle
+associated to $Z_j$ in Lemma~\ref{bundle}, of rank $r_j$, take
+$r_j-a+1$ general sections and let $S_j$ be the rank drop locus.
+The first rank stratum has codimension $a$, the next codimension
+$2(a+1)>2a$. Surjectivity of evaluation and generic smoothness
+give smooth $S_j$ of class $c_a(E_j')$ by the degeneracy locus
+formula \cite[Chapter 14]{Fu}, with $E_j'$ the chosen bundle.
+The nonzero projection ensures nonemptiness. Using independent
+sections for the different bundles gives transversality on $X$
+and each stratum of $D$. Thus pairwise intersections are finite
+and transverse, disjoint from $D$, and there are no triple points.
+
+Let $\det E_j'=\OO_X(L_j H)$. Extend the chosen sections by
+$a-1$ further sections and take determinants. As the exterior
+power of a generated bundle is generated by wedges, these
+determinants generate $\mathcal I_{S_j}(L_jH)$.
+At a double point the two ideals are generated by complementary
+sets of local parameters. Their intersection is their product.
+Thus for $S=\bigcup S_j$ the ideal $\mathcal I_S$ is generated
+after twisting by $(\sum L_j)H$.
+
+Choose $n\ge1+\sum L_j$ and a general $B$ in
+$|\mathcal I_S(nH)|$. Off $S$ first jets are separated.
+On the single-branch locus the normal derivative is a section
+of a generated twisted conormal bundle of rank $a$ on an $a$-fold.
+Its zeros are transverse and avoid $D$. At such a zero the mixed
+block of the quadratic term in tangent and normal coordinates
+is invertible and the tangent block is zero. This gives a node.
+At a double point the product ideal modulo its maximal-ideal
+multiple is the full space of bilinear terms in the two sets
+of parameters. A general such form again gives a node.
+Transversality on the base along $D$ follows from transversality
+of the center and the nonvanishing normal derivative. Thus $B$
+is admissible.
+
+Take the classes $\lambda_j$ of the strict transforms of $S_j$
+on $Y$. At a node each branch meets the exceptional quadric in its
+projectivized tangent space, a maximal plane of multiplicity one.
+Two branches give disjoint planes, so their signs have product
+$(-1)^a$ by the quadric pairing. Moreover
+\[
+ \alpha(\lambda_j)=(-1)^{a-1}(a-1)!\Pp[Z_j].
+\]
+Their Gram matrix $M$ is independent of $n$ and nonsingular by
+Hodge--Riemann. The matrix $(\det G)M$ is integral. Avoid prime
+divisors of the nonzero integer
+\[
+                    (\det G)\det\big((\det G)M\big).
+\]
+This gives the last assertion on $T_n$ by \eqref{formula}.
+
+To bound the prime, the absolute value of this integer is at
+most $C_X\delta^{2q}$. Indeed the periods of fixed smooth forms
+dual to a basis over $Z_j$ are bounded by a constant times its
+K\"ahler volume, proportional to its degree. Projection is a fixed
+linear map. By Lemma~\ref{bundle}, a starting value
+$N=\lceil C_X\delta^{a+1}\rceil$ suffices. Select a prime in each
+of a fixed number of successive intervals
+$(2^iN,2^{i+1}N)$ by Bertrand's postulate. Since $q\le\dim P$,
+the number of intervals can be fixed to make the product larger
+than the bound just obtained. At least one prime is allowed.
+\end{proof}
+
+\section{Recovering surfaces on a fourfold}
+
+Suppose $a=2$. Write $d_G=|\det G|$. We use the graph
+polarization $T$ of Section 3.
+
+\begin{theorem}\label{back}
+Every integral lift on $Y$ satisfies
+\[
+              \alpha(\lambda)\in C_{C_X n^3(1+\|w(\lambda)\|_2)} .
+\]
+If the projection is nonzero, an effective surface cycle of at
+most this degree has primitive projection
+$\pm 2n d_G\alpha(\lambda)$.
+\end{theorem}
+
+\begin{proof}
+\emph{An integral divisor.}
+On the smooth threefold $Y$ put
+\[
+ A=nH+T=(2n+c)H-Q,\qquad K_Y=f^*K_X+(3n+c)H-A .
+\]
+The second identity follows by adjunction on the point blowup.
+The graph embedding shows that $A$ and both $uA\pm K_Y$ are
+very ample for a fixed large integer $u$. Indeed their second
+factor has positive degree and one may take $(u-4)n-c$ above
+a fixed threshold for very ampleness of $tH\pm K_X$.
+
+With $\eta$ as in Proposition~\ref{norm}, put
+\[
+ L=2d_G(n\lambda-f^*\eta)+n d_G\sum_i(a_i+b_i)Q_i .
+\]
+This is $2nd_G\lambda_0$, integral modulo torsion. The proof of
+Proposition~\ref{norm} gives type $(1,1)$, so $L$ is the class
+of a line bundle. We have
+\[
+ f_*L=2nd_G\alpha(\lambda),\qquad
+ L|_{Q_i}=k_i(U_i-V_i),\qquad k_i=nd_G w_i .
+\]
+For the form $\int_Y A(-)(-)$, $L$ is orthogonal to all pullbacks
+in degree two and all $Q_i$, by primitivity of $f_*L$ and by
+the ruling differences. In particular $A^2L=AK_YL=0$.
+
+\emph{Controlling the norm.}
+Let $M=-AL^2\ge0$ by the index theorem. Formula~\eqref{pre} gives
+\[
+ 0\le(f_*L)^2=nHL^2+4\sum_i k_i^2,\qquad
+ 0\le M\le \frac{4(2n+c)}n\sum_i k_i^2 ,
+\]
+using $QL^2=-2\sum_i k_i^2$. Hence $\sqrt M\le C_Xn\|w\|_2$.
+
+\emph{An effective twist.}
+On a general smooth surface $S\in|A|$ consider an integral curve
+$C$ and put $d_C=A C\ge1$. Since $(u+1)A\pm K_S$ are ample,
+adjunction gives $C^2\ge-2-K_SC\ge-(u+3)d_C$. By negative
+definiteness on $A^\perp$ on $S$,
+\[
+             |LC|^2\le M(d_C^2/A^3-C^2)\le(u+4)M d_C^2 .
+\]
+Here $A^3$ is computed on $Y$. For
+$q_0=1+\lceil\sqrt{(u+4)M}\rceil$, the classes $q_0 A\pm L$
+on $S$ have positive square and pair positively with every
+curve. They are ample by Nakai--Moishezon. Kodaira vanishing
+on $S$ gives $H^i(S,\OO_S(tA\pm L))=0$ for $i>0$ and
+$t\ge u+1+q_0$. The restriction sequence identifies consecutive
+second cohomology groups on $Y$ in this range, so they vanish
+by Serre vanishing at the upper end.
+
+Apply the surface index theorem also on general members of
+$|uA\pm K_Y|$. The two orthogonalities above give $|K_YL^2|\le uM$.
+Adding the threefold Riemann--Roch formulas at opposite signs
+with $t=u+1+3q_0$ now yields
+\begin{align*}
+ \chi(tA+L)+\chi(tA-L)
+  &=2\chi(tA)+tAL^2-\tfrac12K_YL^2\\
+  &\ge 2\binom{t+3}{3}-(t+u/2)M>0.
+\end{align*}
+Indeed $\chi(tA)=h^0(tA)$ by Kodaira vanishing and a general
+linear projection to $\PP^3$ gives the lower bound on sections.
+Use $t^2>9M$ and $t>u$ for strict positivity. Since both second
+cohomology groups vanish, at least one sign gives a section.
+Push its effective divisor to $X$. Its degree is
+\[
+ H^2(tA\pm L)=t(2n+c)n\int_X H^4
+                    \le C_Xn^3(1+\|w\|_2).
+\]
+The twist pushes forward to a Lefschetz class, so the primitive
+projection is the stated multiple. Taking irreducible components
+proves the span assertion.
+\end{proof}
+
+\section{Short relations and the full support space}
+
+\begin{corollary}\label{general}
+On a fourfold, if short integral relations yield
+$\rk T_\ell=q$ in Corollary~\ref{mod}, then
+$\dim C_{C_X n^5}\ge q$. For any admissible section, without
+a shortness assumption,
+\[
+                  K(B)\subset C_{\exp(C_X(n+1)^{C_X})}.
+\]
+\end{corollary}
+
+\begin{proof}
+Four general combinations of the jet generators in Section 3
+have finite common zero set containing $\Sigma$. Thus
+$\#\Sigma\le(n+c)^4\int_XH^4$. Each short column has norm at most
+$C_Xn^2$. Theorem~\ref{back} and the Gram rank bound prove the
+first assertion.
+
+For the second, mark on $Y$ a line in each ruling of every
+exceptional quadric. There is a compatible semialgebraic
+triangulation with at most $N\le C_X(n+1)^{C_X}$ simplices.
+Here is the complexity argument. Use the graph embedding of
+Section 3, with bounded ambient dimension. Model complex projective
+spaces by rank-one Hermitian orthogonal projectors. Chart changes
+have bounded rational degrees. For large $n$ the chosen generators
+are restrictions of ambient forms of degree $n+c$ by Serre
+vanishing, and finitely many smaller degrees admit fixed bases.
+The graph closure over $B-\Sigma$ is also the Euclidean closure,
+described by the distance criterion with a bounded number of
+quantified variables. In the second factor the marked lines are
+linear since the generators span the maximal ideal at each node
+modulo its square. Thus the number of polynomials and their degrees
+are polynomially bounded in $n$, in fixed dimension. Apply
+quantifier elimination followed by compatible triangulation
+\cite[Theorems 4.3 and 4.5]{Ba}. We count simplices, without
+a bound on the bit lengths of real coefficients.
+
+Integral two-cocycles are solutions of a matrix of size at most
+$N$ in either direction with entries $0,\pm1$. A maximal nonzero
+minor and Cramer's rule, one free coordinate at a time, give
+integral cocycles spanning the rational kernel with coordinates
+bounded by $(N+1)^N$. Integrals on a marked line use at most
+$N$ signed terms, and the difference for two lines gives $\pm w_i$.
+Thus a rational spanning set has relation norms at most
+$\exp(C_X(n+1)^{C_X})$. Use Proposition~\ref{pair} and
+Theorem~\ref{back}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{intro}]
+Apply Theorem~\ref{forward} and sum the second bound of
+Corollary~\ref{general} over the permitted sections. The
+filtrations are increasing.
+\end{proof}
+
+\begin{theorem}\label{criterion}
+Let $h=\dim_\Q(P\cap H^{a,a})>0$. Suppose a single admissible
+section of prime degree $n\nmid\det G$ has $h$ integral relations
+with the row condition of Theorem~\ref{forward} and invertible
+$T_n$. Then the entire primitive rational Hodge space is
+supported on $B$. Conversely, if every such class is algebraic,
+this test succeeds at every sufficiently large prime degree.
+For a fourfold success at one prime degree is equivalent to the
+rational Hodge conjecture on $X$.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{mod} and Proposition~\ref{norm} give equality of
+the support space and the primitive rational Hodge space.
+Proposition~\ref{pair} allows removal of $D$. In the other
+direction choose finitely many cycles giving a basis and apply
+Theorem~\ref{forward} to their irreducible constituents.
+On a fourfold Theorem~\ref{back} produces algebraic representatives
+after primitive projection, and the correction is algebraic by
+the theorem on $(1,1)$-classes. Hard Lefschetz and duality
+reduce the remaining codimensions to divisors and points.
+\end{proof}
+
+For fixed $B$ and $h$, enumerate the matrices $W$ satisfying
+the row condition in Theorem~\ref{criterion}, solve the integral
+lifting equations and test $T_n$ for invertibility. Any lifts
+give the same $V\bmod n$. Here $n$ is the prime degree of a
+complex section. In higher dimension the corrected lifts of
+Proposition~\ref{norm} reduce algebraicity of the supported
+classes to algebraicity in codimension $a-1$ on the resolution.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ba} S. Basu,
+\href{https://www.math.purdue.edu/~sbasu/ams_final_submission.pdf}
+{\emph{Algorithmic semi-algebraic geometry and topology:
+recent progress and open problems}}, \arxiv{0708.2854}.
+\bibitem{BFNP} P. Brosnan, H. Fang, Z. Nie and G. Pearlstein,
+\emph{Singularities of admissible normal functions}, with an appendix
+by N. Fakhruddin, \href{https://www.math.umd.edu/~pbrosnan/Papers/gg-current.pdf}{author's version}.
+\bibitem{Fu} W. Fulton, \emph{Intersection Theory}, second ed.,
+Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 2, Springer, 1998.
+\bibitem{N} K. Jiang,
+\emph{Nodal sections and geometric support in primitive cohomology},
+\href{https://github.com/LabmemJiang/nodal-primitive-support/blob/main/main.pdf}{preprint}, 2026.
+\bibitem{Th} R. P. Thomas, \emph{Nodes and the Hodge conjecture},
+\arxiv{math/0212216}.
+\end{thebibliography}
+\end{document}

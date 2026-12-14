@@ -1,0 +1,846 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\bbH}{\mathbb H}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\DR}{\mathrm{dR}}
+\newcommand{\DI}{\mathrm{DI}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\Om}{\Omega}
+\newcommand{\clg}{\mathcal K}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+
+\title[Geometric Support IV. Frobenius and pole slopes]{Arithmetic Theory of Geometric Support IV. Frobenius, Pole Slopes and Geometric Support}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support IV. Frobenius, Pole Slopes and Geometric Support}}
+\begin{document}
+\begin{abstract}
+We study the least ordinary pole order of primitives of modular
+differential forms attached to a rational Hodge class. For a fixed
+ample boundary it is $p\tau+O(1)$, where the rational number
+$\tau$ is determined by finitely many coherent maps in characteristic
+zero. Its vanishing is equivalent to support on the boundary.
+We specify the divided Frobenius representative and a crystalline
+condition allowing the original representative. Irreducible
+auxiliary divisors of increasing multiplicity can give bounded
+pole orders even when the class survives on every chosen complement.
+For nodal boundaries, ordinary order at most $p-1$ can be replaced
+by a constant order without any lifting of the node configuration.
+This gives a bound for the exceptional primes in a support test.
+\end{abstract}
+\maketitle
+
+\section{The choice of differential form}
+
+Let $X$ be smooth projective and geometrically integral of dimension
+$e$ over a number field with a fixed complex embedding. Fix
+$i=2a\le e$, $a\ge1$, and a rational Hodge class $\alpha$ of
+codimension $a$. With the Betti Tate normalization, write $v$
+for its untwisted de Rham vector and
+\[
+       v\in F^aH^i_{\DR}(X),\qquad
+       \eta=\Gr_F^a v\in H^a(X,\Om_X^a).
+\]
+Use a finite extension for the algebraic coordinates, as provided
+at algebraic points by \cite[discussion following Theorem 15.5,
+p.~140]{ZP}. The coherent calculations below can also start with
+an algebraic $\eta$. The interpretation by support uses the Hodge
+type of the original vector.
+
+Fix an ample reduced simple normal crossing divisor $D$ with
+\begin{equation}\label{van}
+ H^j(X,\Om_X^q(\log D)(D))=0
+                   \qquad(j>0,\ 0\le q\le e).
+\end{equation}
+One may use sufficiently many general members of a single very
+ample system. Indeed the residue filtration has graded pieces
+given by ordinary forms on the intersections, twisted by the
+total divisor. At most $e$ members meet. Each type of intersection
+belongs to a fixed smooth projective family over an open parameter
+space, so relative Serre vanishing gives a uniform threshold.
+One may also impose the corresponding vanishing for $\Om_X^q(D)$.
+
+Write $\clg_{Y,T}(L)=\Om_Y^\bullet(\log T)(L)$ for a smooth
+pair with simple normal crossings and effective $L$ supported on
+$T$. Its differential is the usual rational exterior derivative.
+A logarithmic basis permits a simple normal pole already at $L=0$.
+We call the coefficients of $L$ the additional orders. An
+\emph{ordinary} order $m$ along $P$ means membership in
+$\Om_Y^q(mP)$, with multiplicities counted in $P$.
+
+In characteristic zero the inclusion
+$\clg_{X,D}(0)\to\clg_{X,D}(D)$ is a quasi-isomorphism by the
+local calculation below. Choose a global closed form $\beta$
+in the latter complex representing the image of $v$, using
+\eqref{van}. Spread out the data away from finitely many places.
+In residue characteristic $p>e+1$ let $k$ denote the geometric
+residue field. Write $X'$ for the Frobenius twist. For the fixed
+lift put
+\begin{equation}\label{choice}
+        w_p=\DI_{X,a}(\bar\eta^{(p)})\in H^i_{\DR}(X_k).
+\end{equation}
+Here $\DI_{X,a}$ is the degree $a$ summand of the
+Deligne--Illusie decomposition and the superscript denotes base
+change by Frobenius. We suppress the place in subscripts such as
+$p$. Choose any global closed representative $\beta_p^*$ of the
+image of $w_p$ in $\clg_{X_k,D_k}(D_k)$.
+
+For an effective Cartier divisor $P\ge D$ let $\mu_p(P)$ be
+the least nonnegative integer $m$ with
+\begin{equation}\label{primitive}
+       \dd\gamma=\beta_p^*,\qquad
+       \gamma\in H^0(X_k,\Om^{i-1}_{X_k}(mP_k)).
+\end{equation}
+Use $+\infty$ if the set is empty. A primitive here is a
+differential form solving \eqref{primitive}.
+
+\begin{theorem}\label{main}
+For fixed ample $P\ge D$ there is a rational $\tau(P)\in[0,1]$
+given by \eqref{tau}, independent of resolution, such that at
+all sufficiently large good places
+\[
+ \ceil{p\tau(P)}\le\mu_p(P)\le\ceil{p\tau(P)}+C,\qquad
+ \tau(P)=0\ \Longleftrightarrow\ \alpha|_{X-|P|}=0 .
+\]
+The constant is independent of the chosen representative
+$\beta_p^*$. At a place satisfying the one-step crystalline
+identity $\varphi v=p^a v$, one can use $\bar\beta$ itself.
+\end{theorem}
+
+We prove the theorem in Section~\ref{slopes}. The dependence
+on the allowed boundaries matters. Section~\ref{large} constructs
+a single irreducible auxiliary component with an arbitrarily
+small positive slope. Sections~\ref{nodes} and \ref{arithmetic}
+give a different conclusion when the auxiliary singularities
+are nodes.
+
+\section{Additional orders and divided Frobenius}
+
+Over a perfect field of characteristic $p>e$, take a smooth
+pair $(Y,T)$ of dimension at most $e$ with a log smooth lifting
+over $W_2(k)$. Let $F:Y\to Y'$ be relative Frobenius and set
+$\cA_q=\Om_{Y'}^q(\log T')$. For $L=\sum l_jT_j$, put
+$\fl{L/p}'=\sum\fl{l_j/p}T'_j$.
+
+\begin{proposition}\label{split}
+There is a simultaneous decomposition in the derived category
+\begin{equation}\label{di}
+ F_*\clg_{Y,T}(L)\simeq
+         \bigoplus_q\cA_q(\fl{L/p}')[-q],\qquad L\ge0,
+\end{equation}
+in which inclusion of divisors gives the natural inclusions.
+For $L=pT$, the quotient by the complex for $(p-1)T$ has
+Frobenius pushforward isomorphic to
+$\bigoplus_q\cA_q(T')|_{T'}[-q]$. The associated connecting
+maps are those of
+\begin{equation}\label{connecting}
+       0\to\cA_q\to\cA_q(T')\to\cA_q(T')|_{T'}\to0 .
+\end{equation}
+Restriction is to the whole glued divisor $T'$.
+\end{proposition}
+
+\begin{proof}
+Increase the coefficient of a component $z=0$ from $n-1$ to
+$n$. On the quotient, the anticommutator of the differential
+with contraction by $z\partial_z$ is multiplication by $-n$.
+Indeed the logarithmic basis is invariant and on the coefficients
+modulo $z$ only the factor $z^{-n}$ contributes. This contracts
+every layer with $p\nmid n$, irrespective of the orders on other
+components. Hence inclusion from the coordinatewise lower multiples
+of $p$ is a quasi-isomorphism, compatibly for all $L$.
+At multiples of $p$ the projection formula applies since the
+differential kills $p$th powers. Tensor a single logarithmic
+Deligne--Illusie decomposition \cite[Sections 2 and 4.2.3]{DI}
+by the resulting line bundles. Taking the cone of the map
+from additional order zero to order $pT$ gives \eqref{connecting}
+with the usual shifted connecting signs.
+\end{proof}
+
+We record the functoriality needed below. For a lifted morphism
+$\pi:Y\to X$ from this pair to a smooth variety without boundary,
+ordinary pullback followed by logarithmic inclusion respects
+\eqref{di}. In degree one use local Frobenius lifts, respecting
+the boundary on $Y$. The local representative of $\dd f$ is
+$\dd\widetilde F^*(\tilde f)/p$ modulo $p$, and the overlap term
+is the difference of the two lifts divided by $p$. The difference
+between the two pullback procedures is homotopic to zero via
+\[
+ \frac{\widetilde F_Y^*\widetilde\pi'{}^*(\tilde f)
+             -\widetilde\pi^*\widetilde F_X^*(\tilde f)}{p}
+                   \pmod p .
+\]
+This quotient is a Frobenius-linear derivation, and its differential
+and \v Cech coboundary give the two differences. Alternating
+tensor powers divided by $q!$ give the assertion in every degree.
+For a logarithmic source with $\pi^*D$ a reduced union of boundary
+components, the homotopy on $\dd\log z$ is the quotient for
+$\dd z$ divided by $(\pi^*z)^p$. Both pullbacks of a lifted
+equation have the form $(\pi^*z)^p(1+pb)$ in compatible frames,
+so it is regular. Replacing $z$ by a unit times $z$ adds exactly
+the term for the logarithmic derivative of that unit.
+
+\begin{proposition}\label{choiceprop}
+For all sufficiently large good places, the image of $w_p$ has
+a global closed representative as above and becomes exact with
+a primitive of additional order at most $pD$. Furthermore
+\[
+               w_p=\overline{p^{-a}\varphi v}
+\]
+for crystalline Frobenius on the integral lattice. If $a\ge2$,
+the $q=a$ coordinate of the additional order $p$ quotient of
+any such primitive is the Frobenius twist of the reduction of
+\[
+  \delta_a^{-1}(\eta_D)\in
+   H^{a-1}(D,\Om_X^a(\log D)(D)|_D),
+\]
+where $\eta_D$ is the logarithmic image of $\eta$ and $\delta_a$
+is the characteristic-zero connecting map in \eqref{connecting}.
+\end{proposition}
+
+\begin{proof}
+By \eqref{van} the complex at additional order $D$ is computed
+by global sections. In the logarithmic decomposition the image
+of $w_p$ has only the $q=a$ coordinate, equal to
+$\bar\eta_D^{(p)}$. At additional order $pD$ it maps to zero by
+\eqref{van}. Relative Serre vanishing for $p$ large makes that
+complex termwise acyclic, so the primitive is global. In the
+quotient its connecting image is the given class. The connecting
+map in degree $i-q$ is an isomorphism for $i-q\ge2$ and surjective
+for $i-q=1$. This proves the claimed uniqueness. All the other
+connecting images vanish, with a possible ambiguity from ambient
+sections at $q=i-1$. For $a=1$ take the quotient by those sections.
+
+For the crystalline identity use Huyghe--Wach
+\cite[Theorem 4.1]{HW} on the smooth projective $X$, first over
+the finite residue field. We exclude ramification, choose the
+induced Witt lift and use coherent base change so the Hodge groups
+are free and the chosen filtration data integral. For $p\ge e+2$
+the divided Frobenius on $F^a$ modulo $p$ agrees on cohomology
+with the indicated summand of the splitting. A change of lift
+by $F^{a+1}$ has Frobenius divisible by $p^{a+1}$. Extend scalars
+to the geometric field.
+\end{proof}
+
+Thus the one-step identity $\varphi v=p^a v$ gives $w_p=\bar v$
+at the indicated places. In general \eqref{choice} constructs
+$w_p$ from the graded coordinate $\bar\eta^{(p)}$.
+
+\begin{remark}\label{exactp}
+If also $H^j(X,\Om_X^q(D))=0$ for $j>0$, a nonzero logarithmic
+class with a representative exact on $X_k-D_k$ requires ordinary
+order exactly $p$ along $D_k$. The lower bound follows by contraction
+through $p-1$. For the upper bound use the ordinary complex
+$\Om^\bullet_{X_k}(pD_k)$, stable under the differential because
+the common denominator is a $p$th power. It contains the complex
+at additional order $D_k$. By ordinary Cartier and the extra
+vanishing its degree $i$ hypercohomology is
+$H^0(X_k',\Om^i_{X_k'}(D_k'))$. The Cartier section vanishes on
+the dense complement and hence everywhere. Termwise Serre vanishing
+gives the global primitive.
+\end{remark}
+
+\section{The slope for fixed and bounded families}\label{slopes}
+
+Take an embedded resolution $\pi:Y\to X$ by blowups with smooth
+centers, an isomorphism off $|P|$, such that
+$M=\pi^*P=\sum m_jT_j$ has simple normal crossing support
+$T=\sum T_j$. Denote by $\eta_{Y,T}$ the image of $\eta$ in
+$H^a(Y,\Om_Y^a(\log T))$. Set $B(t)=\sum\fl{tm_j}T_j$ and
+\begin{equation}\label{tau}
+ \tau(P)=\min\{t\ge0:\eta_{Y,T}\mapsto0
+                   \text{ in }H^a(Y,\Om_Y^a(\log T)(B(t)))\}.
+\end{equation}
+At $t=1$ the map from $X$ factors through the vanishing group
+in \eqref{van}. Thus only $b/m_j$, $0\le b\le m_j$, need be tested.
+
+We will use an elementary uniform vanishing observation. For
+two line bundles $A,M$ with positive multiples giving respectively
+a closed embedding and a morphism to projective spaces, a fixed
+finite list of coherent sheaves is acyclic in positive degrees
+after twisting by $uA+vM$ for $u,v$ both sufficiently large.
+The assertion holds fiberwise over a finite type base for flat
+sheaves and relative data, after a finite affine covering. Embed
+by the two maps into the product of projective spaces. Include
+the finite residual twists modulo the two multiples. On the
+product resolve the pushforwards for more steps than the fiber
+dimension by sums of $\OO(-h,-h)$, using relative generation and
+affineness of the base. Successive kernels are flat over the base,
+so the sequences stay exact on the fibers. The two projective
+space cohomology formulas and dimension shifting prove the assertion.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By strictness for the Hodge filtration and logarithmic degeneration
+\cite[Sections 2 and 3]{D},
+\begin{equation}\label{support}
+        \eta_{Y,T}=0\quad\Longleftrightarrow\quad
+                           \alpha|_{Y-T}=0 .
+\end{equation}
+In fact the image of projective cohomology is a pure quotient.
+A vector of type $(a,a)$ in this image whose degree $a$ graded
+part is zero belongs to $F^{a+1}$ and hence vanishes. This proves
+the assertion about slope zero.
+
+Spread out the resolution, the lifted maps and the finite list
+of coherent tests defining \eqref{tau}. By base change all the
+zero and nonzero results persist outside finitely many places.
+For $L\ge\pi^*D$ supported on $T$ the splitting gives
+\begin{equation}\label{criterion}
+ [\pi^*\beta_p^*]=0\text{ in }\bbH^i(\clg_{Y_k,T_k}(L))
+ \ \Longleftrightarrow\
+ \bar\eta_{Y,T}\mapsto0\text{ in }
+ H^a(\Om_{Y_k}^a(\log T_k)(\fl{L/p})).
+\end{equation}
+Here the perfect-field twist is suppressed. To see this, pass
+from the projective class through the untwisted logarithmic
+complex on $X_k$, whose inclusion at additional order $D_k$
+is a quasi-isomorphism. Then use pullback compatibility of
+Proposition~\ref{split}.
+
+If \eqref{primitive} holds put $r=\max(1,m)$. The pulled back
+primitive lies in the complex with additional divisor $rM$.
+By \eqref{criterion} the test at $r/p$ vanishes, so
+$\tau(P)\le r/p$. For $m=0$ and $p>\max m_j$ this test is
+already the test at zero. This proves the lower bound without
+using ampleness of $P$.
+
+For the upper bound choose an effective exceptional $C_0$ with
+$-C_0$ relatively ample for $\pi$. At each blowup take a large
+multiple of the preceding pullback plus the new exceptional divisor.
+For the identity take $C_0=0$. Choose $l$ with $A=lM-C_0$ ample.
+A multiple of $M$ is generated since $P$ is ample. By the uniform
+observation above there are fixed large $b,r_0$ such that
+\[
+ H^j(Y_k,\Om_{Y_k}^q(\log T_k)(rM-bC_0))=0
+                \quad(j>0,\ r\ge r_0)
+\]
+for all good fibers. Indeed write the twist as $bA+(r-bl)M$.
+Fix $c$ with $c\ge r_0$ and $cM-bC_0\ge\pi^*D$. Put
+$r=\ceil{p\tau(P)}+c$. Then
+\[
+                L=rM-bC_0\ge p B(\tau(P))+\pi^*D .
+\]
+The class vanishes in this complex by \eqref{criterion}, and
+termwise acyclicity gives a global primitive. Viewed on $X_k$
+it has ordinary poles at most $rm_j+1$ along each component with
+strict transform $T_j$. Elsewhere it is regular in codimension
+one. Extension of sections of a locally free sheaf across
+codimension two gives a primitive of order at most $r+1$.
+Dividing the two bounds by $p$ and comparing two resolutions
+using the same representatives proves independence. The assertion
+about $\bar\beta$ follows from Proposition~\ref{choiceprop}.
+\end{proof}
+
+\begin{corollary}\label{bounded}
+Let $P_s\ge D$ vary in a fixed nonempty finite type family of
+ample effective Cartier divisors over a number field. For the
+minimum $\tau_*$ on geometric characteristic-zero parameters
+and the minimum $\mu_{p,*}$ on geometric special parameters,
+\[
+          \ceil{p\tau_*}\le\mu_{p,*}\le\ceil{p\tau_*}+C
+\]
+off finitely many places. In particular $\tau_*=0$ exactly
+when some boundary in the family supports $\alpha$.
+\end{corollary}
+
+\begin{proof}
+Resolve at generic points in characteristic zero \cite{Ko}.
+After finite covers where needed, spread out over smooth strata
+and use Noetherian induction on the remainders. This gives finitely
+many relative resolutions with constant multiplicity lists.
+Refine for base change and constancy of the vanishing tests,
+so the candidate slopes form a finite table. Nonempty strata
+have algebraic points. Spread out this finite stratification,
+its covers and the zero and nonzero tests. Constructibility
+over the one-dimensional arithmetic base discards only finitely
+many places. Each geometric special parameter is covered by a
+point of a smooth stratum, which lifts to Witt vectors after
+taking a finite residue field of definition. This supplies the
+compatible lifts used in \eqref{criterion}. The uniform
+vanishing argument preceding the proof applies on the strata.
+Now take minima, retaining the same constants.
+\end{proof}
+
+For sections $B$ of bounded degree, the minimum for the Cartier
+divisor $D+B$ counts its multiplicities. A minimum for the
+reduced boundary uses the ampleness of $(D+B)_{\mathrm{red}}$.
+
+\section{An irreducible component of high multiplicity}\label{large}
+
+Let $D$ be a sum of general members of one very ample system and
+write $H_1$ for one of them. Fix $2\le c\le i$ and take
+$H=dH_1$ sufficiently positive that all
+$\Om_X^q(\log D)(jH)$, $1\le j\le c$, have no higher cohomology.
+Take $c$ general sections $S_j$ cut out by ambient forms $f_j$ of
+degree $d$, transverse to one another and to $D$. Blow up their
+common smooth intersection $Z$, with exceptional divisor $E$.
+Set
+\[
+ L=\pi^*H-E,\qquad T_0=\pi^*D+E .
+\]
+The $f_j$ give a base point free system for $L$. Its graph embeds
+$Y$ in $X\times\PP^{c-1}$. For $n>c$ choose
+\begin{equation}\label{special}
+ B'\in |nL+(n+1)\pi^*H|,\quad B=\pi_*B',\quad
+      P=D+B,\quad \pi^*P=\pi^*D+B'+nE .
+\end{equation}
+It suffices to take the subsystem coming from
+$\sum_{|u|=n}\prod_j f_j^{u_j}g_u$ after removing $nE$, with
+ambient $g_u$ of degree $(n+1)d$. This is the restriction of a
+very ample system on the product. We take $B'$ smooth geometrically
+integral and transverse to $T_0$, containing no exceptional component.
+Then $B$ is integral, cut out in degree $(2n+1)d$. The construction
+works on geometric good fibers for all $n$ by hyperplane Bertini
+in this embedding. Lifting the coefficients gives a compatible
+logarithmic lift, by the smoothness and transversality on reduction.
+
+\begin{theorem}\label{example}
+Assume $\alpha|_{X-D}\ne0$. For fixed characteristic-zero data
+in \eqref{special},
+\[
+ \tau(P)=\begin{cases}c/n& c\le a,\\1&c>a.\end{cases}
+\]
+In both cases the class survives on $X-|P|$. Uniformly for
+the indicated geometric special members, including $p\mid n$,
+\begin{align*}
+ \ceil{cp/n}\le\mu_p(P)&\le\ceil{cp/n}+C &&(c\le a),\\
+ p\le\mu_p(P)&\le p+1 &&(c>a).
+\end{align*}
+The constant and the lower threshold on $p$ are independent
+of $n$ and $B'$. In the second case $\mu_p(P)=p$ if the extra
+vanishing in Remark~\ref{exactp} holds.
+\end{theorem}
+
+\begin{proof}
+We give the coherent injections first. Write $q+r=i$.
+For $0\le k<n$ the map
+\begin{equation}\label{add}
+ H^r(\Om_Y^q(\log T_0)(kE))\longrightarrow
+ H^r(\Om_Y^q(\log(T_0+B'))(kE))
+\end{equation}
+is injective. Only $q,r>0$ need consideration. In the residue
+sequence it suffices to lift residue classes of degree $r-1$
+on $B'$. First lift to $\Om_Y^{q-1}(\log T_0)(kE)$. The kernel
+of restriction is
+$\Om_Y^{q-1}(\log(T_0+B'))(kE-B')$. Its $H^r$ vanishes since
+\[
+ B'-kE=(n+k)L+(n+1-k)\pi^*H\quad\text{in }\Pic(Y)
+\]
+is ample and $q-1+r<e$. Use the residue filtration and
+Kodaira--Akizuki--Nakano vanishing on each smooth stratum,
+using \cite[Corollary 2.8]{DI} and the lifts in positive
+characteristic. On a stratum of codimension $b$ both the form
+degree and dimension drop by $b$. Wedge the lift with the
+logarithmic derivative of the rational function of divisor
+$B'+nE-(2n+1)d\pi^*H_1$. Its residue at $B'$ is one,
+with no division by $n$. This proves \eqref{add}.
+
+The map from $H^r(X,\Om_X^q(\log D))$ to the source of
+\eqref{add} is injective if $k<c$ or $r<c$.
+For $k<c$ add the strict transforms of all $S_j$. The resulting
+logarithmic sheaf is the pullback of
+$\Om_X^q(\log(D+\sum S_j))$, before twisting, by the logarithmic
+coordinate change on a blowup chart. Also
+$R\pi_*\OO_Y(kE)=\OO_X$ since the successive quotients restrict
+to $\OO(-j)$, $1\le j<c$, on the $\PP^{c-1}$ fibers.
+The projection formula reduces the assertion to adding the
+$S_j$ on $X$. Repeat the residue argument with zero twist and
+principal divisors $S_j-dH_1$. For $r<c$, restriction to
+$Y-E=X-Z$ already gives an injection by vanishing of local
+cohomology below the codimension of the regular sequence defining
+$Z$.
+
+Take $q=r=a$. The logarithmic image for $D$ is nonzero by
+\eqref{support} and stays so on reduction at all sufficiently
+large good places. The injections at $k=0$ prove survival on
+the new complex complement. In characteristic $p$ an ordinary
+primitive of order $1\le m<p$ would, by \eqref{criterion},
+kill this image with twist $kE$, $k=\fl{mn/p}<n$.
+The injections force $k\ge c$ and $a\ge c$. Order zero is
+excluded, since a global regular primitive would already
+make the class zero in the complex for $D$. This proves the
+lower bounds. Proposition~\ref{choiceprop} gives the upper
+bound $p+1$ in the second case. Under the extra vanishing, the
+primitive with poles along $D$ alone can be taken of order $p$
+by Remark~\ref{exactp}.
+
+For $a\ge c$ the $c$ generating sections of $L$ have no common
+zero. Twist their Koszul sequence to start at $\OO_Y(cE)$,
+with term in position $j$ a sum of copies of
+$\OO_Y(j\pi^*H+(c-j)E)$ for $1\le j\le c$. Tensor by
+$\pi^*\Om_X^a(\log D)$. The latter terms are acyclic in positive
+degrees by the blowup formula just used and the choice of $H$.
+Dimension shifting gives
+\[
+       H^a\big(Y,(\pi^*\Om_X^a(\log D))(cE)\big)=0 .
+\]
+Thus an additional coefficient $cp$ along $E$ suffices for
+the coherent test.
+
+Choose a fixed large $b>e$, put $m=b+\ceil{cp/n}$,
+$V=m\pi^*P-bnE$ and $T=T_0+B'$. The coefficient on $E$
+is at least $cp$ and the other coefficients are $m$. By
+\eqref{criterion} the class is zero in $\clg_{Y,T}(V)$.
+For $0\le h\le e$,
+\begin{equation}\label{ample}
+ V-hB'\sim m\pi^*D+
+ \big((2m-b-h)n+m-h\big)\pi^*H+(b-h)nL .
+\end{equation}
+Both projective degrees grow uniformly with $b$.
+Section~\ref{slopes} therefore gives higher vanishing for all
+$\Om_Y^j(\log T_0)(V-hB')$. For the extra component $B'$ use
+the residue sequence, then the exterior powers of
+\[
+ 0\to\OO_{B'}(-B')\to\Om_Y^1(\log T_0)|_{B'}
+       \to\Om_{B'}^1(\log T_0|_{B'})\to0.
+\]
+Resolving the residue of a $j$-form costs at most $j-1$ negative
+twists by $B'$, and restriction costs one more. Thus \eqref{ample}
+makes every term of $\clg_{Y,T}(V)$ acyclic in positive degrees.
+A global primitive descends as a rational form with ordinary
+order at most $m+1$. This proves uniformity. For fixed $n,B'$
+apply Theorem~\ref{main} to read off the slopes.
+\end{proof}
+
+For $a\ge2$ take $c=2$ and $n=p$. The uniform estimate in
+Theorem~\ref{example} gives $\mu_p(P)\le 2+C$ on irreducible
+auxiliary sections of growing degree. The coefficients lift to
+characteristic zero over a finite extension with the prescribed
+reduction, and the class survives on each lifted complement.
+
+\section{Uniform pole reduction at nodes}\label{nodes}
+
+Now let $4\le i=2a\le e$ and $D\sim sH$ be a fixed sum of
+general sections of the same very ample system $|H|$, satisfying
+\eqref{van}. All data in this section except $X,H,D$ may vary
+on geometric good fibers. Let $B_j\in|n_jH|$ have only ordinary
+double points, off $D$ and off every other component. Away from
+these points the total boundary has simple normal crossings.
+Put $S_j=\operatorname{Sing} B_j$, $S=\bigcup S_j$ and
+$N=\sum n_j\ge1$.
+
+\begin{theorem}\label{compress}
+There is a fixed $b$ such that the following holds at all
+sufficiently large good places. Let $\beta_0$ be a closed global
+representative in $\clg_{X_k,D_k}(D_k)$ of a class from projective
+de Rham cohomology. If $\dd\gamma=\beta_0$ with
+\[
+ \gamma\in H^0\big(X_k,\Om^{i-1}_{X_k}
+                  ((p-1)(D+\textstyle\sum_j B_j))\big),
+\]
+then the same equation has a solution in
+\[
+       H^0\big(X_k,\Om^{i-1}_{X_k}
+                         (2D+(b+1)\textstyle\sum_j B_j)\big).
+\]
+The constant is independent of the degrees and the number and
+positions of the nodes. No compatible lifting of the $B_j$ is
+required.
+\end{theorem}
+
+\begin{lemma}\label{quadric}
+For a smooth quadric $Q\subset\PP^{e-1}=R$,
+\[
+               H^j(R,\Om_R^q(\log Q)(-1))=0
+\]
+if $j+q<e-1$, and also if $j+q=e-1$ with $e$ even.
+\end{lemma}
+
+\begin{proof}
+Use the residue sequence. The ordinary term on $R$ vanishes
+by the exterior Euler sequence in this range. For the residue
+put $h=e-2$, $u=q-1$, omitting negative indices. Resolve
+$\Om_Q^u(\epsilon)$ for $\epsilon=\pm1$ by the conormal sequence.
+Its term $l$ steps to the left is
+$\Om_R^{u-l}|_Q(\epsilon-2l)$, $0\le l\le u$.
+For negative twists these terms have no cohomology below $h$,
+using the Euler sequence on $R$ and restriction to $Q$. For
+$\epsilon=1$, $l=0$, $u>0$ the same follows from acyclicity
+of $\Om_R^u(1)$ and the negative twist. The case of
+$H^h(Q,\OO_Q(1))$ vanishes directly.
+
+Thus for $\epsilon=-1$ the desired group vanishes for $j+u<h$.
+At equality its only possible source is
+$H^h(Q,\OO_Q(-1-2u))$, requiring $2u+1\ge h$ by adjunction.
+Serre duality identifies the dual group with
+$H^u(Q,\Om_Q^{h-u}(1))$. The same resolution requires
+$2(h-u)-1\ge h$ for nonvanishing. Together the inequalities
+give $2u+1=h$, impossible when $e$ is even.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{compress}]
+\emph{The exceptional pole.}
+Blow up the points of $S$, writing $\pi:Y\to X_k$,
+$E_j$ for the exceptional divisor over $S_j$, $E=\sum E_j$,
+and $C_j$ for the strict transforms. Put $T_0=\pi^*D+E$,
+$T=T_0+\sum C_j$. The pullback of $\gamma$ has ordinary order
+at most $2p-2$ along $E$ and at most $p-1$ elsewhere in $T$.
+Call this additional divisor $L_0$, allowing those same orders
+in a logarithmic basis. Contraction of the nonmultiple layers,
+the projection formula and logarithmic Cartier give
+\[
+ \HH^q\big(F_*(\clg_{Y,T}(L_0)/\clg_{Y,T}(0))\big)
+      =\Om^q_{Y'}(\log T')(E')|_{E'} .
+\]
+Here $\HH^q$ denotes the cohomology sheaf. This uses only the
+Cartier isomorphism on sheaves. The cohomology maps from the
+untwisted complex are injective on sheaves by the inclusions
+of the rounded twists.
+
+On each exceptional $R=\PP^{e-1}$ the normal residue filtration
+of this sheaf has terms
+$\Om_R^q(\log Q)(-1)$ and $\Om_R^{q-1}(\log Q)(-1)$, up to
+Frobenius twist, where $Q$ is the smooth projectivized tangent
+cone. Lemma~\ref{quadric} kills the groups in total degree $i-1$,
+since $i$ is even and $i\le e$. The hypercohomology spectral
+sequence and the quotient sequence give an injection
+\[
+       \bbH^i(\clg_{Y,T}(0))\hookrightarrow\bbH^i(\clg_{Y,T}(L_0)).
+\]
+The source logarithmic class pulls back to zero in the group
+on the left because it vanishes on the right. This is the step
+needed to retain the entire interval of orders through $p-1$.
+
+\emph{Interpolation at the nodes.}
+A fixed $h>0$ makes $\cI_{S_j}((n_j+h)H)$ generated for every
+$j$. Pair the first jet of the equation with the dual jet bundle
+twisted by $(n_j+h)H$, an extension of $T_X(hH)$ by $\OO_X(hH)$.
+Choose $h$ for generation of the ends and vanishing of
+$H^1(\OO_X(hH))$. The jet generates the reduced node ideal by
+the nondegenerate Hessian, with no division by $n_j$. The disjoint
+ideals multiply. Thus $\cI_S(lH)$ is generated for
+$l=\sum_j(n_j+h)\le(1+h)N$.
+
+Take $e$ general such forms through $S$ intersecting in a finite
+complete intersection $W$. This follows by successive avoidance
+of positive-dimensional components off the finite base locus.
+For a fixed finite list of bundles $\cF$ take $A$ a uniform
+Serre vanishing threshold. Then
+\begin{equation}\label{interp}
+ H^v(X_k,\cF(tH)\otimes\cI_W^u)=0
+    \qquad(v>0,\ u\ge1,\ t\ge A+(e+u-1)l).
+\end{equation}
+For $u=1$ use the Koszul resolution. At step $j$ the successive
+quotient $\cI_W^j/\cI_W^{j+1}$ is a sum of copies of
+$\OO_W(-jlH)$. All its twisted sections lift by the first step
+at $t-jl$, multiplying the lifted coefficients by the corresponding
+products of $j$ equations. This proves the induction. Any
+larger ideal with finite cosupport satisfies the same bound by
+the quotient sequence. In particular one may prescribe powers
+of the maximal ideals at the nodes with independent exponents
+between zero and $u$.
+
+\emph{A complex computed by global sections.}
+Put $u=3e$, $\cF_q=\Om_X^q(\log D)$ and choose $b$ large and fixed.
+Use the effective additional divisor
+\[
+ V=\pi^*D+b\sum_j C_j+(2b-u)E\sim\pi^*(D+bNH)-uE .
+\]
+The class of $\pi^*\beta_0$ vanishes in $\clg_{Y,T}(V)$ by the
+first step. For $0\le q\le e$, $h_j\ge0$, $\sum h_j\le e$, the
+point blowup formula gives
+\begin{equation}\label{twist}
+\begin{aligned}
+ &\Om_Y^q(\log T_0)(V-\textstyle\sum h_jC_j)\\
+ &\qquad\simeq\pi^*\big(\cF_q((s+bN-\textstyle\sum h_jn_j)H)\big)
+                 \otimes\OO_Y(-\textstyle\sum_j(u-q-2h_j)E_j).
+\end{aligned}
+\end{equation}
+Indeed in coordinates $x_1=z$, $x_i=zy_i$, the pullback of
+the ordinary cotangent bundle at the blown-up point is the
+logarithmic cotangent bundle twisted by $-E$. Take exterior
+powers and use $C_j\sim n_j\pi^*H-2E_j$. The integers
+$u-q-2h_j$ lie between zero and $u$. Pushforward gives the
+corresponding point ideals and no higher direct images, by the
+standard blowup sequence and cohomology of projective space.
+Thus \eqref{interp} makes \eqref{twist} acyclic in positive
+degrees if $b\ge e+A+(e+u-1)(1+h)+2u$.
+
+Filter by residues along the $C_j$. On a $w$-fold intersection
+the quotient is the logarithmic $(q-w)$-form bundle for the
+induced boundary from $T_0$, twisted by $V$. The exterior
+conormal resolution uses at most $q-w$ further negative twists
+by the intersecting divisors, with repetitions allowed. The
+Koszul resolution of the intersection uses at most $w$ more.
+All ambient terms therefore occur in \eqref{twist}. The
+resolutions and filtration give positive-degree acyclicity of
+every term of $\clg_{Y,T}(V)$. A global primitive follows and
+descends as a rational form. Its ordinary orders along the
+strict transforms give precisely the claimed bounds on $X_k$.
+\end{proof}
+
+\section{Degree growth and exceptional places}\label{arithmetic}
+
+We finish with a quantitative consequence of the pole reduction.
+Let $N^1$ denote the union of the rational kernels of restriction
+to complements of divisors in $H^i(X_\C,\Q)$. This is a subspace,
+since one can take unions of boundaries. Let $N_{\DR}$ be the
+corresponding de Rham subspace over a finite extension.
+
+To justify this last choice, finitely many kernels suffice by
+finite dimensionality. Enlarge their boundaries to hypersurface
+sections and include $D$. This still gives exactly $N^1$ after
+taking the union. For each fixed degree, stratify and resolve
+as in Corollary~\ref{bounded}. The kernels are constant on a
+connected smooth stratum under complex comparison, since the
+map from the fixed cohomology of $X$ to the cohomology of the
+open fibers is a morphism of local systems. Thus one may choose
+algebraic parameters for the finitely many kernels. Fix a log
+resolution of the resulting union and spread out its restriction
+map to define $\bar N_{\DR}$.
+
+Use \eqref{van} to choose global closed representatives
+$\beta(x)$ linearly for coordinates $x$ in a basis of
+$H^i_{\DR}(X)$, and spread them out. Any other representative
+in the same complex differs by the differential of a global form
+of ordinary order at most two along $D$.
+
+\begin{proposition}\label{cost}
+For $M\ge1$, off a set of finite places of total logarithmic
+weight at most $\exp(CM^e)$, every solution on the geometric
+special fiber of
+\begin{equation}\label{rational}
+ \begin{gathered}
+ \dd(\theta/Q)=\beta(x),\qquad t\le M,\\
+ 0\ne Q\in H^0(X_k,\OO(tH)),\qquad
+ \theta\in H^0(X_k,\Om^{i-1}(tH))
+ \end{gathered}
+\end{equation}
+has $x\in\bar N_{\DR}$. There are no regularity or lifting
+conditions on $V(Q)$.
+\end{proposition}
+
+\begin{proof}
+Raise $t$ to $M$ by multiplying the numerator and denominator
+by the same section. Over characteristic zero the system
+\eqref{rational} with $x\notin N_{\DR}$ has no solution, since
+the class vanishes on the complement of $D\cup V(Q)$.
+We give the size of equations encoding this assertion.
+
+A fixed homogeneous Gr\"obner basis and relative Serre vanishing
+give standard monomials for $Q$ in all large degrees with
+$O(M^e)$ coefficients. Present $\Om^{i-1}$ by a quotient of a
+fixed sum of $\OO(-hH)$ and apply relative Serre vanishing to the
+kernel. Thus $\theta$ also uses $O(M^e)$ coefficients. Small
+degrees use separately chosen bases. On a fixed dense affine
+chart trivialize $H$ and choose separating coordinates and a
+basis of differentials. Clear fixed denominators in
+\[
+            Q\,\dd\theta-\dd Q\wedge\theta-Q^2\beta(x)=0 .
+\]
+Take remainders for a degree-compatible Gr\"obner basis of the
+fixed chart and set their coefficients equal to zero. The
+coordinate degrees are $O(M+1)$ and the unknowns have total
+degree at most three. Express each nonvanishing condition by a
+linear combination of its coordinates equal to one, introducing
+auxiliary coefficients.
+
+With a fixed number of chart variables, the remainders are
+computed by descending monomial reduction using polynomially
+many monomials and fixed coefficients. Their denominators divide
+a polynomially bounded power of a fixed integer, and the
+logarithmic heights and equation count are polynomially bounded
+in $M+1$. Use one extra variable for a primitive element of the
+fixed number field, clear denominators, and discard the fixed
+bad places. The system over every conjugate embedding is still
+inconsistent in characteristic zero. The arithmetic
+Nullstellensatz \cite[Theorem 1]{KPS}, for bounded degree in
+$O(M^e)$ variables with these heights and counts, places a
+nonzero integer of logarithmic size at most $\exp(CM^e)$ in
+the integral ideal. A geometric solution requires divisibility
+by the residue characteristic. Summing the logarithms of norm
+over places above these primes costs at most a fixed field
+degree factor.
+\end{proof}
+
+\begin{corollary}\label{growth}
+If $\alpha\notin N^1$, the places where a boundary as in
+Theorem~\ref{compress} with $N\le R$ admits an ordinary primitive
+of order $\le p-1$ have total weight
+\[
+                       \sum_v\log\mathrm N v\le\exp(C'R^e)
+                        \qquad(R\ge1).
+\]
+This holds both for $\beta_p^*$ and for the reduction of the
+original $\beta$. Consequently $\alpha\in N^1$ if such primitives
+exist along $p\to\infty$ with $N=o((\log\log p)^{1/e})$.
+The same conclusion holds if for arbitrarily large $Z$ one
+obtains weight at least $Z^\epsilon$ among places with $p\le Z$
+and $N\le R(Z)=o((\log Z)^{1/e})$, for a fixed $\epsilon>0$.
+\end{corollary}
+
+\begin{proof}
+On the fixed resolution realizing $N^1$ the projected class and,
+by \eqref{support}, its graded image are nonzero. Thus both
+$\bar v$ and $w_p$ lie outside $\bar N_{\DR}$ at all sufficiently
+large good places, the latter by \eqref{di} on this fixed model.
+Theorem~\ref{compress} and
+a change to the fixed linear representative give a denominator
+section of $2D+(b+1)\sum B_j$. Apply Proposition~\ref{cost}
+with $M=2s+(b+1)R$. For a single place compare $\log p$ with
+$\exp(C'N^e)$. In the second assertion the upper bound becomes
+$Z^{o(1)}$.
+\end{proof}
+
+For middle classes on a fourfold, the two criteria for
+$\alpha\in N^1$ in Corollary~\ref{growth} also give algebraicity.
+Indeed a Hodge lift to a resolution of the supporting divisor
+is algebraic by the theorem on $(1,1)$-classes. In higher dimension the same argument applies
+when the lifts in codimension $a-1$ are algebraic.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D} P. Deligne, \emph{Th\'eorie de Hodge. II},
+Publ. Math. IH\'ES 40 (1971), 5--57.
+\bibitem{DI} P. Deligne and L. Illusie,
+\emph{Rel\`evements modulo $p^2$ et d\'ecomposition du complexe
+de de Rham}, Invent. Math. 89 (1987), 247--270.
+\bibitem{HW} C. Huyghe and N. Wach,
+\emph{Interpr\'etation cristalline de l'isomorphisme de
+Deligne--Illusie}, Ann. Inst. Fourier 73 (2023), 1133--1201,
+\doi{10.5802/aif.3545}.
+\bibitem{Ko} J. Koll\'ar, \emph{Resolution of singularities:
+Seattle lecture}, \arxiv{math/0508332}.
+\bibitem{KPS} T. Krick, L. M. Pardo and M. Sombra,
+\emph{Sharp estimates for the arithmetic Nullstellensatz},
+\arxiv{math/9911094}.
+\bibitem{ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura
+varieties}, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{preprint}, December 11, 2026.
+\end{thebibliography}
+\end{document}

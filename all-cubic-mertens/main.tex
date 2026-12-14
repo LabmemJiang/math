@@ -1,0 +1,960 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\urlstyle{same}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\disc}{disc}
+
+\title[The Mertens inequality in cubic fields]
+  {Failure of the Mertens inequality in every cubic number field}
+\author{Kenan Jiang}
+\date{}
+\subjclass[2020]{Primary 11N56, Secondary 11R16, 11R42, 11Y35}
+\keywords{Dedekind zeta function, Mertens conjecture, cubic field, interval arithmetic}
+\hypersetup{pdftitle={Failure of the Mertens inequality in every cubic number field},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+
+\begin{abstract}
+For every cubic number field $K$ the absolute value of the summatory
+ideal M\"obius function, divided by the square root of the norm bound,
+has limit superior strictly greater than one. We give a common
+discriminant cutoff of $4096$ for the two signatures by estimating
+the residues at the nonpositive integers. Below this cutoff we
+enumerate integral bases and certify violations of a necessary
+inequality at finite arguments. For nine remaining discriminants we
+evaluate finite sums over zeros by a rotated Mellin integral with
+explicit error bounds. Two accompanying programs generate all
+arithmetic and zero data used in the proof.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a number field $K$ let $\mu_K$ be the multiplicative function on
+nonzero integral ideals given by $-1$ on prime ideals and zero on
+higher prime powers. Using the absolute norm, put
+\[
+ M_K(x)=\sum_{NI\le x}\mu_K(I),\qquad
+ m_K=\limsup_{x\to\infty}\frac{|M_K(x)|}{\sqrt x}.
+\]
+Hu, Kaneko, Martin and Schildkraut \cite[p.~483]{HKMS} formulate the
+na\"ive inequality $m_K\le1$ for a fixed field and predict its failure
+for every number field. Their Theorem~1.2 proves failure for each
+fixed signature in degree at least three once the absolute discriminant
+is sufficiently large. Here we treat the whole of degree three.
+
+\begin{theorem}\label{th:main}
+For every extension $K/\Q$ of degree three, $m_K>1$.
+\end{theorem}
+
+This means that at least one of the upper and lower limits of
+$M_K(x)/\sqrt x$ lies strictly outside $[-1,1]$. At integers
+the difference between full and half weight is immaterial to
+$m_K$. Indeed, the Euler factors of $1/\zeta_K$ bound the absolute jump at $n$ by the ternary
+divisor function $d_3(n)=n^{o(1)}$. The two one-sided values will
+matter in our finite tests.
+
+Let $\Delta_K$ be the signed discriminant and $D=|\Delta_K|$.
+The proof has three parts. First, assuming $m_K\le1$, we obtain a
+contradiction at the right limit of $1$ for $D\ge4096$. Second, a
+shortest vector argument covers $D\le4096$ by 860 integral basis
+representations, allowing repetitions. Of these, 847 admit a
+finite-argument contradiction. Third, we treat the remaining 13
+representations by a positive smoothing kernel. Their nine signed
+discriminants appear in Table~\ref{tab:zeros}. No hypothesis on zeros
+or on rational relations among their ordinates is assumed.
+
+\section{Two necessary inequalities}\label{sec:bridge}
+
+Fix a cubic field and suppose henceforth, towards a contradiction,
+that $m_K\le1$. Write $Z=\zeta_K$. Partial summation gives
+\begin{equation}\label{eq:mellin}
+ \frac1{sZ(s)}=\int_1^\infty M_K(x)x^{-s-1}\,dx
+ \qquad(\Re s>1).
+\end{equation}
+The right side is holomorphic for $\Re s>1/2$. By the functional
+equation all nontrivial zeros lie on $\Re s=1/2$. At each such
+$\rho$, multiply \eqref{eq:mellin} at $\rho+\varepsilon$ by
+$\varepsilon>0$ and let $\varepsilon\downarrow0$. The integral on
+each fixed compact interval contributes $o(1)$, and on the remaining
+tail $|M_K(x)|\le(1+\eta)\sqrt x$ for any prescribed $\eta>0$ once
+the initial interval is large enough. The absolute limit superior
+is at most one. Thus every zero is simple and
+\begin{equation}\label{eq:res}
+ |b_\rho|\le1,\qquad b_\rho=\frac1{\rho Z'(\rho)} .
+\end{equation}
+Evenness of the completion about $1/2$ now excludes a central zero.
+
+These are precisely the hypotheses of \cite[Proposition~3.3]{HKMS}.
+With the sign convention of \cite[(3.2)]{HKMS}, put
+\[
+ M^*(x)=-\sum_{j\ge0}\Res_{s=-j}\frac{x^s}{sZ(s)}.
+\]
+For nonintegral $x>1$ their proposition makes
+$(M_K(x)+M^*(x))/\sqrt{x}$ a limit point of the normalized sum.
+Consequently
+\begin{equation}\label{eq:finite}
+                   |M_K(x)+M^*(x)|\le\sqrt x .
+\end{equation}
+The estimates in Section~\ref{sec:residues} give continuity of $M^*$
+for $x\ge1$. We may therefore use the right limit at $1$ and either
+one-sided limit at every integer $x\ge2$.
+
+We give the finite frequency inequality needed for the small
+discriminants, together with a direct derivation of \eqref{eq:finite}
+from the same argument. This is a version of Ingham's method
+\cite{Ing} with the weight of \cite[(4.1)]{OtR}.
+For $0\le r\le1$ let
+\[
+ w(r)=(1-r)\cos(\pi r)+\frac{\sin(\pi r)}{\pi}.
+\]
+Extend $w$ evenly and by zero outside $[-1,1]$.
+
+\begin{lemma}\label{lem:kernel}
+If $T>0$ is not a zero ordinate, then for every real $y$,
+\begin{equation}\label{eq:sum}
+ |S_T(y)|\le1,\qquad
+ S_T(y)=2\Re\sum_{\substack{\rho=1/2+\ii\tau\\0<\tau<T}}
+                   w(\tau/T)b_\rho\e^{\ii\tau y}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $g(y)=\e^{-y/2}M_K(\e^y)$ for $y\ge0$ and $g(y)=0$ otherwise.
+It is bounded and $\limsup_{y\to\infty}|g(y)|\le1$. Its Laplace
+transform is $1/((s+1/2)Z(s+1/2))$. Subtract the terms
+$b_\rho/(s-\ii\tau)$ for $|\tau|<T$. The remainder is holomorphic
+near $\ii[-T,T]$ and, for $\Re s>0$, is the transform of
+\[
+ q(y)=g(y)-\ind_{y\ge0}\sum_{|\tau|<T} b_\rho\e^{\ii\tau y}.
+\]
+With Fourier transform $\widehat f(t)=\int f(y)\e^{-\ii ty}\,dy$,
+let $\widehat K_T(t)=w(t/T)$. Direct integration identifies $w$ as
+the autocorrelation of $\sqrt2\cos(\pi u)\ind_{|u|\le1/2}$.
+Thus $K_T\ge0$ is integrable and has mass $w(0)=1$.
+
+Multiply the transform of $q$ at $\sigma+\ii t$ by $w(t/T)$ and
+invert. For $\sigma>0$ this gives $K_T*(\e^{-\sigma\,\cdot}q)$.
+As $\sigma\downarrow0$, dominated convergence on the convolution
+side and uniform convergence on the frequency interval give $K_T*q$
+as the inverse transform of an integrable function. It tends to zero
+at infinity. In the convolution of each exponential, extending its
+domain from $[0,\infty)$ to the whole line costs $o(1)$ as
+$y\to\infty$. Hence
+\[
+                 (K_T*g)(y)=S_T(y)+o(1).
+\]
+The absolute limit superior of the left side is at most one by
+positivity and the tail bound on $g$. Choose increasing integers $n_j$
+for which the finite vectors $(\e^{\ii\tau n_j})_\tau$ converge in
+the torus. Then $n_{2j}-n_j\to\infty$ and every corresponding phase
+tends to one. Applying the limit bound at $y+n_{2j}-n_j$ proves
+\eqref{eq:sum} for the specified $y$.
+\end{proof}
+
+\subsection*{A direct check of the finite-argument implication}
+Convolve \eqref{eq:sum} with the probability density having Fourier
+transform $\e^{-a t^2}$, $a>0$, and then let $T\to\infty$.
+By \eqref{eq:res} and the order-one zero count we have
+\begin{equation}\label{eq:gauss}
+ \left|\sum_\rho b_\rho x^{\ii\tau}\e^{-a\tau^2}\right|\le1 .
+\end{equation}
+Insert $\e^{a(s-1/2)^2}$ into $x^s/(sZ(s))$ and integrate on
+$\Re s=2$ with measure $ds/(2\pi\ii)$. By \eqref{eq:mellin} the
+result divided by $\sqrt x$ is the Gaussian convolution of $g$ at
+$\log x$. Shift to $\Re s=1/2-l$ for a fixed integer $l\ge2$.
+The nontrivial residues divided by $\sqrt x$ give the sum in
+\eqref{eq:gauss}.
+
+For clarity, the horizontal edges can be taken at heights $\pm T$
+with $T\in[R,2R]$ separated by $R^{-2}$ from all zero ordinates.
+The completed zeta function with poles removed has order one, so
+there are $O(R^{5/4})$ zeros of modulus at most $8R$. In its
+Hadamard product centered at $1/2$, pair opposite zeros to get
+factors $1+(s-1/2)^2/\tau^2$. Each of the two linear factors for
+$0<\tau\le8R$ has modulus $\gg R^{-3}$ on these edges. The remaining
+logarithms in absolute value sum to
+$O(R^2\sum_{\tau>8R}\tau^{-2})=O(R^{5/4})$. Stirling's formula
+therefore bounds $1/Z$ by $\exp(O_l(R^{5/4}\log R))$ there,
+which is dominated by the Gaussian decay for fixed $a>0$.
+
+Let $a\downarrow0$ first. At nonintegral $x>1$ the original
+convolution tends to $g(\log x)$. The finitely many nonpositive
+residues converge to their unweighted values. The integral on the
+left line admits dominated convergence by \eqref{eq:line} below,
+since the Gaussian multiplier is bounded by $\e^{l^2}$ for $a\le1$.
+Finally let $l\to\infty$. That line integral tends to zero, proving
+\eqref{eq:finite} with the indicated minus sign in $M^*$.
+
+\section{Residues at the nonpositive integers}\label{sec:residues}
+
+Write $\lambda=2\pi/\sqrt D$ and, initially for $\Re s>1$,
+\[
+ L(s)=Z(s)/\zeta(s)=\sum_{n\ge1}a_n n^{-s},\qquad
+ V(s)=G(s)L(s),
+\]
+where
+\begin{equation}\label{eq:gamma}
+ G(s)=
+ \begin{cases}
+ \lambda^{-s}\Gamma(s),&\Delta_K<0,\\
+ (2/\lambda)^s\Gamma(s/2)^2,&\Delta_K>0 .
+ \end{cases}
+\end{equation}
+The cubic factor $L$ is entire by Hecke's theorem
+\cite[Proposition~3.1]{SST}. In the cyclic case it is a product of
+two conjugate Dirichlet $L$-functions. In the other case the standard
+representation of $S_3$ is induced from a nontrivial character of its
+subgroup of order three. The completion $V$ satisfies $V(s)=V(1-s)$,
+is real on the real axis, and is entire of order at most one. Indeed,
+it is, up to a constant, the quotient of the pole-removed completions
+of $Z$ and $\zeta$. Removability follows also from \eqref{eq:gamma}
+and reflection, and the order bound follows by cancelling common
+zeros in their Hadamard factorizations. In the negative discriminant
+case we have omitted a constant factor of two from the completion.
+Each local factor of $L$ has at most two parameters of modulus at
+most one, so $|a_n|\le d(n)\le n$, where $d$ is the divisor function.
+
+\subsection*{The origin}
+The residue of $Z$ at one is positive, so $V(1)>0$. Define
+$\gamma,\gamma_1$ by $\zeta(1+s)=s^{-1}+\gamma-\gamma_1s+O(s^2)$
+and put
+\[
+ u=(\log V)'(1),\qquad v=(\log V)''(1),\qquad
+ \kappa=\gamma^2+2\gamma_1.
+\]
+The contribution $P(x)=-\Res_{s=0}x^s/(sZ(s))$ is given by
+\begin{align}
+ \Delta_K<0:\quad
+ &P(x)=A(\log x+B),\qquad A=2/V(1),\notag\\
+ &B=\tfrac12\log D-2\log(2\pi)-\gamma+u,\label{eq:Pm}\\
+ \Delta_K>0:\quad
+ &P(x)=\tfrac A2\big((\log x+B)^2+C\big),\qquad A=8/V(1),\notag\\
+ &B=\tfrac12\log D-\log(2\pi^2)-\gamma+u,\qquad C=\kappa-v .
+ \label{eq:Pp}
+\end{align}
+To check the signs, set $q=1$ or $2$ in the respective cases. Then
+\[
+ \frac{s^q}{Z(s)}=\frac{1}{\zeta(s)V(1-s)}
+ \begin{cases}
+ \lambda^{-s}\Gamma(1+s),&q=1,\\
+ 4(2/\lambda)^s\Gamma(1+s/2)^2,&q=2 .
+ \end{cases}
+\]
+Its value at zero is $-A$. The Riemann functional equation gives
+$(\zeta'/\zeta)(0)=\log(2\pi)$ and
+$(\zeta'/\zeta)'(0)=\pi^2/12-\kappa$. For $q=2$ the $\pi^2/12$
+cancels the second logarithmic derivative of the gamma factors.
+Expanding after multiplication by $x^s$ gives
+\eqref{eq:Pm}--\eqref{eq:Pp}.
+
+\subsection*{Strictly negative integers}
+Set $c=(2\pi)^3$ and let $(r_1,r_2)$ be the signature. Reflection
+and duplication in the functional equation give
+\begin{equation}\label{eq:reflection}
+ \frac{x^s}{sZ(s)}=
+ \frac{2^{r_2}\pi^3}{\sqrt D}
+ \frac{(Dx/c)^s}{sZ(1-s)\Gamma(1-s)^3
+  \sin(\pi s/2)^{r_1}\sin(\pi s)^{r_2}} .
+\end{equation}
+Put $R_j(x)=-\Res_{s=-j} x^s/(sZ(s))$ for $j\ge1$. With
+$\psi=\Gamma'/\Gamma$ write
+\begin{align*}
+ W&=\log(Dx/c)+\tfrac12+Z'/Z(3)+3\psi(3),\\
+ B_2&=\tfrac14+\tfrac{\pi^2}4-3\psi'(3)-(\log Z)''(3).
+\end{align*}
+Expansion of \eqref{eq:reflection} gives
+\begin{align}
+ \Delta_K<0:\quad &R_1=\frac{2\pi^2c}{D^{3/2}xZ(2)},\qquad
+ R_2=-\frac{\pi c^2 W}{4D^{5/2}x^2Z(3)}, \label{eq:Rm}\\
+ \Delta_K>0:\quad &R_1=0,\qquad
+ R_2=-\frac{c^2(W^2+B_2)}{4D^{5/2}x^2Z(3)}. \label{eq:Rp}
+\end{align}
+In fact the pole at $-2$ has order $r_1+r_2$. After multiplication
+by $(s+2)^{r_1+r_2}$ the values there are respectively
+$\pi c^2/(4D^{5/2}x^2Z(3))$ and $c^2/(2D^{5/2}x^2Z(3))$.
+The logarithmic derivative is $W$ in each case and its derivative
+in the totally real case is $B_2$, using
+$\psi'(3)=\pi^2/6-5/4$.
+
+\begin{lemma}\label{lem:tail}
+For $x\ge1$ and either signature,
+\[
+ \left|\sum_{j\ge2} R_j(x)\right|<\frac{38000}{D^2x^{3/2}},
+ \qquad
+ \left|\sum_{j\ge3} R_j(x)\right|<\frac{250000}{D^3x^{5/2}} .
+\]
+Both tails converge uniformly on this range.
+\end{lemma}
+
+\begin{proof}
+For $s=1/2-l+\ii t$ with $l\ge2$ integral,
+\begin{equation}\label{eq:line}
+ \left|\frac{x^s}{sZ(s)}\right|
+ \le\frac{x^{1/2-l}c^l\zeta(l+1/2)^3}
+ {D^l|s|\prod_{j=0}^{l-1}|s+j|^3}.
+\end{equation}
+Indeed, on the central line the gamma and sine multiplier in the
+functional equation has modulus one. The absolute sines in
+\eqref{eq:reflection} are unchanged by these integral translations
+of the central line. Gamma recurrence supplies the product in
+\eqref{eq:line}, and the Euler product bounds $1/Z(1-s)$.
+Retain the factor $(1/4+t^2)^{-3/2}$, of integral $4/\pi$ against
+$dt/(2\pi)$, and bound the other factors at $t=0$. For $l=2,3$
+the remaining denominators are $(3/2)^4$ and
+$(5/2)^4(3/2)^3$, respectively. This gives the two displayed
+constants. Integrating on successive left lines tends uniformly
+to zero by factorial growth in the denominator. For any fixed pair
+of these lines the horizontal integrals vanish by Stirling's formula
+and absolute convergence of the reflected Euler product. Thus the
+integral on the $l$th line is the sum of the residues to its left,
+which is $-\sum_{j\ge l}R_j(x)$.
+\end{proof}
+
+\section{A common discriminant cutoff}\label{sec:large}
+
+\begin{proposition}\label{prop:cutoff}
+The assumption $m_K\le1$ is impossible for $D\ge4096$.
+\end{proposition}
+
+\begin{proof}
+All zeros of $V$ lie on the critical line and $V(1/2)\ne0$, by
+the factorization of the completed $Z$ and Section~\ref{sec:bridge}.
+Pairing the zeros of the even function $V(1/2+a)$ leaves factors
+$1+a^2/\tau^2$ for positive ordinates $\tau$ and a constant.
+Their logarithmic derivatives $2a/(a^2+\tau^2)$ at $a=1/2,3/2$
+give
+\begin{equation}\label{eq:paired}
+ u\ge0,\quad u\ge\tfrac13(\log V)'(2),\quad v\le2u,\quad V(1)\le V(2).
+\end{equation}
+For the third bound, the derivative of each summand at $a=1/2$
+is at most twice that summand. Since $L(2)\le\zeta(2)^2$, either
+expression for $A$ yields
+\[
+                  A\ge \frac{8\pi^2}{D\zeta(2)^2}>\frac{29}D .
+\]
+
+If $\Delta_K<0$, the estimate
+$|L'/L(2)|\le-2\zeta'/\zeta(2)<1.2$ and \eqref{eq:paired} give
+\begin{align*}
+ B&\ge\tfrac12\log D-2\log(2\pi)-\gamma\\
+  &\quad+\tfrac13\big(\tfrac12\log D-\log(2\pi)+1-\gamma-1.2\big)>0.41 .
+\end{align*}
+As $R_1(1)>0$, Lemma~\ref{lem:tail} gives
+$DM^*(1)>29\cdot0.41-38000/D>0$.
+
+If $\Delta_K>0$, set $b=\tfrac12\log D-\log(2\pi^2)-\gamma>0.59$.
+Using $\kappa>0.18$, we have
+\[
+ B^2+C\ge(b+u)^2-2u+0.18\ge2b-1+0.18>0.36 .
+\]
+The Euler product gives $0\le(\log Z)''(3)\le3(\log\zeta)''(3)<1$
+and $0\le-Z'/Z(3)\le-\tfrac32\zeta'/\zeta(2)<1$, by comparison of
+the prime power coefficients. At $x=1$ this implies $|B_2|<4$ and
+$0<W\le7+\log(D/4096)$. By \eqref{eq:Rp} and Lemma~\ref{lem:tail},
+\[
+ D\left|\sum_{j\ge2}R_j(1)\right|
+ \le\frac{c^2\big((7+\log(D/4096))^2+4\big)}{4D^{3/2}}
+                +\frac{250000}{D^2}<4 .
+\]
+The expression decreases with $D$ and the last inequality holds at
+$4096$. Thus $DM^*(1)>29\cdot0.18-4>0$.
+
+In both cases $M_K(1+)=1$ contradicts \eqref{eq:finite}.
+The routine \texttt{constants} in \texttt{cubic\_fields.py} verifies
+the numerical inequalities here and the constants of
+Lemma~\ref{lem:tail} by interval arithmetic.
+\end{proof}
+
+\section{A covering enumeration of integral bases}\label{sec:enumerate}
+
+We now assume $D\le4096$. All tests in this section use integers.
+The routine \texttt{fields} lists tuples
+\[
+ (D,t,b,h,d,u_0,v_0),\qquad
+ f(X)=X^3-tX^2+bX-h,\qquad
+ \omega=\frac{\alpha^2+v_0\alpha+u_0}{d},
+\]
+where $f(\alpha)=0$. The sign of $\disc f$ specifies the signature.
+
+\begin{proposition}\label{prop:enumerate}
+Every cubic field of absolute discriminant at most $4096$ occurs in
+the enumeration. For each tuple retained, $1,\alpha,\omega$ is an
+integral basis of a field of the stated discriminant and signature.
+\end{proposition}
+
+\begin{proof}
+Embed $\OK$ with squared length $\sum_\sigma|\sigma(\alpha)|^2$,
+using $\sqrt2$ times the real and imaginary coordinates for a complex
+pair. The covolume is $\sqrt D$. As $1$ is primitive and has length
+$\sqrt3$, the projection perpendicular to $1$ is a planar lattice of
+covolume $\sqrt{D/3}$. Take a shortest nonzero projected vector and
+lift it to $\alpha$. This vector is primitive in the projection.
+Complete it to a basis there and reduce the component of the second
+vector along the first to at most half the first length. The sine of
+the angle is at least $\sqrt3/2$. Hence
+\[
+ H=\sum_\sigma|\sigma(\alpha)-t/3|^2\le 2\sqrt D/3,
+ \qquad t=\Tr_{K/\Q}\alpha.
+\]
+By translation and change of sign we may take $t=0,1$, with
+$h=N_{K/\Q}\alpha>0$ when $t=0$. Since the degree is prime,
+$\alpha$ generates $K$. Now $\sum_\sigma|\sigma(\alpha)|^2=
+H+t^2/3\le43$. From $2b=t^2-\Tr_{K/\Q}(\alpha^2)$ and the
+arithmetic-geometric mean inequality, $|b|\le22$ and $0<|h|\le55$.
+A cubic in this box is discarded if it has an integer root.
+
+Set $d=[\OK:\Z[\alpha]]$. The sum of the three squared pairwise
+distances of the roots is $3H$. Thus
+\begin{equation}\label{eq:index}
+ d^2D=|\disc f|\le H^3,\qquad 729d^4\le64D,\qquad 1\le d\le4.
+\end{equation}
+The discriminant used is
+$t^2b^2-4b^3-4t^3h-27h^2+18tbh$. In the totally real case
+$3H=2t^2-6b$. For a unique real root $r$, direct substitution of
+the conjugate pair gives
+\[
+                   3H=(3r-t)^2+6b-2t^2.
+\]
+All roots have modulus below 64 by the monic root bound.
+Bisection on $[-64,64]$ encloses $r$ in an interval of length
+$1/4096$. Minimizing the square over this interval gives a lower
+bound on $3H$. Only a lower bound exceeding $2\sqrt D$ can trigger
+rejection by this length test.
+
+Primitivity in the projection means that $1,\alpha$ extend to a
+basis of $\OK$. The last coordinate of $\alpha^2$ has absolute
+value $d$. We may therefore take the third vector to be $\omega$
+as above with $0\le u_0,v_0<d$. For brevity write $u=u_0,v=v_0$ in
+the multiplication table. Put
+\[
+ C=(h-u(t+v))/d,\qquad J=(u-b-v(t+v))/d.
+\]
+The products in coordinates on $1,\alpha,\omega$ are
+\begin{align*}
+ \alpha^2&=(-u,-v,d),\qquad \alpha\omega=(C,J,t+v),\\
+ d\omega^2&=\big((t+2v)C-Ju,\ (t+v)J+C,\ Jd+(t+v)(t+2v)+u\big).
+\end{align*}
+We enumerate $v$ and set $u\equiv b+v(t+v)\pmod d$ as forced by
+$J$. Requiring all product coordinates to be integral gives an order
+$\mathcal A$ of discriminant $\disc f/d^2$.
+
+Only primes $p$ with $p^2\mid D$ can divide $[\OK:\mathcal A]$.
+If $p\nmid d$, the order at $p$ is generated by $\alpha$.
+A repeated irreducible factor of a cubic modulo $p$ must be linear.
+By Dedekind's index theorem \cite[Theorem~1.4]{Conrad}, the order
+fails to be maximal at $p$ exactly when, for some $a\bmod p$,
+\[
+             f'(a)\equiv0\pmod p,\qquad f(a)\equiv0\pmod{p^2}.
+\]
+Indeed the product of lifted factors vanishes at $a$ when the
+repeated factor is lifted as $X-a$. If $p\mid d$, run over all
+nonzero classes $\xi=r+s\alpha+q\omega\bmod p\mathcal A$.
+The quotient $\xi/p$ is integral exactly when the three nonleading
+coefficients of the characteristic polynomial of multiplication by
+$\xi$ are respectively divisible by $p,p^2,p^3$. Existence of such
+a quotient is equivalent to an element of order $p$ in
+$\OK/\mathcal A$. This proves completeness of the maximality test
+and of the enumeration.
+\end{proof}
+
+\subsection*{Local factors}
+For each rational prime $p$ let $f_j$ be the residue degrees of the
+distinct primes above it. If $p\nmid d$, the number of degree-one
+primes is the number of roots of $f$ modulo $p$. Otherwise count
+unital maps from the multiplication table to $\mathbb F_p$ by
+trying all images of $\alpha,\omega$. At unramified primes the
+counts $0,1,3$ give the lists $(3),(1,2),(1,1,1)$. At ramified primes
+only $(1)$ and $(1,1)$ can occur. For $p>5$ unramified, $p\nmid d$.
+A nonsquare discriminant means that Frobenius is a transposition,
+by its action on the Vandermonde product. For a square discriminant
+the identity is distinguished from a three-cycle by the test
+$X^p=X$ in $\mathbb F_p[X]/(f)$.
+
+The local series of $1/Z$ and $L$ at $X=p^{-s}$ are respectively
+\[
+                \prod_j(1-X^{f_j}),\qquad
+                (1-X)\prod_j(1-X^{f_j})^{-1}.
+\]
+Multiplication up to the required norm cutoff gives the exact
+coefficients. Write $\mu(n)$ for the coefficient of $1/Z$.
+Then $M_K(x+)=\sum_{n\le x}\mu(n)$ and
+$M_K(x-)=M_K(x+)-\mu(x)$ at integral $x$.
+
+\section{Computing the finite-argument correction}\label{sec:weights}
+
+We give error bounds for the evaluations of $P,R_1,R_2$.
+The rest of $M^*$ is enclosed by Lemma~\ref{lem:tail}. Arithmetic
+on real and complex balls \cite{Arb} accounts separately for
+rounding error.
+
+\subsection*{Euler products and Mellin inversion}
+To compute $1/Z(j)$ for $j=2,3$ use all primes through $251$.
+The relative error with respect to the truncated product is at most
+$3\sum_{n>251}n^{-j}$, covered by $3/250^{j-1}$. The omitted terms
+of $Z'/Z(3)$ have total absolute value at most
+$6\int_{251}^\infty t^{-3}\log t\,dt<0.0004$, using
+$\sum_j f_j\le3$ locally. We enclose $(\log Z)''(3)$ in $[0,1]$.
+
+Define, for $\Re x>0$,
+\begin{equation}\label{eq:theta}
+ \Theta(x)=
+ \begin{cases}
+ \sum_{n\ge1}a_n\e^{-\lambda nx},&\Delta_K<0,\\
+ 4\sum_{n\ge1}a_n K_0(\lambda nx),&\Delta_K>0.
+ \end{cases}
+\end{equation}
+The modified Bessel function has the integral and Mellin transform
+\cite[10.32.9 and 10.43.19]{DLMF}
+\begin{align}
+ K_0(z)&=\int_0^\infty\e^{-z\cosh v}\,dv,\qquad \Re z>0,\notag\\
+ \int_0^\infty K_0(x)x^{s-1}\,dx&=2^{s-2}\Gamma(s/2)^2,\qquad\Re s>0.
+ \label{eq:K}
+\end{align}
+In particular $|K_0(z)|\le\e^{-\Re z}\sqrt{\pi/(2\Re z)}$.
+The Mellin transform of $\Theta$ is $V$ for $\Re s>1$.
+Inverting on $\Re s=2$ and shifting to $-1$ yields
+\begin{equation}\label{eq:thetafe}
+ \Theta(x)=x^{-1}\Theta(1/x),\qquad
+ V(s)=\int_1^\infty\Theta(x)(x^{s-1}+x^{-s})\,dx .
+\end{equation}
+Indeed $V$ is entire and $V(s)=V(1-s)$. The horizontal integrals
+vanish by Stirling's formula and polynomial growth of $L$ in the
+fixed strip, the latter following from the Euler product, reflection
+and the Phragm\'en--Lindel\"of principle for finite order functions.
+The first equality extends from $x>0$ to $\Re x>0$ by analyticity.
+
+\subsection*{Negative discriminants}
+For $y=\lambda n$ put $J(s,y)=\int_1^\infty\e^{-yt}t^{s-1}\,dt$.
+The weights of $a_n$ for $V(1),V'(1)$ in \eqref{eq:thetafe} are
+\[
+ \frac{\e^{-y}}y+J(0,y),\qquad
+ \frac{J(0,y)}y-J'(0,y).
+\]
+The second formula uses integration by parts, with the derivative
+taken in $s$. Here $J(0,y)=E_1(y)$, the exponential integral.
+Expanding $y^{-s}\Gamma(s)-\sum_{j\ge0}(-y)^j/(j!(s+j))$ gives
+\[
+ J'(0,y)=\tfrac12(\gamma+\log y)^2+\frac{\pi^2}{12}
+          +\sum_{j\ge1}\frac{(-y)^j}{j!\,j^2}.
+\]
+For $y\le24$ the terms after $128$ contribute at most
+$24^{129}/(129!\,129^2(1-24/130))<10^{-30}$.
+We omit $y>24$. Since $\lambda>0.098$, $|a_n|\le n$ and
+$\log t\le t-1$ for $t\ge1$, each omitted weighted tail is bounded
+by $2\e^{-24}/(\lambda(1-\e^{-\lambda}))<10^{-6}$.
+The routine \texttt{V\_terms} includes both errors.
+
+\subsection*{Positive discriminants}
+For $j=0,1,2$, $V^{(j)}(1)$ is the integral over $\R$ of
+\[
+                    F_j(t)=t^j\e^t\Theta(\e^t).
+\]
+Use the infinite trapezoidal rule with step $1/8$. By
+\eqref{eq:thetafe}, for $t>0$ the two points contribute the weight
+$t^j(\e^t+(-1)^j)\Theta(\e^t)/8$. At zero the paired weight is
+halved. The routine \texttt{real\_constants} uses $0\le t\le7$
+and $n\le N=\lceil65/(\lambda\e^t)\rceil$.
+
+Here and below we use, for $r>0$,
+\begin{equation}\label{eq:elementary}
+ \sum_{n\ge1} n\e^{-nr}=\frac1{4\sinh^2(r/2)}
+ \le\min(r^{-2},10r^{-3}),
+\end{equation}
+by $\sinh v\ge v+v^3/6$ for $v\ge0$. On $|\Im t|\le1$ we have
+$\lambda\cos1>0.05$. For $x=\Re t\ge0$, \eqref{eq:K} bounds
+$|\Theta(\e^t)|$ by $24\sum n\exp(-0.05n\e^x)$. Reflection for
+$x<0$ and \eqref{eq:elementary} therefore give
+\[
+ |F_j(t)|\le240(0.05)^{-3}(1+|x|)^2\e^{-2|x|}.
+\]
+The integral of this bound is below $10^7$. Poisson summation,
+shifting the Fourier integrals to the two boundary lines, bounds
+the discretization error by $2\cdot10^7/(\e^{16\pi}-1)<10^{-14}$.
+
+For $r=\lambda\e^t$ and $t\ge0$ the coefficient tail in $\Theta$
+is at most
+\[
+ 24\e^{-65}\left(\frac{N+1}{1-\e^{-r}}+
+                        \frac{\e^{-r}}{(1-\e^{-r})^2}\right).
+\]
+Even after multiplication by $15\e^7\cdot49$ this is below
+$10^{-14}$ since $N\le664$ and $r>0.098$. For the omitted grid
+pairs beyond $7$ we have $r>107$, increasing by more than $13$
+per step. The absolute paired summands including the step are at most
+$6t^2\e^t\e^{-r}/(1-\e^{-r})^2$. This bound already sums to less
+than $10^{-14}$ starting at $7$, by a geometric majorant of ratio
+$\e^{-12}$. Enlarging each computed integral by $10^{-11}$ suffices.
+
+\subsection*{Outcomes}
+The two routines for $V$ check positivity of the interval for $V(1)$
+before division. For every representation outside the nine designated
+discriminants, the first program tests \eqref{eq:finite}, first
+on the right and then, for $x\ge2$, on the left. The initial ranges
+end at $256$ and $700$, respectively. The additional integers are
+listed in the dictionaries \texttt{TIMES} and \texttt{POS\_TIMES},
+the largest being $264019$. A representation passes only if the ball
+for the absolute normalized value lies strictly above one.
+Table~\ref{tab:bases} records the first successful test.
+\begin{table}[ht]
+\caption{Integral basis representations, with repetitions.}
+\label{tab:bases}
+\centering
+\begin{tabular}{crrrrr}
+\hline
+$\Delta_K$ & Total & $1+$ & Other initial & Additional & To zeros\\
+\hline
+$<0$ &694&617&57&13&7\\
+$>0$ &166&89&57&14&6\\
+\hline
+\end{tabular}
+\end{table}
+
+A separate arithmetic check recomputed the trace determinants and
+verified maximality on the retained tuples by testing all projective
+directions modulo each $p$ with $p^2\mid D$, using the characteristic
+polynomial criterion even for $p\nmid d$. There were $18{,}738$
+directions. For primes through $113$ we compared the fast root count
+with direct root enumeration at unramified $p>5$, and counted maps
+from the table at $p\le5$ and at ramified $p<40$. All $25{,}581$
+comparisons agreed.
+
+\section{Rotated Mellin integrals for the remaining fields}
+\label{sec:rotation}
+
+For each of the 13 remaining representations, the second program
+generates $a_n$ through $5601$. It shares an evaluation for a given
+discriminant only after checking equality of all these coefficients.
+The errors below are uniform over any continuations satisfying
+$|a_n|\le n$ and \eqref{eq:thetafe}.
+
+Set $h(z)=\e^{z/2}\Theta(\e^z)$. By \eqref{eq:thetafe} this is even
+and real on the real axis. It is analytic for $|\Im z|<\pi/2$ and
+decays doubly exponentially in both directions on every narrower
+closed strip, by \eqref{eq:theta} and reflection. Shifting the Mellin
+integral up by $\alpha$ gives
+\begin{equation}\label{eq:H}
+ H(t)=\e^{\alpha t}V(1/2+\ii t)
+     =\int_{\R}h(x+\ii\alpha)\e^{\ii tx}\,dx .
+\end{equation}
+For real $t$ the integral is real. Rotation offsets most of the
+gamma decay on the positive half-axis. We use the following parameters,
+where $P$ is the frequency period, $J$ the last positive grid index
+and $\beta$ an auxiliary angle.
+\begin{center}
+\begin{tabular}{crrrrr}
+\hline
+$\Delta_K$ & $\pi/2-\alpha$ & $\pi/2-\beta$ & $P$ & $J$ & $T_{\max}$\\
+\hline
+$<0$ & $1/32$ & $1/256$ &4096&5700&499\\
+$>0$ & $7/64$ & $1/128$ &1024&1425&174\\
+\hline
+\end{tabular}
+\end{center}
+
+Write $\Delta=2\pi/P$, $x_j=j\Delta$. Apply the trapezoidal rule
+in \eqref{eq:H} with $|j|\le J$. For $j\ge0$ let
+$r_j=\lambda\e^{x_j}\cos\alpha$ and truncate \eqref{eq:theta} at
+$N_j=\lceil140/r_j\rceil$. We have $r_0>0.025$ and $N_j\le5600$
+since $D\le59$ for the four negative discriminants here and $D\le621$
+for the five positive ones. The grid values at negative indices are
+obtained by $h(-x+\ii\alpha)=\overline{h(x+\ii\alpha)}$.
+
+\begin{lemma}\label{lem:accuracy}
+For $T$ as in Table~\ref{tab:zeros}, the approximations below to
+$H(t),H'(t)$ for real $0\le t\le T$, and to $H(T-\ii u)$ for
+$0\le u\le3/2$, have analytic error less than $10^{-23}$ each.
+This error is added to the ball arithmetic enclosures before using
+\eqref{eq:H} to recover $L$.
+\end{lemma}
+
+\begin{proof}
+We bound four sources of error.
+
+\smallskip\noindent
+\emph{Infinite grid.}
+Poisson summation gives the infinite grid result as
+$\sum_{k\in\Z}H(t+kP)$. For a real derivative apply the same formula
+with the factor $\ii x$. In the integrals with $k>0$ shift $x$ up
+by $\beta-\alpha$, and with $k<0$ shift it down by the same distance.
+The arguments of $h$ remain within $|\Im z|\le\beta$.
+Here $\lambda\cos\beta>0.0019$. For $x\ge0$ the bound in
+\eqref{eq:K} supplies a factor at most $30$ before
+$\exp(-\lambda n\e^x\cos\beta)$ for each $K_0$ term.
+By \eqref{eq:elementary} and reflection,
+\[
+ |h(x+\ii y)|\le\frac{1200}{0.0019^3}\e^{-5|x|/2}
+                        \qquad (|y|\le\beta).
+\]
+Even including the factors $\e^{3|x|/2}$ and $1+|x|$ for the
+horizontal segment and the shifted derivative, respectively, the
+integral of this bound is less than $8\cdot10^{11}$. The translation
+supplies a factor at most $\exp(-(\beta-\alpha)(|k|P-T))$.
+The total contribution of $k\ne0$ is at most
+\[
+ \frac{2\cdot8\cdot10^{11}}{\exp((\beta-\alpha)(P-T))-1}<10^{-24}.
+\]
+
+\smallskip\noindent
+\emph{Grid truncation.}
+Both grids have $X=J\Delta=8.74369\ldots$. For $x\ge X$ put
+$r=0.025\e^x>156$. On either side, before multiplication by
+$\Delta$, an absolute majorant is
+\[
+                32(1+x)\e^{2x}\frac{\e^{-r}}{(1-\e^{-r})^2}.
+\]
+Indeed $\sqrt{\pi/(2r)}<8$ and the exponential factors cost at
+most $\e^{2x}$. The logarithmic derivative of the majorant is at
+most $-150$. A geometric sum starting at $X$ with ratio
+$\exp(-150\Delta)$, multiplied by $2\Delta$, is below $10^{-50}$.
+
+\smallskip\noindent
+\emph{Coefficient truncation.}
+Write $d_0=1-\e^{-0.025}$. At each nonnegative retained point the
+error in $\Theta$ is at most
+\[
+              32\e^{-140}\left(5601/d_0+1/d_0^2\right),
+\]
+using $\sqrt{\pi/(2r_j)}<8$ and summing $n\e^{-nr_j}$ beyond $N_j$.
+The grid has total weight less than $18$. After a further factor
+$10\e^{18}$ for the prefactor, the derivative and the horizontal
+segment, the total error is below $10^{-40}$.
+
+\smallskip\noindent
+\emph{Taylor evaluation.}
+The finite sum has the form
+$\sum_{|j|\le J} b_j\e^{\ii x_jt}$, where the grid coefficients
+include the step and satisfy $b_{-j}=\overline{b_j}$.
+Their absolute sum is below $10^6$ by the bound
+$32\e^{-3x/2}/0.025^2$ for $|b_j|/\Delta$ at $x=|x_j|$, from
+\eqref{eq:elementary}. At a real center $t_0$ its Taylor coefficient
+of degree $r$ is
+\begin{equation}\label{eq:poly}
+       2\Re\sum_{j=0}^J{}' b_j\frac{(\ii x_j)^r}{r!}\e^{\ii x_jt_0},
+\end{equation}
+where the prime halves the $j=0$ term. For $t_0=q/4$ we use the
+entry $-q$ modulo $4P$ of the zero-padded discrete Fourier transform
+of length $4P$, with forward sign negative. This gives all coefficients
+through degree $32$. When $|t-t_0|\le0.126$ on the real line, both
+the value and the first derivative have remainder at most
+\[
+             10^6\cdot9\e^{1.134}\frac{1.134^{32}}{32!}<10^{-25},
+\]
+since $|x_j|<9$. On the horizontal segment the program uses
+\eqref{eq:poly} directly at $t_0=T$ through degree $111$. The real
+coefficients are then evaluated at the complex displacement $-\ii u$.
+The remainder is at most
+$10^6\e^{13.5}13.5^{112}/112!<10^{-42}$.
+Adding the four bounds proves the lemma.
+\end{proof}
+
+\section{Counting zeros and evaluating the finite sums}
+\label{sec:zeros}
+
+\begin{table}[ht]
+\caption{Certified comparisons in \eqref{eq:sum}. The phase $y$ is
+an exact terminating decimal. Counts are for positive ordinates.}
+\label{tab:zeros}
+\centering
+\begin{tabular}{rrrrrr}
+\hline
+$\Delta_K$ & $T$ & $N_\zeta$ & $N_L$ & $y$ & $S_T(y)$\\
+\hline
+$-23$ &499&269&785&2838.108195&$<-1.040$\\
+$-31$ &499&269&809&1026.840056&$<-1.020$\\
+$-44$ &160&58&210&1967.442998&$<-1.150$\\
+$-59$ &194&76&276&519.422967&$<-1.050$\\
+$49$  &174&65&236&2575.393962&$<-1.410$\\
+$81$  &130&43&175&1983.531243&$>1.240$\\
+$148$ &168&62&256&1057.019416&$<-1.080$\\
+$229$ &124&40&185&1107.153661&$<-1.150$\\
+$621$ &94&26&147&2417.989219&$<-1.280$\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection*{The argument principle}
+To recover the cubic factor in the complex plane we use
+\[
+           L(s)=\e^{-\alpha t}H(t)/G(s),\qquad s=1/2+\ii t .
+\]
+Follow the path from $2$ to $2+\ii T$ to $s_T=1/2+\ii T$ on the
+boundary of $[-1,2]+\ii[-T,T]$. On the right side the Euler product
+gives $|\Im\log L|\le2\log\zeta(2)<\pi/2$. On the top half-edge
+$s=s_T+u$, $0\le u\le3/2$, the program verifies $\Re L(s)>0$ on
+whole intervals using Lemma~\ref{lem:accuracy} at $t=T-\ii u$.
+It bisects a segment whenever the enclosure fails to separate the
+real part from zero, stopping with an error if depth $18$ is
+exhausted. On the path the principal argument of $L$ is therefore
+continuous. For $\log G$ we use the analytic logarithms of the gamma
+factors on the right half-plane that are real on the positive axis.
+
+The other three parts of the boundary of the rectangle are obtained
+by conjugation and $s\mapsto1-s$. Thus $V$ has no boundary zero
+and its total argument increment is four times the increment on the
+path. Half the total zero count with multiplicities equals
+\begin{equation}\label{eq:countL}
+         N_L=\frac{\Im\log G(s_T)+\arg L(s_T)}{\pi}.
+\end{equation}
+This is an integer, since interior zeros pair under $s\mapsto1-s$
+and the central multiplicity is even. The program encloses the
+right side within $1/4$ of the stated integer.
+
+For $\zeta$, use the entire function
+$s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ in the same argument.
+The Euler product suffices on the right, and the program verifies
+$\Re\zeta>0$ on $512$ equal subintervals covering the top half-edge.
+At $s_T$ the continuous argument of $s(s-1)$ is $\pi$. With
+\[
+ \theta(t)=\Im\log\Gamma(1/4+\ii t/2)-\tfrac t2\log\pi
+\]
+the half-count is the unique integer enclosed by
+\begin{equation}\label{eq:countz}
+                 N_\zeta=1+\frac{\theta(T)+\arg\zeta(s_T)}{\pi}.
+\end{equation}
+
+\subsection*{Isolation and derivatives}
+For $\zeta$ we use the real function
+$\e^{\ii\theta(t)}\zeta(1/2+\ii t)$ and for $L$ we use $H(t)$.
+Starting at $0$ and ending at $T$, the program checks every grid
+sign and bisects every change of sign. The choices are
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Factor & Grid spacing & Bisections\\
+\hline
+$\zeta$ & $1/8$ &36\\
+$L$, negative discriminants & $1/64$ &36\\
+$L$, discriminants $49,81$ & $1/1024$ &22\\
+$L$, other positive discriminants & $1/64$ &28\\
+\hline
+\end{tabular}
+\end{center}
+Every sign must be strict, including at all bisection points.
+The number of sign changes equals \eqref{eq:countL} or
+\eqref{eq:countz} in each test. The resulting zeros and their
+conjugates therefore exhaust the rectangle with multiplicities.
+The combined intervals are checked to be disjoint and contained
+in $(0,T)$, so the complete list of positive ordinates required by
+\eqref{eq:sum} is certified.
+
+At a zero of $L$ we have
+\[
+ L'(s)=-\ii\e^{-\alpha t}H'(t)/G(s),\qquad
+ Z'(s)=\zeta(s)L'(s).
+\]
+Here $H'$ is evaluated by differentiating the Taylor polynomial
+with the derivative error from Lemma~\ref{lem:accuracy}. At a zero
+of $\zeta$, use $Z'(s)=\zeta'(s)L(s)$ with $\zeta'(s)$ obtained
+as the linear coefficient of the complex ball series for
+$\zeta(s+z)$ in $z$. Each calculation uses the whole isolating
+interval. All resulting enclosures of $Z'(s)$ exclude zero. The
+weight, exponential, division and summation in \eqref{eq:sum}
+are then performed in balls. The comparisons in Table~\ref{tab:zeros}
+are strict tests against rational numbers, independent of rounding
+in the printed output. Here $y$ is the phase parameter in the zero sum.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:main}]
+Proposition~\ref{prop:cutoff} rules out $D\ge4096$ under the
+assumption $m_K\le1$. Proposition~\ref{prop:enumerate} covers the
+remaining range. Table~\ref{tab:bases} contradicts \eqref{eq:finite}
+in 847 representations. Every other representation is covered by
+Table~\ref{tab:zeros}, contradicting Lemma~\ref{lem:kernel}.
+\end{proof}
+
+\section{Reproduction}\label{sec:reproduce}
+
+The programs use \texttt{python-flint} version 0.9.0 \cite{Flint}.
+Place both files in one directory and run the following commands there.
+\begin{verbatim}
+python -B cubic_fields.py
+python -B cubic_zeros.py
+\end{verbatim}
+The second imports the first. No field database, prime splitting
+table, zero file or random initialization is used.
+
+The first program uses exact integers and 160-bit ball arithmetic.
+It checks the analytic constants, generates the integral bases,
+verifies the counts in Table~\ref{tab:bases} and checks the set of
+discriminants passed to the zero calculation. The second regenerates
+the remaining coefficients. Its routines \texttt{grid},
+\texttt{transforms}, \texttt{check\_L} and \texttt{zeta\_roots}
+implement Sections~\ref{sec:rotation}--\ref{sec:zeros}. The default
+precision is 150 bits. For the positive discriminant grid the
+initial precision is 300 bits, with 110 bits used in the outer
+Bessel tail where the argument has modulus greater than 70.
+All operations retain ball radii. The code adds $10^{-23}$ to the
+radius of each relevant real component of the transform or derivative.
+The last routine for each field, \texttt{check}, prints the absolute
+discriminant, height, two counts, phase and sum, and requires the
+signed comparison in Table~\ref{tab:zeros}.
+
+As a separate check on the two cyclic cases, we evaluated the two
+Dirichlet factors individually, using the order-three characters
+with Conrey labels $(2,4)$ modulo $7$ and $(4,7)$ modulo $9$.
+These are the nonprincipal characters of the respective real cubic
+cyclotomic subfields. Isolating their zeros with separate Hardy
+functions and using power series derivatives gave sums in
+$-1.42661741\pm 5\cdot10^{-9}$ and
+$1.256445174\pm 10^{-9}$, respectively. The values of $V(1)$ and
+the two logarithmic derivatives also agreed within the intervals
+from the Bessel calculation. This check uses the same arithmetic
+library and is unnecessary for the two certificates.
+
+\begin{thebibliography}{9}
+\bibitem{Conrad} Keith Conrad,
+\emph{Dedekind's index theorem}, expository notes,
+\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/dedekind-index-thm.pdf}
+{University of Connecticut}.
+
+\bibitem{HKMS} Daniel Hu, Ikuya Kaneko, Spencer Martin and Carl Schildkraut,
+\emph{On a Mertens-type conjecture for number fields},
+Math. Proc. Cambridge Philos. Soc. \textbf{177} (2024), no.~3, 481--523.
+\doi{10.1017/S0305004124000306}.
+
+\bibitem{Ing} A. E. Ingham,
+\emph{On two conjectures in the theory of numbers},
+Amer. J. Math. \textbf{64} (1942), 313--319.
+
+\bibitem{Arb} Fredrik Johansson,
+\emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Trans. Comput. \textbf{66} (2017), no.~8, 1281--1292.
+\doi{10.1109/TC.2017.2690633}.
+
+\bibitem{DLMF} F. W. J. Olver et al., eds.,
+\emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/10.32.E9}{Eq.~10.32.9} and
+\href{https://dlmf.nist.gov/10.43.E19}{Eq.~10.43.19}.
+
+\bibitem{OtR} A. M. Odlyzko and H. J. J. te Riele,
+\emph{Disproof of the Mertens conjecture},
+J. Reine Angew. Math. \textbf{357} (1985), 138--160.
+\href{https://ir.cwi.nl/pub/1823/1823D.pdf}{Full text}.
+
+\bibitem{Flint} The python-flint developers,
+\emph{Python bindings for FLINT}, version 0.9.0,
+\href{https://pypi.org/project/python-flint/0.9.0/}{release files}
+and \href{https://python-flint.readthedocs.io/}{documentation}.
+
+\bibitem{SST} Arul Shankar, Anders S\"odergren and Nicolas Templier,
+\emph{Central values of zeta functions of non-Galois cubic fields},
+Invent. Math. \textbf{243} (2026), no.~1, 33--116.
+\doi{10.1007/s00222-025-01373-6}.
+\end{thebibliography}
+\end{document}

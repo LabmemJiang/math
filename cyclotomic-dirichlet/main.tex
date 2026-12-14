@@ -1,0 +1,1016 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{External input}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qa}{\overline{\mathbb Q}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\code}[1]{{\normalfont\fontsize{10}{12}\selectfont\ttfamily\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\upstream}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\src}[2]{\href{\upstream/lean/OAI/NumberTheory/Transcendence/#1.lean}{\code{#2}}}
+\newcommand{\odd}{\mathrm{odd}}
+\newcommand{\CF}{\mathcal C}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\htp}{\operatorname{ht}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\Per}{\mathcal P}
+\newcommand{\LogAlg}{\mathcal L}
+\newcommand{\cyc}{\chi_p}
+\newcommand{\mi}{\mu_{p^\infty}}
+\newcommand{\Kum}{\mathcal K}
+\author{Kenan Jiang}
+\date{December 13, 2026}
+\hypersetup{pdfauthor={Kenan Jiang}}
+\setlength{\emergencystretch}{1.1em}
+\title[Noncritical Dirichlet values and Hurwitz ranks]{Noncritical Dirichlet values, relative algebraic
+independence and ranks of Hurwitz zeta values}
+\subjclass[2020]{Primary 11J85, 11M35, Secondary 11G55, 11J13, 19F27}
+\keywords{Dirichlet values, polylogarithms, regulators, Hurwitz zeta function,
+Chowla--Milnor conjecture, Diophantine approximation}
+\hypersetup{pdftitle={Noncritical Dirichlet values, relative algebraic independence and ranks of Hurwitz zeta values}}
+
+\begin{document}
+\begin{abstract}
+We relate the Kummer moments governing polylogarithm
+translations to the two regulators of the cyclotomic elements
+of Huber and Wildeshaus. Under polynomial stability for ordinary
+path matrices, this gives joint algebraic independence of the
+noncritical primitive Dirichlet values at integers above one,
+$\pi$ and independent logarithms of algebraic numbers. We
+separate the characters that remain nontrivial over a specified
+algebraic field while keeping its path periods fixed. The
+consequences include the strong Chowla--Milnor conjecture and
+exact rank formulas over number fields and across moduli.
+With a separate subspace theorem for curve periods we obtain
+sharp exponents for linear and polynomial approximation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $\beta(k)=L(k,\chi_{-4})$, where $\chi_{-4}$ is the
+primitive odd character of conductor four, and $G=\beta(2)$.
+Set $T=2\pi\ii$ and let $\Qa$ be the algebraic closure of $\Q$
+in $\C$. Throughout, a Dirichlet character on a unit group
+is extended by zero on nonunits. The primitive character of
+conductor one takes the value one everywhere. We index the
+values of interest by
+\[
+ \ind=\{(k,\chi): k\in\Z,\ k\ge2,\ \chi\ \text{primitive},
+                             \ \chi(-1)=(-1)^{k+1}\}.
+\]
+Thus a nonreal character and its conjugate occur separately.
+Every assertion of independence means independence of each
+finite subfamily.
+
+\begin{theorem}\label{thm:abs}
+Assume polynomial stability for ordinary path matrices as
+specified in Section~\ref{sec:trans}. Then
+\[
+                  \pi,\qquad L(k,\chi)\quad((k,\chi)\in\ind)
+\]
+are algebraically independent over $\Qa$. One may adjoin any
+family of logarithms of nonzero algebraic numbers that, together
+with $T$, is linearly independent over $\Q$.
+\end{theorem}
+
+For $\Q\subset F\subset\Qa$ let $\Per(F)$ be the field generated
+over $\Qa$ by iterated integrals of the forms $\dd t/(t-a)$ on
+affine lines with finitely many points removed. We require
+that all poles and both ordinary endpoints belong to $F$.
+The paths may be any piecewise $C^1$ paths between these
+endpoints. Let $\LogAlg=\{\ell:\exp\ell\in\Qa^\times\}$.
+View a character as a character of $G_\Q=\Gal(\Qa/\Q)$ by
+the action on the roots of unity. Put $G_F=\Gal(\Qa/F)$ and
+\[
+ E(F)=\Per(F)\bigl(\LogAlg,\
+       L(k,\chi):(k,\chi)\in\ind,\ \chi|_{G_F}=1\bigr).
+\]
+
+\begin{theorem}\label{thm:rel}
+Under the same hypothesis, for every such $F$, including
+infinite algebraic extensions, the family
+\[
+            \bigl(L(k,\chi)\bigr)_{(k,\chi)\in\ind,\ \chi|_{G_F}\ne1}
+\]
+is algebraically independent over $E(F)$.
+\end{theorem}
+
+For $F=\Q$ this keeps all ordinary multiple zeta values and
+all logarithms of algebraic numbers in the coefficient field.
+For $F_{\odd}=\bigcup_{N\ \mathrm{odd}}\Q(\mu_N)$ it separates exactly
+the conductors divisible by four. The theorem imposes no
+independence condition within $E(F)$.
+
+Write $U_q=(\Z/q)^\times$, represented by least positive
+residues, $Z_{q,a}=\zeta(k,a/q)$ and
+$C_q^+=\Q(\cos(2\pi/q))$. One consequence gives the following
+strengthening of the rank problem.
+
+\begin{theorem}\label{thm:rank}
+Assume the hypothesis of Theorem~\ref{thm:abs}.
+For integers $k,q>1$ the numbers $1$ and $Z_{q,a}$,
+$a\in U_q$, are linearly independent over $\Q$.
+For $q\ge3$ and a number field $B\subset\C$,
+\[
+ \dim_B\Span_B\{1,Z_{q,a}:a\in U_q\}
+                  =1+\tfrac12\varphi(q)+[BC_q^+:B].
+\]
+For a finite nonempty set $\mathcal Q$ of moduli $q>1$ and a
+single weight $k$, the rational rank of the combined list with
+$1$ is
+\[
+  1+\#\{\psi\ \text{primitive}:\cond(\psi)\mid q
+                         \text{ for at least one }q\in\mathcal Q\}.
+\]
+\end{theorem}
+
+The first assertion is the strong Chowla--Milnor conjecture
+of Gun, Murty and Rath \cite[p.~1342]{GMR}, which includes the
+constant $1$. At weight two, the independence theorem of
+Calegari, Dimitrov and Tang \cite{CDT} gives this conclusion
+for modulus three. The lower bound of Lai and Li \cite{LL}
+concerns the dimension of the opposite-parity part as the
+modulus grows. Here a common cyclotomic level allows us to
+compute the contributions of each conductor separately.
+
+\subsection*{Path comparison and regulators}
+We use \code{DQual.assembled} and the path constructions in
+\cite{OAI}, the ordinary loop calculation of \cite{Mom} and the
+regulator theorems of \cite{HW}. The two sections on approximation
+add \code{integer_subspace}, stated in Section~\ref{sec:quant}.
+
+\section{Translation on path matrices}\label{sec:trans}
+
+For clarity we give the precise input and the passage from
+Kummer ranks to numerical independence. Take finitely many
+punctured affine lines over a number field $K$ containing
+$\ii$, with all poles and ordinary endpoints rational over $K$.
+For each pair of endpoints take any finite truncation of the
+Betti path module and its comparison matrix to the iterated
+integrals. Put $P$ equal to their direct sum. The integral
+Galois action projected to $\Z_p$ is denoted by $M_p$.
+Fix an abstract embedding $\iota:\Q_p\hookrightarrow\C$.
+
+\begin{inputthm}[Polynomial stability, denoted by {\rm D}]\label{in:D}
+For every polynomial $f$ over $K$ in the matrix entries,
+\begin{equation}\label{eq:D}
+       f(P)=0\quad\Longrightarrow\quad
+       f(P\,\iota(M_p(g)))=0\qquad(g\in G_K).
+\end{equation}
+The prime, embedding and Galois element are common to all blocks.
+\end{inputthm}
+
+In \cite{OAI} the property
+\src{MixedTate/LoopD/Qual}{DQual} is proved in
+\src{Proofs/HoffmanBasis}{HoffmanBasis}. Use the ordinary
+\src{Curves/Integrals/Frame}{PathFrame.vertex} on the identity
+cover of each punctured line. The density of $K$ gives readiness
+via \code{CoverReady.ready} and \code{CoverReadyQual.assembled}.
+The other hypothesis is
+\src{Curves/Integrals/Systems}{continuous_gal}. Both conditions
+are preserved by sums and finite base extension in
+\src{Drive/Operations}{Operations}. An auxiliary vertex may
+first be constructed over any dense number field. The
+comparison takes ordinary Betti columns to their integrals and
+the Galois action takes profinite columns to their transforms.
+See \cite[Section 2]{Mom} for the identifications. We use
+these path facts throughout when invoking D.
+
+Let $\xi\ne1$ have order $d$ in $K$. Choose an odd prime
+$p\nmid d$ and put $H_K=G_{K(\mi)}$, $e_m=\exp(T/m)$,
+$m=p^s$. Take the unique $\alpha_m\in\mu_d$ with
+$\alpha_m^m=\xi^{-1}$. For $g\in H_K$ define
+\begin{equation}\label{eq:phase}
+ \begin{aligned}
+ v_j^m&=e_m^j-\alpha_m,&
+ g(v_j)/v_j&=e_m^{\kappa_{m,\xi,g}(j)},\\
+ \Kum_{n,\xi}(g)&=\lim_{s\to\infty}
+                 \sum_{j\bmod p^s}j^n\kappa_{p^s,\xi,g}(j)
+                       &&\in\Z_p .
+ \end{aligned}
+\end{equation}
+These are compatible residues. The product of the radicands
+over the $p$ lifts of a label equals the radicand below. Taking
+the $p$th power of the product of the chosen roots gives a
+root at the lower level.
+
+The translation formula \cite[Proposition 6.1]{Mom} gives
+on this subgroup
+\begin{equation}\label{eq:move}
+ \begin{aligned}
+  T&\longmapsto T,\\
+  \Li_k(\xi)&\longmapsto\Li_k(\xi)
+                -\frac{T^k}{(k-1)!}\iota(\Kum_{k-1,\xi}(g)),\\
+  \ell=\log\alpha&\longmapsto \ell+T\iota(\kappa_\alpha(g)).
+ \end{aligned}
+\end{equation}
+Here $\alpha\in K^\times$ and $\kappa_\alpha$ is the Kummer
+character in the bases $e_m$. The arrows mean evaluations of
+rational functions of $P$ at the matrix on the right of
+\eqref{eq:D}. They do not describe an action of $g$ on arbitrary
+complex values. In detail, the polylogarithm is obtained from
+the column $\log A$ for a positive meridian about zero on the
+line punctured at $0,\xi^{-1}$ and based at $1$. The row for
+$\dd t/(t-\xi^{-1})$ followed by $k$ copies of $\dd t/t$
+reads $T\Li_k(\xi)$. The cover $S^m=t$, $V^m=S-\alpha_m$
+gives the difference of phases at terminal labels $j,j-1$.
+The finite logarithm in the augmentation algebra turns this
+difference into \eqref{eq:move}. In particular the limit in
+\eqref{eq:phase} is taken before division by a factorial and
+before applying $\iota$.
+
+For $h\in G_K$ and $u=\cyc(h)$, conjugation by $h$ multiplies
+the weight-$k$ moment by $u^k$ and the logarithm character by
+$u$. For $h$ stabilizing $K$ setwise the moment on the right
+also has index $h^{-1}\xi$, since $h$ permutes the radicands.
+Changing $\xi$ to $\xi^{-1}$ gives
+\begin{equation}\label{eq:par}
+                \Kum_{n,\xi^{-1}}=(-1)^n\Kum_{n,\xi}.
+\end{equation}
+Indeed the ratio of the new radicand at $-j$ to the old one
+at $j$ is $-1/(e_m^j\alpha_m)$, an $m$th power over $K(\mi)$.
+
+We recall the translation criterion of \cite[Lemma 6.2]{Mom}.
+Let $S\subset H_K$ be normal in $G_K$ and fix a list of auxiliary
+$p$-adic blocks. Take the $\Q_p$-span of the vectors of moments
+and logarithm characters on $S$. This span splits as the direct
+sum of its weight projections. Indeed there is $h$ with $u$ of
+infinite order, and successive conjugates give the Vandermonde
+matrix on the distinct nodes $u^k$. Any finite enlargement
+$K'/K$ leaves the span unchanged on $S\cap G_{K'}$, because
+each element has a positive power in the intersection.
+
+After embedding and complex linear extension, multiply each
+weight by its scalar in \eqref{eq:move}. Every relation persists
+on this entire translation space. To see this, clear denominators
+in the fixed entries and $T$, enlarging $K$ first to include
+algebraic coefficients. By additivity, integer combinations of
+a basis chosen from the image give a Zariski dense grid.
+Apply \eqref{eq:D} and the polynomial root bound in each
+variable. On any subspace allowing arbitrary changes in target
+coordinates and zero change in all other coordinates, this
+excludes a relation over the field of the fixed values. One
+clears denominators in those other coordinates before applying
+the argument and specializes them to their actual values only
+on this subspace. At least one coefficient then remains nonzero.
+
+\section{Cyclotomic elements and the rank of a single weight}\label{sec:reg}
+
+Fix $N\ge3$, $\omega=\exp(T/N)$, $C=\Q(\mu_N)$ and
+$A_N=\{a\in U_N:0<a<N/2\}$. Fix $k=n+1\ge2$ and write
+$\delta=(-1)^k$, $\eta=(-1)^n=-\delta$. Let $p$ be odd and
+prime to $N$.
+
+\subsection{The factor at an imprimitive character}
+Let $\chi$ modulo $N$ be induced by the primitive character
+$\psi$ of conductor $f$. Set $d=N/f$ and
+$R=\prod_{\ell\mid N,\,\ell\nmid f}\ell$ with $\ell$ prime.
+Write $\tau(\psi)=\sum_{a\bmod f}\psi(a)\exp(Ta/f)$, including
+$\tau(1)=1$ at conductor one. We will use the factor
+\[
+       A_k(\chi)=\tau(\psi)d^{1-k}
+                    \prod_{\ell\mid R}(1-\psi(\ell)\ell^{k-1}).
+\]
+
+\begin{lemma}\label{lem:fourier}
+One has
+\begin{equation}\label{eq:fourier}
+     \sum_{a\in U_N}\chi(a)\Li_k(\omega^a)
+                       =A_k(\chi)L(k,\bar\psi)\ne0 .
+\end{equation}
+The factor for ordinary induction of the character in the
+Dirichlet series is instead given by
+\begin{equation}\label{eq:euler}
+       L(k,\chi)=L(k,\psi)\prod_{\ell\mid R}
+                                      (1-\psi(\ell)\ell^{-k}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At frequency $b$ coprime to $f$, the primitive Fourier sum
+equals $\bar\psi(b)\tau(\psi)$ by changing variables. At a
+nonunit frequency the additive character factors through a
+proper divisor of $f$. Summing the primitive character on the
+fibers of the reduction of unit groups gives zero. Thus the
+same formula holds there, and Parseval gives $|\tau(\psi)|^2=f$.
+Insert $\sum_{h\mid(a,R)}\mu(h)$ to remove the extra nonunits,
+write $a=hu$ and group $u$ modulo $f$. The $d/h$ lifts sum to
+zero unless $d/h$ divides the frequency. It follows that
+\begin{equation}\label{eq:gauss}
+ \sum_{a\in U_N}\chi(a)\omega^{ab}
+   =\tau(\psi)\sum_{\substack{h\mid R\\d/h\mid b}}
+     \mu(h)\psi(h)\frac{d}{h}\,
+                  \bar\psi\left(\frac{b}{d/h}\right).
+\end{equation}
+Sum against $b^{-k}$ for $b\ge1$ to obtain \eqref{eq:fourier}
+by absolute convergence. The extra factors are nonzero since
+$\ell^{k-1}>1$. The absolutely convergent Euler product gives
+nonvanishing and \eqref{eq:euler}.
+\end{proof}
+
+\subsection{The two regulators}
+We describe explicitly the external arithmetic result used
+here. Write $C_\infty=C(\mi)$ and take the primitive roots
+$\xi\in\mu_N$. By Huber and Wildeshaus
+\cite[Corollaries 9.6(a) and 9.7(a), pp.~77--78]{HW} there are
+classes $\epsilon_k(\xi)\in H^1_{\mathcal M}(C,\Q(k))$ with
+the following two descriptions.
+\begin{enumerate}
+\item For each embedding $\sigma:C\hookrightarrow\C$, their
+real regulator has coordinate
+$-\Li_k(\sigma\xi)\bmod T^k\R$. We use the sign on p.~77.
+\item After restriction to $G_{C_\infty}$, the $p$-adic
+regulator in the Kummer coordinates of \cite[p.~41]{HW}
+is represented by
+\begin{equation}\label{eq:hw}
+      \frac1{N^n n!}
+       \left(\sum_{\theta^{p^s}=\xi}
+           [1-\theta]\otimes(\theta^N)^{\otimes n}\right)_{s\ge1}.
+\end{equation}
+Here the square brackets are classes in
+$C_\infty^\times/(C_\infty^\times)^{p^s}$.
+One forms the integral inverse limit and then extends scalars
+to $\Q_p$.
+\end{enumerate}
+The correction \cite{Corr} concerns extensions of Hodge
+structures in Appendix A and leaves the strictly negative
+Tate weights used here unchanged.
+
+The required injectivity is after extending the motivic source
+from $\Q$ to $\Q_p$. To see it, work over the cyclotomic
+integer ring with $N$ inverted, where these classes are
+defined. Apply Soul\'e's theorem in the form of
+\cite[Theorem B.4.8, pp.~121--122]{HW} in bidegree $(1,k)$,
+inverting $p$ as well on the \'etale side. Here $k>1$ and the
+regulator is an isomorphism in this bidegree. The Chern class
+and Chern character on this weight differ only by a nonzero
+rational factor. The identification with the rational motivic
+group of the field also follows from localization, since the
+positive $K$-groups of the finite residue fields are torsion.
+Inflation from the quotient unramified outside the selected
+primes to $G_C$ is injective on first cohomology.
+
+Restriction to $G_{C_\infty}$ remains injective by
+\cite[Lemma B.4.9, p.~123]{HW}. Indeed, a cocycle restricting
+to zero there descends to the abelian group $\cyc(G_C)$.
+For $u$ in that group with $u^k\ne1$ its value $c(u)$ determines
+the cocycle by
+\[
+                (u^k-1)c(v)=(v^k-1)c(u).
+\]
+It is a coboundary. On $G_{C_\infty}$ the twist is trivial, so
+the restricted class can be read as a homomorphism.
+
+At $m=p^s$ enumerate the roots in \eqref{eq:hw} as
+$\theta_j=e_m^j/\alpha_m$. We have
+\[
+        \theta_j^N=e_m^{Nj},\qquad
+        e_m^j-\alpha_m=-\alpha_m(1-\theta_j).
+\]
+The factor $-\alpha_m$ has an $m$th root in $C$ by
+$(m,2N)=1$. With the Kummer convention $g(v_j)/v_j$ and the
+basis $e_m^{\otimes k}$ the inner sum of \eqref{eq:hw} at $g$
+therefore equals
+\[
+                   \sum_{j\bmod m}(Nj)^n\kappa_{m,\xi,g}(j)
+                                      \pmod m .
+\]
+Thus the restricted regulator is exactly $\Kum_{n,\xi}/n!$.
+The factor $N^n$ cancels before any comparison of ranks. In
+particular no choice of an embedding into $\C$ intervenes here.
+
+\begin{proposition}\label{prop:rank}
+Let $V_k$ be the space of functions $v:U_N\to\Q_p$ satisfying
+$v(-a)=\eta v(a)$. For every number field $K\supset C$,
+\begin{equation}\label{eq:full}
+ \Span_{\Q_p}\{(\Kum_{k-1,\omega^a}(g))_{a\in U_N}:g\in H_K\}
+      =V_k .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first prove rational independence of the classes
+$\epsilon_k(\omega^a)$ for $a\in A_N$. Put
+\[
+       v_\eta(a)=\tfrac12\bigl(\Li_k(\omega^a)
+                                      +\eta\Li_k(\omega^{-a})\bigr).
+\]
+Apply every embedding of the real regulator to a rational
+relation with coefficients $c_a$. Project by
+$x\mapsto(x-\delta\bar x)/2$, whose kernel is $T^k\R$.
+The result is $\sum_{a\in A_N}c_a v_\eta(at)=0$ for all
+$t\in U_N$. Multiply by $\chi(t)$ and sum over $t$, for
+$\chi(-1)=\eta$. By Lemma~\ref{lem:fourier} this gives
+\[
+        \left(\sum_{a\in A_N}c_a\bar\chi(a)\right)
+                          A_k(\chi)L(k,\bar\psi)=0 .
+\]
+The half character table is invertible, since the scalar
+product of any two rows on $A_N$ is half their scalar product
+on $U_N$. Hence every $c_a=0$.
+
+Scalar extension preserves this independence, and the injective
+$p$-adic regulator identifies the resulting classes with
+independent homomorphisms on $G_{C_\infty}$. A dependence on
+the finite-index subgroup $H_K$ would extend by taking powers.
+Thus their vectors of values span every direction indexed by
+$A_N$. The other half is determined by \eqref{eq:par}.
+\end{proof}
+
+\section{Absolute and relative independence}\label{sec:proofs}
+
+\subsection{Weight one}
+Suppose $\ell_1,\ldots,\ell_t\in\LogAlg$ are linearly independent
+together with $T$ over $\Q$. Put $\alpha_j=\exp\ell_j$ and
+include these elements in $K$. They are multiplicatively
+independent modulo roots of unity, since raising a torsion
+relation to its order would give an integral relation among
+the $\ell_j,T$.
+
+Choose a finite set of primes outside which all $\alpha_j$ are
+units. Their images in the finitely generated group of such
+units, tensored with $\Q_p$, are independent. The Kummer map
+of this tensor product into $H^1(G_K,\Q_p(1))$ is injective.
+Indeed any $p^s$th root in $K$ of such a unit is again such
+a unit by valuations. Finite Kummer theory thus gives an
+injection modulo each $p^s$. In a putative $p$-adic relation,
+multiply by a common power of $p$ to make the coefficients and
+a coboundary witness integral. Reducing at all levels gives
+zero in the pro-$p$ completion, hence in the tensor product by
+finite generation. The restriction argument above works also
+with $k=1$. Therefore the $\kappa_{\alpha_j}$ have full rank
+on $H_K$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:abs}]
+Take a finite list and a common multiple $N\ge3$ of the
+conductors. Choose $K$ containing $C,\ii$ and the required
+algebraic elements, and $p$ odd with $p\nmid N$. For each
+$a\in A_N$ take the block at $\omega^a$ through the largest
+weight plus one. Include the logarithm paths and a winding
+coordinate for $T$. By \eqref{eq:full}, the weight-one
+argument and the translation criterion, the family
+\begin{equation}\label{eq:family}
+             T,\quad \ell_j,\quad
+               \Li_k(\omega^a)\quad(a\in A_N,\ k\text{ in the list})
+\end{equation}
+is algebraically independent over $\Qa$. Here $T$ itself is
+transcendental, either by Lindemann's theorem or by the
+infinitely many values of $T\iota(\cyc(g))$ in \eqref{eq:D}.
+
+The Bernoulli Fourier identity gives
+\[
+ v_\eta(a)=\Li_k(\omega^a)+\frac{T^k}{2k!} B_k(a/N).
+\]
+This change of variables is invertible with $T$ retained.
+For $\chi(-1)=\eta$ one has
+\begin{equation}\label{eq:half}
+       2\sum_{a\in A_N}\chi(a)v_\eta(a)=A_k(\chi)L(k,\bar\psi).
+\end{equation}
+The matrix is invertible by the same orthogonality argument.
+Its diagonal factors on the right are nonzero algebraic
+numbers. Each primitive character of conductor dividing $N$
+induces exactly one character modulo $N$, and conjugation just
+permutes this list. Replacing $T$ by $\pi$ now gives the result.
+\end{proof}
+
+\subsection{Fixing a field of ordinary path integrals}
+\begin{proof}[Proof of Theorem~\ref{thm:rel}]
+Fix a putative relation involving finitely many target values,
+auxiliary paths, logarithms and values with trivial restriction.
+Take a common level $N$ divisible by four and all the conductors.
+Choose a number field $F_0\subset F$ containing the poles and
+endpoints of the auxiliary paths as well as $F\cap C$. This
+is possible even for infinite $F$. Then
+\[
+      \Gamma=\Gal(F_0C/F_0)\simeq\Gal(C/(F\cap C))\subset U_N
+\]
+is exactly the image of $G_F$ at level $N$.
+
+Take an odd prime $p\nmid N|\Gamma|$ unramified in $F_0C$.
+Each $\Q(\mu_{p^s})$ is totally ramified at $p$, so its
+intersection with $F_0C$ is $\Q$ and the fields are linearly
+disjoint. Put $F_1=F_0(\mu_p)$ and $K=F_1 C$.
+Then $\Gal(K/F_1)=\Gamma$ and $H_K=G_{F_0C(\mi)}$.
+Construct the auxiliary vertices first over the dense field
+$F_1$ and then extend to $K$. Write $\rho_j$ for their
+$p$-adic representations and let $S$ be their common kernel
+inside $H_K$. It is normal in $G_K$.
+
+For $\sigma\in\Gamma$, disjointness gives a lift $\tau\in G_{F_1}$
+fixing all $p$-power roots of unity. We may further choose
+a lift $h$ satisfying
+\begin{equation}\label{eq:lift}
+            h|_C=\sigma,\qquad \cyc(h)=1,\qquad \rho_j(h)=1
+                     \quad\text{for every }j.
+\end{equation}
+Indeed on each loop space $\tau$ acts trivially on the first
+graded piece by winding numbers, hence on the graded algebra.
+On a path module changing the chosen reference path introduces
+a loop of augmentation one, again trivial on the graded pieces.
+Thus every $\rho_j(\tau)$ is unipotent modulo $p$. Along
+$s\to\infty$ with $p^s\equiv1\bmod|\Gamma|$, all
+$\rho_j(\tau^{p^s})$ tend to one. A cluster point in the
+compact Galois group works, as in \cite[Lemma 8.1]{Mom}.
+
+For $b\in H_K$, $g=hbh^{-1}b^{-1}$ belongs to $S$.
+With $v_k(b)(a)=\Kum_{k-1,\omega^a}(b)$ we obtain
+\[
+     v_k(g)=(R_\sigma-1)v_k(b),\qquad
+                   (R_\sigma v)(a)=v(\sigma^{-1}a).
+\]
+By \eqref{eq:full} the span of $v_k(S)$ therefore contains
+\begin{equation}\label{eq:diff}
+      \sum_{\sigma\in\Gamma}(R_\sigma-1)V_k
+         =\ker\left(\frac1{|\Gamma|}\sum_{\sigma\in\Gamma}
+                                 R_\sigma\Bigm|_{V_k}\right).
+\end{equation}
+For the equality, subtract the average from any vector and
+write the difference as an average of differences.
+
+Only now enlarge $K$ to include any other algebraic coefficients
+and logarithm endpoints. Restricting $S$ preserves its moment
+spans. Include the logarithms as weight-one coordinates, so
+that their translations can be set to zero independently of
+all higher weights. This order of operations avoids any
+requirement that $h$ fix additional algebraic elements.
+
+The permutation matrices in \eqref{eq:diff} are rational.
+After extending to $\C$ use
+$\widehat v(\chi)=\sum_a\chi(a)v(a)$ for characters of parity
+$\eta$. Since $\widehat{R_\sigma v}(\chi)=\chi(\sigma)\widehat
+v(\chi)$, the kernel in \eqref{eq:diff} gives exactly the
+directions with $\chi|_\Gamma\ne1$. The other directions can
+be set to zero. By \eqref{eq:half} these are precisely the
+required translations of the noncritical values, up to
+nonzero scalars and the conjugation of characters. The
+character table is used only over $\C$, with no condition on
+how $\iota$ acts on its entries. The criterion in
+Section~\ref{sec:trans} now excludes the proposed relation.
+\end{proof}
+
+When $F=\Q$, all convergent multiple zeta values lie in
+$\Per(\Q)$ by the two ordinary loops at $1/2$ in
+\cite[Section 8]{Mom}. When $F=F_{\odd}$ and $N=2^a M$,
+$M$ odd, the Chinese remainder theorem gives
+$\Gamma=(\Z/2^a)^\times\times\{1\}$. A primitive character is
+nontrivial there exactly when four divides its conductor.
+
+\section{Hurwitz values and their relations}\label{sec:hurwitz}
+
+\subsection{A rational basis for the reflected part}
+Keep $k\ge2$ fixed and let $q\ge3$. Abbreviate $Z_{q,a}$ by
+$Z_a$ and put $r=\varphi(q)/2$. For $a\in U_q$ define
+\[
+ S_a=Z_a+\delta Z_{-a},\qquad D_a=Z_a-\delta Z_{-a},\qquad
+ c_a=S_a/T^k.
+\]
+Here $-a$ means its positive representative modulo $q$.
+Let $C_q=\Q(\mu_q)$, $C_q^\delta=\{u\in C_q:\bar u=\delta u\}$.
+
+\begin{lemma}\label{lem:refl}
+The $c_a$, $a\in A_q$, form a rational basis of $C_q^\delta$.
+The ratios $S_a/S_1$ form a rational basis of $C_q^+$.
+This lemma requires no polynomial stability.
+\end{lemma}
+
+\begin{proof}
+By differentiating the partial fractions of the cotangent,
+\[
+   S_a=\sum_{m\in\Z}(m+a/q)^{-k},\qquad
+   c_a=F_k(e^{Ta/q}),
+\]
+where $F_1(x)=(x+1)/(2(x-1))$ and
+$F_{j+1}(x)=-x F'_j(x)/j$. Indeed
+$\pi\cot(\pi t)/T=F_1(e^{Tt})$. Thus $\sigma_b(c_a)=c_{ba}$
+under the cyclotomic automorphism of exponent $b$ and
+$\bar c_a=\delta c_a$. For $\chi(-1)=\delta$,
+\[
+              \sum_{b\in U_q}\chi(b)c_b
+                    =\frac{2q^k}{T^k}L(k,\chi)\ne0.
+\]
+If $\sum_{a\in A_q}h_ac_a=0$ with $h_a\in\Q$, apply all
+$\sigma_b$ and sum against $\chi(b)$. The displayed formula
+gives $\sum_{a\in A_q}h_a\bar\chi(a)=0$. The half character
+table is invertible. This proves independence, and the
+rational dimension of $C_q^\delta$ is $r$, since conjugation
+has fixed field $C_q^+$ of index two. Dividing by the nonzero
+$c_1$ identifies the space with $C_q^+$.
+\end{proof}
+
+For the opposite parity $\chi(-1)=\eta$ we have
+\begin{equation}\label{eq:Dvals}
+       \sum_{a\in A_q}\chi(a)D_a
+          =\sum_{a\in U_q}\chi(a)Z_a=q^k L(k,\chi).
+\end{equation}
+Hence \eqref{eq:euler}, orthogonality and
+Theorem~\ref{thm:abs} give joint independence of $T$ and the
+$D_a$, $a\in A_q$, over $\Qa$. The assertion holds for any
+finite number of weights at this fixed modulus.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}, one modulus]
+The change from the pairs $Z_a,Z_{-a}$ to $S_a,D_a$ is
+invertible over $\Q$. Lemma~\ref{lem:refl} gives
+$\Span_B\{S_a:a\in A_q\}=S_1 BC_q^+$, since the $B$-span of
+$C_q^+$ is the compositum. The sum with $B$ and the lines
+$BD_a$ is direct by the independence just proved, since
+$S_1=c_1 T^k$. This gives the formula over $B$, and for
+$B=\Q$ gives $1+\varphi(q)$. For $q=2$ use
+$\zeta(k,1/2)=(2^k-1)\zeta(k)$. In even weight this is a
+nonzero rational multiple of $\pi^k$. In odd weight use
+Theorem~\ref{thm:abs} with the character of conductor one.
+\end{proof}
+
+For example, at $(k,q)=(2,4)$ the values are $\pi^2+8G$
+and $\pi^2-8G$, with $G=\beta(2)$. Here the rank statement
+requires exactly the rational independence of $1,\pi^2,G$.
+Theorem~\ref{thm:abs} gives the stronger algebraic independence
+of $\pi,G$, which also has the direct proof of \cite{Pair}.
+
+\subsection{Several moduli}
+\begin{proof}[Proof of Theorem~\ref{thm:rank}, combined list]
+Take a common multiple $N\ge3$ of the moduli. Introduce
+the column $Y_q$ with entries
+\[
+       Y_{q,a}=q^{-k}Z_{q,a}
+             =\sum_{\substack{b\ge1\\ b\equiv a\bmod q}}b^{-k}.
+\]
+For $\ell\nmid q$ prime set
+$(P_\ell Y_q)_a=Y_{q,\ell^{-1}a}$. Inclusion-exclusion on
+the prime divisors of $N$ not dividing $q$ gives
+\begin{equation}\label{eq:sieve}
+   \left(\prod_{\ell\mid N,\,\ell\nmid q}
+           (1-\ell^{-k}P_\ell)\right)Y_q
+      =\left(\sum_{\substack{b\in U_N\\ b\equiv a\bmod q}}
+                                         Y_{N,b}\right)_{a\in U_q}.
+\end{equation}
+Each permutation matrix has finite order, so the product is
+invertible over $\Q$. The entries of $Y_N$ together with $1$
+are rationally independent. Therefore the subspace contributed
+by $q$ in the rational coordinate space on $U_N$ is precisely
+the pullback of the functions on $U_q$. We may now extend
+this rational matrix to $\C$ to compute its rank. A basis
+of each pullback space consists of the characters whose
+conductors divide that modulus. The union of these bases
+with duplicates removed is independent. Including $1$
+gives the asserted rank.
+\end{proof}
+
+In particular the rank is
+\[
+  1+\sum_{\varnothing\ne J\subseteq\mathcal Q}
+          (-1)^{|J|+1}\varphi(\gcd J),\qquad\varphi(1)=1 .
+\]
+Inverting the left matrix of \eqref{eq:sieve} and taking
+the rational left kernel of the combined rows finds all
+rational relations among the scaled values. Rescaling each
+row recovers the relations for the original values. For
+several weights the nonconstant ranks add, by the independence
+of the opposite-parity directions at level $N$ and the
+distinct powers of $T$. Count the constant once.
+
+There is also an exact test for a polynomial relation with
+algebraic coefficients among any finite list. At each weight
+replace $T$ by one common indeterminate and the noncritical
+primitive values by indeterminates indexed by $(k,\psi)$.
+For $q\ge3$ replace $S_a$ by $c_a T^k$ and obtain $D_a$ by
+inverting \eqref{eq:Dvals} with \eqref{eq:euler}. Then recover
+$Z_{q,a}$ by the inverse rational transformation. For $q=2$
+use the special formula above. By Theorem~\ref{thm:abs} a
+relation holds exactly when this substitution yields the
+zero polynomial. This accounts also for the coincidences
+arising from induction to different moduli.
+
+\section{Curve periods and a separate quantitative input}\label{sec:quant}
+
+Let $\CF$ be the field over $\Qa$ generated by iterated
+integrals along piecewise $C^1$ paths on smooth affine curves
+over $\Qa$, with algebraic ordinary endpoints and forms given
+by finite sums of $f\,\dd g$ for regular $f,g$. This is the
+field \code{curvePeriodField} of \cite{OAI}. It is closed
+under complex conjugation by conjugating all the data.
+
+\begin{lemma}\label{lem:curve}
+The numbers $T$, every $\ell\in\LogAlg$, all $\Li_k(\xi)$
+with $\xi$ a root of unity and $k\ge2$, and all the Hurwitz
+and Dirichlet values above belong to $\CF$. This assertion
+uses neither D nor a subspace theorem.
+\end{lemma}
+
+\begin{proof}
+The one-form $\dd t/t$ on $\mathbb G_m$ supplies $T$ and the
+logarithms. For $\xi\ne1$ use the rational column $\log A$
+of \cite[Lemma 3.1]{Mom} on the affine line punctured at
+$0,\xi^{-1}$. It expresses $T\Li_k(\xi)$ as a rational
+combination of ordinary loop integrals. Products of loop
+differences expand into finite sums of ordinary paths, so
+no singular endpoints enter. Divide by $T$ and use
+$\Li_k(-1)=(2^{1-k}-1)\zeta(k)$ for the missing root $1$.
+With $\omega_q=\exp(T/q)$ the additive Fourier formula is
+\[
+       \zeta(k,a/q)=q^{k-1}\sum_{j=0}^{q-1}
+                     \omega_q^{-aj}\Li_k(\omega_q^j).
+\]
+It follows by expanding the absolutely convergent series.
+Summing the Hurwitz values against characters completes the
+argument.
+\end{proof}
+
+For $G$ one can also take the left semicircle from $-\ii$ to
+$\ii$ passing through $-1$. On the principal branch,
+with $D=\dd t/t$ and $\lambda=\dd t/(1-t)$, one gets
+\[
+         2\ii G=-\log(1+\ii)I_\gamma(D)+I_\gamma(\lambda D),
+                  \qquad I_\gamma(D)=-\pi\ii .
+\]
+This follows by integrating the equations for $\Li_1$ and
+$\Li_2$ along the arc, with the inner form written first.
+
+\begin{inputthm}[Curve-period subspace theorem, denoted by {\rm S}]\label{in:S}
+Let $m\ge2$ and let $L_1,\ldots,L_m$ be complex linearly
+independent forms in $m$ variables, with coefficients in $\CF$.
+For every $\e>0$ the nonzero $h\in\Z^m$ with
+\[
+              \prod_{j=1}^m |L_j(h)|\le\norm h^{-\e}
+\]
+lie in finitely many proper rational linear subspaces.
+\end{inputthm}
+
+This is the empty finite-prime case of
+\src{CurvePeriods/ApproximationAndSubspace}{integer_subspace}
+in \cite{OAI}. In particular the height is the sup norm of the
+integer vector. We state S separately because the classical
+subspace theorem for algebraic coefficients does not supply
+this coefficient field.
+
+\begin{proposition}\label{prop:approx}
+Assume S. Let $x_1,\ldots,x_b\in\CF\cap\R$ have rational
+rank $m\ge1$. For integer vectors $h$ one has
+\begin{equation}\label{eq:minlin}
+     \min_{\substack{\norm h\le H\\ h\cdot x\ne0}}
+                  |h\cdot x|=H^{-(m-1)+o(1)} .
+\end{equation}
+If $1,x_1,\ldots,x_b$ are rationally independent with $b\ge1$,
+then for integer denominators $a$,
+\begin{equation}\label{eq:sim}
+    \min_{1\le a\le H}\max_{1\le j\le b}
+                  \|a x_j\|_{\R/\Z}=H^{-1/b+o(1)}.
+\end{equation}
+Here $\|u\|_{\R/\Z}$ denotes distance to the nearest integer.
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:minlin} first take $b=m$. The one-dimensional
+case is immediate. Otherwise complete the row $x$ to an
+invertible matrix by coordinate rows. If infinitely many
+nonzero integer vectors satisfied
+$|h\cdot x|\le\norm h^{-(m-1)-\e}$, S would put infinitely many
+of them on one proper rational subspace of dimension $j<m$.
+Take a lattice basis $B$ of its intersection with $\Z^m$.
+Writing $h=Bu$ gives comparable heights. The entries of $xB$
+are still rationally independent, since the columns of $B$
+are independent over $\Q$. Induction in dimension $j$ with
+$\e/2$ gives a contradiction. The finite exceptional vectors
+have nonzero values and can be absorbed in a positive constant.
+For the upper bound order the $(\lfloor H\rfloor+1)^m$ distinct
+values on the nonnegative integer cube in an interval of
+length $O(H)$. Two adjacent values give the required difference.
+For a dependent list choose a rational basis from its entries,
+clear the fixed denominators for the lower bound and use the
+basis alone for the upper bound.
+
+For \eqref{eq:sim} the upper bound follows by subdividing the
+unit cube and comparing two fractional-part vectors.
+If the error were at most $a^{-1/b-\e}$ infinitely often,
+take nearest integers $n_j$ and use the independent forms
+$a,ax_1-n_1,\ldots,ax_b-n_b$. Their product in modulus is
+at most $a^{-b\e}$ and $\norm{(a,n)}\asymp a$. Apply S with
+$b\e/2$ for large $a$. On an infinite subsequence there
+would be one fixed proper rational subspace. Dividing by $a$
+and passing to the limit puts $(1,x)$ on that subspace, a
+contradiction. Finitely many small denominators have positive
+errors and do not affect the minimum asymptotically.
+\end{proof}
+
+With S alone, every nonzero value of
+$h_0+\sum_{a\in U_q}h_a Z_{q,a}$ is bounded below in modulus
+by a positive constant times $\norm{(h_0,h)}^{-\varphi(q)-\e}$,
+for fixed $k,q,\e$. Theorem~\ref{thm:rank} under D additionally
+excludes every nontrivial exact zero. Taking $x$ to be the
+reduced Hurwitz list and $\nu=\varphi(q)$ then gives
+\begin{equation}\label{eq:hur}
+ \begin{aligned}
+   \min_{0<\norm{(h_0,h)}\le H}|h_0+h\cdot x|
+                          &=H^{-\nu+o(1)},\\
+   \min_{1\le a\le H}\max_j\|a x_j\|_{\R/\Z}
+                          &=H^{-1/\nu+o(1)} .
+ \end{aligned}
+\end{equation}
+Both minima use integers. For the combined list with $1$ the
+nonzero-value exponent is the conductor count in
+Theorem~\ref{thm:rank}. Every irrational real element of $\CF$
+has irrationality exponent two under S, by
+\eqref{eq:sim} with $b=1$ and Dirichlet approximation.
+In particular S and the separate irrationality result
+\cite{Five} suffice for this last assertion about $G$.
+
+\section{Approximation by polynomials of fixed degree}\label{sec:poly}
+
+In this section assume D and S, and keep every list and
+degree fixed as $H\to\infty$. The height $\htp(P)$ is the
+largest absolute coefficient. The implicit constants and thresholds
+may depend on the list, the degree and the chosen error in
+the exponent.
+
+\begin{theorem}\label{thm:poly}
+For the list $x=(Z_{q,a})_{a\in U_q}$ at weight $k\ge2$ and
+an integer $d\ge1$, put
+\[
+        m_d=\begin{cases}
+          d+1,&q=2,\\
+          \displaystyle\binom{r+d}{d}
+                     +r\binom{r+d}{d-1}, &q\ge3,\quad r=\varphi(q)/2 .
+        \end{cases}
+\]
+For polynomials with integer coefficients,
+\begin{equation}\label{eq:poly}
+     \min_{\substack{\deg P\le d,\ \htp(P)\le H\\P(x)\ne0}}
+                   |P(x)|=H^{-(m_d-1)+o(1)} ,
+\end{equation}
+where the degree is total degree.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:approx} it suffices to find the
+rational rank of the monomials of degree at most $d$ in $x$.
+For $q=2$ the single entry is transcendental. Otherwise use
+the invertible rational change to $(D_a,S_a)_{a\in A_q}$.
+For multi-indices $\gamma$ put
+$D^\gamma=\prod_{a\in A_q}D_a^{\gamma_a}$. A basis is
+\[
+ \begin{array}{ll}
+ D^\gamma & (|\gamma|\le d),\\
+ D^\gamma S_1^{h-1}S_a&
+       (1\le h\le d,\ |\gamma|\le d-h,\ a\in A_q).
+ \end{array}
+\]
+Indeed any product of $h$ reflected entries divided by $S_1^h$
+belongs to $C_q^+$, whose basis is given in
+Lemma~\ref{lem:refl}. Distinct pairs $(\gamma,h)$ yield distinct
+monomials $D^\gamma T^{kh}$, independent over $\Qa$.
+For a fixed pair, independence follows from that rational
+basis. Counting gives
+$\binom{r+d}{d}+r\sum_{h=1}^d\binom{r+d-h}{r}=m_d$.
+\end{proof}
+
+The restriction $P(x)\ne0$ is essential in general. For
+example, when $r>1$ there are at most $r$ independent products
+of two reflected entries and there are $r(r+1)/2$ such
+monomials.
+
+For any $b$ distinct members of the family
+$\pi,\beta(2r),\zeta(2r+1)$, $r\ge1$, the monomial rank is
+$\binom{b+d}{d}$ and only the zero polynomial is excluded.
+Here one may use the proof of \cite{Mom} with S, without
+the regulator comparison. For $\pi,G,\zeta(3)$ the exponents
+for linear forms with a constant term, common-denominator
+approximation and polynomials of total degree at most two are
+respectively $3,1/3,9$.
+For $1,\pi^2,G$ the linear exponent is two.
+
+\begin{theorem}\label{thm:complex}
+Let $(k,\chi)\in\ind$ with $\chi$ nonreal and put
+$z=L(k,\chi)$. For $d\ge1$,
+\begin{equation}\label{eq:complex}
+       \min_{\substack{0\ne P\in\Z[X]\\\deg P\le d,\ \htp(P)\le H}}
+                   |P(z)|=H^{-(d-1)/2+o(1)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The numbers $z,\bar z=L(k,\bar\chi)$ are algebraically
+independent by Theorem~\ref{thm:abs}. In particular $z$ is
+nonreal, and its real and imaginary parts are algebraically
+independent as well. On any rational polynomial subspace
+of dimension $j\ge2$ in degree at most $d$, the two evaluation
+rows at $z,\bar z$ are independent. Otherwise for independent
+polynomials $p,q$ in that subspace,
+$p(z)q(\bar z)-q(z)p(\bar z)=0$. The corresponding bivariate
+polynomial is nonzero by independence of $p,q$.
+
+Take a lattice basis of the subspace and complete the two
+evaluation rows with $j-2$ coordinate rows. In the resulting
+coordinates the sup norm and coefficient height are comparable.
+If $|P(z)|\le\htp(P)^{-(j-2)/2-\e}$, the product of the forms
+is $O(\htp(P)^{-2\e})$, since the two evaluations are
+conjugate. By S, all sufficiently large such vectors lie in
+finitely many proper rational subspaces. Induction on $j$
+excludes infinitely many, applying the lower-dimensional
+estimate with $\e/2$. On a line every nonzero integral
+multiple of a basis element has value bounded away from zero.
+Take $j=d+1$ for the lower bound.
+
+For the upper bound, place the $(\lfloor H\rfloor+1)^{d+1}$
+distinct values for nonnegative coefficients at most $H$
+in a square of side $O(H)$. Subdivision into fewer squares
+than values produces a difference of size
+$O(H^{1-(d+1)/2})$. This includes the exponent zero for $d=1$.
+\end{proof}
+
+\clearpage
+\subsection*{Reproducible finite calculations}
+Run \code{python -B -I verify.py} with Python 3.10 or later.
+The program checks \eqref{eq:gauss} by exact polynomial
+reduction at roots of unity for $301$ characters, including
+$157$ imprimitive characters and $8\,672$ frequency tests in
+all. It checks $329$ reflection ranks and parities, six
+combined row spaces for \eqref{eq:sieve} and $40$ relative rank
+computations for \eqref{eq:diff}.
+
+For \eqref{eq:gauss} the program represents all character
+values and additive phases as powers of a common root of
+unity. It reduces the difference of the two sides modulo
+the corresponding cyclotomic polynomial. For
+Lemma~\ref{lem:refl} it applies the recurrence for $F_k$,
+clears the denominators and computes rational ranks by
+integer elimination. For the combined lists, the six
+dimensions below exclude the constant term.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+Moduli & Rank & Moduli & Rank\\\hline
+$2,3,4$ & $3$ & $5,7,9$ & $14$\\
+$3,4,6,12$ & $4$ & $8,9,12,15$ & $16$\\
+$4,8,12,18$ & $10$ & $6,10,15,20,30$ & $12$
+\end{tabular}
+\end{center}
+For the relative check the program takes the odd cyclotomic
+field, both parities and all multiples of four through $80$.
+It compares the trace of the averaging operator with the
+number of characters whose conductor has trivial $2$-part.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CDT}
+F. Calegari, V. Dimitrov and Y. Tang,
+\emph{The linear independence of $1$, $\zeta(2)$, and $L(2,\chi_{-3})$},
+\href{https://arxiv.org/abs/2408.15403v2}{arXiv:2408.15403v2}.
+
+\bibitem{GMR}
+S. Gun, M. Ram Murty and P. Rath,
+\emph{On a conjecture of Chowla and Milnor},
+Canad. J. Math. \textbf{63} (2011), no.~6, 1328--1344.
+\doi{10.4153/CJM-2011-034-2}.
+
+\bibitem{HW}
+A. Huber and J. Wildeshaus,
+\emph{Classical motivic polylogarithm according to Beilinson and Deligne},
+Doc. Math. \textbf{3} (1998), 27--133.
+\doi{10.4171/DM/37-5}.
+
+\bibitem{Corr}
+A. Huber and J. Wildeshaus,
+\emph{Correction to the paper \textquotedblleft Classical motivic polylogarithm according
+to Beilinson and Deligne\textquotedblright}, Doc. Math. \textbf{3} (1998), 297--299.
+\doi{10.4171/DM/46}.
+
+\bibitem{Pair}
+K. Jiang, \emph{\href{https://github.com/LabmemJiang/catalan-pi/tree/main/v2}{A nine-sheeted cover and the algebraic independence of Catalan's constant and $\pi$}},
+version 2, preprint with Lean sources, 2026.
+
+\bibitem{Mom}
+K. Jiang, \emph{Kummer moments on punctured lines and the algebraic
+independence of even beta and odd zeta values}, companion manuscript, 2026.
+
+\bibitem{LL}
+L. Lai and J. Li, \emph{A partial result towards the Chowla--Milnor
+conjecture}, \href{https://arxiv.org/abs/2505.12687v3}{arXiv:2505.12687v3}.
+
+\bibitem{OAI}
+OpenAI, \emph{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}{Math, Lean sources for the transcendence theorems}},
+repository \code{openai/math}, commit
+\code{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+
+\bibitem{Five}
+OpenAI, \emph{\href{\upstream/lean/docs/005.md}{Irrationality of Catalan's constant}},
+formalization scope, \code{lean/docs/005.md}, revision of \cite{OAI}.
+\end{thebibliography}
+\end{document}

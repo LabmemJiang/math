@@ -1,0 +1,1178 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{inputthm}[theorem]{External input}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Qa}{\overline{\mathbb Q}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\varepsilon}
+\newcommand{\code}[1]{{\normalfont\fontsize{10}{12}\selectfont\ttfamily\detokenize{#1}}}
+\newcommand{\upstream}{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1}
+\newcommand{\src}[2]{\href{\upstream/lean/OAI/NumberTheory/Transcendence/#1.lean}{\code{#2}}}
+\author{Kenan Jiang}
+\date{December 13, 2026}
+\hypersetup{pdfauthor={Kenan Jiang}}
+\setlength{\emergencystretch}{1.1em}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Lie}{Lie}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MT}{\mathrm{MT}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\HHg}{\mathcal H_g}
+\newcommand{\centerG}{\mathrm Z}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\hh}{\mathrm h}
+\newcommand{\kk}{\mathrm k}
+\newcommand{\pp}{\mathrm p}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\sI}{\mathcal I}
+\newcommand{\ddc}{\dd\dd^c}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[A rational envelope for abelian periods]{A rational envelope for abelian periods and a
+split-prime normalizer criterion}
+\hypersetup{pdftitle={A rational envelope for abelian periods and a split-prime normalizer criterion}}
+\begin{document}
+\begin{abstract}
+For the first homology of an abelian variety over a number field
+we consider the smallest rational subgroup containing the
+connected arithmetic groups at all primes after base change.
+A transfer hypothesis for ordinary paths implies that this
+group stabilizes the algebraic locus of the actual comparison
+matrix. It suffices for genericity to know a normalizer
+criterion at a split prime. We give a reconstruction of the
+split case of the argument in OpenAI's preprint on the
+Mumford--Tate conjecture. We use symmetric theta coordinates
+for both height and boundary estimates, a trace projection
+as tensor and levels in the symplectic similitude group.
+We separate the reduction for periods from the proof of the
+criterion and from any assertion of equality at a given prime.
+\end{abstract}
+\maketitle
+
+\section{The group variable}
+
+Fix an embedding of a number field $K$ in $\C$ and an abelian
+variety $A/K$ of dimension $g>0$. Set
+\[
+ V=H_1(A(\C),\Q),\qquad M=\MT(A)\subset\GSp(V,\psi),
+\]
+where $\psi$ is a rational polarization. Use a rational Betti
+basis and an algebraic de Rham basis. Write $P$ for the matrix
+from Betti homology to de Rham homology. The arithmetic
+representation $\rho_p$ on the rational Tate module is written
+in the same Betti coordinates. Put
+\[
+ D_p=\overline{\rho_p(G_K)}^{\,\mathrm{Zar},\circ},\qquad
+ R=\bigcap_{\substack{J\subset M\text{ over }\Q\\
+                 D_p\subset J_{\Q_p}\ \text{for all }p}}J .
+\]
+In the first formula take the identity component after
+Zariski closure. Finite extension of $K$ does not affect it.
+The absolute Hodge theorem of Deligne \cite{Del} gives
+$D_p\subset M_{\Q_p}$. The intersection defining $R$ is
+an algebraic subgroup, and $R^\circ$ still has the defining
+property. Call $R$ the rational envelope.
+
+\begin{inputthm}[D for first homology]\label{input}
+For every $f\in\Qa[Z_{ij}]$ with $f(P)=0$, after a finite
+extension $K'/K$ containing the coefficients and the data, one has
+\begin{equation}\label{action}
+ f(P\,\iota(\rho_p(\sigma)))=0
+ \qquad(\sigma\in G_{K'},\ p\text{ prime},\
+               \iota:\Q_p\hookrightarrow\C).
+\end{equation}
+It is enough that $K'$ may be chosen separately for each
+relation, prime and embedding.
+\end{inputthm}
+
+This input follows from the ordinary-path version of
+\src{MixedTate/LoopD/Qual}{DQual} in \cite{OAI} as explained in
+\cite[Section~2]{One}. In brief, on an affine curve the
+augmentation quotient through length one for two distinct
+endpoints is their relative first homology. The empty word
+records the boundary. To identify the arithmetic action,
+evaluate a path on a cyclic torsor with a trivialization at
+each end by transporting the first section and subtracting
+the second. This pairing is unchanged by simultaneous Galois
+transport. One may shrink curves away from the endpoints to
+finite \'etale covers of punctured lines. The curve diagram
+and mixed realizations of \cite[Sections~5--6]{ABV} express
+$H_1(A)$ as a subquotient of a finite sum of such relative
+blocks. A Betti lift and a de Rham quotient map applied to
+the matrix give \eqref{action}, since the error of the lift
+lies in the kernel of the quotient. The embeddings in
+\eqref{action} are abstract field embeddings.
+
+\begin{theorem}\label{envelope}
+Assume External input~\ref{input}. The Zariski locus $Y$ of $P$
+over $\Qa$ in the space of isomorphisms is stable under right
+multiplication by $R_{\C}$. In particular
+\[
+ f(P)=0\quad\Longrightarrow\quad f(Pr)=0
+       \qquad(f\in\Qa[Z_{ij}],\ r\in R(\C)).
+\]
+\end{theorem}
+\begin{proof}
+For every $p,\iota$, \eqref{action} gives the implication for
+the complex points of $D_{p,\iota}=D_p\otimes_{\Q_p,\iota}\C$.
+Density persists under extension of scalars by expanding the
+finitely many coefficients of a polynomial in a basis of
+their span over $\iota(\Q_p)$.
+
+Let $Z$ be the closure in $M_{\C}$ of the union of the
+$D_{p,\iota}$. It is stable under $\operatorname{Aut}(\C/\Q)$
+since $\sigma\iota$ is another admissible embedding. Hence $Z$
+descends to $\Q$. Indeed in matrix entries and an inverse
+determinant variable, its ideal in each bounded degree has a
+unique reduced row echelon basis. This basis is fixed entrywise,
+and the fixed field is $\Q$ by extension of algebraic conjugacies
+and changes of transcendence basis. This descent only concerns
+the group variable. The matrix $P$ and the coefficients of
+a relation remain fixed.
+
+It follows by closedness that $Pz\in Y$ for $z\in Z(\C)$.
+Now first take $z\in Z(\Qa)$. Translation by $z$ is defined
+over $\Qa$, hence $Yz\subset Y$. Equality follows by
+irreducibility and dimension. These algebraic points are dense
+in $Z$, so its entirety lies in the closed stabilizer of $Y$.
+The closed group generated by $Z$ is rational by the same
+descent and is $R_{\C}$ by faithful scalar extension in the
+defining inclusions. This proves the assertion.
+\end{proof}
+
+The intermediate use of algebraic points is essential to this
+argument. The single incidence $Pz\in Y$ for a transcendental
+matrix would not by itself justify composing that translation
+with the translations from other primes.
+
+\section{A sufficient normalizer criterion}
+
+We state the exact additional assertion used for periods.
+
+\begin{proposition}[Split case of the normalizer criterion]\label{split}
+Let $H\subset\Sp(V,\psi)$ be a connected semisimple
+$\Q$-subgroup, and let $p$ be an odd prime at which $H$ is
+split. If $D_p$ normalizes $H_{\Q_p}$, then $M$ normalizes $H$.
+\end{proposition}
+
+For almost $\Q$-simple $H$ this is a restriction of
+\cite[Proposition~3.1]{MT}. The reduction below can use that
+statement just for the almost simple factors. The proof given
+in Sections~\ref{theta}--\ref{finalsec} treats a split
+semisimple group directly. The Hecke points, Hodge-circle
+energy estimate, multiplicity bound and interpolation
+determinant are due to \cite[Sections~3--5.5]{MT}. We recast
+that argument using theta constants for the compactification
+estimates, a different tensor and a quotient of the level markings.
+
+\begin{theorem}\label{pure}
+Under External input~\ref{input} and the split criterion in
+Proposition~\ref{split} for the almost $\Q$-simple factors of
+$R^{\der}$ at one common split prime, one has
+\[
+ R=M,\qquad \trdeg_{\Qa}\Qa(P)=\dim M .
+\]
+The comparison is generic on its Nori torsor.
+\end{theorem}
+\begin{proof}
+We use
+\begin{equation}\label{comm}
+ D_p\text{ reductive},\qquad
+ \End_{D_p}(V_{\Q_p})=\End_{M_{\Q_p}}(V_{\Q_p}),\qquad
+ \centerG(D_p)^\circ=\centerG(M)^\circ_{\Q_p}.
+\end{equation}
+The first two facts follow from Faltings \cite{Fal}, after
+finite extension for connectedness and the geometric
+endomorphisms, and the identification of rational Hodge
+endomorphisms with endomorphisms up to isogeny. For the
+connected centers see \cite[Lemma~4.18]{Comm}.
+Every $R_{\Q_p}$-invariant subspace admits a $D_p$-equivariant
+projection, which by \eqref{comm} commutes with $M_{\Q_p}$.
+Its kernel is an invariant complement. Faithfulness and
+complete reducibility give reductivity of $R$. Also
+\[
+ \End_R(V)=\End_M(V),\qquad
+ \centerG(M)^\circ=\centerG(R)^\circ .
+\]
+Indeed $R$ contains the connected center of $M$ by descent,
+and the reverse central inclusion follows from the commutants.
+
+Choose an odd prime splitting all the connected almost
+$\Q$-simple normal factors $H_i$ of $R^{\der}$ by Chebotarev
+in a common finite splitting field. The multiplier is trivial
+on these factors, and $D_p\subset R_{\Q_p}$ normalizes each.
+The criterion makes $\Lie R^{\der}$ an ideal of $\Lie M^{\der}$.
+Its complementary ideal commutes with $R^{\der}$ and with the
+common central torus. Thus it lies in $\End_M(V)$ and must
+vanish by semisimplicity of $\Lie M^{\der}$. This works also
+for the empty set of factors. Equality follows by connectedness.
+By Andr\'e \cite[Theorem~1.2.1]{Andre}, the complex points of
+the comparison torsor are $PM(\C)$. Theorem~\ref{envelope}
+therefore proves genericity.
+\end{proof}
+
+The equality $R=M$ concerns the rational constraints from all
+primes together. Conversely, under D a
+failure of pure genericity would give an almost $\Q$-simple
+factor of $R^{\der}$ normalized locally by every $D_p$ but
+not by $M$. The rest of the paper examines the exclusion of
+this obstruction.
+
+\section{Theta coordinates on a fixed base}\label{theta}
+
+A rational symplectic basis for $\psi$ gives a self-dual
+lattice $\Lambda$. We may arrange that it is the integral
+homology by replacing $A$ by an isogenous principally polarized
+variety over a finite extension. Indeed an integer multiple of
+the identity carries the original lattice into $\Lambda$ and
+the resulting isogeny has algebraic torsion kernel. The form
+on the target is principal and pulls back to a rational
+multiple of the original polarization. The isogeny and the
+polarization descend after finite extension. We keep the same
+rational identification. Denote the marked point of Siegel
+space $\HHg$ by $x$.
+
+Let $X$ be the fine moduli space for principally polarized
+abelian varieties of dimension $g$ with full level $d\ge3$
+and a fixed root for the Weil pairing, over a suitable number
+field. Its complex uniformization is
+$\Gamma(d)\backslash\HHg$ for the corresponding embedding
+\cite{Mil,MT}. Write $N=g(g+1)/2$. For an even integer $r\ge4$
+with $m_0=r^2>2g!$ put $h=r^{2g}$. Use the vector $\theta$ of
+the $h$ values at $z=0$ of
+\[
+ \theta_{a,b}(\Omega,z)=
+ \sum_{\nu\in\Z^g}\exp\bigl(\pi\ii(\nu+a)^t\Omega(\nu+a)
+              +2\pi\ii(\nu+a)^t(z+b)\bigr),
+\]
+with $a,b\in(\tfrac1r\Z/\Z)^g$ represented in $[0,1)^g$.
+We use constants $C,c>0$ that may change at each occurrence.
+They may depend on fixed base data. In the estimates below
+they are independent of the growing levels and of the degrees
+of fields defining the chosen points.
+
+\begin{lemma}\label{finite}
+Let $b_0$ be a common multiple of $1,\ldots,h$, and take
+$l$ sufficiently divisible. With $e_j$ the elementary
+symmetric functions, set
+\begin{equation}\label{coordinates}
+ Z_j=e_j(\theta_1^l,\ldots,\theta_h^l)^{b_0/j},\qquad
+      1\le j\le h,\qquad a_0=lb_0 .
+\end{equation}
+The map $[Z]:X\to\mathbb P^{h-1}$ is algebraic and quasi-finite.
+It extends to a finite morphism from a normal projective
+compactification $X^*$. For $L$ the pullback of
+$\mathcal O(1)$, the absolute logarithmic height satisfies
+\begin{equation}\label{ht}
+ h_L(z)=a_0 h_\Theta(A_z)+O(1)
+       \ll 1+\max(0,h_F(A_z))
+\end{equation}
+at algebraic points, using the theta height at order $r$ and
+the stable Faltings height.
+\end{lemma}
+\begin{proof}
+We give the details of the finite choices involved in
+\eqref{coordinates}. For a symmetric principal line bundle
+$\mathcal B$, pull a nonzero section back by $[r]$ and
+translate by representatives of $A[m_0]/A[r]$, using lifts
+in the theta group of $\mathcal B^{m_0}$. These form a basis
+by \cite[Section~2.3, Proposition~2.5]{Paz}. Normalize each
+lift so its $m_0$th power is one. This leaves roots of unity
+as the only ambiguity of the lifts.
+
+In the standard trivialization, for $u,v\in\Z^g$ put
+\[
+ (U_{u,v}f)(z)=
+ \exp(\pi\ii u^t\Omega u/m_0+2\pi\ii u^tz)
+             f\bigl(z+(\Omega u+v)/m_0\bigr).
+\]
+The lattice law gives $U_{m_0u,m_0v}=1$ and
+\[
+ U_{u,v}U_{u',v'}=
+ \exp(2\pi\ii (u')^tv/m_0)U_{u+u',v+v'} .
+\]
+Consequently $U_{u,v}^{m_0}=\pm1$. Completing the square gives
+\[
+ U_{u,v}\bigl(\theta_{0,0}(\Omega,r\,\cdot)\bigr)(z)
+   =\exp(-2\pi\ii u^tv/m_0)\theta_{u/r,v/r}(\Omega,rz).
+\]
+Changing a characteristic representative introduces a root
+of unity. Translations by $A[r]$ preserve the original line of
+sections. Changing $\mathcal B$ translates by a two-torsion
+point, and a preimage by $[r]$ belongs to $A[m_0]$ since $r$
+is even. All these operations therefore change the basis by
+a permutation and bounded-order phases up to a common scalar.
+The sections have no common zero.
+
+Under a symplectic change of marking the constants transform
+by a common factor of modulus $|\det(C\Omega+D)|^{1/2}$,
+a permutation and bounded-order phases. For translations by
+a symmetric integral matrix $B$, the second characteristic
+changes by $Ba+\operatorname{diag}(B)/2$. Integral changes
+of basis reindex the sum, and inversion interchanges the
+characteristics up to sign by Poisson summation. These
+generators suffice. Their phase orders divide a fixed multiple
+of $8r^4$, and compositions preserve the same finite group
+of phases. Choose $l$ killing all these phases and those of
+the algebraic bases. The homogeneous polynomials in
+\eqref{coordinates} have no common nonzero zero since their
+vanishing forces every root $\theta_j^l$ to vanish. They
+define a finite map on projective space, as the pullback of
+the hyperplane line is ample. Also
+$\norm Z\asymp\norm\theta^{a_0}$, with the exponent applied
+to the norm.
+
+On the generic abelian variety choose the symmetric bundle,
+its section, the torsion and the normalized lifts over a
+finite extension of the function field. Their evaluations
+at the origin give projective coordinates. The finite choices
+just verified give descent of $[Z]$ on an open set, where the
+map agrees with the analytic formula. This formula is
+holomorphic everywhere. In the algebraic closure of the
+graph, the graph over the open set is dense also in the
+complex topology. Continuity forces each fiber over $X$ to
+be a singleton. The proper quasi-finite birational projection
+to the normal variety $X$ is an isomorphism. This proves
+algebraicity on all of $X$.
+
+Fix $[Z]$. There are only finitely many possible $[\theta]$,
+and each determines finitely many possibilities for the
+projective set of $m_0$-torsion points by the translation
+matrices above. To see that this suffices, let a quadric
+vanish on the torsion set. If it does not contain the abelian
+variety its restriction defines a divisor
+$\Delta\sim 2m_0\mathcal B$ in additive notation. Intersect
+the supports of all $m_0$-torsion translates of $\Delta$.
+The intersection contains the torsion set and has codimension
+$c_1\ge1$. Write $B_1$ for the reduced union of components of
+maximal dimension. The translates are linearly equivalent.
+Successively taking $c_1$ general members of their linear
+span gives
+\[
+ \deg_{\mathcal B}B_1\le (2m_0)^{c_1}g! .
+\]
+Indeed before the last cut every current component has larger
+dimension than the base locus and can be avoided. But
+$B_1=[m_0]^{-1}([m_0]B_1)$ by translation invariance.
+The multiplication map is \'etale, and the projection formula
+gives
+\[
+ \deg_{\mathcal B}B_1=m_0^{2c_1}\deg_{\mathcal B}([m_0]B_1)
+       \ge m_0^{2c_1},
+\]
+a contradiction. The embedding by $\mathcal B^{m_0}$ is cut
+out by quadrics by the Mumford--Kempf theorem
+\cite[p.~2]{Cau}. Thus the embedded variety is recovered.
+Its origin is marked and its polarization is determined by
+the hyperplane class divided by $m_0$. There are only finitely
+many base levels on it. This proves quasi-finiteness.
+
+Normalize the projective image closure in the function field
+of $X$. The normalization is finite over the closure and $X$
+is open in it by Zariski's main theorem. The line $L$ is
+ample. Functoriality of heights for \eqref{coordinates} and
+\cite[Corollary~1.3(2)]{Paz} prove \eqref{ht}. The Euclidean
+and maximum archimedean height conventions differ by $O(1)$.
+\end{proof}
+
+In particular, if $A_z$ is a quotient of $A$ by a subgroup
+killed by $p^{2k}$ for fixed $p$, the degree is at most
+$p^{4kg}$. The isogeny inequality
+$h_F(A_z)\le h_F(A)+\tfrac12\log\deg(A\to A_z)$
+\cite{Fal,MT} gives
+\begin{equation}\label{isog}
+ h_L(z)+h_\Theta(A_z)\ll k+1.
+\end{equation}
+All estimates continue to hold after replacing $L$ by a fixed
+positive power and $Z$ by the corresponding Veronese list.
+We will only need a finite map for this list.
+
+\section{Boundary and area estimates}\label{boundary}
+
+Use reduced Siegel coordinates $\Omega=X_0+\ii Y$.
+Siegel reduction \cite{Koh} gives bounded $X_0$ and
+\[
+ Y\asymp\operatorname{diag}(y_1,\ldots,y_g),\qquad
+ 0<c\le y_1\le\cdots\le y_g .
+\]
+For the comparison of forms, scale the diagonal to one. The
+trace is fixed and the determinant is bounded below by the
+Minkowski comparison between determinant and diagonal product.
+The Gaussian series give a uniform upper bound for all theta
+constants on a fixed-radius polydisc about any reduced point.
+Also $\norm\theta\ge c$ there at the center. Otherwise pass to
+a subsequence where an initial $s$ diagonal entries stay
+bounded, the others tend to infinity and the leading block
+converges. For characteristics with the last $g-s$ entries of
+$a$ zero, Gaussian domination gives in the limit all the
+lower-dimensional theta constants. They cannot all vanish,
+including for $s=0$ when the limit is one. For $s=g$ use
+compactness. By \eqref{coordinates} and Cauchy estimates,
+after a uniform decrease of radius there is a coordinate
+$Z_*$ nonzero throughout each such polydisc with all ratios
+$Z_j/Z_*$ uniformly bounded.
+
+Take $I_0$ to consist of all characteristics with
+$a=(0,\ldots,0,1/r)$ and arbitrary $b$. The subvector
+$\theta_{I_0}$ is nowhere zero. To check this, evaluate
+$\theta_{0,b}(\Omega,z)$ at $z=\Omega a$. The difference
+from the desired values is a nonzero scalar and phases.
+As functions of $z$, these sections on the lattice
+$\Z^g+r\Omega\Z^g$ have the same multipliers of the $r$th
+power of its principal theta bundle. Fourier orthogonality
+in $b$ gives independence, hence a basis by dimension $r^g$.
+The power is basepoint free, as one can choose $r$ translates
+of the theta divisor avoiding a given point with translating
+points summing to zero.
+
+Let $\sI$ be the finite orbit of $I_0$ under the permutations
+of characteristics. All its subvectors are nowhere zero.
+Define invariant functions on $X(\C)$ by
+\[
+ u=\sum_{I\in\sI}\log\norm{\theta_I}
+       -\frac{|\sI|}{a_0}\log\norm Z-C_0,\qquad
+ v=-\log\norm Z-\frac{a_0}{4}\log\det Y .
+\]
+Indeed $\det Y$ transforms by the reciprocal of
+$|\det(C\Omega+D)|^2$. Choose $C_0$ so $u\le-1$.
+The function $v$ is bounded above. In the reduced region
+$|n_g+1/r|\ge1/r$ for every integer $n_g$. Reserving half
+the Gaussian exponent for summation gives
+\begin{equation}\label{cusp}
+ u\le C-c y_g,\qquad \lambda_{\min}(\Lambda,\Omega)^2\ge c/y_g ,
+\end{equation}
+where the second assertion concerns the shortest nonzero
+vector in the polarized norm. It follows by considering
+$b=0$ and $b\ne0$ in
+\[
+ (a+X_0 b)^tY^{-1}(a+X_0 b)+b^tYb,\qquad a,b\in\Z^g .
+\]
+In particular the upper level sets of $u$ are compact.
+
+\begin{lemma}\label{area}
+Let $X_n^*\to X^*$ be finite, \'etale over the open level
+space $X$, and let $\widehat C$ normalize an irreducible
+projective curve meeting that open part. Use $d_C$ for the
+degree on the curve of the pulled back $L$. Put
+$\omega=-\ddc\log\det Y$ with a positive normalization.
+For a smooth cutoff $\chi_R(u)$ equal to zero below $-2R$,
+one above $-R$, between zero and one and of derivative
+$O(1/R)$, one has for $R\ge1$
+\begin{equation}\label{integrals}
+ \int_{\widehat C^\circ}\omega\ll d_C,\qquad
+ \int_{\widehat C}|\dd\chi_R(u)|^2\ll d_C/R .
+\end{equation}
+Here $\widehat C^\circ$ is the open part and the second
+integral denotes conformal Dirichlet energy.
+\end{lemma}
+\begin{proof}
+Let $\omega_L=\ddc\log\norm Z$. Logarithms of norms of
+holomorphic vectors are plurisubharmonic, so
+\[
+ \ddc u\ge-C\omega_L,\qquad
+ \ddc v+\omega_L=(a_0/4)\omega.
+\]
+Local smooth potentials for $\omega_L$ exist on the whole
+normalized curve by the finite projective map. Adding such
+a potential to $v$ gives a bounded-above subharmonic function
+locally near a missing point. It extends, and the extended
+positive measure has total mass proportional to $d_C$ by
+Stokes. Discarding any point masses proves the first estimate.
+For the second take a smooth convex increasing $b_R$ constant
+below $-3R$, with uniformly bounded derivative and
+$b_R''\ge c/R$ on $[-2R,-R]$. By \eqref{cusp}, $b_R(u)$
+extends as a constant near each missing point. Integrate
+$\ddc b_R(u)$ to zero. The lower bound on $\ddc u$ then
+bounds the integral of $|\dd u|^2$ on the transition region
+by $CRd_C$, as required.
+\end{proof}
+
+We will also need control under conjugacy. After adjoining
+coordinates for an algebraic theta basis to a field $F$ of
+definition, one has
+\begin{equation}\label{archheight}
+ \frac{1}{[F:\Q]}\sum_{\sigma:F\to\C}-u(z^\sigma)
+                \ll 1+h_\Theta(A_z).
+\end{equation}
+At each embedding the algebraic theta vector differs from
+the analytic one by a permutation, phases and common scalar.
+Each subvector norm is at least the smallest nonzero coordinate
+modulus in the analytic frame. Thus $-u$ is bounded by a
+constant plus a fixed multiple of the sum, over nonzero
+algebraic coordinates $t_j$, of
+$\log(\norm{t^\sigma}/|t_j^\sigma|)$. The product formula
+bounds each average by the projective height up to a constant,
+since at finite places the maximum norm divided by the
+coordinate norm is at least one. This proves
+\eqref{archheight} without a common labeling of the subvectors.
+The invariant expression makes sense on each component above
+a conjugate root. Restricting to embeddings over a fixed base
+embedding costs at most its fixed reciprocal weight.
+
+\section{The trace projection and the marked points}\label{mark}
+
+We now prove Proposition~\ref{split} by contradiction. Suppose
+$M$ fails to normalize $H$. Let $\hh=\Lie H$ and take the
+orthogonal projection $\Pi$ onto $\hh$ in $\End V$ for
+$(X,Y)\mapsto\tr(XY)$. The restriction is nondegenerate
+since in a unitary basis for a compact real form the trace
+form there is negative definite. Use the tensor
+\begin{equation}\label{trace}
+ \tau=(1,b_1\Pi)\in\Q\oplus\End(\End V)
+\end{equation}
+with $b_1$ a positive denominator making it integral on
+$\Lambda$. The action on the second summand is conjugation
+by conjugation. It preserves the trace pairing on $\End V$,
+so the stabilizer of $\tau$ in $\GSp$ is exactly the
+normalizer $\N$ of $H$. Indeed preserving the projection is
+equivalent to preserving its image, and a connected subgroup
+in characteristic zero is determined by its Lie algebra.
+We keep the natural dual actions in \eqref{trace} for
+similitudes. Identifications of duals via $\psi$ in norm
+computations need only be symplectically equivariant.
+
+\subsection{A tower over a fixed number field}
+Choose a fixed $a\ge1$ with $p^a\ge3$ and take $d=p^a$
+in Section~\ref{theta}. Enlarge $K$ once to define the base
+marking and its pairing root, arrange that the image lies in
+$D_p$ and make it trivial modulo $p^a$. Define
+\[
+ C_p=\N(\Q_p)\cap
+ \ker\bigl(\GSp(\Lambda_{\Z_p})\to
+                 \GSp(\Lambda/p^a\Lambda)\bigr).
+\]
+The hypothesis gives $\rho_p(G_K)\subset C_p$. For $n\ge a$
+the full markings extending the given base level constitute
+a finite \'etale torsor over $X$. Allow the primitive Weil
+root above the base root to vary. Its group consists of
+similitudes modulo $p^n$ reducing to the identity modulo $p^a$.
+Indeed two such markings differ by a unique such similitude.
+The congruence filtration shows that the order is a power
+of $p$ at most $p^{Cn}$. Quotient on the right by the image
+of $C_p$ and write $X_n$ for the result. Use the normalization
+$X_n^*$ over $X^*$, component by component, and denote the
+pullback of $L$ by $L_n$. This construction keeps $K$ fixed.
+The analytic component given by the standard marking is
+$\Gamma_n\backslash\HHg$, where $\Gamma_n$ consists of
+$\gamma\in\Gamma=\Gamma(p^a)$ reducing into $C_p\bmod p^n$.
+In particular
+\begin{equation}\label{cong}
+ \gamma\tau\equiv\tau\pmod {p^n}\qquad(\gamma\in\Gamma_n).
+\end{equation}
+
+For $t\in\N(\Q_p)$ with multiplier in $1+p^a\Z_p$, let
+$\Lambda_t$ agree with $\Lambda$ away from $p$ and with
+$t\Lambda_{\Z_p}$ at $p$. This lattice is self-dual.
+Write $y_t\in X_n$ for the point with complex structure
+$x$, lattice $\Lambda_t$ and marking given by $t$ modulo
+$p^n$ up to the right action of $C_p$. The multiplier condition
+ensures the fixed root at base level. The underlying base
+marking can vary with $t$. If
+\[
+ p^k\Lambda\subset\Lambda_t\subset p^{-k}\Lambda ,
+\]
+then $p^k\mathrm{id}$ gives an isogeny to the new variety
+pulling the polarization back to $p^{2k}\psi$. Its kernel
+is killed by $p^{2k}$. In particular the points are algebraic.
+For $\sigma\in G_K$ and $b=\rho_p(\sigma)$ we have
+\begin{equation}\label{conjugate}
+                    \sigma y_t=y_{bt}.
+\end{equation}
+To check this, identify rational Tate modules by the isogeny
+divided by $p^k$. The kernel at $p$ corresponds to
+$p^{-k}t\Lambda_{\Z_p}/\Lambda_{\Z_p}$ in the torsion of $A$.
+Conjugation carries it to the lattice with $t$ replaced by
+$bt$. Functoriality on torsion gives the same left multiplication
+on the marked columns in this identification. The pulled back
+polarization determines the target polarization. Away from $p$
+the lattices are unchanged. Both $b$ and $t$ fix $\tau$.
+The use of similitudes absorbs the change of the higher
+pairing root in this formula.
+
+\subsection{Separation at controlled isogeny degree}
+At $z\in\HHg$ let $\kk_z\oplus\pp_z$ be the Cartan decomposition
+of the real symplectic Lie algebra. Take $Z_z\in\kk_z$ to
+generate the Hodge circle with normalization $Jv=[Z_z,v]$
+for the complex structure on $\pp_z$. Write
+$\Psi(z)=Z_z\tau$, with Lie algebra elements acting by the
+differentiated representation. The derivative of $\Psi$ on
+$H(\R)x$ is nonzero at $x$. Otherwise by
+$\Psi(hx)=h\Psi(x)$ every $[X,Z_x]$, $X\in\hh_{\R}$,
+annihilates $\tau$ and belongs to $\Lie\N_{\R}$. These
+brackets therefore normalize $\hh_{\R}$. Jacobi applied to
+$[[X,Y],Z_x]$ and perfectness of $\hh$ now give
+$[\hh_{\R},Z_x]\subset\hh_{\R}$. The Hodge circle and the
+weight scalars then normalize $H_{\R}$. The rational
+minimality of $M$ contradicts our assumption.
+
+Fix a relatively compact chart projecting injectively to the
+base around $x$. On a short real arc in the orbit one linear
+coordinate of $\Psi$ has derivative bounded away from zero.
+Choose $m$ points on this arc in a smaller compact subset
+with spacing in that coordinate at least $2c_0/m$. We
+approximate them by $\gamma_i x$ for $\gamma_i\in H(\Q)$
+preserving $\Lambda$ off $p$, retaining separation $c_0/m$.
+
+Here is the cost of this approximation, following
+\cite[Section~3.3]{MT}. By strong approximation away from $p$
+for the simply connected cover \cite[Theorem~2.3]{Rap}, the
+images of its rational points integral in the indicated
+representation away from $p$ are dense in $H(\R)^\circ$.
+Indeed each nontrivial almost simple factor is split and
+noncompact at $p$. For an almost simple factor over $\Q$
+apply the absolutely almost simple version over its field of
+definition in the restriction of scalars decomposition of
+the simply connected cover, omitting all places above $p$.
+The lattice conditions are compact open
+on the cover at the other finite places, hyperspecial outside
+a finite set, and the real image contains the identity
+component. Choose a sufficiently fine fixed finite net in a
+compact neighborhood of the identity using these images and
+include inverses. If words of length at most $Q_0$ approximate
+the neighborhood to precision $\e$, the logarithm of the
+remaining error is $O(\e)$. In a basis of brackets it is
+a bounded sum of brackets with both entries $O(\sqrt\e)$,
+by distributing square roots of coefficients. The product
+of the corresponding group commutators approximates the
+error to $O(\e^{3/2})$ by Taylor expansion. Replacing each
+exponential by its $\e$ approximation preserves this bound,
+as the first derivatives of the commutator near these points
+are $O(\sqrt\e)$. All correction factors lie in the original
+neighborhood for small $\e$. Each step increases the word
+length by at most a fixed factor. After $O(\log\log m)$
+steps the error is a sufficiently small multiple of $1/m$.
+
+Put $t_i=\gamma_{i,p}^{-1}$, $y_i=y_{t_i}$ and let $z_i$ be
+its projection on $X$. The map $\gamma_i$ identifies
+$\Lambda_{t_i}$ with $\Lambda$ and takes the marking to the
+standard one. Thus $y_i$ is represented by $\gamma_i x$ in
+the standard component at every level. Even the $z_i$ are
+distinct. The $p$-adic norms of the fixed letters and their
+inverses, together with \eqref{isog}, give an integer $k$ with
+\begin{equation}\label{cost}
+ \begin{gathered}
+  1\le k\le C(1+\log m)^C,\qquad
+  p^k\Lambda\subset\Lambda_{t_i}\subset p^{-k}\Lambda,\\
+  h_L(z_i)+h_\Theta(A_{z_i})\le C(k+1).
+ \end{gathered}
+\end{equation}
+
+\section{Energy on the tower and interpolation}
+
+Set $f(z)=\log\norm{\tau}_z\ge0$ using the induced polarized
+norm. This function is invariant under
+$\Gamma_\infty=\Gamma\cap\N(\Q)$. For a real tangent $v\in\pp_z$
+write
+\[
+ \DD f(v)=\Hess f(v,v)+\Hess f(Jv,Jv).
+\]
+Along a holomorphic curve this gives the Laplacian density
+on the image of a real coordinate tangent, since holomorphic
+maps to a K\"ahler manifold are harmonic. Let
+$u_0=\tau/\norm{\tau}_z$, $E_v=\langle vu_0,u_0\rangle_z$,
+$R_v=vu_0-E_vu_0$. The actions of $v$ and $Z_z$ are respectively
+self-adjoint and skew-adjoint. Along $\exp(sv)z$ one computes
+the norm by applying $\exp(-sv)$ to the tensor at $z$. Hence
+\[
+ \dd f(v)=-E_v,\quad
+ \Hess f(v,v)=2\norm{R_v}_z^2,\quad
+ E_{Jv}=-2\langle R_v,Z_z u_0\rangle_z .
+\]
+The last identity applied also to $Jv$, and the uniform
+operator bounds $O(1)$ for $Z_z$ and $O(\norm v)$ for $v$ by
+homogeneity, give $\norm{\dd f}\le C$ and
+\begin{equation}\label{energyform}
+ \begin{aligned}
+ \DD f(v)&\ge c\bigl(\norm{vu_0}_z^2+\norm{(Jv)u_0}_z^2\bigr)\\
+         &\ge c'\bigl(|\dd f(v)|^2+|\dd f(Jv)|^2\bigr).
+ \end{aligned}
+\end{equation}
+On the fixed chart the first derivative of $\Psi$ on a unit
+$v$ and its Hessians on $(v,v)$ and $(Jv,Jv)$ are bounded
+by $C\sqrt{\DD f(v)}$. In fact the first two geodesic terms
+are $[v,Z_z]\tau$ and $[v,[v,Z_z]]\tau$. The first equals
+$-(Jv)\tau$, and the second is a difference of products
+of $v$ and $Jv$ acting on $\tau$. Apply \eqref{energyform}
+and compactness.
+
+\begin{lemma}\label{small}
+For a fixed chart as above, slightly shrunk but still containing
+the selected arc in its interior, write $U_n$ for its standard
+lift. Every irreducible projective curve in $X_n^*$ meeting
+$U_n$, with normalization map $\nu:\widehat C\to X_n^*$,
+satisfies for all sufficiently large $n$
+\begin{equation}\label{smalleq}
+ \int_{\nu^{-1}U_n}\Delta f\le C\exp(-cn)d_C ,
+                  \qquad d_C=\deg_{L_n}C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the cutoff $u$ of Section~\ref{boundary} with
+$R=\exp(\beta n)$ and set $T_0=\e n$ for small fixed
+$\beta,\e>0$. The region
+\[
+ f<2T_0,\quad u>-3R
+ \quad\text{in }\Gamma_\infty\backslash\HHg
+\]
+maps injectively to $\Gamma_n\backslash\HHg$. Indeed, if $z$
+and $\gamma z$ lie there with $\gamma\in\Gamma_n$, the
+difference $\tau-\gamma^{-1}\tau$ is divisible by $p^n$ by
+\eqref{cong} and has norm at most $2\exp(2T_0)$ at $z$.
+By \eqref{cusp} the shortest integral vector has length at
+least $cR^{-1/2}$. The metric has fixed covolume. Minkowski's
+successive minima theorem supplies a real basis of integral
+vectors of length at most $CR^C$. Using $\psi$ for duals,
+contractions against this basis detect a nonzero difference
+by some nonzero integral multiple of $p^n$. Its norm would
+therefore be at least $cp^n R^{-C}$, impossible when
+$2\e+C\beta<\log p$ and $n$ is large. Equality of the tensors
+means $\gamma\in\Gamma_\infty$.
+
+Closed regions with slightly stricter bounds are compact in
+this cover. The condition on $u$ confines the base to a compact
+set. In finitely many compact charts over it the integral
+translates of $\tau$ of bounded norm form a finite set, and
+equal translates correspond to the same sheet by the exact
+stabilizer in \eqref{trace}.
+
+Take $F_{T_0}(s)$ zero for $s\ge T_0+1$ and with derivative
+$\exp(-\eta s)\vartheta(s-T_0)$, where $\vartheta$ is smooth,
+nonincreasing, one below zero and zero above one. On
+$u>-3R$ extend $F_{T_0}(f)$ by zero off the injected region,
+obtaining a smooth $F$ by the compactness just proved.
+Choose $\eta>0$ sufficiently small in \eqref{energyform}.
+For $f\le T_0$ the chain rule gives
+$\DD F(v)\ge\tfrac12\exp(-\eta f)\DD f(v)$.
+On the transition strip $\DD F(v)\ge
+-C\exp(-\eta T_0)\norm v^2$. The gradient is uniformly bounded.
+Pull back to the normalized curve. Integration by parts and
+Lemma~\ref{area} give
+\[
+ \left|\int\chi_R(u)\Delta F\right|
+ \le\norm{\dd\chi_R(u)}_2
+           \norm{\dd F}_{2,\operatorname{supp}\chi_R}
+ \ll R^{-1/2}d_C .
+\]
+There is no boundary term since the cutoff vanishes near
+the missing points. On $U_n$ the values of $f$ are uniformly
+bounded and $\chi_R=1$. The transition strip can contribute
+at worst $-C\exp(-\eta T_0)d_C$ by \eqref{integrals}.
+Both losses decrease exponentially, proving \eqref{smalleq}.
+\end{proof}
+
+\begin{proposition}\label{jets}
+For $n=\lceil c_2\log m\rceil$ with $c_2$ sufficiently large,
+one fixed positive power of $L$, again denoted by $L$, gives
+a surjection for all sufficiently large $D$ with $m$ fixed.
+Writing $I_{y_i}$ for the maximal ideal, this map is
+\begin{equation}\label{surj}
+ H^0(X_n^*,L_n^D)\longrightarrow
+ \bigoplus_{i=1}^m (L_n^D)_{y_i}/
+             I_{y_i}^{D}(L_n^D)_{y_i}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Near each $y_i$ take $\log\norm{z-y_i}$ cut off smoothly at
+a fixed small radius in the chart, using chart coordinates.
+Multiply by $\phi(m(\Psi(z)-\Psi(y_i)))$ where $\phi$ is smooth,
+between zero and one, one near zero and supported in the ball
+of radius $c_0/4$. The latter supports are disjoint by the
+separation in Section~\ref{mark}. Extend the sum by zero.
+Away from its poles the Levi form on a unit $v$ is bounded
+below by
+\[
+                       -C-Cm^C\DD f(v).
+\]
+Indeed the logarithm is plurisubharmonic and the spatial
+cutoff costs a bounded amount. Where derivatives of $\phi$
+occur, Lipschitz continuity of $\Psi$ gives distance at least
+$c/m$ to the pole. The logarithm and its first derivative
+then cost at most a power of $m$. The derivative bounds after
+\eqref{energyform} give errors bounded by a fixed power of
+$m$ times $\DD f(v)+\sqrt{\DD f(v)}$. Completing the square
+gives the stated estimate.
+
+On the normalization a branch $z-y_i=t^e a(t)$ with
+$a(0)\ne0$ contributes an atom of mass $2\pi e$ for the
+ordinary Laplacian. Summing over branches gives $2\pi$ times
+the curve multiplicity. The total mass on the compact curve
+is zero. By \eqref{integrals} and Lemma~\ref{small} we get
+\[
+ \sum_i\mult_{y_i} C\le C'(1+m^{C'}\exp(-cn))d_C .
+\]
+Curves missing the centers satisfy this automatically.
+Choose $c_2$ first, then replace $L$ once by a power making
+$d_C$ at least three times the multiplicity sum.
+
+Blow up the smooth points $y_i$, with map $b$ and exceptional
+divisor $E$. In additive notation $b^*L_n-2E$ is nef by the
+curve inequality on strict transforms and by positivity on
+exceptional fibers. For sufficiently small rational $t>0$
+the class $b^*L_n-tE$ is ample, so $b^*L_n-E$ is ample by
+convexity. In dimension one use the point divisor directly.
+Serre vanishing and the pushforward of $\mathcal O(-DE)$
+give \eqref{surj}, since the pushforward is the $D$th power
+of the ideal of the centers and higher direct images vanish
+for large $D$. No uniform threshold in $D$ is needed.
+\end{proof}
+
+\section{The determinant and local estimates}
+
+From now on $n$ and the power of $L$ have been chosen as in
+Proposition~\ref{jets}. We fix $m$, the points and the level
+before taking any limit in $D$. The map given by the pullback
+of the coordinates $Z$ to $X_n^*$ is finite by Lemma~\ref{finite}.
+Its direct image of the structure sheaf is coherent on
+projective space. Choose a surjection onto this sheaf from a
+finite sum of $\mathcal O(-d_j)$. Twisting and applying Serre
+vanishing to the kernel proves that for large $D$ all sections
+of $L_n^D$ are spanned by fixed generators of degrees $d_j$
+times monomials of degrees $D-d_j$ in the $Z$ coordinates.
+The list of generators may depend on the level.
+
+Choose once and for all a finite collection of smooth affine
+charts on the base $X$. Use a nonzero coordinate $Z_{j_i}$
+as frame on the chart of $z_i$, \'etale parameters $s$ of
+length $N$, and auxiliary coordinates $w$ with equations
+$Q(s,w)=0$ and $\det Q_w\ne0$. Such charts are obtained by
+the Jacobian criterion, shrinking to principal opens.
+Include the ratios $Z_j/Z_{j_i}$ and inverses of any required
+nonvanishing functions among the auxiliary coordinates.
+Write $s=s(z_i)+\xi$ on the branch through $y_i$. Let
+\[
+ s_D=\binom{D-1+N}{N},\qquad r_D=m s_D .
+\]
+By \eqref{surj} one can select $r_D$ sections $S_j$ of the
+monomial form above such that
+\begin{equation}\label{det}
+ a_D=\det\left(
+   [\xi^\nu]\left(S_j/Z_{j_i}^D\right)(s(z_i)+\xi)
+      \right)_{(i,\nu),j}\ne0,\qquad |\nu|<D .
+\end{equation}
+All $a_D$ lie in a single number field $F\supset K$ containing
+the coefficients, the finitely many centers and generators,
+and chosen lifts as needed. Indeed the expansion coefficients
+are obtained by formal \'etaleness. Although the choice of
+columns can vary with $D$, the field $F$ stays fixed.
+
+Normalize absolute values to extend the usual rational ones.
+At finite $v$ use weights $w_v=[F_v:\Q_v]/[F:\Q]$ with the
+rational place understood, and count every embedding into
+$\C$ with weight $1/[F:\Q]$. For each base chart and point
+let $B_{iv}$ be the maximum of one and the absolute values of
+the coefficients of the fixed equations, coordinates of $z_i$,
+inverted denominators and the inverse Jacobian determinant.
+Include two in the maximum at infinity. Then
+\begin{equation}\label{hcost}
+                   \sum_v w_v\log B_{iv}\le C(k+1).
+\end{equation}
+Indeed each of the finitely many rational functions used on
+the base is locally a ratio of sections of a fixed power of
+an ample line, using finitely many smaller opens if needed.
+Their heights and those of their reciprocals where defined
+are bounded by $Ch_L(z_i)+C$ by the usual height inequalities.
+Use \eqref{cost}. This step involves no high-level generator.
+
+\begin{lemma}\label{loc}
+Let $A_{iv}(D)$ be the maximum of one and the absolute values
+at $v$ of all entries in the block for $i$ in \eqref{det}.
+Then
+\begin{equation}\label{local}
+ \limsup_{D\to\infty}\frac{\log A_{iv}(D)}{D}
+ \le C\bigl(\log B_{iv}+n\,\mathbf1_{v\mid p}\bigr).
+\end{equation}
+For fixed $m,n,F$ only finitely many places have
+$A_{iv}(D)>1$ for any $i,D$.
+\end{lemma}
+\begin{proof}
+Write $B=B_{iv}$. Translate the equations to the base point
+and multiply on the left by the inverse Jacobian matrix in
+$w$ there. Solve for the linear displacement of $w$. Every
+remaining monomial contains a parameter displacement or at
+least two auxiliary displacements. The coefficients are
+bounded by $B^C$, by cofactors and the fixed equations. At
+finite places the ultrametric bound incurs no numerical
+factor, even for $B$ arbitrarily close to one.
+
+For $B>1$ choose the auxiliary radius $B^{-M_0}$, then the
+parameter radius $B^{-M_1}$ with $M_1$ sufficiently large
+relative to $M_0$. The right hand side sends this auxiliary
+ball to itself and contracts there. In fact the terms without
+parameters are $O(B^{C-2M_0})$ with derivatives bounded by
+a fixed constant times $B^{C-M_0}$, and the other terms
+and their auxiliary derivatives are bounded by a fixed
+constant times $B^{C-M_1}$. At infinity absorb constants
+using $B\ge2$, and at finite places use the Gauss norm with
+constant one. Conditions defining the principal opens persist
+by the added inverses. For $B=1$ at a finite place take any
+radius less than one in the value group for both sets of
+variables, and let it increase to one later. The resulting
+ratios on the base are bounded by $B^C$.
+
+At infinity lift a slightly smaller closed polydisc to the
+level through the specified center by covering theory. At
+finite places work over the completed algebraic closure.
+Lift first to full level. A composition series of the finite
+$p$-group gives $O(n)$ cyclic torsors of order $p$ in
+succession. On a closed polydisc each is given by extracting
+a $p$th root of a unit, by the Kummer sequence and factoriality
+of the Tate algebra, which implies trivial Picard group.
+A unit normalized to one at the center has nonconstant part
+of Gauss norm strictly less than one in unit-disc coordinates
+\cite[Sections~5.1.3 and 5.2.6]{BGR}. For $v\nmid p$ Hensel
+iteration preserves the radius. For $v\mid p$ shrink the
+radius by $p^{-3}$ at each step. The nonconstant part then
+has norm less than $|p|_v^2$ and Newton iteration applies.
+Choose the root giving the prescribed lift at the center and
+project to the quotient level. The total extra loss of log
+radius is $O(n)\mathbf1_{v\mid p}$.
+
+On the lifted closed discs the finitely many generator sections
+in their frames have bounded norms, with bounds allowed to
+depend on the point, level, place and radius. Monomials cost
+at most $B^{CD}$. Cauchy estimates or Gauss norms now give
+\eqref{local}, since $|\nu|<D$. For $B=1$ let the initial
+radius tend to one after the upper limit. Finally spread out
+the charts, levels on the open part, points, parameters,
+frames and generators over a localization of the integers of
+$F$. Outside a finite set, the formal expansions are integral
+by \'etaleness, for every monomial degree. This proves the
+last assertion and permits summation of the local upper
+limits.
+\end{proof}
+
+\section{Conjugate markings and the product formula}\label{finalsec}
+
+\begin{lemma}\label{count}
+Among the embeddings $F\hookrightarrow\C$ extending the fixed
+embedding of $K$, a subset of total absolute weight at least
+$1/(2[K:\Q])$ has the following property. For each retained
+embedding there are
+\begin{equation}\label{many}
+                   q\ge c\,m/(k+1)^C
+\end{equation}
+conjugate centers in the image of one polydisc under one
+marking map $\HHg\to X_n(\C)$. The disc has a fixed radius,
+and on the concentric disc of twice that radius a common
+$Z_*$ is nonzero and all $Z_j/Z_*$ are uniformly bounded.
+The selected periods have $cI\le\Im\Omega\le C(k+1)I$.
+\end{lemma}
+\begin{proof}
+By \eqref{cost} and \eqref{archheight} the average of
+$-u(z_i^\sigma)$ over the indicated embeddings is at most
+$C(k+1)$ for each $i$. We may average in a larger field first
+since the function descends to the base. Mark an index as good
+when this quantity is at most four times the common bound.
+The average number of bad indices is at most $m/4$. Hence at
+least half the embeddings have at least $m/2$ good indices.
+By \eqref{cusp} their reduced periods have bounded real part
+and the asserted imaginary part bounds.
+
+For each retained embedding take a single extension
+$\sigma\in G_K$, common to all points. By \eqref{conjugate}
+the marked conjugates are $y_{t'}$, where $t'=bt_i$ and
+$b=\rho_p(\sigma)$. Choose $\delta\in\Sp(V,\psi)(\Q)$ taking
+$\Lambda_{t'}$ to $\Lambda$ by choosing symplectic bases,
+and reduce $\delta x$ by an integral symplectic change.
+In these coordinates the marking is
+$a_p=\delta t'\in\GSp(\Lambda_{\Z_p})$. One has
+\begin{equation}\label{tensorcount}
+                         a_p\tau=\delta\tau
+\end{equation}
+since $t'$ fixes $\tau$. This is an integral rational tensor.
+At $p$ use the left side and the natural action on
+$\End(\End V)$ including the inverse matrices. At every
+other prime $\delta$ preserves the lattice. The polarized
+norm at $\delta x$ is the fixed $\norm{\tau}_x$. The formula
+for the norm preceding Lemma~\ref{area} and the reduced
+bounds on $Y$ bound every ordinary tensor coordinate by
+$C(k+1)^C$, since the tensor degree is fixed. There are at
+most $C(k+1)^C$ such integral tensors.
+
+For two markings giving the same tensor and the same
+residue modulo $p^a$, $a_{p,2}^{-1}a_{p,1}$ belongs to
+$C_p$ by \eqref{tensorcount} and the exact stabilizer.
+They therefore define the same map from $\HHg$ to the
+quotient level by right multiplication of markings.
+The residue has only a fixed finite number of possibilities.
+In particular this count is independent of $n$, even when
+the individual markings have nontrivial multiplier.
+For each map the bounded coordinate region is covered by
+$C(k+1)^C$ polydiscs of fixed small radius centered at reduced
+points. For example choose a maximal separated subset and
+compare volumes of disjoint smaller discs. The estimates in
+Section~\ref{boundary} give the common frame on each doubled
+disc. Pigeonholing gives \eqref{many}.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{split}]
+At a retained embedding express the conjugated columns on
+the common outer disc in the frame $Z_*^D$. Their norms are
+at most $\exp(CD+o(D))$, by the monomial form and boundedness
+of the fixed generators. Here and below $o(D)$ is for fixed
+$m,n,F$ and fixed local data. In the period coordinates at
+the center of this disc truncate the Taylor expansions to
+total degree less than
+\[
+                P_0=\lfloor\alpha q^{1/N}D\rfloor .
+\]
+Choose a sufficiently small fixed $\alpha>0$. For large $D$
+the number of retained monomials
+$\binom{P_0-1+N}{N}$ is at most $q s_D/2$.
+On the concentric disc of $3/2$ times the inner radius,
+Cauchy estimates and summation of the geometric tail bound
+the remainders by $\exp(CD-cP_0+o(D))$.
+
+To pass back to the algebraic parameters in \eqref{det},
+shrink the archimedean parameter discs of Lemma~\ref{loc}
+by a further factor $1/(C(k+1))$. Indeed, lift the original
+parameter disc to $\HHg$ through the selected reduced period
+$\Omega_i=X_i+\ii Y_i$. Composition with the chosen marking
+map gives the prescribed lift by uniqueness. Put
+\[
+ U_i=Y_i^{-1/2}(\Omega-X_i)Y_i^{-1/2},\qquad
+ W_i=(U_i-\ii I)(U_i+\ii I)^{-1}.
+\]
+The Cayley transform $W_i$ is bounded and vanishes at the
+center. On a relative radius $r_0$ its norm is $O(r_0)$ by
+Schwarz on complex lines. Inverting the transformation for
+small $r_0$ gives
+$\norm{\Omega-\Omega_i}\le C(k+1)r_0$.
+This places the shrunk discs inside the intermediate disc.
+
+The frame change $(Z_*/Z_{j_i})^D$ costs at most $B_{iv}^{CD}$
+on the parameter disc. Taking jets by Cauchy estimates gives
+for the $q s_D$ selected rows a sum of approximate and error
+rows. The approximate entries are bounded by
+\[
+     \exp\{CD(\log B_{iv}+\log(k+2))+o(D)\},
+\]
+and the errors have the additional factor $\exp(-cP_0)$.
+The approximate block factors through a common polynomial
+space. Explicitly, its left matrix has entries
+\[
+ [\xi^\nu]\left(
+   (Z_*/Z_{j_i})^D(\xi)\,
+   (\Omega_i(\xi)-\Omega_*)^\beta\right),\qquad |\beta|<P_0 ,
+\]
+where $\Omega_*$ is the common center and $\Omega_i(\xi)$
+the lift at $i$. The right matrix consists of the retained
+Taylor coefficients of the columns. The left matrix can
+vary by row, but the common index $\beta$ shows that the
+rank is at most $q s_D/2$.
+
+Expand the determinant by multilinearity in these rows.
+Each surviving term requires at least $q s_D/2$ error rows.
+The logarithm of the number of terms including permutations
+is $O(r_D\log r_D)=o(r_DD)$. Compared with the ordinary
+local upper bounds, allowing $C r_DD\log(k+2)$ extra at
+infinity, each retained embedding thus contributes a saving
+of at least
+\[
+                      c q^{1+1/N}s_D D
+\]
+for large $D$. All other rows are bounded by \eqref{local}.
+At finite places use the ultrametric determinant inequality.
+Now divide the product formula
+$\sum_v w_v\log|a_D|_v=0$ by $r_DD$. Keep $m,n,F$ fixed and
+let $D$ tend to infinity. The finite set assertion of
+Lemma~\ref{loc}, \eqref{hcost}, the positive weight in
+Lemma~\ref{count} and \eqref{many} give
+\[
+      0\le C\bigl(k+n+1+\log(k+2)\bigr)
+               -\frac{c\,m^{1/N}}{(k+1)^C}.
+\]
+Finally let $m$ tend to infinity. The bound \eqref{cost} and
+$n=O(\log m)$ give the contradiction. In this order of
+limits neither the field degree, the generator heights nor
+the threshold for \eqref{surj} require a bound uniform in $m$.
+\end{proof}
+
+Together with Theorem~\ref{pure} this gives the period
+implication under the stated path input and the preceding
+normalizer argument. For 1-motives the transition from a
+joint abelian part to its mixed extensions uses the separate
+relative theorem of \cite{One}. Higher path objects there
+require additional realization and arithmetic hypotheses.
+
+\begin{thebibliography}{99}
+\bibitem{Andre}
+Y. Andr\'e, \emph{A note on 1-motives},
+\href{https://arxiv.org/abs/1807.09121v2}{arXiv:1807.09121v2} (2018).
+
+\bibitem{ABV}
+J. Ayoub and L. Barbieri-Viale, \emph{Nori 1-motives},
+\href{https://arxiv.org/abs/1206.5923v1}{arXiv:1206.5923v1} (2012).
+
+\bibitem{BGR}
+S. Bosch, U. G\"untzer and R. Remmert, \emph{Non-Archimedean
+analysis}, Grundlehren Math. Wiss. 261, Springer, Berlin, 1984.
+
+\bibitem{Cau}
+F. Caucci, \emph{The basepoint-freeness threshold and syzygies
+of abelian varieties}, preprint, \href{https://arxiv.org/abs/1902.07774v2}{arXiv:1902.07774v2} (2020).
+
+\bibitem{Comm}
+J. Commelin, \emph{The Mumford--Tate conjecture for products of
+abelian varieties}, Algebr. Geom. \textbf{6} (2019), 650--677.
+We use the numbering of \href{https://arxiv.org/abs/1804.06840}{arXiv:1804.06840}.
+
+\bibitem{Del}
+P. Deligne, \emph{Hodge cycles on abelian varieties}
+(notes by J. S. Milne), in \emph{Hodge cycles, motives, and
+Shimura varieties}, Lecture Notes in Math. 900, Springer,
+Berlin, 1982, 9--100.
+
+\bibitem{Fal}
+G. Faltings, \emph{Endlichkeitss\"atze f\"ur abelsche
+Variet\"aten \"uber Zahlk\"orpern}, Invent. Math. \textbf{73}
+(1983), 349--366. Erratum, \textbf{75} (1984), 381.
+
+\bibitem{One}
+K. Jiang, \emph{Period fields of 1-motives, common logarithms
+and integrals of the third kind}, companion manuscript, 2026.
+
+\bibitem{Koh}
+W. Kohnen, \emph{\href{https://www.mathi.uni-heidelberg.de/~kohnen/siegel2.pdf}{A short course on Siegel modular forms}},
+POSTECH lectures, 2007.
+
+\bibitem{Mil}
+J. S. Milne, \emph{\href{https://www.jmilne.org/math/xnotes/svi.pdf}{Introduction to Shimura varieties}}, revised September 16, 2017.
+
+\bibitem{MT}
+OpenAI, \emph{\href{\upstream/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{The Mumford--Tate conjecture for abelian varieties}}, preprint dated December 9, 2026, December 11 release.
+
+\bibitem{OAI}
+OpenAI, \emph{\href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence}{Math, Lean sources for the transcendence theorems}},
+Lean source tree in \code{openai/math}, revision\newline
+\code{0a7d702ba75db81ba09de7600adeefcd637588c1}.
+
+\bibitem{Paz}
+F. Pazuki, \emph{Theta height and Faltings height}, Bull.
+Soc. Math. France \textbf{140} (2012), 19--49.
+\href{https://arxiv.org/abs/0907.1458v2}{arXiv:0907.1458v2}.
+
+\bibitem{Rap}
+A. S. Rapinchuk, \emph{\href{https://library.slmath.org/books/Book61/files/70rapi.pdf}{Strong approximation for algebraic groups}}, in
+\emph{Thin groups and superstrong approximation}, MSRI
+Publications 61, 2013, 269--298.
+\end{thebibliography}
+\end{document}

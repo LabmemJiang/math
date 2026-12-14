@@ -1,0 +1,553 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathcal N}
+\newcommand{\gl}[1]{\langle #1\rangle}
+\newcommand{\gr}{\operatorname{gr}^{W}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\acl}{\operatorname{acl}}
+\newcommand{\ecl}{\operatorname{ecl}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\oa}{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}
+\setlength{\emergencystretch}{1.3em}
+\title[A stable Stokes criterion for periods]{Rational functions and a stable Stokes criterion for periods}
+\author{Kenan Jiang}
+\date{December 14, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Rational functions and a stable Stokes criterion for periods}}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We give a test for the period conjecture over the algebraic numbers
+using rational functions over the rationals. A vanishing cube integral
+must become a sum of partial derivatives with zero boundary terms after
+adjoining some pairs of variables and multiplying by a fixed positive
+weight in each pair. We show that the existence of such an identity for
+an individual integrand is equivalent to vanishing of its formal period.
+The proof uses the cubical Betti model, a transfer from \'etale to
+Zariski neighbourhoods in two extra dimensions, and a descent argument
+which isolates one algebraic conjugate. The descent of an identity costs
+at most one additional pair.
+\end{abstract}
+\maketitle
+
+\section{The test}
+
+Put $k=\overline{\Q}\subset\C$. For $\Q\subset F\subset k$ and
+$n\ge0$ write $K_n=\{z\in\C^n:\max_j |z_j|\le1\}$, with $K_0$ a point, and
+\[
+\begin{split}
+R_n(F)&=\{P/Q:P,Q\in F[z],\ Q(z)\ne0\text{ for all }z\in K_n\},\\
+S_n(F)&=\sum_{j=1}^n\partial_j\big(z_j(1-z_j)R_n(F)\big),\\
+I_n(f)&=\int_{[0,1]^n} f(z)\,\dd z_1\cdots\dd z_n,\qquad
+ L(s)=\frac{16}{4+s^2}+\frac{24}{9+s^2}.
+\end{split}
+\]
+We write $R_n,S_n$ when $F=k$. Let $\mathcal X$ be the torsor of
+tensor isomorphisms from de Rham to Betti realization (extended to $k$)
+for rational Nori motives over $k$. By the period conjecture we mean
+injectivity of evaluation on $k[\mathcal X]$ at the actual comparison.
+For $f\in R_n$ write $\mathcal I(f)$ for the formal period of its volume
+form against the oriented real cube, relative to the coordinate faces.
+The construction is recalled in Section~\ref{sec:dR}.
+
+\begin{theorem}\label{th:test}
+For $f\in R_n(\Q)$ one has $\mathcal I(f)=0$ if and only if there
+are $m\ge0$ and $r_j\in R_{n+2m}(\Q)$ such that
+\begin{equation}\label{eq:basic}
+ f(z)\prod_{\nu=1}^m L(s_\nu)
+ =\sum_{j=1}^{n+2m}\partial_{w_j}\big(w_j(1-w_j)r_j(w)\big),
+ \qquad w=(z,t_1,s_1,\ldots,t_m,s_m).
+\end{equation}
+The period conjecture is equivalent to the assertion that such an
+identity exists whenever $I_n(f)=0$, for all $n$ and all $f\in R_n(\Q)$.
+If an identity for a rational $f$ is given over $k$ with $m$ pairs,
+then one exists over $\Q$ with at most $m+1$ pairs.
+\end{theorem}
+
+The variables $t_\nu$ are available for taking primitives. Every
+certificate can be checked by clearing denominators and testing
+nonvanishing on closed polydiscs by real quantifier elimination.
+Integrating the identity gives $I_n(f)=0$, since $I_1(L)=2\pi$.
+
+Ayoub's formulation \cite[Definitions 9--10 and Proposition 11]{AK}
+allows algebraic functions holomorphic near the closed polydisc.
+Our reduction to rational functions uses his Betti model and the
+comparison of Choudhury and Gallauer. We specify the input and
+orientations in Section~\ref{sec:betti}. The two further steps are
+geometric transfer and coefficient descent. The latter must respect
+the whole complex polydisc. Taking traces of arbitrary primitives
+can introduce poles.
+
+\section{The Betti model and its transitions}\label{sec:betti}
+
+A marked neighbourhood in dimension $d$ is an affine \'etale
+$U\to\A_k^d$ with a holomorphic section $u$ on a neighbourhood of
+$K_d$, considered as a germ along $K_d$. Let $\partial U$ be the
+inverse image of the union of the faces $z_j=0,1$. Use pullback
+along refinements preserving the section, and put
+\[
+ T_d=\varinjlim_{(U,u)} H^d(U,\partial U;\Q),\qquad
+ T_d^{\rm Zar}=\varinjlim_U H^d(U,\partial U;\Q)
+\]
+where the second limit uses principal opens of affine space containing
+$K_d$. Cohomology without a subscript denotes singular cohomology.
+Fibre products give common refinements. An open in such an affine
+neighbourhood containing the marked compact set admits a principal
+refinement containing that set. Indeed take generators of the ideal
+of the complement. On a slightly larger open polydisc the pullbacks
+generate the unit ideal. Cartan's theorem B gives holomorphic
+coefficients for a linear combination equal to one. Approximate them
+uniformly on $K_d$ by polynomials over $k$ and take the nonvanishing
+locus of the resulting combination. This also permits equalizing
+parallel maps, whose equality locus is open and closed over an
+\'etale separated target.
+
+Write $\iota\in H^1(\A^1,\{0,1\})$ for the class of value one on
+the interval. Let
+\[
+ \xi=e^{\pi i/4},\quad g_j(s)=\xi^j(1+(\xi-1)s),\quad
+ a(s)=g_0(s)^8,\quad Y=\A^1_t\times D(g_0)_s .
+\]
+Here $D$ denotes a principal open. Since $|\xi-1|<1$, $Y$ contains
+$K_2$. Pull back the positive winding class of $(\mathbb G_m,1)$
+by $a$ to get $\theta\in H^1(D(g_0),\{0,1\})$. Put
+$\beta=\iota\boxtimes\theta$. We use the Betti basis of every twist,
+so $x\boxtimes\beta$ acquires the additional twist $(1)$ when used
+as a transition.
+
+\subsection{Comparison input}
+Write $H$ for the group of the Betti fibre functor. We use the
+stable Betti description of Ayoub \cite[\S\S2.2.4--2.2.5, (66)--(74),
+Theorem 2.67 and Corollary 2.74(b)]{Ay}, together with the Hopf
+comparison of \cite[Theorem 9.1 and the proof of Theorem 9.3,
+(9.4)--(9.5)]{CG}. More precisely, the input is the identification
+of the regular comodule with the degree-zero Betti homology of the
+cubical model of the right adjoint applied to the unit. It uses the
+normalized truncations and the spectrum shifts of (9.4) there.
+We describe explicitly how we read this identification. At
+truncation $d$ and shift $q\ge0$ the term is $T_d(q)$. Its two maps
+in the filtered system are
+\begin{equation}\label{eq:two}
+\begin{array}{lll}
+(d,q)\to(d+1,q),& b(x)=\iota\boxtimes x,\\
+(d,q)\to(d+2,q+1),& c(x)=x\boxtimes\beta .
+\end{array}
+\end{equation}
+The map to $\Q[H]$ on a representative $v$ is
+\begin{equation}\label{eq:coeff}
+ h\longmapsto\lambda_u(hv),\qquad
+ \lambda_u(v)=\langle u_*[0,1]^d,v\rangle .
+\end{equation}
+
+Here are the checks on these conventions. In (9.4) the relative
+internal Hom at the top of the truncation gives the derived dual of
+the relative chain object, shifted by $-d$ and twisted by $(q)$
+after the shift $2q-d$ and stabilization. Its zeroth Betti homology
+is the stated cohomology, with a positive twist
+\cite[pp.~45--46]{CG}. The normalized next column omits the first
+$1$-face. Write $B$ for the other faces and $D$ for the omitted
+one. Increasing the truncation induces the connecting map for
+\[
+ R\Gamma(U,\partial U)\to R\Gamma(U,B)
+   \to R\Gamma(D,D\cap B)\to R\Gamma(U,\partial U)[1].
+\]
+Indeed lift a cocycle of the last face term to the missing-face
+column and subtract its total coboundary. The new top representative
+is the connecting cocycle. Pulling a representative back along the
+projection forgetting the first coordinate gives the product
+description of $b$. We orient the columns by the real cubes.
+
+For the spectrum map in \cite[(66)--(70)]{Ay} we use the following
+degree-one cubical cycle of maps to $\PP^1$ on $Y$,
+\[
+ \sum_{j=0}^7
+ \big([tg_j(s)]-[t\xi^j]-[g_j(s)/t]+[\xi^j/t]\big).
+\]
+The maps in each face restriction cancel. At $s=1$ this uses cyclic
+permutation. On the square, radial cones over the octagon give the
+inside and the oppositely parametrized outer cones give the outside
+with the compensating sign. An interior regular value in the first
+sector has one preimage of positive orientation for $(t,s)$.
+More generally the degree on the interval times a closed loop about
+the missing point of $D(g_0)$ is eight, since each $g_j$ winds once.
+This also follows from the boundary map for the two affine charts of
+$\PP^1$. The two chains just used form a basis in relative degree
+two by K\"unneth. Thus pullback of the orientation class gives precisely
+$\beta$, with values $1,8$. The shift first appends the degree-two
+class on $(\PP^1,\infty)$, then pulls back along this cycle in the
+last two coordinates. All new face restrictions already vanish.
+This gives $c$ and cancels the extra Tate twist.
+
+Finally, the counit in \cite[(72)--(74)]{Ay} restricts the algebraic
+model to the analytic disc. At the top term this is pullback by
+$u$, since restriction commutes with every face. The analytic
+relative cohomology is identified with $\Q$ by the cube and both
+transitions preserve this identification. To pass from the left
+comodule convention of \cite[Appendix C]{CG} to a left action, flip
+the coaction and apply the antipode to its Hopf factor. Inverting
+the argument of the resulting regular functions gives
+$(h\cdot f)(y)=f(yh)$, preserving the counit. An equivariant map
+$i$ now satisfies $i(v)(h)=i(hv)(1)$, which gives
+\eqref{eq:coeff}.
+
+\subsection{One transition suffices}
+In $T_{d+1}$ one has $x\boxtimes\iota=b(x)$. To see this, let
+$\delta_j$ be the connecting map for the $j$th $1$-face, retaining
+the other coordinates in order. Multiply two adjacent coordinates
+to map the larger polydisc to the smaller one. The pullback of a
+relative class restricts trivially on all faces except the two
+corresponding $1$-faces. On those it gives the same class, vanishing
+relatively on their intersection. The sum of their two connecting
+images is zero, since this boundary class extends. This computation
+can be made with cochains vanishing on the entire smaller boundary,
+on the pullback neighbourhood. Hence
+$\delta_j=(-1)^{j-1}b$. On the last face the product differential
+gives $\delta_{d+1}(x)=(-1)^d x\boxtimes\iota$, as claimed.
+
+Let $a_*$ append $\theta$ on the right with one extra twist.
+Then $ba_*=a_*b=c$. Restrict to the cofinal terms $d\ge q$.
+Replacing $c$ by $a_*$ leaves the colimit unchanged, since already
+$[a_*x]=[ba_*x]=[cx]=[x]$ in the first limit. In the coordinates
+$(d-q,q)$ the new diagram is the product order on $\mathbb N^2$,
+including zero. Every ray $(d+2m,q+m)$ in the original coordinates
+with $d\ge q$ is now cofinal. In particular
+\begin{equation}\label{eq:diag}
+ \varinjlim_{p,c} T_{2p}(p)\ \simeq\ \Q[H]
+\end{equation}
+with the maps \eqref{eq:coeff}. The use of both transitions before
+passing to this diagonal is essential.
+
+\section{Transfer in two extra variables}
+
+\begin{lemma}\label{lem:transfer}
+The kernel of $T_d^{\rm Zar}\to T_d$ is killed by $c$, and every
+element of $cT_d$ comes from $T_{d+2}^{\rm Zar}$.
+\end{lemma}
+
+\begin{proof}
+We work with a refinement $\pi:(V,v)\to(U,u)$ of affine marked
+neighbourhoods. We shall construct a principal open
+$W\subset U\times Y$ containing the marked set and a map
+\[
+ S:H^j(V,\partial V)\longrightarrow H^{j+2}(W,\partial W)
+\]
+such that
+\begin{equation}\label{eq:pull}
+ S(\pi^*x)=(x\boxtimes\beta)|_W,\qquad
+ S(y)|_{W'}=(y\boxtimes\beta)|_{W'}
+\end{equation}
+on a further marked open $W'\subset W\times_U V$ for the second
+identity. Taking $U$ principal in affine space gives the assertion.
+For the kernel choose a refinement killing $x$, and for the image
+start with any representative $y$, allowing $U=\A^d$.
+
+\smallskip\noindent
+\emph{Separating a branch.}
+Take the integral components containing the sections. By Zariski's
+main theorem \cite{ST}, $V$ is open in an integral finite model
+$\overline V=\operatorname{Spec} B$ over $U=\operatorname{Spec} A$.
+For any $0<\delta<1/4$ there exists an $h\in B$, primitive for the
+extension of function fields, such that on all fibres over $u(K_d)$
+\[
+ |h(v(z))|<\delta,\qquad
+ |h(y)-1|<\delta\quad(y\ne v(z),\ \bar\pi(y)=u(z)).
+\]
+Indeed the graph of $v$ in the finite analytic space over a slightly
+larger open polydisc obtained by pullback along $u$ is open and
+closed, by \'etaleness there and separatedness. The function zero
+on that graph and one elsewhere is holomorphic. Module generators
+of $B$ over $A$ generate the finite analytic direct image after
+base change, as is seen from a finite presentation. Cartan's theorem
+B on the polydisc thus expresses this function as a linear combination
+of those generators with holomorphic coefficients on the base.
+Approximate the coefficients by polynomials over $k$ in the disc
+coordinates, using compactness of the finite inverse image.
+A small constant linear combination of the generators can then be
+added to separate all distinct embeddings of the function field,
+by avoidance of finitely many proper affine subspaces.
+
+Write $P(T)=\sum_{j=0}^r a_jT^j$, $a_r=1$, for the minimal polynomial
+of $h$. Its coefficients belong to $A$ by normality. The finite
+birational map $\overline V\to\{P=0\}$ is onto. On each marked
+fibre exactly one root, counted with multiplicity, has modulus below
+$1/2$. Indeed no root meets that circle, so the count is constant.
+Generically all roots are distinct and the count is one there,
+since the section on the open polydisc is locally biholomorphic.
+Thus the coefficients on the marked set tend uniformly, as
+$\delta\to0$, to those of $T(T-1)^{r-1}$. The small root lies in
+the \'etale locus of $\{P=0\}\to U$. Normality there gives an
+inverse to the finite birational map. Shrinking this locus we have
+an open $G$ containing the whole small-root graph and mapping to $V$.
+
+\smallskip\noindent
+\emph{A divisor with fixed boundary class.}
+Set $b_0=1+t(a-1)$ and $c_0=1+t(a^{-1}-1)$ on $Y$.
+On $\partial Y$ one has $b_0 c_0=1$. For a small positive rational
+$\epsilon$ set
+\[
+ F=P(\epsilon b_0),\qquad
+ R=a_1+\sum_{j=2}^r a_j\epsilon^{j-1}b_0^{j-1}
+        +\epsilon^{-1}a_0 c_0 .
+\]
+Along the new faces $F=\epsilon b_0R$. Uniform bounds on the roots
+first allow us to choose $\epsilon<1/2$ so that $|\epsilon b_0|<1/2$
+and the displayed sum has modulus below $1/4$ on the marked product.
+Now choose $\delta<\epsilon$ so small that
+$|a_1-(-1)^{r-1}|<1/4$ and $|\epsilon^{-1}a_0c_0|<1/4$ there.
+Then $R$ and $P(\epsilon)$ are nonzero on that product. Remove
+their zero loci and the inverse image of $\{P=0\}\setminus G$
+under $(x,t,s)\mapsto(x,\epsilon b_0)$. Take a principal refinement
+$W$ containing the marked product.
+
+Put $Z=\{F=0\}\cap W$, $B'=W\cap(U\times\partial Y)$ and
+$E=W\cap(\partial U\times Y)$. The divisor $Z$ misses $B'$ and
+maps to $V$ over $U$ by a map $\ell$. Along $Z$,
+\[
+ \partial_t F=\epsilon P'(\epsilon b_0)(a-1)\ne0.
+\]
+The last factor cannot vanish because $P(\epsilon)\ne0$. Thus $Z$
+is smooth and transverse to every old face intersection. Its
+relative class in $H^2(W,B')$ is the pullback of $\beta$.
+Indeed that class is the connecting image of the winding class of
+$F|_{B'}$, and $\epsilon R$ is a unit throughout $W$. For $b_0$
+the winding is concentrated on $t=1$ and given there by $a$,
+yielding $\iota\boxtimes\theta$ with the indicated orientation.
+
+\smallskip\noindent
+\emph{Transfer.}
+Pull back by $\ell$, use the complex-oriented Thom map for $Z$ with
+old faces, and forget supports relative to $B'$. This is the composite
+\[
+ H^j(V,\partial V)\longrightarrow H^j(Z,Z\cap E)
+ \longrightarrow H^{j+2}_{Z}(W,E)
+ \longrightarrow H^{j+2}(W,B'\cup E).
+\]
+The middle target uses the relative complex of cochains with
+supports on $W$ and $E$. Equivalently apply the Thom isomorphisms
+on all old face intersections and totalize. Transversality gives
+the same normal line and orientation on each. The projection
+formula proves the first assertion in \eqref{eq:pull}. On
+$Z\times_U V$ the lift via $\ell$ and the projection to $V$ agree
+on an open and closed subset since $\pi$ is separated and \'etale.
+Remove the closed disagreement set from $W\times_U V$. It misses
+the marked product by uniqueness of the small root and its lift.
+On a principal refinement $W'$ the projection formula therefore
+gives the second assertion.
+\end{proof}
+
+It follows that \eqref{eq:diag} and its translated rays can be
+computed with principal opens alone. The transfer in this argument
+only needs to act on Betti cohomology. The natural maps from
+principal opens to \'etale neighbourhoods are themselves motivic
+and commute with comparison.
+
+\section{The de Rham description}\label{sec:dR}
+
+For $U=D(Q)$ containing $K_n$, put $A=k[z,1/Q]$. The complex of
+forms on $U$ restricting to zero on every face computes relative
+algebraic de Rham cohomology. In degree $q$ it is
+\[
+ \bigoplus_{|J|=q}\left(\prod_{j\notin J} z_j(1-z_j)\right)
+             A\,\dd z_J .
+\]
+Indeed resolve the boundary by its face intersections, all smooth
+affine. For fixed $\dd z_J$ the horizontal complex before localization
+is the tensor product of the two-term evaluation complexes
+$k[z_j]\to k\oplus k$ at $0,1$ for $j\notin J$, with polynomial
+coefficients in the other coordinates. The evaluation maps are
+surjective. Localization at $Q$ is exact on these horizontal
+complexes and localizes every face term as required. Thus the
+horizontal cohomology is in the first column, as displayed, and
+the exterior differential restricts to it. In top degree and in
+the filtered limit this gives
+\[
+ \varinjlim_U H^n_{\rm dR}(U,\partial U)=R_n/S_n.
+\]
+
+Let $\tau$ be the formal period of the positive generator of
+$\Q(-1)$ in the logarithmic normalization. Its value is $2\pi i$
+and it is invertible. For $f\in R_n$ take a common principal open
+and define
+\[
+ F_{n,q}(f)(g)=
+  \big\langle [0,1]^n,\,
+  g\big([f\,\dd z_1\wedge\cdots\wedge\dd z_n]\otimes e_q\big)
+  \big\rangle,\qquad g\in\mathcal X ,
+\]
+where $e_q$ has comparison factor $(2\pi i)^{-q}$.
+Then $\mathcal I(f)=F_{n,0}(f)$ and $F_{n,q}(f)=\tau^{-q}\mathcal I(f)$.
+These functions respect restriction and products. The de Rham
+representative of the transition on the last two coordinates is
+$\dd t\wedge\dd\log a(s)$ with the additional twist. Thus write
+\[
+ c f=f(z)l(s),\qquad l(s)=8(\xi-1)/(1+(\xi-1)s).
+\]
+
+\begin{proposition}\label{pr:formal}
+The maps $F_{2p,p}$ give a vector space isomorphism
+\[
+ \varinjlim_{p,c} R_{2p}/S_{2p}\simeq k[\mathcal X].
+\]
+For any $n$ one has $\mathcal I(f)=0$ if and only if
+$c^m f\in S_{n+2m}$ for some $m\ge0$.
+\end{proposition}
+\begin{proof}
+Extend scalars to $\C$ and identify the torsor with $H_{\C}$ by
+$h\mapsto h g_{\rm comp}$ using the actual comparison. The displayed
+maps become \eqref{eq:coeff} under the relative comparison
+isomorphisms. Apply Lemma~\ref{lem:transfer} and \eqref{eq:diag},
+then descend the linear isomorphism by faithful flatness. For the
+last assertion use the cofinal ray $(n+2m,m)$ starting at $(n,0)$.
+Vanishing in a filtered colimit of vector spaces is witnessed at
+a finite stage.
+\end{proof}
+
+\section{Rational descent}
+
+\subsection{Changing the loop}
+Put $F=\Q(i)$ and
+\[
+ A(s)=\left(\frac{2+is}{2-is}\frac{3+is}{3-is}\right)^4.
+\]
+This is a unit on the disc, $A(0)=A(1)=1$, and $A'/A=iL$.
+Its winding along the interval is one by the addition formula for
+$\arctan(1/2)+\arctan(1/3)=\pi/4$.
+
+Suppose $F\subset E\subset k$ and $a_1\in R_1(E)^\times$ has
+equal endpoint values and winding one. Then in $(t,s)$
+\begin{equation}\label{eq:dlog}
+ a_1'/a_1-iL\in S_2(E).
+\end{equation}
+Normalize the endpoint values to one and put $v=a_1/A$. On a
+slightly larger disc $v$ has a holomorphic logarithm $h$ with
+$h(0)=h(1)=0$. The functions $\exp(th(s))$ and $1+t(v(s)-1)$
+agree on all four faces. Divide their difference by
+$t(1-t)s(1-s)$ and approximate this holomorphic quotient uniformly
+on $K_2$ by a polynomial $P$ over $E$. For sufficiently close
+approximation
+\[
+ B(t,s)=1+t(v(s)-1)+t(1-t)s(1-s)P(t,s)
+\]
+is a unit on $K_2$ with the same boundary values. Now
+\[
+ \frac{v'}v=\partial_t\left(t\frac{v'}v-\frac{B_s}B\right)
+                  +\partial_s\left(\frac{B_t}B\right).
+\]
+Each primitive vanishes at both ends in its differentiated coordinate,
+so division by the corresponding face factors stays in $R_2(E)$.
+This proves \eqref{eq:dlog}. Taking $a_1=a$ and telescoping in
+disjoint pairs replaces each $l$ by $iL$ over $k$ without changing
+the number of variables. In particular $\mathcal I(iL)=\tau$, since
+the extra interval has formal period one.
+
+\subsection{Isolating one conjugate}
+Let $\alpha\in k$ have monic minimal polynomial $P$ over $F$.
+Choose a small open disc $\Omega$ about $\alpha$ containing no
+other root. Choose $\epsilon\in\Q_{>0}$ small and $b\in F$ so close
+to $\alpha$ that
+\[
+ \gamma(s)=b+\epsilon A(s),\qquad
+ \Gamma(t,s)=b+\epsilon(1+t(A(s)-1))
+\]
+map $K_1,K_2$ into $\Omega$, and
+$|b-\alpha|<\epsilon\min_{K_1}|A|$. Thus $\gamma(K_1)$ avoids
+$\alpha$ and the real path winds once about it. Factoring $P$ shows
+that $P(\gamma)$ is a unit of winding one. Hence
+\begin{equation}\label{eq:D}
+ D(s)=\frac{P'(\gamma(s))\gamma'(s)}{P(\gamma(s))}\in R_1(F),
+ \qquad D-iL\in S_2(F).
+\end{equation}
+
+For a rational function $B(z,T)$ having a denominator nonzero on
+$K_n\times\Omega$, set $U=B(z,\Gamma)\Gamma_s$ and
+$V=B(z,\Gamma)\Gamma_t$. Since $\partial_tU=\partial_sV$,
+\begin{equation}\label{eq:homotopy}
+ B(z,\gamma(s))\gamma'(s)
+   =\partial_t\big(t U(1,s)-U(t,s)\big)+\partial_s V(t,s).
+\end{equation}
+Here $U(0,s)=V(t,0)=V(t,1)=0$. Thus the right hand side belongs to
+$S_{n+2}$ over the field of definition enlarged by $F$.
+Regularity at $\alpha$ matters because $\Gamma$ may pass through it.
+
+\subsection{Descending primitives}
+Take $g\in R_d(F)\cap S_d$. Write the primitives over a common
+finite extension $F(\alpha)$ as $z_j(1-z_j)r_j(z,\alpha)$ with
+$r_j(z,T)\in F(z,T)$. Shrinking $\Omega$ ensures their chosen
+denominators are nonzero on $K_d\times\Omega$. Put
+\[
+ E(z,T)=g(z)-\sum_{j=1}^d\partial_j\big(z_j(1-z_j)r_j(z,T)\big).
+\]
+After clearing denominators its numerator is divisible by $P(T)$,
+as seen coefficient by coefficient in $z$. Thus
+$B=EP'/P$ satisfies the requirement of \eqref{eq:homotopy} over
+$F$ after cancellation. We obtain $E(z,\gamma)D\in S_{d+2}(F)$.
+The other terms of $gD$ already have primitives in the old
+coordinates. By \eqref{eq:D} and division by $i$ this proves
+\[
+ g(z)L(s)\in S_{d+2}(F).
+\]
+For rational $g$, average the new primitives with their coefficient
+conjugates. Complex conjugation preserves the polydisc, and a
+denominator times its conjugate is a valid rational denominator.
+This proves the one-pair bound. With Proposition~\ref{pr:formal}
+and \eqref{eq:dlog} it gives the forward implication for individual
+formal periods in Theorem~\ref{th:test}. Conversely apply the formal
+period to \eqref{eq:basic} and cancel $(\tau/i)^m$.
+
+\subsection{Descending integrands}
+It remains to show that testing only rational inputs suffices.
+For $f\in R_n$ write $f=h(z,\alpha)$, with $h\in F(z,T)$ regular
+in the same sense on $K_n\times\Omega$. Set
+\[
+ G(z,s)=h(z,\gamma(s))D(s)\in R_{n+1}(F).
+\]
+Apply \eqref{eq:homotopy} over $k$ to
+$B=(h(z,T)-f(z))P'(T)/P(T)$. This time it suffices to cancel
+$T-\alpha$, since the other roots are outside $\Omega$. Together
+with \eqref{eq:D} it gives
+\[
+ \mathcal I(G)=\tau\mathcal I(f)
+\]
+on the entire torsor. The unused $t$ coordinate again has integral
+one. If $I_n(f)=0$, both rational functions
+$(G+\overline G)/2$ and $(G-\overline G)/(2i)$ have zero integral,
+since the integration cube is real. Under the rational test both
+have zero formal period. Thus $\mathcal I(f)=0$. Every function on
+the torsor is represented by some $F_{2p,p}(f)$ by
+Proposition~\ref{pr:formal}. This proves injectivity of evaluation.
+The reverse implication follows immediately from the individual
+criterion, completing the proof of Theorem~\ref{th:test}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ay} J. Ayoub, \href{https://user.math.uzh.ch/ayoub/PDF-Files/GaloisMotivic-1.pdf}{\emph{L'alg\`ebre de Hopf et le groupe de Galois motiviques d'un corps de caract\'eristique nulle, I}}, J. Reine Angew. Math. \textbf{693} (2014), 1--149.
+\bibitem{AK} J. Ayoub, \href{https://user.math.uzh.ch/ayoub/PDF-Files/periods-GKZ.pdf}{\emph{Periods and the conjectures of Grothendieck and Kontsevich--Zagier}}, author's manuscript.
+\bibitem{CG} U. Choudhury and M. Gallauer, \emph{An isomorphism of motivic Galois groups}, \arxiv{1410.6104}.
+\bibitem{ST} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/05K0}{Tag 05K0}.
+\end{thebibliography}
+\end{document}

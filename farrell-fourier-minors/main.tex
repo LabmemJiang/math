@@ -1,0 +1,734 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\urlstyle{same}
+
+\title[Random restrictions of flat unitary matrices]
+{Spectral edges of random restrictions of flat unitary matrices}
+\author{Kenan Jiang}
+\date{}
+\keywords{Fourier submatrices, complex Hadamard matrices, extreme singular
+values, products of projections, MANOVA distribution}
+\subjclass[2020]{Primary 60B20, Secondary 42A61, 15B52}
+\hypersetup{pdftitle={Spectral edges of random restrictions of flat unitary matrices},
+  pdfauthor={Kenan Jiang}}
+
+\begin{document}
+\begin{abstract}
+Let a deterministic unitary matrix of order \(N\) have all entries of
+modulus \(N^{-1/2}\). Retain rows and columns independently at limiting
+densities \(\alpha,\beta\in(0,1)\). We prove almost sure convergence of
+the extreme squared singular values of the resulting rectangular matrix.
+The continuous spectral edges are
+\((\sqrt{\alpha(1-\beta)}\pm\sqrt{\beta(1-\alpha)})^2\).
+The least squared singular value tends to the lower edge. The greatest
+tends to the upper edge when \(\alpha+\beta\le1\) and is eventually equal
+to one when \(\alpha+\beta>1\). The results hold for Bernoulli sampling
+and for independent uniform subsets of prescribed sizes. They give the
+two edges predicted by Farrell for the discrete Fourier transform.
+The proof controls unnormalized centered alternating traces up to order
+\((\log N)^2\) by summing the labels of an induced matching in a
+bipartite walk. A two-projection decomposition converts this estimate
+into summable bounds for deviations of the extreme singular values.
+\end{abstract}
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+
+\section{The extreme singular values}\label{sec:main}
+
+Farrell determined the limiting empirical distribution of the squared
+singular values of a discrete Fourier matrix restricted to two independent
+random index sets. He asked whether the largest and smallest values also
+converge to the extremes of the limiting support
+\cite[Theorem~3.1 and p.~15 of the preprint]{Fa}. A vanishing proportion
+of singular values can change either extreme while preserving the empirical
+limit. We bound the probability of even one such outlier.
+
+Write \([N]=\{1,\ldots,N\}\). For each \(N\), fix a unitary \(U_N\) on
+\(\mathbb C^N\) such that \(|(U_N)_{ij}|=N^{-1/2}\) for all \(i,j\).
+Thus \(\sqrt N U_N\) is a complex Hadamard matrix. In particular one can
+take the normalized discrete Fourier transform (DFT) in every dimension,
+with entries \(N^{-1/2}\exp(-2\pi\mathrm i(j-1)(k-1)/N)\).
+Let \(R,S\subset[N]\) index the retained rows and columns, respectively,
+and write
+\[
+ X=U_N[R,S],\qquad k=\min(|R|,|S|),\qquad
+ s_1(X)\ge\cdots\ge s_k(X)\ge0 .
+\]
+This list includes zeros due to rank deficiency. It is the normalization
+in Farrell's empirical law, which counts the \(k\) largest eigenvalues of
+\(XX^*\), each with weight \(1/k\). For \(0<p,q<1\), set
+\begin{align}
+ r_\pm(p,q)&=\bigl(\sqrt{p(1-q)}\mathbin{\pm}\sqrt{q(1-p)}\bigr)^2,
+       \label{eq:edges}\\
+ e_+(p,q)&=
+ \begin{cases}
+ r_+(p,q),&p+q\le1,\\
+ 1,&p+q>1 .
+ \end{cases} \label{eq:support-top}
+\end{align}
+
+\begin{theorem}\label{thm:main}
+Fix \(\alpha,\beta\in(0,1)\). Suppose the two sets are drawn by either
+of the following rules.
+\begin{enumerate}
+\item Each row is retained with probability \(p_N\to\alpha\), and each
+column with probability \(q_N\to\beta\). All \(2N\) decisions are independent.
+\item The sets are independent and uniform of deterministic sizes
+\(a_N,b_N\), respectively, with \(a_N/N\to\alpha\) and \(b_N/N\to\beta\).
+\end{enumerate}
+Under any coupling of the samples across dimensions, almost surely \(k>0\)
+eventually and
+\begin{equation}
+ s_1(X)^2\longrightarrow e_+(\alpha,\beta),\qquad
+ s_k(X)^2\longrightarrow r_-(\alpha,\beta).
+ \label{eq:limits}
+\end{equation}
+For each fixed \(\varepsilon>0\), the probability of an empty list or of
+an error exceeding \(\varepsilon\) in either endpoint is at most
+\(C_\varepsilon\exp[-c_\varepsilon(\log N)^2]\) for all sufficiently large
+\(N\), with \(c_\varepsilon,C_\varepsilon>0\).
+
+If \(\alpha\ne\beta\), then \(\rank X=k\) eventually almost surely. If
+\(\alpha=\beta\), the smallest strictly positive singular value also tends
+to zero almost surely. If \(\alpha+\beta>1\), then \(s_1(X)=1\)
+eventually almost surely.
+\end{theorem}
+
+At \(\alpha+\beta=1\) the continuous spectrum reaches one. Convergence
+to one holds here even for prescribed sizes with \(a_N+b_N=N\).
+At \(\alpha=\beta\) the continuous spectrum reaches zero.
+Embedding \(X\) into an \(N\)-by-\(N\) matrix by inserting zero rows and
+columns adds exactly \(N-k\) zeros to its singular-value list. Likewise,
+when \(|R|>|S|\), the eigenvalue list of \(XX^*\) contains \(|R|-|S|\)
+additional zeros. The limit for \(s_k^2\) refers to the smaller Gram
+matrix. A zero retention probability gives an empty list. If one entire
+index set is retained, all listed singular values equal one.
+
+Anderson and Farrell extended the expected empirical law to complex
+Hadamard matrices \cite[Corollary~3.9]{AF}. Haikin, Zamir and Gavish
+studied the edges numerically for random Fourier frames and other
+frames \cite{HZG}. For a restriction of an independent Haar unitary,
+conditional on the row and column counts, the squared singular values
+in \((0,1)\) have a Jacobi joint law. Collins studied the extreme
+eigenvalues of this ensemble \cite{Co}. In prime Fourier dimension
+Chebotar\"ev's nonvanishing
+theorem for square minors gives full rectangular rank for every support pair
+\cite[Lemma~1.3]{Tao}. The assertion in \eqref{eq:limits} concerns the
+sizes of the extreme singular values for jointly sampled supports,
+including in composite dimensions.
+
+Kunisky gave a criterion for upper-edge convergence in terms of centered
+alternating traces when one projection has limiting rank fraction
+\(1/2\), with an application to Haar unitary restrictions
+\cite[Theorems~1.12 and~1.14]{Ku}. For related fixed-order walk counts
+in a Paley frame model see Magsino, Mixon and Parshall \cite{MMP}.
+We estimate the traces in Sections~\ref{sec:shapes} and~\ref{sec:labels}.
+Section~\ref{sec:blocks} uses a single even trace and a complementary
+mask to bound the extremes. Section~\ref{sec:bulk} proves attainment from
+inside the spectral band and transfers the bounds to prescribed sizes.
+
+\section{Alternating traces and closed-walk shapes}\label{sec:shapes}
+
+Work first in the Bernoulli model at a single dimension and abbreviate
+\(U_N=U\), \(p_N=p\), \(q_N=q\). Write \(P,Q\) for the diagonal
+projections onto \(R,S\), and define
+\begin{equation}
+ D=\frac{P-pI}{\sqrt{p(1-p)}},\qquad
+ E=\frac{Q-qI}{\sqrt{q(1-q)}},\qquad M=DUEU^* .
+ \label{eq:centered}
+\end{equation}
+Throughout, \(\Tr\) is the ordinary, unnormalized trace.
+
+\begin{proposition}\label{prop:moment}
+Uniformly for \(1\le m\le\lfloor(\log N)^2\rfloor\),
+\begin{equation}
+ \bigl|\E\Tr M^m\bigr|\le (16m)^{33}+o(1).
+ \label{eq:moment}
+\end{equation}
+The error is uniform in \(U\) and in \((p,q)\) on each compact subset
+of \((0,1)^2\).
+\end{proposition}
+
+Let \(H=\sqrt N\,U\), let \(D_i=D_{ii}\), \(E_j=E_{jj}\), and put
+\(i_{m+1}=i_1\). The trace expansion is
+\begin{equation}
+ \E\Tr M^m=N^{-m}
+ \sum_{\substack{i_1,\ldots,i_m\in[N]\\ j_1,\ldots,j_m\in[N]}}
+ \left(\E\prod_{\nu=1}^m D_{i_\nu}E_{j_\nu}\right)
+ \prod_{\nu=1}^m H_{i_\nu j_\nu}\,
+                     \overline{H_{i_{\nu+1}j_\nu}} .
+ \label{eq:walk}
+\end{equation}
+Read the subscripts as the closed walk
+\(i_1,j_1,i_2,j_2,\ldots,i_m,j_m,i_1\) of length \(n=2m\) in a
+bipartite graph. Its \emph{shape} records the equality patterns of the
+row positions and of the column positions, with the initial time and
+the direction of time fixed. A labeling of a shape is injective on each
+color separately. A row and a column may have the same numerical label.
+
+Count visits cyclically, with the repeated final position counted only
+at time zero. A vertex visited once gives zero in \eqref{eq:walk} by
+independence and centering. In every remaining shape write \(v\) for its
+number of vertices and \(r_x\ge2\) for the number of visits to \(x\). Then
+\begin{equation}
+ d=m-v\ge0,\qquad \sum_x(r_x-2)=2d .
+ \label{eq:excess}
+\end{equation}
+Choose \(L\ge1\) bounding \(|D_i|\) and \(|E_j|\).
+The mask expectation is constant on the injective labelings of a given
+shape. Its absolute value is at most \(L^{2d}\), since a centered mask
+variable \(Y\) in \eqref{eq:centered} has \(\E|Y|^2=1\) and
+\(\E|Y|^r\le L^{r-2}\) for \(r\ge2\). For example, at \(m=2\)
+both row positions coincide and both column positions coincide in every
+surviving term. Hence \(\E\Tr M^2=1\) for every \(N,p,q\).
+
+The underlying simple graph has one undirected edge for every distinct
+row--column pair traversed by the walk. Give that edge multiplicity equal
+to its total number of traversals in both directions. Let \(h\) be the
+number of vertices incident to at least one edge of odd multiplicity.
+
+\begin{lemma}\label{lem:shape}
+For fixed \(n,d,h\), the number of surviving shapes is at most
+\((8n)^{60(d+h)+33}\).
+\end{lemma}
+
+\begin{proof}
+Mark the initial vertex, the vertices visited at least three times,
+the endpoints of the odd-multiplicity edges, and the vertices visited
+twice that have just one neighbor. Let \(V\) be the total number of visits
+to marked vertices. We first show that
+\begin{equation}
+ V\le12d+2h+6 . \label{eq:marked-visits}
+\end{equation}
+By \eqref{eq:excess}, at most \(2d\) vertices have at least three
+visits. Together they account for at most \(2(2d)+2d=6d\) visits.
+Their incident edge multiplicities therefore sum, over these vertices,
+to at most \(12d\). A twice-visited leaf uses four incidences at its
+neighbor. If this neighbor is visited twice, the leaf edge uses every
+incidence at both ends, so the connected graph consists of these two
+vertices. Consequently there are at most \(3d+2\) twice-visited leaves.
+Their visits cost at most \(6d+4\). Each still uncounted odd-edge endpoint
+contributes at most two visits, as does the root if it has not already
+been counted. This proves
+\eqref{eq:marked-visits}.
+
+An unmarked vertex has two visits, all incident multiplicities even,
+and at least two distinct neighbors. Its weighted degree is four, so it
+has exactly two neighbors and both incident edges have multiplicity two.
+Suppress the unmarked vertices to obtain chains with marked endpoints.
+A chain may return to the same marked vertex. An edge with both ends
+marked is a chain of length one. Connectedness and the marked root
+ensure that every edge belongs to one of the chains. If their number
+is \(J\), counting chain ends with multiplicity gives
+\[
+ 2J=\sum_{x\ {\rm marked}}\deg_{\rm simple}(x)
+      \le\sum_{x\ {\rm marked}}2r_x=2V .
+\]
+
+Between consecutive visits to marked vertices the walk first follows
+one chain from an endpoint. It either traverses that chain or reverses
+at an interior vertex and retraces its steps to the starting endpoint.
+After a reversal, a second reversal before reaching the endpoint would
+traverse an already twice-used edge for a third time. Every edge of a
+chain with an interior vertex has multiplicity two. A chain of length
+one is crossed in a single step.
+
+Number the marked vertices with the root numbered one, and number and
+orient the chains. An encoding consists of the following data.
+\begin{enumerate}
+\item Record the number of marked vertices, \(V\), and \(J\).
+\item For each chain, record its two ordered endpoints and its length.
+Name an interior vertex by its chain and its position from the first end.
+\item Starting at time zero, record the \(V\) successive segments between
+marked visits, including the last segment back to the root. Each record
+gives the chain number, direction, and either a full traversal or the
+distance to the reversal.
+\end{enumerate}
+Decoding recovers the entire time-ordered vertex sequence up to
+renaming. The parity of the time from the row root determines the
+color. Every shape has such a code, and a code decodes to at most one
+shape. There are at most \(n^3\) choices of the initial three counts,
+at most \(n^3\) possibilities per chain and at most \(4n^2\) per segment.
+Thus the number of codes is bounded by the maximum of
+\((8n)^{3+3J+2V}\) over the allowed counts. Since \(J\le V\),
+\eqref{eq:marked-visits} gives
+\(3+3J+2V\le 60d+10h+33\le60(d+h)+33\).
+\end{proof}
+
+\section{Cancellation in the label sums}\label{sec:labels}
+
+Call a twice-visited vertex regular. Its simple degree is at most four.
+The next choice is made in the full underlying graph, including edges
+of even multiplicity.
+
+\begin{lemma}\label{lem:matching}
+There is an induced matching of \(t\) odd-multiplicity edges with regular
+endpoints for which
+\begin{equation}
+ h\le14d+80t,\qquad d+t/2\ge(d+h)/160 .
+ \label{eq:matching}
+\end{equation}
+Here induced means that the only edges among the \(2t\) endpoints are
+the \(t\) selected edges.
+\end{lemma}
+
+\begin{proof}
+There are at most \(2d\) nonregular vertices, with total simple degree at
+most \(12d\) by the incidence count above. Their union with all their
+neighbors has size at most \(14d\). Every odd-edge endpoint outside this
+union is regular and has only regular neighbors. Hence there are at
+least \((h-14d)/2\) candidate odd edges with both endpoints regular.
+Repeatedly select a candidate and delete all candidates with an endpoint
+equal or adjacent to either selected endpoint. The two closed neighborhoods
+contain at most ten vertices, each incident to at most four candidates
+(a nonregular vertex is incident to none). Each choice deletes at most
+forty candidates, including itself. The surviving selections form an
+induced matching and give \(h-14d\le80t\). Now
+\(d+h\le15d+80t\le160(d+t/2)\).
+\end{proof}
+
+\begin{lemma}\label{lem:labels}
+The absolute contribution to \eqref{eq:walk} of a single shape with the
+matching of Lemma~\ref{lem:matching} is at most
+\begin{equation}
+ L^{2d}(t!)^2 N^{-d-t/2}.
+ \label{eq:one-shape}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a legal labeling of the \(v-2t\) external vertices. Write
+\((x_a,y_a)\), \(1\le a\le t\), for the row and column labels of the
+selected edges. Each selected edge is traversed at most twice in either
+direction, because each endpoint has just two departures in the whole
+walk. As its total multiplicity is odd, its two directed traversal
+counts differ by one. Since \(|H_{ij}|=1\), its factors in the phase
+product reduce to \(K_a(x_a,y_a)\), where \(K_a=H\) or \(\overline H\).
+All other edges at these endpoints lead to fixed external labels. Their
+factors depend on a single selected label. Thus, up to an external
+factor of modulus one, the remaining phase product and the exclusions
+of external labels can be written as
+\begin{equation}
+ \prod_{a=1}^t f_a(x_a)K_a(x_a,y_a)g_a(y_a),\qquad
+ |f_a|,\ |g_a|\le1 .
+ \label{eq:fixed-external}
+\end{equation}
+Here \(f_a\) vanishes on the external row labels and \(g_a\) on the
+external column labels. The induced matching ensures there are no other
+two-variable factors. In particular, an even-multiplicity edge to an
+external vertex may retain a phase, which is included in \(f_a\) or \(g_a\).
+
+It remains to impose distinctness within the \(x\)'s and within the
+\(y\)'s. Let \(\Delta(w)\) indicate that the entries of \(w\in[N]^t\)
+are pairwise distinct. Expansion over the symmetric group \(S_t\) gives
+\begin{equation}
+ \Delta(w)
+ =\det[\ind_{\{w_a=w_b\}}]_{a,b=1}^t
+ =\sum_{\sigma\in S_t}\sgn(\sigma)
+      \prod_{a=1}^t\ind_{\{w_a=w_{\sigma(a)}\}} .
+ \label{eq:sieve}
+\end{equation}
+The matrix is the identity for a distinct tuple and has two equal rows
+for a tuple with a repeated value. Apply \eqref{eq:sieve} independently
+to the rows and columns. The shape's mask expectation has already been
+factored out on the injective labelings. In this expansion only the
+function \eqref{eq:fixed-external} is evaluated on tuples with coincidences.
+
+For a permutation pair \((\sigma,\tau)\), let \(c(\pi)\) denote the number
+of cycles of \(\pi\), including fixed points, and put
+\(\ell=2t-c(\sigma)-c(\tau)\). Identifying labels along cycles leaves
+\(2t-\ell\) free variables. A cycle of length \(j\ge2\) moves
+\(j\le2(j-1)\) indices, so at least \(s=\max(0,t-2\ell)\) indices are
+fixed by both permutations. For each such index both label variables
+occur solely in its own factor of \eqref{eq:fixed-external}. Taking its double
+sum before bounding the other variables gives
+\[
+ \left|\sum_{i,j=1}^N f_a(i)K_a(i,j)g_a(j)\right|
+ \le \|f_a\|_2\,\|K_a\|\,\|g_a\|_2 \le N^{3/2}.
+\]
+Indeed \(\|H\|=\|\overline H\|=\sqrt N\). The bilinear sum factors for
+any \(s\) such indices, with any coincidences between different cycles
+now permitted. Counting the other \(2t-\ell-2s\) variables trivially
+bounds this permutation term by
+\[
+ N^{3s/2}N^{2t-\ell-2s}
+   =N^{2t-\ell-s/2}\le N^{2t-t/2},
+\]
+since \(\ell+s/2\ge t/2\). The same bound includes \(t=0\) with the
+empty-product convention. Sum over \((t!)^2\) permutation pairs and at
+most \(N^{v-2t}\) external labelings. Multiplying by \(N^{-m}L^{2d}\)
+and using \(v=m-d\) proves \eqref{eq:one-shape}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:moment}]
+For \(d=h=0\), take the empty matching. Lemmas~\ref{lem:shape} and
+\ref{lem:labels} bound the total absolute contribution of these shapes
+(after summing the labels of each shape) by \((8n)^{33}\).
+For \(j=d+h\ge1\), there are at most \(j+1\) possible pairs \((d,h)\).
+We have \(t\le h\), \((t!)^2\le n^{2t}\), and
+\(N^{-d-t/2}\le N^{-j/160}\) by \eqref{eq:matching}. Hence all shapes
+with \(j\ge1\) together contribute in absolute value at most
+\begin{equation}
+ (8n)^{33}\sum_{j\ge1}(j+1)
+     \bigl[L^2(8n)^{62}N^{-1/160}\bigr]^j .
+ \label{eq:defect-sum}
+\end{equation}
+Write \(\rho\) for the expression in square brackets. On a compact
+parameter set \(L\) is bounded, so \(\rho\to0\) uniformly for
+\(n\le2(\log N)^2\). For \(\rho\le1/2\) the geometric series gives
+\[
+ (8n)^{33}\sum_{j\ge1}(j+1)\rho^j
+ \le 6L^2(8n)^{95}N^{-1/160}=o(1).
+\]
+Substituting \(n=2m\) proves \eqref{eq:moment}.
+\end{proof}
+
+\section{Detecting an outlier with two projections}\label{sec:blocks}
+
+Set \(A=P\), \(B=UQU^*\), and \(C=ABA\). On \(\ran A\) the matrix \(C\)
+represents \(XX^*\) in row coordinates, and it vanishes on \(\ker A\).
+In particular \(\lambda_{\max}(C)=\|X\|^2\), with the norm of an empty
+restriction taken to be zero. Abbreviate
+\[
+ b=\sqrt{p(1-p)q(1-q)},\qquad c=p+q-2pq .
+\]
+Thus \(r_\pm(p,q)=c\pm2b\) and \(M=(A-pI)(B-qI)/b\).
+The following deterministic estimate applies to any two orthogonal
+projections of order \(N\). Its proof includes the finite-dimensional
+two-subspace decomposition of Halmos \cite{Ha}.
+
+\begin{lemma}\label{lem:detect}
+Suppose \(p+q<1\) and \(r_+(p,q)<z\le1\). Put
+\[
+ u(z)=\frac{z-c+\sqrt{(z-c)^2-4b^2}}{2b}>1 .
+\]
+For every positive even integer \(m\),
+\begin{equation}
+ u(z)^m\ind_{\{\lambda_{\max}(ABA)\ge z\}}
+       \le N+\Tr M^m .
+ \label{eq:detector}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Diagonalize \(ABA\) on \(\ran A\). For a unit eigenvector \(v\) with
+eigenvalue \(0<x<1\), put \(s=\sqrt{x(1-x)}\) and \(w=(Bv-xv)/s\).
+Since \(ABv=xv\) and \(\|Bv\|^2=\langle v,Bv\rangle=x\), the vector
+\(w\) belongs to \(\ker A\) and has norm one. The identities
+\(Bv=xv+sw\) and \(Bw=sv+(1-x)w\) give, in the basis \(v,w\),
+\begin{equation}
+ A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}x&s\\s&1-x\end{pmatrix}.
+ \label{eq:block}
+\end{equation}
+For an orthonormal eigenbasis \((v_i)\), one has
+\(\langle v_i,Bv_j\rangle=x_j\delta_{ij}
+ =\langle Bv_i,Bv_j\rangle\), so the planes constructed this way are
+mutually orthogonal. An eigenvector in \(\ran A\) with \(x=0\) satisfies
+\(Bv=0\), and one with \(x=1\) satisfies \(Bv=v\), by the same norm
+identity. These give common eigenlines. The orthogonal complement of
+all these planes and lines is contained in \(\ker A\) and reduces \(B\).
+Diagonalizing \(B\) there completes the decomposition into planes and
+common eigenlines.
+
+On a plane \eqref{eq:block}, the determinants of \(A-pI\) and \(B-qI\)
+are \(-p(1-p)\) and \(-q(1-q)\). Multiplication gives
+\begin{equation}
+ \det M=1,\qquad \Tr M=(x-c)/b
+ \quad\text{on this plane}.
+ \label{eq:quadratic}
+\end{equation}
+If \(|x-c|\le2b\), the roots of the characteristic polynomial lie on
+the unit circle and are conjugate. The trace of \(M^m\) on the plane
+is at least \(-2\), also for a repeated root by algebraic multiplicity.
+If \(|x-c|>2b\), the roots are real reciprocals, and their even powers
+have nonnegative sum. For \(x\ge z\) on a plane the larger root is
+\(u(x)\ge u(z)\), so this sum is at least \(u(z)^m\).
+
+On any common eigenline the eigenvalue of \(M\) is real. On a line in
+\(\ran A\cap\ran B\) it is
+\[
+ w_{11}=\frac{(1-p)(1-q)}b
+       =\sqrt{\frac{(1-p)(1-q)}{pq}}>1 .
+\]
+Here \(p+q<1\) selects the expanding root at \(x=1\). Indeed
+\(w_{11}+w_{11}^{-1}=(1-c)/b\), so \(w_{11}=u(1)\).
+Such a line detects the exact eigenvalue one in \eqref{eq:detector}.
+Every common eigenline contributes a nonnegative even power, and every
+plane contributes at least minus its dimension. Adding \(N\) offsets
+all possible negative contributions. On the indicated event at least
+one plane or common eigenline contributes \(u(z)^m\) or more.
+\end{proof}
+
+\begin{corollary}\label{cor:outside}
+In the Bernoulli model let \(p_N\to\alpha\) and \(q_N\to\beta\), with
+\(\alpha,\beta\in(0,1)\). If \(\alpha+\beta<1\), then for each fixed
+\(r_+(\alpha,\beta)<z\le1\) there is a \(\gamma_z>0\) such that, for
+all sufficiently large \(N\),
+\begin{equation}
+ \Prob\{\|X\|^2\ge z\}\le \exp[-\gamma_z(\log N)^2].
+ \label{eq:upper-tail}
+\end{equation}
+
+Whenever \(\alpha\ne\beta\), for every fixed \(\varepsilon>0\) there are
+\(\gamma,C'>0\) such that, for all sufficiently large \(N\),
+\begin{equation}
+ \Prob\{k>0,\ s_k(X)^2<r_-(\alpha,\beta)-\varepsilon\}
+       \le C'\exp[-\gamma(\log N)^2] .
+ \label{eq:lower-tail}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For the upper tail, \(\alpha+\beta<1\) gives \(p_N+q_N<1\) eventually.
+By continuity \(u(z)\) stays above some \(u_0>1\). Take the largest
+even \(m\le(\log N)^2\). The expectation in \eqref{eq:detector} and
+Proposition~\ref{prop:moment} bound the probability by
+\((N+(16m)^{33}+o(1))u_0^{-m}\). Its logarithm is at most
+\(-m\log u_0+O(\log N)\), which proves \eqref{eq:upper-tail}.
+
+For the lower tail suppose first that \(\alpha<\beta\). The event
+\(0<|R|\le|S|\) has probability at least \(1-O(e^{-\eta N})\) for
+some \(\eta>0\) by binomial concentration and the fixed gap between
+the limiting densities. On this event \(XX^*\) is the smaller Gram
+matrix, with the exact identity on \(\ran P\)
+\begin{equation}
+ XX^*= I_{|R|}-
+          \left.PU(I-Q)U^*P\right|_{\ran P}.
+ \label{eq:complement}
+\end{equation}
+The complementary column mask has retention probability \(1-q_N\)
+and remains independent of \(P\). The new limiting densities satisfy
+\(\alpha+1-\beta<1\), and \eqref{eq:edges} gives
+\begin{equation}
+ r_+(\alpha,1-\beta)=1-r_-(\alpha,\beta). \label{eq:edge-symmetry}
+\end{equation}
+If \(r_-(\alpha,\beta)-\varepsilon>0\), apply \eqref{eq:upper-tail}
+to the complementary matrix with \(z=1-r_-(\alpha,\beta)+\varepsilon\).
+Identity \eqref{eq:complement} then gives \eqref{eq:lower-tail}.
+If the threshold for \(s_k^2\) is nonpositive, the event is empty.
+For \(\alpha>\beta\) use \(X^*=U^*[S,R]\). The conjugate transpose
+\(U^*\) is flat unitary, and the squared singular-value list and
+\(r_-\) are invariant under this exchange.
+\end{proof}
+
+\section{Spectral mass near the edges and fixed cardinalities}\label{sec:bulk}
+
+Let \(\mu_N=N^{-1}\sum_{j=1}^N\delta_{\lambda_j(C)}\) be the empirical
+law on the full space. In terms of the rectangular singular-value list,
+\begin{equation}
+ \mu_N=(1-k/N)\delta_0+\frac1N\sum_{j=1}^k\delta_{s_j(X)^2}.
+ \label{eq:normalizations}
+\end{equation}
+For constant Bernoulli parameters \(\alpha,\beta\),
+Anderson and Farrell \cite[Corollary~3.9]{AF} proved convergence in
+moments of \(\E\mu_N\) to the measure
+\begin{align}
+ \mu_{\alpha,\beta}
+  ={}&(1-\min(\alpha,\beta))\delta_0+(\alpha+\beta-1)_+\delta_1
+     \notag\\
+    &+\frac{\sqrt{(r_+-x)(x-r_-)}}{2\pi x(1-x)}
+                \ind_{(r_-,r_+)}(x)\,dx , \label{eq:bulk}
+\end{align}
+where \(r_\pm=r_\pm(\alpha,\beta)\) and \(a_+=\max(a,0)\) for a scalar
+\(a\). This is the MANOVA law for a product of two projections.
+All the measures are supported on \([0,1]\), so convergence in moments
+implies weak convergence. Since \(0<\alpha,\beta<1\), we have \(r_-<r_+\)
+and the density is positive throughout the open interval between them.
+
+\begin{lemma}\label{lem:mass}
+Let \(p_N\to\alpha\), \(q_N\to\beta\) in the Bernoulli model. For every
+continuous \(g:[0,1]\to\mathbb R\) with \(0<\TV(g)<\infty\), where
+\(\TV\) denotes total variation, the statistic \(Z_N=\int g\,d\mu_N\)
+satisfies
+\begin{align}
+ \E Z_N &\longrightarrow \int g\,d\mu_{\alpha,\beta}, \label{eq:test-mean}\\
+ \Prob\{|Z_N-\E Z_N|\ge t\}
+   &\le 2\exp\!\left(-\frac{2Nt^2}{5\TV(g)^2}\right),\qquad t>0 .
+       \label{eq:concentration}
+\end{align}
+In particular, each nonempty open interval \(J\subset(r_-,r_+)\)
+contains an eigenvalue of \(C\) except on an event of probability at most
+\(2e^{-\eta_J N}\) for all sufficiently large \(N\), with \(\eta_J>0\).
+\end{lemma}
+
+\begin{proof}
+For Hermitian contractions with spectrum in \([0,1]\) differing by a
+matrix of rank at most \(d_0\), the min--max principle bounds the
+difference of the two eigenvalue counting functions by \(d_0\) at every
+point. Integration by parts therefore bounds the difference of their
+normalized traces of \(g\) by \(d_0\TV(g)/N\). Changing one row bit from
+\(P\) to \(P'\) changes \(PBP\) by
+\((P'-P)BP'+PB(P'-P)\), of rank at most two. Changing a single column
+bit changes \(B=UQU^*\) by a rank-one matrix and \(PBP\) by rank at
+most one. McDiarmid's bounded differences inequality \cite{McD} applies
+to the \(2N\) independent bits. The sum of the squares of the individual
+bounds is at most \(5\TV(g)^2/N\), which yields \eqref{eq:concentration}.
+
+Couple the masks at \(p_N,q_N\) to masks at \(\alpha,\beta\) by using the
+same independent uniform \([0,1]\) variable at each coordinate and
+thresholding at the two retention probabilities. The expected numbers
+of changed row and column bits are \(N|p_N-\alpha|\) and \(N|q_N-\beta|\).
+By the same rank estimate, the expectations of the two statistics differ
+by at most \(\TV(g)(2|p_N-\alpha|+|q_N-\beta|)\).
+This and \eqref{eq:bulk} give \eqref{eq:test-mean}.
+
+Choose a nonzero nonnegative piecewise linear \(g\) supported in \(J\).
+The limit in \eqref{eq:test-mean} is strictly positive. If \(J\)
+contains no eigenvalue, \(Z_N=0\), a deviation from \(\E Z_N\) of at
+least half the limiting integral for all sufficiently large \(N\).
+Now apply \eqref{eq:concentration}.
+\end{proof}
+
+In particular, applying \eqref{eq:test-mean} and \eqref{eq:concentration}
+to a countable uniformly dense family of piecewise linear test functions
+gives almost sure weak convergence of \(\mu_N\) by Borel--Cantelli.
+Since \(k/N\to\min(\alpha,\beta)\) almost surely by binomial concentration,
+\eqref{eq:normalizations} gives the masses at zero and one in the limiting
+law of the rectangular list. They are respectively \(0\) and
+\((\alpha+\beta-1)_+/\min(\alpha,\beta)\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For the Bernoulli model, the probability that \(k=0\) is bounded by
+\((1-p_N)^N+(1-q_N)^N=O(e^{-\eta N})\) for some \(\eta>0\).
+Fix \(\varepsilon>0\). Apply Lemma~\ref{lem:mass} to an open subinterval
+of \((r_-,r_+)\) within \(\varepsilon\) of \(r_+\), and to another
+within \(\varepsilon\) of \(r_-\). Every eigenvalue thus obtained is
+strictly between zero and one and is a squared singular value of \(X\).
+Except with exponentially small probability, these two intervals give
+\(s_1^2>r_+-\varepsilon\) and \(s_k^2<r_-+\varepsilon\).
+The latter bound also holds for the least strictly positive squared
+singular value, since the lower interval supplies a positive eigenvalue.
+
+When \(\alpha+\beta<1\), \eqref{eq:upper-tail} controls departures above
+\(r_++\varepsilon\) whenever this threshold is at most one. In all cases
+\(\|X\|\le1\). When \(\alpha+\beta=1\) the identity \(r_+=1\) makes
+the inner interval sufficient. When \(\alpha+\beta>1\), binomial
+concentration gives \(|R|+|S|>N\) except with probability \(O(e^{-\eta' N})\)
+for some \(\eta'>0\). The dimension inequality
+\[
+ \dim(\ran P\cap\ran B)\ge |R|+|S|-N
+\]
+then gives \(s_1=1\) exactly. At the lower end, \eqref{eq:lower-tail}
+excludes departures below \(r_--\varepsilon\) for unequal densities.
+Here \(r_->0\), so choosing \(\varepsilon=r_-/2\) also excludes rank
+deficiency. At equal densities \(r_-=0\), and nonnegativity and the
+positive eigenvalue in the lower interval give both assertions there.
+Taking a union bound yields the stated fixed-\(\varepsilon\) probability
+estimate.
+
+For fixed cardinalities use Bernoulli masks with \(p_N=a_N/N\),
+\(q_N=b_N/N\), which belong to a compact subinterval of \((0,1)\)
+for all sufficiently large \(N\). Condition on
+\(\mathcal H_N=\{|R|=a_N,\ |S|=b_N\}\). Conditional on \(\mathcal H_N\)
+the two sets are independent and each is uniform among sets of its
+prescribed size. By Stirling's formula at the binomial means and
+independence,
+\begin{equation}
+ \Prob(\mathcal H_N)
+  =\frac{1+o(1)}
+         {2\pi N\sqrt{p_N(1-p_N)q_N(1-q_N)}} . \label{eq:conditioning}
+\end{equation}
+Conditioning increases any failure probability by at most
+\(1/\Prob(\mathcal H_N)=O(N)\), absorbed by decreasing the exponent
+constant. This also transfers the bound for missing the positive
+eigenvalues near \(r_-\). If \(\alpha+\beta>1\), then \(a_N+b_N>N\)
+eventually. All failure bounds are summable. The first Borel--Cantelli
+lemma, with \(\varepsilon=1/j\), \(j\ge1\), for the two limits, gives
+all the almost sure assertions under any coupling across \(N\).
+\end{proof}
+
+\begin{corollary}\label{cor:tropp}
+Let \(F_N\) be the normalized DFT and let \(R,S\) be independent uniform
+sets of size \(\lfloor\delta N\rfloor\), for a fixed \(0<\delta\le1/2\).
+Then
+\[
+ \lim_{N\to\infty}\E\|F_N[R,S]\|=2\sqrt{\delta(1-\delta)} .
+\]
+\end{corollary}
+
+\begin{proof}
+Take \(\alpha=\beta=\delta\) in \eqref{eq:limits} and apply bounded
+convergence to the norms, which lie in \([0,1]\).
+\end{proof}
+
+This proves the limiting equality in Tropp's Conjecture~20 \cite{Tr}
+for \(0<\delta\le1/2\). Its finite-dimensional assertion asks for the
+upper bound by the same constant. For \(\delta>1/2\), dimension forces
+the norm to equal one for all sufficiently large \(N\).
+
+\begin{thebibliography}{10}
+
+\bibitem{AF} Greg W. Anderson and Brendan Farrell,
+\emph{Asymptotically liberating sequences of random unitary matrices},
+Adv. Math. \textbf{255} (2014), 381--413.
+\doi{10.1016/j.aim.2013.12.026}.
+
+\bibitem{Co} Beno\^it Collins,
+\emph{Product of random projections, Jacobi ensembles and universality
+problems arising from free probability},
+Probab. Theory Related Fields \textbf{133} (2005), no.~3, 315--344.
+\doi{10.1007/s00440-005-0428-5}.
+
+\bibitem{Fa} Brendan Farrell,
+\emph{Limiting empirical singular value distribution of restrictions of
+discrete Fourier transform matrices},
+J. Fourier Anal. Appl. \textbf{17} (2011), no.~4, 733--753.
+\doi{10.1007/s00041-010-9156-z}.
+Preprint version entitled \emph{Limiting empirical singular value
+distribution of restrictions of unitary matrices},
+\href{https://arxiv.org/abs/1003.1021}{arXiv:1003.1021} (2010).
+
+\bibitem{HZG} Marina Haikin, Ram Zamir and Matan Gavish,
+\emph{Random subsets of structured deterministic frames have MANOVA spectra},
+Proc. Natl. Acad. Sci. USA \textbf{114} (2017), no.~26, E5024--E5033.
+\doi{10.1073/pnas.1700203114}.
+
+\bibitem{Ha} P. R. Halmos, \emph{Two subspaces},
+Trans. Amer. Math. Soc. \textbf{144} (1969), 381--389.
+\doi{10.1090/S0002-9947-1969-0251519-5}.
+
+\bibitem{Ku} Dmitriy Kunisky,
+\emph{Generic MANOVA limit theorems for products of projections},
+preprint, \href{https://arxiv.org/abs/2301.09543}{arXiv:2301.09543} (2023).
+
+\bibitem{MMP} Mark Magsino, Dustin G. Mixon and Hans Parshall,
+\emph{Kesten--McKay law for random subensembles of Paley equiangular
+tight frames}, Constr. Approx. \textbf{53} (2021), no.~2, 381--402.
+\doi{10.1007/s00365-020-09516-z}.
+
+\bibitem{McD} Colin McDiarmid, \emph{On the method of bounded differences},
+in \emph{Surveys in Combinatorics, 1989} (J. Siemons, ed.),
+London Math. Soc. Lecture Note Ser., vol.~141,
+Cambridge Univ. Press, Cambridge, 1989, pp.~148--188.
+\doi{10.1017/CBO9781107359949.008}.
+
+\bibitem{Tao} Terence Tao,
+\emph{An uncertainty principle for cyclic groups of prime order},
+Math. Res. Lett. \textbf{12} (2005), no.~1, 121--127.
+\href{https://arxiv.org/abs/math/0308286}{arXiv:math/0308286}.
+
+\bibitem{Tr} Joel A. Tropp,
+\emph{On the linear independence of spikes and sines},
+J. Fourier Anal. Appl. \textbf{14} (2008), nos.~5--6, 838--858.
+\doi{10.1007/s00041-008-9042-0}.
+\href{https://arxiv.org/abs/0709.0517}{arXiv:0709.0517}.
+
+\end{thebibliography}
+\end{document}
