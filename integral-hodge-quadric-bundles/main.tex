@@ -1,0 +1,301 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+
+\title[Quadric bundles over surfaces]{Integral Hodge Classes on Flat Quadric Bundles over Surfaces}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Integral Hodge Classes on Flat Quadric Bundles over Surfaces}}
+\begin{document}
+\begin{abstract}
+For a smooth total space of a flat, generically smooth family of
+positive-dimensional projective quadrics in a projective bundle
+over a smooth complex projective surface, integral Hodge classes
+are algebraic in every codimension. A conic of linear spaces
+detects the parity of a fibre class. After matching that class we
+move the remainder onto curves using integral transfer and the
+Kummer sequence. As an application we obtain the integral Hodge
+conjecture for every smooth intersection of three quadrics.
+\end{abstract}
+\maketitle
+
+\section{The integral assertion}
+Let $S$ be a smooth connected complex projective surface,
+$E$ a vector bundle of rank $d+2$ with $d\ge1$, and $M$ a line
+bundle. Write $\PP_S(E)$ for the bundle of lines, $h=c_1(\OO(1))$,
+and $Q$ for the zero scheme of a section of $\OO(2)\otimes M$,
+with pullback of $M$ understood.
+
+\begin{theorem}\label{main}
+Suppose $Q$ is smooth and $f:Q\to S$ is a flat family of quadric
+hypersurfaces with smooth generic fibre. Then for all $p$,
+\[
+ \cl\CH^p(Q)=\{\alpha\in H^{2p}(Q,\Z):
+                       \alpha_\C\in H^{p,p}(Q)\}.
+\]
+\end{theorem}
+In particular torsion is included. The relative class $h$ is part of
+the geometry. The discriminant curve can be singular and the
+fibres can have higher corank. Colliot-Th\'el\`ene and Voisin
+\cite[Cor.~8.2]{CV} treat integral codimension two for more general
+models. Vial \cite[Prop.~7.4]{Vial} gives the rational result for
+bases of dimension at most three. For the relation between regular
+quadric bundles and complete intersections see
+\cite[Thm.~5.3 and Cor.~5.5]{Nagel}. Here the parity issue at the
+generic point and torsion in passage to an open surface will be
+handled separately.
+
+\section{A conic testing the fibre degree}
+Put $K=\C(S)$ and $s=\floor{d/2}$. Recall two facts. Over a complex
+function field of transcendence degree $b$ an anisotropic form has
+dimension at most $2^b$. Indeed, on a projective model clear
+denominators by a fixed twist $C$ of a very ample bundle.
+Substitution of sections of degree $t$ in $N$ variables gives at
+most $h^0(2t+C)$ homogeneous equations in $Nh^0(t)$ unknowns.
+For $N>2^b$ the Hilbert polynomial gives a nontrivial solution.
+This applies also after finite field extension.
+
+The integral cohomology of a smooth complex quadric is free and
+even by its affine paving. In codimension $i<d/2$ it is generated
+by $h^i$. For $i>d/2$ a linear space generates and $h^i$ is twice
+its class. For $d=2s$ the middle basis consists of the two ruling
+classes $e_+,e_-$ with $h^s=e_++e_-$. Orthogonal transformations
+of determinant $-1$ exchange them. Thus the permutation cover
+of the rulings is obtained by adjoining the square root of the
+signed discriminant, as seen by taking determinants of splitting
+matrices.
+
+\begin{lemma}\label{parity}
+Let $\gamma$ be an integral Hodge class of degree $2s+2$ on $Q$.
+If on a smooth fibre the integer
+\[
+ e=\int_{Q_u}\gamma|_{Q_u}\,h^{d-s-1}
+\]
+is odd, $Q_\eta$ contains a $\PP^{d-s-1}$ defined over $K$.
+\end{lemma}
+\begin{proof}
+For even $d=2s$ the only obstruction is an anisotropic remainder
+$q_0$ of dimension four. It stays anisotropic over
+$L=K(\sqrt\delta)$ for its discriminant $\delta$.
+Indeed in a nontrivial extension an isotropic vector
+$x+\sqrt\delta y$ would give independent orthogonal vectors
+with $q_0(x)=-\delta q_0(y)$. Their binary span has discriminant
+$\delta$, so its binary complement is split, a contradiction.
+
+Over $L$ choose a ruling of the residual quadric surface. Its
+parameter space $C$ is a conic, since it is a form of $\PP^1$
+with the anticanonical embedding, and has no $L$-point. Adjoin
+the two-dimensional spaces of the ruling to a fixed totally
+isotropic space of dimension $s-1$ in the split summand. The
+resulting $\PP^s$'s sweep a quadric cone of dimension $s+1$ with
+generic multiplicity one, since exactly one line of the ruling
+passes through each point of the surface.
+
+For $d=2s+1$ the obstruction is an anisotropic ternary remainder.
+Take $L=K$ and $C$ its pointless conic. Adjoin the corresponding
+lines in the vector space to a fixed split isotropic $s$-space.
+Again the $\PP^s$'s sweep a quadric cone of dimension $s+1$ with
+multiplicity one. This includes $s=0$.
+
+Spread this parameter conic and its map to the relative
+Grassmannian over an open of a smooth projective surface model of
+$L$ mapping to $S$. Resolve the graph closure, preserving a smooth
+open model, to obtain a smooth projective $T$ and a diagram
+\[
+ T\xleftarrow{\ p\ } P\xrightarrow{\ g\ }Q
+\]
+where $p$ is the tautological $\PP^s$-bundle. The integral
+$(1,1)$ class $p_*g^*\gamma$ is the Chern class of a line bundle.
+Its degree on $C/L$ is $e$. Indeed on a general complex fibre the
+swept cone has class $h^{d-s-1}$, by its degree two and
+$d-s-1<d/2$, and the evaluation map has degree one onto it.
+An odd-degree line bundle on $C$ can be adjusted to degree one
+with the anticanonical bundle. Riemann--Roch then supplies an
+$L$-point. This excludes both obstructions.
+\end{proof}
+
+\begin{proposition}\label{match}
+The value on smooth fibres of an integral Hodge class on $Q$ is
+realized by the closure of an integral cycle on $Q_\eta$.
+\end{proposition}
+\begin{proof}
+For $p>d$ the value vanishes, and for $p<d/2$ use powers of $h$.
+Above the middle dimension in codimension $s+1$ use $h^{s+1}$
+for even degree and Lemma~\ref{parity} for odd degree. For
+$p>s+1$ the bound four on the anisotropic remainder gives a
+$\PP^{d-p}$ directly.
+
+For $d=2s$, $p=s$ write the value $ae_++be_-$. If monodromy
+exchanges the rulings then $a=b$. Otherwise the discriminant is
+a square. The form is split or its anisotropic remainder has
+dimension four. In the latter case apply Lemma~\ref{parity}
+to the product with $h$. The integer $a+b$ must be even, since a
+$\PP^{s-1}$ would contradict the Witt index $s-1$. A quadratic
+extension giving isotropy to the remainder splits it by the
+discriminant. Taking the trace of a maximal plane in a chosen ruling
+therefore gives twice that ruling. Together with $h^s$ this
+realizes the given pair. In the split case take the two planes
+directly. Closure and restriction over a sufficiently small open
+give the required classes.
+\end{proof}
+
+\section{Vanishing over an open surface}
+\begin{lemma}\label{kummer}
+For a smooth complex variety $B$ and a permutation lattice
+$\mathcal L$ from a finite \'etale cover, the direct limit of
+$H^2(U,\mathcal L)$ over dense opens of $B$ is torsion-free.
+\end{lemma}
+\begin{proof}
+First use constant coefficients. A class killed by $N$ comes
+from the Bockstein on $H^1(U,\Z/N)$. After choosing a primitive
+root of unity, finite-coefficient comparison gives a $\mu_N$-torsor.
+At the generic point Kummer theory writes it $z^N=a$. Shrink to
+make $a$ invertible and extend this isomorphism. The class is now
+the reduction of the integral class pulled back from $\C^\times$
+by $a$, so its Bockstein vanishes. For permutation coefficients
+use the cohomology of the finite cover and delete the images of
+the discarded closed sets.
+\end{proof}
+
+\begin{proposition}\label{open}
+An integral Hodge class $\alpha$ on $Q$ with zero smooth fibre
+value vanishes integrally over a nonempty open of $S$.
+\end{proposition}
+\begin{proof}
+Take a smooth affine open surface $U$ in the smooth locus of $f$.
+It has the homotopy type of a CW complex of real dimension at most
+two by the affine homotopy dimension theorem. Odd fibre cohomology
+vanishes. The Leray filtration therefore gives
+\begin{equation}\label{leray}
+ \ker\bigl(H^{2p}(Q_U,\Z)\to H^0(U,R^{2p}f_*\Z)\bigr)
+ \simeq H^2(U,R^{2p-2}f_*\Z).
+\end{equation}
+There are no nonzero differentials entering or leaving the term
+on the right. Its coefficients are constant or a two-sheeted
+permutation lattice.
+
+Split the form over a finite extension and shrink $U$ so the
+extension gives a finite \'etale cover $U'$ over which the bundle
+is a product with a split quadric. We may keep both opens affine.
+By K\"unneth, the coordinates of \eqref{leray} upstairs are
+integrals of $\alpha$ along dual integral fibre cycles of
+dimension $p-1$. Such cycles exist by the unimodular pairing and
+the quadric calculation. For each, close the graph of the family
+of cycles in $\overline U'\times Q$ for a smooth projective
+compactification $\overline U'$. Correspondence with $\alpha$
+gives an integral $(1,1)$ class on $\overline U'$ restricting to
+that coordinate. It is a divisor class by the integral Lefschetz
+theorem. Delete the supports of finitely many representing divisors
+and their images on the base. Transfer kills the remaining class
+downstairs by the degree of the cover. Lemma~\ref{kummer} and
+\eqref{leray} give integral vanishing after one more shrinking.
+\end{proof}
+
+\section{Cycles above curves}
+\begin{lemma}\label{curves}
+For a projective family $Y\to C$ of nonzero quadric hypersurfaces
+in a projective bundle over a projective complex curve, all
+$H_{2j}(Y,\Z)$ are generated by fundamental classes of
+$j$-dimensional subvarieties.
+\end{lemma}
+\begin{proof}
+Use reduced supports. A rank-one fibre is topologically a
+projective space. In rank at least two with radical dimension $a$
+the fibre is a cone with vertex $\PP^{a-1}$ over a smooth quadric
+$B$. The complement of the vertex is a vector bundle of rank $a$
+over $B$. The Thom isomorphism and Borel--Moore localization give
+zero odd homology. In dimension $j<a$ use linear spaces in the
+vertex, and for $j\ge a$ take cones on generators of
+$H_{2(j-a)}(B,\Z)$. This includes $a=0$ and the two-point base
+for rank two.
+
+Delete finitely many points to obtain noncompact smooth curves
+$C^\circ$ on which rank is constant and the family is topologically
+locally trivial by local reduction of the quotient form. With
+$\mathcal H_i$ the fibre homology system, the homology spectral
+sequence gives
+\[
+ H^{\mathrm{BM}}_{2j}(Y_{C^\circ},\Z)
+ \simeq H^{\mathrm{BM}}_2(C^\circ,\mathcal H_{2j-2})
+ \simeq H^0(C^\circ,\mathcal H_{2j-2}).
+\]
+The base-degree-zero term vanishes by duality on a noncompact
+curve, and the degree-one term by odd fibre vanishing.
+
+All the invariants arise over the curve function field. For the
+vertex and large-dimensional linear sections this is immediate.
+On the smooth base of the cone the anisotropic bound two gives
+planes below middle dimension and maximal planes in odd dimension.
+In even middle dimension separate rulings imply square discriminant,
+so even the binary remainder splits. For exchanged rulings take
+their sum, a linear section. Form cones as necessary and close the
+generic cycles. Their restrictions give the indicated invariant
+sections with the geometric multiplicities. The remaining classes
+come from single fibres by localization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Subtract the closure supplied by Proposition~\ref{match}.
+Proposition~\ref{open} supports the remainder over a closed curve,
+enlarging the complement to include isolated points if necessary.
+Duality with supports on the compact smooth $Q$ identifies its
+source with $H_{2(\dim Q-p)}$ of the inverse image of that curve.
+Push forward the cycles of Lemma~\ref{curves}.
+\end{proof}
+
+\section{The Cayley correspondence}
+\begin{corollary}
+A smooth complete intersection $X^n\subset\PP^{n+3}$ of three
+quadrics satisfies the integral Hodge conjecture in every
+codimension.
+\end{corollary}
+\begin{proof}
+For $c$ independent quadrics defining a smooth complete intersection
+in $\PP^{n+c}$ take
+\[
+ Q=\{\textstyle\sum u_iq_i(x)=0\}\subset\PP^{n+c}\times\PP^{c-1},
+ \qquad X\xleftarrow{\ \pi\ } X\times\PP^{c-1}
+ \xrightarrow{\ j\ }Q.
+\]
+The parameter derivatives give smoothness off $X$, and independent
+gradients give it on $X$. No fibre equation vanishes identically,
+so the family is flat, with smooth generic fibre by Bertini and
+the same gradient test. For the two hyperplane classes $h,H$,
+\[
+ 0\to N_j\to\OO(2h)^{\oplus c}\to\OO(2h+H)\to0.
+\]
+The coefficient of $H^{c-1}$ in $c_{c-1}(N_j)$ is $(-1)^{c-1}$.
+The integral self-intersection formula gives
+$\pi_*j^*j_*\pi^*=(-1)^{c-1}\mathrm{id}$.
+For $c=3$ apply Theorem~\ref{main} to $j_*\pi^*\alpha$ and use
+the inverse correspondence on integral cycles.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CV} J.-L. Colliot-Th\'el\`ene and C. Voisin, \emph{Cohomologie non ramifi\'ee et conjecture de Hodge enti\`ere}, \arxiv{1005.2778}.
+\bibitem{Nagel} J. Nagel, \emph{Cohomology of complete intersections of quadrics}, \arxiv{2305.14073}.
+\bibitem{Vial} C. Vial, \emph{Algebraic cycles and fibrations}, \arxiv{1203.2650}.
+\end{thebibliography}
+\end{document}

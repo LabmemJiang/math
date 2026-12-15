@@ -1,0 +1,550 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{2.25\baselineskip}
+\addtolength{\topmargin}{-1.125\baselineskip}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+
+\title[Tate classes at good reduction]{Tate Classes at Good Reduction of Matched Gaussian Abelian Varieties}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Tate Classes at Good Reduction of Matched Gaussian Abelian Varieties}}
+\begin{document}
+\begin{abstract}
+For matched Gaussian abelian varieties of dimensions ten and six
+we compute all Tate tensors at each common good reduction. After
+adjoining a Gaussian elliptic curve, divisors and a fixed six-slot
+correspondence suffice in every degree. The proof reduces the
+integral kernel of the Frobenius weights to a calculation in six
+variables. Without the elliptic factor, a natural four-slot
+correspondence suffices at independent spectra. At certain ordinary
+reductions a parity obstruction remains, with a mixed Tate space
+of dimension 120. We realize both behaviours on the same pair
+and give an application to good reductions of K3 surfaces.
+\end{abstract}
+\maketitle
+
+\section{The marking and the result}
+Let $F=\Q(i)$ and fix an embedding $\sigma$. For a polarized
+abelian sixfold $B$ write $W=H^1(B,\Q)$, with Gaussian action
+adjoint to conjugation and Hermitian form $h$ of signature $(1,5)$,
+$-\det h$ a norm from $F$. Assume $U=W_\sigma$ has one holomorphic
+line. Take a Gaussian elliptic curve $C$ with $L=H^1(C)_\sigma$
+of type $(0,1)$. The tenfold $A$ is matched to $B$ at this same
+line. Thus $V=H^1(A,\Q)$ is the rational form of the exterior
+cube given by normalized Hermitian star, with holomorphic space
+the triples containing that line. All varieties have models over
+a common number field.
+
+For a good place $v$ of residue characteristic $p$, a Tate class
+means a rational $\ell$-adic class, $\ell\ne p$, fixed after Tate
+twist by some positive power of Frobenius. Generation allows
+linear combinations, tensor products, permutations, contractions,
+polarizations and their inverses. We use geometric endomorphisms
+of the reduction, including homomorphisms between factors.
+Their actions on degree one are available by divisor correspondences.
+
+\begin{theorem}\label{main}
+There is a rational Hodge marking
+\[
+ u\in V\otimes W^{\otimes3}\otimes H^1(C)^{\otimes2}(3)
+\]
+such that for every common good place and every $\ell\ne p$,
+$u_v$, divisors and geometric endomorphisms generate all Tate
+classes on every power of $A_v\times B_v\times C_v$.
+All these classes are spanned by algebraic cycle classes. The
+conclusion on algebraicity holds also on powers of each subproduct.
+\end{theorem}
+
+We first prove generation given the marking. We use the
+characteristic-zero geometry of \cite[Thm.~1.1, (B2)]{Cube} only
+to realize the marking by a cycle. Multiplicative relations for
+powers of finite-field abelian varieties are studied in \cite{Zar},
+and Galois and slope enumeration in \cite{AFV}. The calculation
+here keeps the integral relations contributed by a prescribed
+mixed tensor. Section~\ref{density} separates a density statement
+from the assertion for individual places.
+
+\section{Weights with labels}
+On the Hodge circle let $g$ act on $U$ and $c$ on $L$. We have
+$\det g=c^4$ and the action on $V_F$ is $c^{-2}\bigwedge^3g$.
+The isomorphism $\bigwedge^3U\to V_F\otimes L^{\otimes2}$
+therefore gives, by polarizing the three dual slots, one component
+of $u$. Add its conjugate. The two elliptic blocks separate them.
+Here $L$ is the conjugate of the holomorphic elliptic line used
+in \cite{Cube}.
+
+By absolute Hodgeness on abelian varieties \cite[Thm.~2.11]{Del}
+we may take a common power of Frobenius fixing the marking, the
+determinant relation and the required endomorphisms. Change
+$q$, the residue cardinality, correspondingly. Normalize each
+degree-one Weil number by $\sqrt q$ and write its image additively
+in $\overline\Q^\times/\mu_\infty$. This torsion-free group
+records precisely relations up to finite extension. Write $x_i$
+for the six weights on $U$ and $e$ for that on $L$. Then
+\begin{equation}\label{weights}
+ \sum x_i=4e,\qquad a_I=\sum_{i\in I}x_i-2e,\qquad
+ a_{I^c}=-a_I\quad (|I|=3).
+\end{equation}
+The $a_I$ are the weights on $V$. Indeed the unnormalized
+determinant is $\prod b_i=q c_0^4$ for the roots $b_i,c_0$ on
+$U,L$. Pick an eigenbasis of $U$ also in repeated spaces and use
+the induced triple basis on $V$. The characteristic polynomial
+of the selected Gaussian block is over $F$, independently of
+$\ell$, by taking traces of $\pi^k$ and $i\pi^k$ for Frobenius
+$\pi$.
+
+Use formal labels $E_0,X_i,A_I$ with $A_{I^c}=-A_I$, initially
+a free lattice of rank seventeen. Opposite labels correspond to
+dual lines. A Tate basis tensor is an even word with zero actual
+weight. By Tate's theorem \cite{Tate}, over algebraically closed
+coefficients we have projections to individual lines and all
+matrix units between equal actual weights, using a common power.
+Thus all opposite actual weight pairs are available, including
+pairs in weight zero. Projecting the marking gives both signs of
+the relations
+\begin{equation}\label{six}
+ A_I-\sum_{i\in I}X_i+2E_0.
+\end{equation}
+Generation of these labelled basis tensors is exactly addition of
+their integral relations. For a sum, tensor the chosen signs and
+contract opposite formal labels, then restore any requested
+cancelling pairs. Conversely, contraction removes a pair of opposite labels.
+The dual basis can be chosen compatibly since complementary
+triples pair. This argument does not saturate the generated lattice.
+
+Modulo \eqref{six}, eliminate the triples. The remaining relation
+is $\sum X_i=4E_0$. With $T_i=E_0-X_i$ this becomes
+$\sum T_i=2E_0$, so the even sublattice in the quotient is freely
+generated by the $T_i$. Put $t_i=e-x_i$. Single labels have the
+form $\pm(E_0-\sum_{i\in S}T_i)$ with $|S|=0,1,3$. Thus for
+$\chi_S$ the indicator and $\mathbf1$ the constant vector, the
+two-slot candidates up to sign are
+\begin{equation}\label{pairs}
+ \mathcal D=\{\chi_S-\chi_T,\ \mathbf1-\chi_S-\chi_T:
+                  |S|,|T|\in\{0,1,3\}\}.
+\end{equation}
+Repeated labels can always be placed on separate factors.
+
+\section{Rows at the residual prime}
+Take all valuations above $p$ in a Galois splitting field containing
+$F$, normalized by $\nu(q)=1$. Kronecker's theorem identifies the
+integral relations of the $t_i$ with the kernel of the rows
+$(\nu(t_i))_i$, since normalized roots are units away from $p$
+and have absolute value one at infinity. Up to sign these rows
+form a permutation group orbit. Automorphisms fixing $F$ permute
+the $b_i$ and fix $c_0$, and complex conjugation inverts normalized
+roots. Repeated labels can be permuted within equal blocks.
+
+We use the integrality of slope times multiplicity on each
+rational isocrystal summand. Indeed take the determinant on the
+slope part and iterate the semilinear operator $f$ times for
+$q=p^f$. Its valuation is a multiple of $f$. We may first project
+by the factors of $F[\pi]$, and in the split case by the two
+$p$-adic Gaussian idempotents. The former project to an orbit
+over $F$ together with its conjugate, with multiplicity. These
+are rational endomorphism projectors. Their crystalline and
+\'etale characteristic polynomials agree by traces of the
+compositions with Frobenius powers, using graph intersections and
+the degree-one projector obtained from multiplication by integers.
+
+\emph{Split primes.} The two rank-one Gaussian isocrystals of $C$
+give slopes zero and one. Choose $\nu(c_0)=0$. Then
+$\lambda_i=\nu(b_i)\in[0,1]$, $\sum\lambda_i=1$ and
+$\nu(t_i)=-\lambda_i$. Each distinct positive slope in each
+projected block contributes a positive integer. Thus just one
+orbit contributes, with slope $1/h$ on $h$ positions. Rescale to
+a row with $h$ ones. The group is transitive on the union of the
+active positions of all rows.
+
+\emph{Nonsplit primes, including ramification.} The quadratic
+local field cannot act on a rank-one slope-zero block of the
+elliptic isocrystal. Thus $C$ is supersingular and $e=0$.
+An element of the decomposition group interchanges the Gaussian
+embeddings. The six valuations of $x_i$ are symmetric about zero.
+Their positive sum is at most $1/2$ by the largest triple on $V$.
+For each positive value $s$ occurring $h_s$ times the slope
+$1/2+s$ on $B$ has multiplicity $2h_s$. Hence $2h_ss$ is a
+positive integer. Apart from the zero row there is a single
+$s=1/(2h)$ with $1\le h\le3$. Rescale to $h$ ones and $h$ minus
+ones. For $h=2$ the four slope-$3/4$ occurrences all belong to
+one projected factor, since within each their count is divisible
+by four. Every active position contributes to this slope in one
+of the conjugate blocks. The active columns thus have equal
+numbers of nonzero entries even after identifying opposite rows.
+
+\section{An integral kernel calculation}
+\begin{lemma}\label{finite}
+If $M$ consists of the rows above, then
+\[
+ \ker(M:\Z^6\to\Z^{\#\mathrm{rows}})
+   =\langle d\in\mathcal D:Md=0\rangle_\Z.
+\]
+\end{lemma}
+\begin{proof}
+For zero rows take singleton differences from the empty set.
+For the finite calculation below $N$ changes the sign so the first
+nonzero entry is positive. Sets suppress duplicates. The normalized
+nonzero vectors of \eqref{pairs} form a set $D$ of size 199.
+The following pseudocode specifies the enumeration. Closure uses
+right multiplication by the listed generators starting at identity.
+\begin{small}
+\begin{verbatim}
+Seen = {trivial subgroup}
+Queue = [(trivial subgroup, empty list)]
+for (G,L) in Queue, including appended entries:
+  for s in S6 outside G:
+    H = closure(L appended with s)
+    if H not in Seen:
+      append (H,L appended with s) to Queue
+      insert all S6-conjugates of H in Seen
+\end{verbatim}
+\end{small}
+There are 56 queue entries and 1455 subgroups in Seen. Extending
+a representative by every single element suffices by induction
+on the size of a generating list. Start $r$ with $h$ ones, followed
+in the nonsplit case by $h$ minus ones, and pad with zeros.
+\begin{small}
+\begin{verbatim}
+Orbits = { {N(g*r) for g in G} for G in Seen }
+for M in Orbits:
+  J = columns with a nonzero entry in M
+  if split and stabilizer of M in S6
+       is not transitive on J: continue
+  if nonsplit and h == 2 and the counts
+       of nonzeros on J are unequal: continue
+  d = rank(M,false)
+  R = {v in D : dot(v,w) == 0 for every w in M}
+  assert rank(R,true) == 6-d
+
+rank(R,unit):
+  if all entries are zero: return 0
+  choose (x,j) with x in R and x[j] nonzero
+    minimizing (abs(x[j]),x,j) lexicographically
+  if unit: assert abs(x[j]) == 1
+  P = {delete coordinate j from x[j]*y-y[j]*x
+       for y in R with y != x}
+  return 1 + rank(P,unit)
+\end{verbatim}
+\end{small}
+The recursion keeps the signs received. The first pass gives
+rational rank. In the second every pivot is a unit, certifying a
+primitive lattice of complementary rank. The totals before and
+after filtering and the retained counts by rank are
+\[
+\begin{array}{cc|rr|rrrrrr}
+ &h&\text{all}&\text{kept}&1&2&3&4&5&6\\ \hline
+ \text{split}&1&32&32&1&5&10&10&5&1\\
+ &2&193&107&1&6&19&6&58&17\\
+ &3&294&90&1&1&0&33&21&34\\
+ &4&193&53&1&0&3&0&32&17\\
+ &5&32&2&1&0&0&0&0&1\\
+ &6&1&1&1&0&0&0&0&0\\ \hline
+ \text{nonsplit}&1&193&193&1&18&33&88&53&0\\
+ &2&622&142&1&7&7&46&81&0\\
+ &3&122&122&1&9&42&15&55&0
+\end{array}
+\]
+All tests pass. Up to permutation there are $6,13,13,8,2,1$ split cases and $20,27,11$ nonsplit cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{finite} gives all relations after \eqref{six}.
+The labelled calculation reconstructs every basis tensor.
+Pass to exterior powers by alternating projectors and to powers of
+the variety by K\"unneth projectors. Equality of the generated
+spaces descends to $\Q_\ell$ by extension of scalars.
+
+Under the dual identifications the two components of $u$ lie in
+\cite[formula (B2)]{Cube}. That theorem supplies a rational
+cycle. For a cycle initially defined over $\C$, take an algebraic
+point in the same connected component of the Hilbert scheme of the
+fixed variety, preserving the cycle class. After finite extension,
+specialize the cycle and the isogenies. Divisor operations and the
+polarization dualities on degree one are algebraic. Pullback by
+zero sections removes auxiliary factors. For classes fixed over
+a specified finite field average over a finite extension.
+\end{proof}
+
+\section{The four-slot tensor}
+Use the trace projection in $\End V$ onto the infinitesimal
+exterior-cube image of $\mathrm{su}(h)$ and identify that image
+with its standard action in $\End W$. Call the resulting tensor
+$z$. Over $F$ the Lie algebra becomes $\mathrm{sl}_6$.
+Besides paired diagonal terms, the nonzero labelled components
+of $z$ up to duality are precisely
+\begin{equation}\label{rectangle}
+ A_{K+i}-A_{K+j}-X_i+X_j,\quad i\ne j,\quad
+ |K|=2,\quad K\cap\{i,j\}=\varnothing .
+\end{equation}
+Indeed $E_{ij}$ replaces $j$ by $i$ with coefficient $\pm1$
+and the dual root matrix is a nonzero multiple of $E_{ji}$.
+Individual projections separate the ordered slots.
+
+\begin{proposition}\label{div}
+Divisors alone generate $z_v$ exactly for the two multiset shapes
+\[
+ \{a,a,a,a,a,a\},\qquad\{e,e,e,e,b,-b\}.
+\]
+The first is equivalent to supersingularity of $A_v$. The second
+is equivalent to $B_v\sim C_v^4\times D^2$ geometrically for an
+elliptic curve $D$, and then $A_v\sim C_v^4\times D^6$.
+\end{proposition}
+\begin{proof}
+If $x_i=x_j$ the two pairs in \eqref{rectangle} cancel separately.
+Otherwise cancellation in pairs is equivalent, by \eqref{weights},
+to
+\[
+ \sum_{k\in K}x_k-\sum_{l\notin K\cup\{i,j\}}x_l
+     =\pm(x_i+x_j).
+\]
+The remaining four entries have at most two pair sums, hence
+three coincide, by ordering the finitely generated torsion-free
+group inside $\RR$. Unless all coincide, some value occurs at
+least four times, since otherwise two unequal entries could be
+removed leaving multiplicities at most two. With five copies of
+$a$ the sixth must be $-a$. With four copies and two distinct
+exceptions the latter are opposite. For two equal exceptions
+$b\ne a$ we have $a-b=\pm(a+b)$, so $a=0$ or $b=0$.
+Four zeros with two equal nonzero entries would give $b=2e$,
+impossible since $e=0$ or some $|\nu(2e)|=1$. Substitution and
+the sum in \eqref{weights} give both directions.
+
+Vanishing of all triple weights is equivalent to constancy of the
+six entries by subtraction. For the second shape, $W$ has
+$\pm e$ each four times and $\pm b$ each twice, while $V$ has
+$\pm e$ each four times and $\pm b$ each six times, adding
+multiplicities on coincidence. After powering, the remaining
+pair, if distinct from the elliptic pair and nonsupersingular,
+is Galois stable. Its slopes off $1/2$ have denominators dividing
+two by multiplicity, hence are zero and one. Honda--Tate theory
+\cite{Honda,Tate} gives an ordinary elliptic curve. The coincident
+and supersingular cases follow directly by isogeny. Conversely,
+for the asserted shape of $B_v$ choose one sign from each of the
+six conjugate pairs. Two nonzero rationally dependent elliptic
+weights agree up to sign by their absolute valuations $1/2$.
+Thus $\sum x_i=4e$ forces the stated multiset, also when one
+weight vanishes.
+\end{proof}
+
+\section{Removing the elliptic curve}\label{density}
+\begin{theorem}\label{parity}
+On powers of $A_v\times B_v$, divisors and $z_v$ suffice if the
+$x_i$ are independent. At split ordinary places let $r$ be the
+number of active columns. The same assertion holds for $r\ne5$.
+For $r=5$ there are no cross homomorphisms. Even on adding all
+Tate tensors from powers of the separate factors, one generates
+exactly the even-even part, of index two in the relation lattice.
+The Tate space in $V\otimes W^{\otimes3}(2)$ has dimension 120
+and any nonzero member completes these inputs.
+\end{theorem}
+\begin{proof}
+The triples are connected by single replacements. Thus modulo
+\eqref{rectangle}, $A_I-\sum_{i\in I}X_i=T$ is independent of $I$.
+Substitution gives exactly
+\begin{equation}\label{quo}
+ \langle X_1,\ldots,X_6,T\mid 2T+\sum X_i=0\rangle,
+ \qquad T\mapsto-2e .
+\end{equation}
+This group is free of rank six, settling the independent case.
+At a split ordinary place the rows are singletons, so after
+relabelling $t_1,\ldots,t_r$ are independent, the rest vanish
+and $2e=\sum_{i\le r}t_i$. For $r=6$ the change to $x_i$ is
+invertible over $\Q$. For $r\le4$ identify the inactive labels
+with $X_*$ by divisors. Using two inactive indices and an active
+one gives $T+2X_*=0$ by another pair. The remaining relation
+$\sum_{i\le r}X_i=(r-2)X_*$ is primitive and gives the correct rank.
+
+For $r=5$ the actual kernel in \eqref{quo} is generated by
+$\lambda=T+2X_6$ with $2\lambda=3X_6-\sum_{i\le5}X_i$,
+by eliminating $T$. Score $X_1,\ldots,X_5$ by $-1$, $X_6$ by
+$1$ and $T$ by $2$. Each signed slot scores $\pm1$ and $\lambda$
+scores four. Thus no new pairs occur. The parity of the number
+of $V$ slots is well defined on \eqref{quo} and odd on $\lambda$.
+Single-factor inputs give even multiples, and $2\lambda$ comes
+from eight $W$ slots. The twenty roots of $V$ are
+$\pm(x_i+x_j-x_6)$ for $1\le i<j\le5$. In the $W$ labels the
+shortest nontrivial relation has length eight by the primitive
+formula for $2\lambda$. Thus each triple of cancelling $W$ slots
+is the indicated opposite triple in some order. This gives
+$2\binom52 3!=120$ dimensions. Projecting a nonzero component
+gives one sign of $\lambda$ and the even part supplies the other.
+Concretely in \eqref{six} for $I=\{i,j,6\}$ pair one elliptic
+slot with $-X_6$ and send the other to $X_6$, using $x_6=e$.
+\end{proof}
+
+\begin{proposition}\label{generic}
+For a Hodge generic pair the parity restriction persists on adding every Hodge tensor of $A\times B$ by specialization.
+After finite extension making arithmetic monodromy connected, the
+independent spectra have density one.
+\end{proposition}
+\begin{proof}
+The complex generic Hodge group on the displayed blocks is
+\begin{equation}\label{group}
+ (s\textstyle\bigwedge^3 g,g),\quad g\in\GL_6,\quad s^2\det g=1 .
+\end{equation}
+The determinant character equation is primitive. Conjugation of
+the circle as the positive line varies generates the simple
+derived Lie algebra and its determinant varies nontrivially.
+The central element $(-1,1)$ proves the parity assertion.
+
+For density we use \cite[Thm.~15.3]{ZP} at a number-field point
+on the degree-one realization. Indeed restrict to a smooth complete
+intersection curve and then delete a hyperplane section, giving
+a compatible injection into affine curve cohomology. Adjoin the
+Tate data and Gaussian field, stabilize a lattice and trivialize
+level four after finite extension as in \cite[p.~134]{ZP}.
+The connected dyadic algebraic group is then the extended
+Mumford--Tate group. The row types above are finite, and
+$x_i=\frac12\sum t_j-t_i$. Dependence therefore forces one of
+finitely many nonzero integer relations, by choosing one for
+each deficient system. Root degrees are bounded, so the possible
+roots of unity in these tests are finite. Squaring to eliminate
+$\sqrt q$ and multiplying over permutations and these roots gives
+finitely many invariant closed conditions on the similitude group.
+Each is proper on the normalized torus by the projection of
+\eqref{group} onto $\GL_6$. A proper algebraic subset of a connected
+algebraic monodromy group has Haar measure zero in the compact
+image, by analytic coordinates and density of each open subgroup.
+Chebotarev on finite quotients proves the assertion.
+\end{proof}
+
+\section{Two places on one pair}
+\begin{proposition}
+There is a Hodge generic matched pair over a number field with
+split ordinary good places of active sizes one and five.
+\end{proposition}
+\begin{proof}
+Take $h=\operatorname{diag}(1,-1,-1,-1,-1,-1)$. The first
+coordinate line gives a CM point with weights $-e,e,e,e,e,e$
+at split good places. For the second point choose on the first
+five coordinates a rational self-adjoint matrix with irreducible
+characteristic polynomial and five distinct real roots. Modulo
+three use multiplication by a generator of $\F_{3^5}$ for
+$\Tr(axy)$, choosing the norm of $a$ to match the discriminant.
+Finite-field classification gives the required form. Simultaneously
+approximate a real diagonal matrix with distinct entries by weak
+approximation in the self-adjoint space. Exactly one eigenline is
+positive. Take this line. The resulting totally real quintic
+field $K_5$ acts, giving full CM algebra $FK_5\times F$ on $B$.
+The exterior representation is also of CM type by the diagonal
+torus. Thus both marked points are algebraic.
+
+Choose good primes splitting completely in a common normal field
+of definition containing the CM data. The rank-one crystalline
+blocks give ordinarity. In the second example $x_6=e$ by the
+negative last line. A power of Frobenius centralizes the full CM
+algebra and hence belongs to it by its degree-one centralizer.
+The first five labels are the five embeddings over $F$, permuted
+transitively, and contain the sole positive slope position. Thus
+$r=5$.
+
+For clarity, the two points lie on the same smooth marked
+component. On fine polarized moduli with level mark the Gaussian
+action and $z$, clearing denominators. The trace transpose of $z$
+forces the conjugations on the two copies of $\mathrm{sl}_6$ to
+agree. The ratio of the action on $V$ to the exterior action
+therefore commutes with an irreducible representation and is
+scalar. The symplectic condition gives \eqref{group}. Conversely
+these transformations preserve the markings. Thus locally the
+positive line determines the lifted circle uniquely by the finite
+kernel, and the reduced germ is the smooth ball. A path in it joins
+the two CM points. Algebraicity of the marked component follows
+from \cite{CDK}. Its conjugates are marked Hodge components by
+absolute Hodgeness, hence form a countable set. In the tensor
+bundle this implies descent to $\overline\Q$ by the field of
+definition of the component. Take a smooth geometrically integral
+model over a number field. Choose the two split primes distinct
+and away from the bad locus of these data. Small local
+neighbourhoods of the two CM points preserve their reductions
+with Gaussian action.
+
+Here is the finite-quotient argument we use. For a compact
+$2$-adic image $\Gamma$ on a stable lattice take the kernels
+$\Gamma_j$ of reduction modulo $2^j$. For $j\ge2$ squaring induces
+inclusion of successive graded images in the endomorphisms modulo
+two. They stabilize by finite dimension. Beyond stabilization,
+surjectivity of a closed subgroup onto $\Gamma/\Gamma_{j+1}$
+implies equality by successive squaring, approximation and closure.
+Take the connected finite cover for this quotient. On shrinking
+the base take a finite \'etale projection to an affine open by
+Noether normalization. Hilbert irreducibility for the composite
+gives a single closed fibre upstairs and hence the full image
+downstairs. Prescribed local open conditions at finitely many
+distinct places can be imposed by weak approximation in Hilbert
+irreducibility, using local inverse branches of the projection.
+A dense open still meets each smooth local neighbourhood.
+
+Apply this argument to the whole degree-one dyadic representation
+with the two neighbourhoods. A rational Hodge tensor at the
+resulting point has finite arithmetic orbit by \cite{Del}, hence
+finite geometric orbit by full image. On a finite cover it is a
+single-valued Betti section by comparison. The fixed part theorem
+\cite{Fixed} makes it Hodge everywhere. Thus the point is Hodge
+generic and realizes the required places.
+\end{proof}
+
+\section{K3 reductions}
+\begin{corollary}
+Let $S$ be a projective K3 surface over a number field with Gaussian
+multiplication on $T=\NS(S_\C)_\Q^\perp$. For the embedding carrying
+$H^{2,0}$ write $h_T(x,y)=(q(x,y)+i q(x,iy))/2$ with $q$ the cup
+form. Suppose $\dim_F T\le5$, or $\dim_F T=6$ and $-\det h_T$
+is a Gaussian norm. At every good reduction all Tate classes on
+all powers are algebraic for every $\ell\ne p$.
+\end{corollary}
+\begin{proof}
+The K3 construction of \cite{Cube} gives an algebraic splitting
+\[
+ H^2(S)\simeq (W\otimes_F \overline{H^1(C)})\oplus\Q(-1)^{10}
+\]
+where the bar reverses the action used for $L$. Spread the
+auxiliaries, both directions of the splitting, the exterior
+marking and its inverse on the doubled rational form, and the
+determinant data over a smooth connected base over $\overline\Q$,
+keeping $S$ constant. The identities of correspondences on
+cohomology are flat and persist at an algebraic point. After
+finite extension at a good place of $S$, the CM elliptic curve
+has good reduction. The splitting gives unramifiedness of the
+tensor summand by smooth proper base change. Tensoring back with
+the dual elliptic line gives it for $W$, and the exterior marking
+gives it for $V$. N\'eron--Ogg--Shafarevich now gives good reduction
+of both factors. Specialize the splittings by closure. Send any
+Tate class by the induced algebraic correspondences to abelian
+powers and Tate summands, apply Theorem~\ref{main}, and send it
+back. Degree zero and top degree use a point and trace.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AFV} S. Arango-Pi\~neros, S. Frengley and S. Vemulapalli, \emph{Galois groups of simple abelian varieties over finite fields and exceptional Tate classes}, \arxiv{2505.09589}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \emph{On the locus of Hodge classes}, J. Amer. Math. Soc. 8 (1995), 483--506.
+\bibitem{Del} P. Deligne, \emph{Hodge cycles on abelian varieties}, notes by J. S. Milne, Lecture Notes in Math. 900, Springer, 1982, 9--100.
+\bibitem{Fixed} P. Deligne, \emph{Th\'eorie de Hodge II}, Publ. Math. IHES 40 (1971), 5--57.
+\bibitem{Honda} T. Honda, \emph{Isogeny classes of abelian varieties over finite fields}, J. Math. Soc. Japan 20 (1968), 83--95.
+\bibitem{Cube} K. Jiang, \emph{Geometric Support for Gaussian Exterior Cubes and Full Kuga--Satake Correspondences}, manuscript (2026).
+\bibitem{ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties}, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{preprint}, December 11, 2026.
+\bibitem{Tate} J. Tate, \emph{Endomorphisms of abelian varieties over finite fields}, Invent. Math. 2 (1966), 134--144.
+\bibitem{Zar} Yu. G. Zarhin, \emph{Tate classes on self-products of abelian varieties over finite fields}, \arxiv{2005.04478}.
+\end{thebibliography}
+\end{document}

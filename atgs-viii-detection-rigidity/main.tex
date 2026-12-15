@@ -1,0 +1,968 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+
+\title[Geometric Support VIII. Low-degree detection]{Arithmetic Theory of Geometric Support VIII. Rigidity in the Defining Degree and Failure of Low-Degree Detection}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support VIII. Rigidity in the Defining Degree and Failure of Low-Degree Detection}}
+\begin{document}
+\begin{abstract}
+We classify smooth hypersurfaces for which one divisor of the
+defining degree supports the whole primitive middle cohomology.
+Apart from cubic surfaces, the only possibility is a cubic with
+two complementary linear spaces. We then study sums of all
+support kernels through the defining degree. These sums vanish on
+open sets of families of polynomial inverse images. Within five
+families we obtain analytically dense algebraic points of 32
+specified positive Hodge ranks with the same vanishing. The classes
+are algebraic and we give upper bounds for a common support.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Use rational Betti cohomology over $\C$. For a smooth hypersurface
+$X=(F=0)\subset\PP^{N-1}$ of degree $d$ and dimension $n=N-2$
+put
+\[
+ P_X=H^n_{\pr}(X),\quad
+ B_g=\ker[P_X\to H^n(X-V_X(g))],\quad
+ B_{\le t}=\sum_{1\le\deg g\le t} B_g.
+\]
+Only sections nonzero on $X$ are admitted. Arbitrary singularities
+and multiplicities are allowed. Multiplication by a supplementary
+form enlarges support, so the sum can use degree $t$ alone.
+
+\begin{theorem}\label{rigid}
+Let $N\ge4$, $d\ge3$, $(N,d)\ne(4,3)$. The following are equivalent.
+\begin{enumerate}
+\item Some $g$ of degree $d$ has $B_g=P_X$.
+\item A projective line of equations through $[F]$ admits a rational
+lift to projective changes of coordinates applied to $F$.
+\item $d=3$, $N$ is even and $X$ contains two complementary
+$\PP^{N/2-1}$'s.
+\end{enumerate}
+For a specified pencil the first two conditions are equivalent.
+It suffices for $B_{g,\C}$ to contain an entire primitive piece
+$H^{n+1-r,r-1}$ with $1\le rd-N\le N(d-2)-d$.
+\end{theorem}
+For tangential deformations of general forms see \cite{Wang}.
+Rational lifting here is essential. Taking roots of the parameter
+may trivialize a diagonal pencil while its global invariant space
+is zero, as in the block computation of \cite{VI}.
+
+Now let $n=2m\ge4$. For a base $X_0$ of degree $d\ge3$, a
+base-point-free tuple $f$ of $N$ forms of degree $e\ge2$ gives
+a finite map and an inverse image
+$X_e=V(F(f))$, of degree $D=de$, with $p:X_e\to X_0$.
+Use $X_1=X_0$ with the identity map. Put
+$M_e=P_{X_e}\cap H^{m,m}(X_e)$.
+For a nonzero $M_e$ let $\sigma$ be the first degree for which
+the sum of kernels contains it and $\tau$ the first for which
+one kernel contains it.
+
+\begin{theorem}\label{joint}
+Fix a finite set of positive integers containing one. In the smooth
+joint parameter space of $F$ and one tuple for each specified
+$e>1$, take a row and one indicated $h$ in the following table.
+\[
+\begin{array}{cc|c|c|c}
+ n&d&h&n_0&U\\ \hline
+ 4&3&1,\ldots,20&22-h&5\\
+ 4&4&1,2,3&183-h&104\\
+ 4&5&1&819&650\\
+ 6&3&1,\ldots,6&86-h&5\\
+ 8&3&1,2&342-h&5
+\end{array}
+\]
+There is an analytically dense set of $\overline\Q$-points such
+that simultaneously for every specified $e$,
+\begin{equation}\label{jointresult}
+ M_e=p^*M_1,\quad\dim M_e=h,\quad
+ B_{\le de}(X_e)=0,\quad de+1\le\sigma\le\tau\le Ue.
+\end{equation}
+All rational Hodge classes on $X_e^j$ are algebraic for
+$1\le j<n_0$. In particular every primitive middle class restricts to
+zero on each divisor of degree at most $de$, even though middle
+cycles give nonzero primitive Hodge classes.
+\end{theorem}
+For example on quadratic substitutions in cubic fourfolds the
+excluded degrees run through six and one degree-ten equation
+suffices for the entire old part. Density is in the substitution
+family. We prove the geometric open condition first. The last
+step uses algebraic Hodge generic points \cite[Thm.~6.4]{BBU}
+on varying marked loci. A separate arithmetic option is given
+at the end.
+
+\section{Pencils and rational triviality}
+\begin{lemma}\label{inv}
+Let $\Lambda$ be a vector space of degree-$d$ forms containing
+$F$ and another independent form. For base $Z$ and monodromy
+$\Gamma$ on the smooth parameter open,
+\[
+ P_X^\Gamma=\pr\ker[H^n(X)\to H^n(X-Z)] .
+\]
+For a pencil $\langle F,g\rangle$ the right side is $B_g$.
+\end{lemma}
+\begin{proof}
+The image of base homology is constant by pushforward in a
+local topological trivialization. For the converse resolve the
+universal incidence preserving its smooth opens over smooth
+parameters and over $\PP^{N-1}-Z$. The latter is a projective
+bundle and dense since the base has codimension at least two
+in projective space. By global invariant cycles \cite{D2}
+invariants extend from this smooth compactification. On the bundle
+the positive powers of the parameter hyperplane restrict to zero
+on $X-Z$. The remaining coefficient lies in
+$W_nH^n(\PP^{N-1}-Z)$ by purity and the mixed Hodge bundle
+formula. This lowest weight comes from projective space. Subtract
+that ambient class and project. In the pencil case the ambient
+middle term is itself supported since $[V_X(g)]=dH$.
+\end{proof}
+
+Write $R_F=\C[x_1,\ldots,x_N]/(\partial F)$ and $s_0=N(d-2)$.
+Griffiths residues \cite{Griff} identify the pole-$r$ piece with
+$(R_F)_q$, $q=rd-N$. The infinitesimal period map in direction
+$G$ is multiplication by $[G]$ to degree $q+d$, up to nonzero
+scalar. If it vanishes on the whole piece and $0\le q\le s_0-d$,
+then $[G]=0$ by multiplication to socle degree and perfect pairing.
+This is tangency to the projective coordinate orbit.
+
+The projective stabilizer is finite. A linear infinitesimal
+stabilizer after subtracting a multiple of Euler would give a
+linear syzygy of the regular sequence of partials of degree
+$d-1\ge2$. Moreover scalar action on $(R_F)_q$ for
+$1\le q\le s_0-1$ implies projective identity. Diagonalize a lift.
+For eigenforms $x,y$ of distinct eigenvalues and an eigenvector
+$z$ of degree $q-1$, at least one of $xz,yz$ vanishes. Thus
+$xy(R_F)_{q-1}=0$ and perfect pairing gives $xy=0$ in degree two.
+For $d\ge4$ this is impossible. For cubics choose one eigenspace
+of dimension $a$ and its complementary eigenspaces of total
+dimension $b=N-a$. All $ab$ mixed quadrics lie in the $N$-space
+of partials. If $ab\le N$, on the larger coordinate subspace
+at most $N-ab<\max(a,b)$ quadrics remain, contradicting smoothness.
+The residue action differs from substitution by a common scalar.
+
+Invariants in Lemma~\ref{inv} form a constant Hodge subvariation
+by the fixed part theorem. An entire type contained at one point
+therefore stays entire along the smooth pencil. Under the
+piece hypothesis of Theorem~\ref{rigid}, or using
+$r=\ceil{N/d}$ for full support, the period derivative forces
+tangency everywhere. In the latter case $q+d\le s_0$ in the
+stated range. Locally solve
+$\dot F_t=\sum a_{ij}(t)x_i\partial_j F_t$ holomorphically by
+constant rank and integrate this linear differential equation.
+The connected smooth open lies in a single orbit. Its coordinate
+choices form a finite \'etale stabilizer torsor. Monodromy fixes
+the given piece pointwise, hence the torsor has trivial monodromy
+by the preceding faithfulness. For full support use also
+$r'=\floor{N/d}+1$ so $1\le r'd-N\le s_0-1$. A degree-one
+component gives an algebraic section. Conversely a rational
+coordinate lift trivializes the pencil on a smaller open whose
+fundamental group surjects onto that of the smooth open.
+
+\section{The degree of a lift}
+Clear denominators and remove common factors of a rational lift.
+We obtain a matrix $A(u,v)$ homogeneous of degree $a\ge1$ with
+no common zero of all entries, and
+\[
+ F(A(u,v)x)=h(u,v)(uF(x)+vg(x)),\quad
+ \deg h=da-1,\quad\deg\det A=Na.
+\]
+The independence of the two equations makes $h$ polynomial.
+At any point use Smith exponents $0=w_1\le\cdots\le w_N$ of
+$A$ over the local discrete valuation ring. Put
+$\lambda=\operatorname{ord}h$. Then
+\begin{equation}\label{smith}
+ \lambda\le(d-1)w_i+w_{N+1-i},\qquad 1\le i\le N .
+\end{equation}
+Indeed absorb the left unit of the Smith form in $F$ and remove
+the right unit by substitution. If the inequality fails, on the
+first $i$ coordinates the first $N+1-i$ partials of the reduced
+smooth form vanish, by monomial weights. The other $i-1$ have a
+common zero in $\PP^{i-1}$, a contradiction.
+
+In particular $w_N\ge\lambda$. Add the inequalities for paired
+indices, sum over the parameter line and only then round up.
+Each middle pair contributes at least
+$\ceil{2(da-1)/d}=2a$, counting an unpaired middle index twice.
+The total determinant degree gives
+\[
+ Na\ge da-1+(N-2)a,\qquad (d-2)a\le1 .
+\]
+Thus $d=3$, $a=1$. At two distinct roots of $h$ the images of
+$A$ are linear spaces on the affine cone spanning the entire
+vector space since a combination is invertible. Each dimension
+is at most $N/2$ by counting normal partials. They are complementary.
+
+A double root would give after reparametrization and a constant
+input change $A=uI+vB$ with $B\ne0$ and $u^2\mid F(ux+vBx)$.
+Thus $F(Bx)=0$, $dF_{Bx}(x)=0$. On $V=\im B$ the covector
+$dF_y$ annihilates $\ker B$ by varying the preimage. Write it
+$\ell_y\circ B$ using a linear splitting, so that $\ell_y(y)=0$.
+Its $\dim V$ quadratic coefficients have no common projective zero
+by smoothness. This regular sequence has no linear syzygy,
+contradicting that identity. Conversely complementary spaces give
+$F=F_{2,1}+F_{1,2}$ in the two coordinate blocks. Scaling the
+first block by $s$ gives $s(sF_{2,1}+F_{1,2})$, the required
+lift. This proves Theorem~\ref{rigid}. For instance take
+$\sum_i(x_i^2y_i+x_iy_i^2)$, smooth by the binary gradients.
+
+\begin{corollary}\label{simple}
+For $n=2m\ge4$, $B_{\le d}=0$ on a nonempty Zariski open of
+the smooth degree-$d$ family.
+\end{corollary}
+\begin{proof}
+Very general primitive cohomology is simple. Indeed Lefschetz
+pencil monodromy is irreducible and its reflection group is finite
+or Zariski dense in the orthogonal group \cite[Sec.~5]{Weil}.
+Finite monodromy would force constant periods after finite cover
+for the full smooth family by the fixed part theorem, whereas
+multiplication from degree $(m+1)(d-2)-d\ge0$ varies periods.
+Here one can apply the reflection alternative to the full family,
+whose nodal meridians are conjugate and span the vanishing part.
+Very general Hodge endomorphisms have finite monodromy orbit by
+\cite{CDK} and positivity on the Hodge lattice, so are scalars.
+A nonzero $B_g$ would then be all of $P_X$. The cubic exception
+would already give a nonzero rational primitive class from a
+middle plane, since a purely ambient plane would have square
+$1/3$. This contradicts simplicity.
+
+For openness use the relative projective bundle of nonzero
+degree-$d$ sections modulo $F$. The rank of the divisor homology
+image is constructible by proper base change and constructibility.
+Locally trivialize the ambient smooth family and take a retracting
+open neighbourhood of the central divisor by triangulation.
+Nearby divisors lie in it by compactness, so the image can only
+grow at specialization. Subtract the fixed ambient dimension.
+The nonzero primitive image condition is analytically closed and
+constructible, hence algebraically closed. Project by properness.
+\end{proof}
+
+\section{Monodromy of inverse images}\label{mono}
+Fix any smooth $X_0$ and $e\ge2$. In the affine space
+$\mathcal A=S_e^N$ of tuples, $S=\C[z_1,\ldots,z_N]$, let
+$\mathcal U$ parametrize smooth inverse images. On it put
+$H=H^n(X_e)$, $P=p^*H^n(X_0)$, $V=P^\perp$.
+The old summand is constant and nondegenerate by the degree
+$e^{N-1}$.
+
+\begin{theorem}\label{mon}
+The open $\mathcal U$ is nonempty and the monodromy on $V$ is
+Zariski dense in the full orthogonal group.
+\end{theorem}
+\begin{proof}
+The bad locus has two irreducible hypersurfaces. The resultant
+$\mathcal R$ parametrizes a common zero. For fixed $x$ this
+imposes $N$ independent conditions. Generally the zero is unique
+and $df_x$ has rank $N-1$ by separation of points and jets. Its
+tangent equation is $\ell(\dot f(x))=0$ where $\ell$ annihilates
+the differential image. The other locus $\mathcal D$ is the
+closure of the image of
+\[
+ f(x)\ne0,\qquad F(f(x))=0,\qquad d_x(F(f))=0.
+\]
+Over the punctured cone the last conditions impose $N-1$
+independent linear jet equations. This smooth irreducible incidence
+has dimension $\dim\mathcal A-1$. Second jets are free, giving a
+nonsingular Hessian generally, so the image is a hypersurface with
+tangent equation $F'(f(x))\dot f(x)=0$. Evaluations at distinct
+points cannot be proportional. Comparing tangent equations proves
+uniqueness of the general singularity and distinguishes the two
+hypersurfaces. A meridian about $\mathcal D$ acts by a nodal
+reflection by Picard--Lefschetz.
+
+Let $\Gamma$ be monodromy and $\Delta$ the normal subgroup
+generated by these reflections. The quotient is cyclic by
+Shimada's resultant complement theorem \cite[Thm.~1]{Shim},
+applied to $N$ copies of $\OO(e)$ on $\PP^{N-1}$, since filling
+in $\mathcal D$ kills its meridians. We need three lifts of the
+same generator. Prescribe zeros at three coordinate points.
+The system through them is base-point-free elsewhere and permits
+arbitrary linear parts separately at each by $z_i^{e-1}z_j$.
+A general tuple has no fourth zero by incidence dimension and
+gives a smooth hypersurface away from them by generic smoothness.
+Each differential image is a hyperplane transverse projectively
+to $X_0$. No sequence from the second incidence can approach
+such a tuple. Otherwise a limit of $[f(x)]$ on $X_0$ would make
+one of these hyperplanes tangent by the derivative equation.
+Near each zero solve $N-1$ independent equations for the point.
+The remaining three conditions have independent differentials
+by simultaneous independent evaluation. Thus only three transverse
+resultant branches occur.
+
+Let $T_i$ be the three positive meridians. They have equal image
+in the quotient by winding number. Disjoint Milnor balls give
+\begin{equation}\label{three}
+ (T_i-1)(T_j-1)=0\qquad(i\ne j).
+\end{equation}
+Indeed the family outside ball $j$ extends smoothly with boundary
+over the filling disk for its meridian, fixing the other parameters
+off zero. Hence the variation image comes from that ball by
+relative homology. Its local fibre extends smoothly over the disk
+for the other meridian. Duality gives \eqref{three}.
+
+Over $\PP^{N-1}\times X_0$ take the vector bundle of tuples with
+$f(x)\in\langle y\rangle$ for $(x,y)$ in the base. Its projective
+completion by adjoining a trivial line compactifies the smooth
+family, since $y=[f(x)]$ on $\mathcal U$. By global invariant
+cycles its cohomology gives $H^\Gamma$. The relative hyperplane
+vanishes on the vector bundle open and the graph pulls back
+ambient hyperplanes from $X_0$ up to scale. Hence $H^\Gamma=P$.
+On $H^\Delta$ the three operators coincide with $T$ and
+$(T-1)^2=0$. Its variation image is both in $P$ and orthogonal
+to $P$, hence zero. Thus $H^\Delta=P$. The reflection roots span
+$V$ and form one orbit up to sign by irreducibility of $\mathcal D$.
+Every nonzero invariant subspace contains a root by applying a
+reflection minus identity, and is therefore all of $V_\C$.
+
+The image is infinite. Otherwise all periods are locally constant
+by the fixed part theorem. For $G=F(f)$ put
+$s'=(m+1)(D-2)$. The period derivative from degree $s'-D$
+in $R_G$ includes multiplication by $F_i(f)A$, $A\in S_e$.
+The nonzero $F_i(f)$ has degree $D-e<D-1$ and has a nonzero
+multiple in degree $s'$ by perfect pairing. Factor the multipliers
+using $S_eS_{s'-D}=S_{s'-D+e}$ to get a contradiction.
+
+Let $M$ be the Zariski closure on $V_\C$. Its identity component
+is reductive since its unipotent radical has a nonzero fixed
+space invariant by $\Gamma$. The isotypic components for $M^\circ$
+are permuted transitively. If a reflection interchanges two, its
+rank-one variation forces all to be lines. The distinct weights
+are then nontrivial by infinitude and paired with inverses by
+orthogonality. A reflection can interchange only one inverse pair.
+Group such pairs together in this case, otherwise retain the
+isotypic components as blocks. In either case $\Delta$ fixes every
+block and the $T_i$ induce the same transitive cyclic permutation.
+With at least three blocks the component in the initial block of
+\eqref{three} applied to a vector there is that vector. With two,
+projection to the other block gives $T_i v+T_jv=0$ for each pair
+of the three indices, again impossible. A single inverse pair
+would give dimension two, excluded by
+\[
+ v=\dim V=\frac{(D-1)^N+D-1}{D}-\frac{(d-1)^N+d-1}{d}>2
+\]
+from the hypersurface Euler characteristic.
+
+There is thus one isotypic space $U\otimes L$. Normalizers act
+by tensor products by Schur's lemma. For a reflection rescale both
+factors inversely to make them involutions. If both dimensions
+exceed one the negative eigenspace cannot have dimension one.
+A one-dimensional $U$ would give only connected orthogonal
+scalars. Thus $\dim L=1$. Finally decompose $\operatorname{Lie}
+M^\circ$ under conjugation by a reflection of root $u$. The
+negative part is $u\wedge E$ for $E\subset u^\perp$, and the
+positive part in $\mathrm{so}(u^\perp)$ preserves $E$ by brackets.
+Then $\C u+E$ is invariant, so $E=u^\perp$. Bracketing gives
+all of $\mathrm{so}(V)$, and the reflection gives the full group.
+\end{proof}
+
+Very general Hodge tensors on powers have finite monodromy orbits
+by the Hodge locus theorem \cite{CDK} and definiteness on middle
+type with a fixed denominator. They are therefore fixed by
+$\mathrm{SO}(V)$. In particular $V$ is simple with no Hodge maps
+to the old part. For fewer than $v$ copies, invariants on the new
+slots are generated by pairings \cite{LZ}. The old projector is
+$p^*p_*/e^{N-1}$, and projecting the diagonal onto its complement
+gives the new inverse pairing. Thus Hodge classes on such powers
+are generated by old Hodge classes and algebraic pairings.
+
+\section{An obstruction in the substitution ring}
+\begin{lemma}\label{square}
+For $N\ge6$, $e\ge2$ and general $f_1,\ldots,f_N\in S_e$, set
+$L=(f_i)$. If $A\in S_e$ and $A^2\in L$, then $A\in L_e$.
+\end{lemma}
+\begin{proof}
+The general finite map of projective spaces has full symmetric
+permutation monodromy on $b=e^{N-1}$ points. To see this restrict
+to the line with inverse image $C=V(f_3,\ldots,f_N)$, a smooth
+integral curve by Bertini. The general pencil of $f_1,f_2$ on
+$C$ has simple branching and distinct branch values. Indeed
+degree $e$ gives arbitrary second jets at one point and independent
+first jets at two distinct points. For $e\ge3$ use a squared
+linear form at the other point times a linear form, filling
+degree by units. For $e=2$ the secant cannot be tangent at either
+end since then every defining quadric vanishes on it, forcing
+a line in $C$. Thus linear forms through one point give full
+first jets at the other, and their pairwise products suffice.
+Triple zeros and pairs of double zeros impose respectively three
+and four conditions before moving the points, so the general
+pencil avoids both loci. The transverse equations have independent
+differentials along $C$. The resulting connected simply branched
+cover gives a transitive group generated by transpositions,
+hence the full symmetric group. A point stabilizer is maximal,
+so the function field extension has no intermediate field.
+
+Existence of a nonzero square-zero vector is closed on the
+regular sequence open by projectivizing $(S/L)_e$. If generic,
+choose such a lift $A$ over the algebraic closure of the field of
+independent coefficients. Set $J=L:A$, $U=J_e$, $c=\dim U$.
+Then $A\in U$ and $S/J$ is Gorenstein of socle degree
+$q=N(e-1)-e\ge2e$, by multiplying the socle functional by $A$.
+For $u\in U$ write $Au=\sum f_i B_i$ with $B_i\in S_e$.
+Differentiate in the coefficient of any monomial $M$ of $f_i$.
+Derivations extend to the algebraic closure in characteristic zero.
+We obtain
+\[
+ MB_i=\dot A u+A\dot u-\sum f_j\dot B_j\in J.
+\]
+Thus $B_i S_e\subset J$, whence $B_i\in U$ by perfect pairing.
+Using a basis column $\mathbf u$ gives constant matrices $T_i$
+with $A\mathbf u=(\sum f_iT_i)\mathbf u$. The characteristic
+polynomial shows that $A/f_N$ has degree at most
+$c\le\binom{e+N-1}{N-1}<e^{N-1}$ over the target field.
+The last comparison starts at $21<32$ for $(e,N)=(2,6)$,
+and the ratio decreases with $e$, and with $N$ at $e=2$.
+Thus $A/f_N$ comes from the target. Its pole divisor is bounded
+by the last coordinate hyperplane since this holds after finite
+pullback. It is a linear form divided by that coordinate, so
+$A\in L_e$, a contradiction.
+\end{proof}
+
+For general $F,f$ this implies
+\begin{equation}\label{hessian}
+ \sum_{i,j}\overline{A_iA_j}\otimes F_{ij}=0
+ \ \text{in }(S/L)_{2e}\otimes\C[y]_{d-2}
+ \quad\Longrightarrow\quad A_i\in L_e\ \text{for all }i,
+\end{equation}
+where $A_i\in S_e$ and $F_{ij}$ are second partials. At the
+Fermat form the diagonal entries are independent and the other
+entries vanish. Apply Lemma~\ref{square} and use openness by
+projectivizing the tuple of residue classes.
+
+\begin{proposition}\label{old}
+For very general $F,f$ no degree-$D$ section on $X_e$ supports
+the entire pullback of $P_{X_0}$.
+\end{proposition}
+\begin{proof}
+Write $s=(m+1)(d-2)$, $\theta=s-d\ge0$, $G=F(f)$,
+$K=(F_i(f))$, $J_G=(\partial G)$ and $J_f=\det(df)$.
+The chain rule gives
+\[
+                         J_G:J_f=K .
+\]
+Indeed the two parameter ideals give a surjection
+$S/J_G\to S/K$. Applying $\operatorname{Ext}^N_S(-,S)$ yields
+an injection because the kernel has finite length. In the
+Koszul resolutions this is multiplication by the determinant of
+the change matrix.
+
+The pulled back $(m+1,m-1)$ piece has residue numerators
+$J_f P(f)/e$ for $P$ of degree $\theta$, by pullback of the
+projective volume form. A direction $w\in S_D$ annihilating it
+under the period derivative therefore satisfies $wP(f)\in K$
+for every $P$. The ring $S$ is free over $\C[f_1,\ldots,f_N]$
+on homogeneous lifts of a basis modulo $L$ by regularity and
+Hilbert series. In this expansion each coefficient of $w$ has
+base degree at most $d$ and annihilates the whole degree-$\theta$
+piece modulo $(F_i)$. Since $d+\theta=s$ is below the socle,
+perfect pairing gives $w\in K$.
+
+Suppose $g$ supports the old primitive part. By Lemma~\ref{inv}
+this part is fixed along $G+tg$, so $g=\sum F_i(f)A_i$,
+$A_i\in S_e$. Compare the curve $F(f+tA)$, along which the same
+flat vectors from the fixed base retain their Hodge filtration.
+The velocities agree. Twice differentiating their images modulo
+$F^{m+1}$ in flat coordinates cancels the common Hessian term.
+The difference of accelerations satisfies the same tangent test,
+so $\sum F_{ij}(f)A_i A_j\in K$. Read the basis terms of degree
+$2e$ in the free expansion. Their base coefficients have degree
+$d-2$ where the partial ideal is zero. This gives \eqref{hessian},
+hence $g=H(f)$ for a base form $H$ of degree $d$, nonzero on
+$X_0$. Push the supports down and divide by the map degree.
+This contradicts Corollary~\ref{simple}.
+\end{proof}
+
+\section{The remaining new summand}
+If $de\ge N$, the new part has holomorphic dimension
+$\binom{de-1}{N-1}-\binom{d-1}{N-1}>0$ by adjunction and cannot
+be supported on a divisor. For the smaller degrees in
+Theorem~\ref{joint} we use the following calculation.
+
+\begin{lemma}\label{rank}
+For every smooth degree-$D$ hypersurface $Y=(G=0)$ in each row,
+every nonzero degree-$D$ section has fixed part of codimension
+strictly greater than $b$ in $H^{m+1,m-1}(Y)$. Put $t=N(D-2)$,
+$a=t/2-D$. The last columns record two upper and lower comparisons.
+\[
+\begin{array}{rrrr|rr|rr}
+ N&D&a&b&u_1&l_1&u_2&l_2\\ \hline
+ 8&6&10&8&8&56&33&126\\
+ 10&6&14&45&96&120&279&330\\
+ 10&9&26&45&77&120&207&330
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+First every nonzero $w\in(R_G)_D$ has multiplication rank
+greater than $b$ on $(R_G)_a$. Otherwise the Hilbert function of
+$S/I$, $I=J_G:w$, has $H(a)\le b$ and socle degree $q=t-D$.
+Macaulay growth to $q-3$ gives $H(3)\le u_1$ by symmetry.
+If the ideal generated by $I_3$ has height at most two, linear
+Noether normalization gives $H(3)\ge\binom N3=l_1$. Otherwise
+complete three regular cubics by general combinations of the
+base-point-free partials. The resulting complete intersection
+has socle degree $6+(N-3)(D-2)\le q$ and surjects onto $S/I$.
+Strict inequality is impossible. Equality makes this an isomorphism
+since every nonzero homogeneous ideal contains the socle. But then
+$H(3)=\binom{N+2}3-3>u_1$.
+
+Next a nonidentity projective stabilizer cannot have a single
+eigenspace of codimension at most $b$ on $(R_G)_a$. For two
+linear eigenforms $x,y$ of different eigenvalues and any
+eigenvector $z$ in degree $a-1$, one of $xz,yz$ belongs to the
+sum $U$ of the other eigenspaces, allowing zero. Thus
+$xy(R_G)_{a-1}\subset xU+yU$ has dimension at most $2b$.
+Since $xy\ne0$, the quotient by $J_G:(xy)$ has socle degree
+$t-2$. Growth from $a-1$ to $t-6$ now gives $H(4)\le u_2$.
+Three regular quartics would give socle at most
+$9+(N-3)(D-2)<t-2$, so normalization gives
+$H(4)\ge\binom{N+1}4=l_2$. To reproduce either upper column,
+expand the initial bound $c$ at degree $i$ greedily as
+$\sum_l\binom{u_l}l$ in descending $l$ from $i$. At target $j$
+sum $\binom{u_l+j-i}{l+j-i}$, taking $(i,c,j)=(a,b,t-D-3)$
+and $(a-1,2b,t-6)$.
+
+If the asserted codimension failed, the constant part of the
+pencil would retain that many vectors throughout its smooth open.
+The first comparison forces tangency everywhere, and the second
+trivializes the finite coordinate torsor as in
+Theorem~\ref{rigid}. The degree inequality \eqref{smith} then
+forces $D=3$, impossible.
+\end{proof}
+
+\begin{corollary}\label{open}
+For all $m\ge2,d\ge3,e\ge2$ with $de\ge2m+2$, and for all
+rows of Theorem~\ref{joint} at every $e$, one has
+$B_{\le de}(X_e)=0$ on a nonempty Zariski open of the joint
+unmarked parameter space.
+\end{corollary}
+\begin{proof}
+Take very general $X_0$ and then very general $f$. The primitive
+old and new summands are simple and nonisomorphic by
+Corollary~\ref{simple} and Theorem~\ref{mon}. A nonzero support
+kernel must contain one of them. Proposition~\ref{old} excludes
+the first. The second is excluded by its holomorphic part or
+Lemma~\ref{rank}, whose $b$ is exactly the old upper Hodge number.
+Use the openness proof of Corollary~\ref{simple} in degree $de$
+and intersect finitely many inverse images in the irreducible
+parameter space. The identity case uses that corollary directly.
+\end{proof}
+
+\section{Algebraic classes on the five bases}\label{cycles}
+We record the input on the base including the degree of a common
+support. We use the double incidence construction of
+Chatzistamatiou \cite{Chat}. Set $k=m-1$, $r=k+1$,
+$G=\Gr(r,n+2)$, and let $x_i$ be the Chern roots of the dual
+tautological bundle. Use a Schubert condition $\lambda$ as below.
+Write $h_j$ for complete symmetric functions, and
+\[
+ C(x)=\prod_{\alpha_i\ge0,\ \sum\alpha_i=d}\sum_i\alpha_ix_i,
+ \qquad u_j=\int_G C(x)s_\lambda h_jh_{2-j}.
+\]
+These are intersections on the expected surface of $k$-planes
+in the hypersurface satisfying that condition. The following table
+uses $u_2=u_0$.
+\[
+\begin{array}{cc|c|rr|r}
+ n&d&\lambda&u_0&u_1&c\\ \hline
+ 4&3&(2,0)&45&63&-6\\
+ 4&4&(1,0)&416&736&-24\\
+ 4&5&(0,0)&3250&6125&-120\\
+ 6&3&(3,0,0)&1890&3564&72\\
+ 8&3&(2,0,0,0)&2505573&5051970&-37800
+\end{array}
+\]
+For reproduction take the coefficient of
+$\prod x_i^{n+2-i}$ in the integrand times
+$\prod_{i<j}(x_i-x_j)$, indexing from one. The last column is
+\begin{equation}\label{diag}
+ c=-\frac{\sum_{j=0}^2(1-d)^{n-k-j+1}u_j}{(d-1)^{n+2}+d-1}.
+\end{equation}
+
+Here are details ensuring this applies to special smooth members.
+Over the Schubert variety restriction of equations to a fixed
+plane is surjective. Thus the universal parameter space is a
+projective bundle, and a general fibre has the expected dimension
+two by the nonzero top Chern intersection. Take two points on
+the same plane and push their incidence to the universal square
+over the smooth equation space. Off the diagonal that square is
+open in a projective bundle over pairs of distinct points, since
+the two evaluations are independent. Localization and the bundle
+formula express the cycle as a polynomial in hyperplanes plus
+a multiple of the universal diagonal, which has the required
+codimension. Restrict to a general fibre and the parameter
+hyperplane vanishes.
+
+To reach any given smooth member take a curve from this general
+open, close the parameter surface flatly over the corresponding
+discrete valuation ring and specialize its fundamental cycle.
+Specialization commutes with the two projective bundles, proper
+pushforward and diagonal \cite[Sec.~20.3]{Ful}. Each component
+enters with its multiplicity once. Resolve the component surfaces
+$S_i$ and write $S_i\xleftarrow{p_i}P_i\xrightarrow{q_i}X_0$
+for the families of planes. The double incidence acts by
+$\sum\mu_i q_{i*}p_i^*p_{i*}q_i^*$, and on primitives by the
+diagonal coefficient. To compute it intersect with the diagonal.
+The excess bundle is $q_i^*T_{X_0}/T_{P_i/S_i}$ with total class
+\[
+ \frac{(1+H)^{n+2}}{(1+dH)\prod(1+H-x_a)}
+     =\sum_{j\ge0}h_j\,\frac{(1+H)^{n+1-k-j}}{1+dH}.
+\]
+Taking degree $n-k$ and pushing $H^{k+a}$ to $h_a$ gives trace
+$\sum_{j=0}^2(1-(1-d)^{n-k-j+1})u_j/d$.
+Subtract the ambient trace $\sum u_j/d$ and divide by the
+primitive dimension to obtain \eqref{diag}.
+
+Every primitive middle Hodge class therefore factors through
+divisor classes on the smooth surfaces $S_i$, by the Lefschetz
+$(1,1)$ theorem and $c\ne0$. In dimension four the images of the
+families lie in a divisor of degree at most $u_0$. Indeed a general
+family sweeps dimension $n-k$ by positivity of $u_0$ and
+irreducibility of the universal incidence. The image closure over
+the curve has pure special support of that dimension, since the
+parameter cuts a Cartier fibre on horizontal components. Properness
+includes even the images of components dropping dimension. The
+degree sum is at most $\sum\mu_i\int_{P_i}H^{n-k}=u_0$.
+By Lefschetz on Picard groups this gives section degrees
+$416/4=104$ and $3250/5=650$ for quartic and quintic fourfolds.
+
+For any cubic in the table project from a line. Such a line is
+obtained by solving the quadratic and cubic terms in the tangent
+directions at a point. On blowing it up the residual conic over
+$\PP^{n-1}$ has matrix with a linear two-by-two block, two
+quadratic off-block entries and a cubic last entry. Its determinant
+$\Delta$ is quintic and nonzero by generic smoothness. Off
+$\Delta$ the relative hyperplane $H$ and $1$ give a rational
+Leray--Hirsch basis. A middle class restricts to $q^*a+Hq^*b$
+there, with $q$ the conic map. Pushing it down gives $2b$, a
+restriction from positive-degree projective cohomology, zero
+since $\OO(5)$ is trivial off $\Delta$. Multiplying by $H$ and
+pushing now gives $2a=0$ likewise. Outside the pulled-back quintic
+the original space agrees with the corresponding open of the
+blowup. Thus one quintic supports all middle cohomology.
+Pullback multiplies these section degrees by $e$.
+
+\section{Marked loci with full orthogonal complement}\label{ranks}
+For the four rows other than cubic fourfolds we give the finite
+rank tests. Put $s=N(d-2)/2$, $\theta=s-d$, $R=R_F$. The
+primitive Hodge pieces after weight-zero normalization are
+$R_\theta,R_s,R_{s+d}$ in degrees $1,0,-1$. Write
+$p=\dim R_\theta$. Represent $h$ middle markings by the
+functionals $\lambda_i$ on $R_s$ given by the polarization.
+Write $E$ for their span in the middle space. The required conditions
+are
+\begin{equation}\label{tests}
+ \begin{gathered}
+ L:R_d\longrightarrow(R_\theta^\vee)^h,\qquad
+ L(u)_i(b)=\lambda_i(ub),\qquad T=\ker L,\\
+ L\text{ surjective},\qquad TR_\theta=E^\perp\cap R_s,\qquad
+ \langle TT\rangle=R_{2d}.
+ \end{gathered}
+\end{equation}
+Products denote spans. The first condition gives $hp$ independent
+local Hodge equations by the residue derivative. The tangent
+space modulo coordinates is $T$. If the conditions hold for $h$
+they hold on retaining any subset of marks. Indeed $T$ increases,
+and the annihilator of the enlarged middle product is already
+in $E$. Surjectivity of $L$ cuts it down exactly to the retained
+span.
+
+At Fermat put $b=d-2$ and let $\mathcal A_i$ list exponent
+vectors in $\{0,\ldots,b\}^N$ of sum $i$ in increasing lexicographic
+order. Use truncation at exponent $b$ in each variable. The table
+gives $p$, $\dim R_d$, and three ranks in \eqref{tests}.
+\[
+\begin{array}{ccc|rr|rrr}
+m&d&h&p&\dim R_d&\rk L&\dim TR_\theta&\dim\langle TT\rangle\\\hline
+2&4&3&21&90&63&138&90\\
+2&5&1&120&216&120&579&546\\
+3&3&6&8&56&48&64&28\\
+4&3&2&45&120&90&250&210
+\end{array}
+\]
+The following recipe specifies all entries. Work modulo 101,
+except for the integer recurrence for $w$.
+\begin{small}
+\begin{verbatim}
+w = 1                         (restart for each table row)
+for i = 1,...,h:
+  initialize lambda[i] to zero, including outside the box
+  for a in A[s]:
+    t = sorted entries of a, indexed from 1
+    if t[j] + t[N+1-j] == b for every 1 <= j <= N/2:
+      w = (48271*w) mod 2147483647
+      lambda[i][a] = w mod 101
+L[(i,a),c] = lambda[i][a+c] for a in A[theta], c in A[d]
+T = a right nullspace basis of L
+take ranks of L, of all v*x^a for v in T, a in A[theta],
+and of all products of two basis entries with repetition
+\end{verbatim}
+\end{small}
+In products add exponents and discard terms outside the box.
+Lifting the entries to integers, a full row minor is invertible
+at 101. A kernel basis in that chart reduces onto the kernel,
+so product ranks lift as lower bounds. They attain the respective
+upper bounds $\dim R_s-h$ and $\dim R_{2d}$. This proves nonempty
+open conditions on complex tuples. The numerical test uses only
+the middle functional space.
+
+We need one further open condition. For endomorphisms $A,B$ of
+the top and bottom pieces require
+\begin{equation}\label{scalar}
+ B(zu)=zA(u)\quad(z\in R_{2d},\ u\in R_\theta)
+       \quad\Longrightarrow\quad A,B\text{ are the same scalar}.
+\end{equation}
+This holds at Fermat. For distinct monomials $u,v$ of degree
+$\theta$ choose $i$ with $u_i>v_i$. Choose a monomial $z$ of
+degree $2d$ with exponents bounded by $b-v_j$ and at least
+$b+1-u_i$ at $i$. This is possible since total capacity
+$2s-\theta\ge2d$. Then $zu=0$, $zv\ne0$, so the coefficient of
+$v$ in $A(u)$ vanishes by distinctness of surviving monomials.
+Any $u,v$ have a common standard multiple in degree $\theta+2d$
+since their least common multiple has degree at most $2\theta$.
+This equates the diagonal entries and products span the bottom.
+Minimal kernel dimension of the linear system proves openness.
+
+The open conditions project to a dense open of equation space
+by the vector bundle of middle tuples. Inside any given analytic
+open choose such a fibre and real markings satisfying them, since
+the real form is Zariski dense. In flat coordinates vary the
+markings and equation simultaneously. The derivative in equation
+directions is surjective in the complex Hodge equations, hence
+also as a real map. The implicit function theorem permits nearby
+rational markings after a small change of equation, retaining the
+conditions. The marked Hodge germ is smooth. At a very general
+point its rational middle part is precisely $E$. An additional
+flat middle vector on the germ must annihilate $TR_\theta$,
+and countably many proper Hodge loci may be avoided.
+
+\begin{proposition}\label{so}
+On these germs the generic weight-zero Mumford--Tate group on
+$W=E^\perp$ is $\mathrm{SO}(W)$.
+\end{proposition}
+\begin{proof}
+Very general Hodge endomorphisms continue flatly and preserve the
+filtration on the germ by the Hodge locus theorem. They commute
+with the Higgs operators. Their twofold compositions give
+\eqref{scalar} by \eqref{tests}, hence scalar action on both
+ends and then on the middle by $TR_\theta$. Thus $W$ is absolutely
+irreducible for the generic group $G$, which is connected
+reductive, orthogonal and therefore semisimple by the scalar
+commutant. Let $c=\dim T=\dim R_d-hp$. The horizontal variation
+has rank $c$ since $tR_\theta=0$ implies $t=0$ by socle pairing.
+All local Hodge cocharacters lie in $G_\C$ in flat coordinates,
+since the generic defining tensors remain Hodge. The weight
+$-1$ part of the logarithmic derivative of $\mu(z)$ is the Higgs
+operator times $1-z^{-1}$ by differentiating the eigenvector
+equation. Thus $\dim G\ge2c\ge16$ by conjugation.
+
+On an exterior tensor decomposition for simple ideals, each
+representation is self-dual and widths add to two. Differences
+of weights on each factor are integers. Two width-one factors
+would have equal opposite multiplicities, forcing middle dimension
+$2p$, excluded by the table. There is one active factor.
+All factors must be in one Galois orbit by minimality on rational
+quotients. If there were several, $\dim W$ would be a proper
+power and an inactive factor dimension would divide $p$. Among
+\[
+ \mathcal N=\{80,81,82,83,84,85,180,181,182,340,341,819\}
+\]
+only $81$ is a proper power and the corresponding $p$ is eight.
+Thus the Lie algebra is simple.
+
+We include the representation check. For type $A_l$, $l\ge40$,
+all interior fundamental dimensions and all sums of two end
+weights exceed 819 by the binomial formulas. The standard is
+not self-dual. For $B_l,C_l,D_l$, $l\ge21$, only the standard
+can have dimension at most 819. For orthogonal groups use the
+exterior and spin dimensions. For symplectic groups with standard
+dimension $r\ge42$ use
+$\binom rj-\binom r{j-2}$, directly for $2\le j\le6$ and at
+$r=2j$ for $j\ge7$, where the Catalan bound is at least 1430.
+Twice the first weight also exceeds 819. The symplectic standard
+has no invariant symmetric form.
+
+For the smaller ranks the hits in $\mathcal N$, imposing
+self-duality only in type $A$, are
+\[
+\begin{array}{c|l}
+ A_4\text{--}A_{39}&A_8:\ \omega_1+\omega_8\ (80)\\
+ B_3\text{--}B_{20}&B_3:\ 4\omega_1\ (182),\
+    3\omega_1+\omega_2\ (819),\quad B_4:\ \omega_3\ (84)\\
+ C_3\text{--}C_{20}&C_3:\ 2\omega_3\ (84)\\
+ D_4\text{--}D_{20}&D_{20}:\ 2\omega_1\ (819)\\
+ F_4,E_6,E_7,E_8&\text{none}.
+\end{array}
+\]
+Lower omitted Lie algebras have dimension below sixteen. To
+reproduce the table start with unit coordinate vectors, closing
+under simple reflections of coroots whenever coordinates remain
+nonnegative. Replace coordinate $i$ by
+$-u_i+\sum_{j\sim i}a_{ij}u_j$. Use a chain with last vertex
+attached at $l-2$ in $D_l$ and at three in $E_l$. All edge
+coefficients are one except $a_{l-1,l}=2$ for $B$,
+$a_{l,l-1}=2$ for $C$ and $a_{2,3}=2$ for $F_4$.
+For the resulting positive coroots compute the Weyl dimension
+$\prod_u(1+(u\cdot b)/\sum u_i)$ of Dynkin coefficients $b$.
+Start at zero, increment coordinates in nondecreasing index order
+and prune a branch as soon as dimension exceeds 819. All factors
+are monotone, and the simple factors bound every coefficient.
+In type $A$ retain palindromes only.
+
+The bound $2c$ excludes the hits in $B,C$. For $D_{20}$ the
+traceless symmetric square of a 40-space would have standard
+extremes $\pm1/2$ and no intermediate weights, by integrality of
+differences. Its top dimension would be $210$ instead of $120$.
+For the adjoint of $\SL_9$ the top dimension eight forces two
+standard weights with blocks $1+8$. Here $c=8$ fills the whole
+degree $-1$ column space. Applying two columns $t,u$ to a top
+row $a$ gives $-t(au)-u(at)$, spanning the 36-dimensional
+symmetric matrix space. But the twofold Higgs maps factor through
+$R_6$ of dimension 28 for a cubic sixfold. This leaves only the
+standard orthogonal group.
+\end{proof}
+
+\section{Choosing algebraic parameters}
+For cubic fourfolds the primitive numbers are $(1,20,1)$. The
+local period domain parametrizes oriented negative real two-planes,
+with middle type positive. The differential modulo coordinates is
+$R_3\to\Hom(R_0,R_3)$, an isomorphism. In any open choose a
+rational negative plane and a rational $h$-space $E$ in its
+orthogonal complement. The marked germ maps submersively to
+the domain of negative planes in $E^\perp$. An extra rational
+direction there imposes a proper condition for $h<20$, and none
+is possible for $h=20$. The rotations in the planes of any such
+open generate the full orthogonal Lie algebra, since an alternating
+form vanishing on that open of pairs is zero. This gives
+$\mathrm{SO}(E^\perp)$, including $\mathrm{SO}_2$.
+
+All the marked germs just obtained can be used over number
+fields. At the chosen point write the rational markings as cycle
+combinations by Section~\ref{cycles}. Take the fibre product of
+their relative Hilbert schemes. Algebraic points are analytically
+dense in each geometric component, by local \'etale coordinates
+on its smooth locus. Cycle classes in a flat family are locally
+constant in a flat marking. We can therefore pass to an arbitrarily
+nearby algebraic point on the intended smooth marked germ, with
+all markings represented over $\overline\Q$. After clearing
+denominators the Hodge locus of the ordered marking in the total
+bundle is algebraic by \cite{CDK}. At this point the Tate-normalized
+de Rham coordinates are algebraic by the cycle description.
+The bundle and connection are defined over $\overline\Q$.
+By \cite[Thm.~2]{SS} the component descends to $\overline\Q$.
+Locally it is the marked germ since the integral lattice is
+discrete. Its smooth open and the finite family data have a
+number-field model.
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Inside any nonempty analytic open first take a product neighbourhood
+in the intersection of the opens of Corollary~\ref{open}.
+Choose a marked base germ there as above and use
+\cite[Thm.~6.4]{BBU} on the descended smooth base to choose
+an algebraic Hodge generic point. Apply it to the geometric
+variation of the smooth projective family, including the primitive
+summand by the hyperplane projector. The result has the stated
+rank and orthogonal group on the complement. For each $e>1$
+choose a Hodge generic algebraic tuple independently in the
+specified neighbourhood over this fixed algebraic base by the
+same theorem. Section~\ref{mono} gives no extra middle classes.
+In fewer than $n_0$ copies of the base, special orthogonal
+invariants are generated by pairings \cite{LZ}. The marked
+classes, hyperplane classes and projected diagonal are algebraic,
+so all these Hodge classes are algebraic. The new dimension $v$
+is greater than $n_0$, hence the same holds upstairs by
+Theorem~\ref{mon} and its pairing argument. This reasoning concerns
+powers of each chosen member separately.
+
+Openness gives the full vanishing in \eqref{jointresult}.
+For any positive divisor the ambient middle line is supported,
+so the entire homology image is ambient. Duality makes the
+restriction of every primitive vector zero. The common supports
+of Section~\ref{cycles} pull back to the announced upper degrees.
+This proves the theorem.
+\end{proof}
+
+One can also retain the full dyadic image under specialization
+by controlling a single finite quotient. For a compact
+$2$-adic image $\Gamma$ on a stable lattice take the kernels
+$\Gamma_j$ of reduction modulo $2^j$. For $j\ge2$ squaring induces
+inclusion of successive graded images in the endomorphisms modulo
+two. They stabilize by finite dimension. Beyond stabilization,
+surjectivity of a closed subgroup onto $\Gamma/\Gamma_{j+1}$
+implies equality by successive squaring, approximation and closure.
+Take the connected finite cover for this quotient. On shrinking
+the base take a finite \'etale projection to an affine open by
+Noether normalization. Hilbert irreducibility for the composite
+gives a single closed fibre upstairs and hence the full image
+downstairs. Prescribed local open conditions at finitely many
+distinct places can be imposed by weak approximation in Hilbert
+irreducibility, using local inverse branches of the projection.
+A dense open still meets each smooth local neighbourhood.
+At such a point \cite[Thm.~15.3]{ZP} identifies the connected
+dyadic algebraic group with the scalar extension of the
+Mumford--Tate group. Here the geometric input at a point is
+obtained by restricting primitive $H^j$ to a smooth complete
+intersection of dimension $j$ and deleting a smooth hyperplane
+section. Weak Lefschetz and localization make the composite
+injective, since the kernel on the section is the Lefschetz
+image orthogonal to the primitive part. These maps are compatible
+in all realizations. Add Tate summands, adjoin $i$, stabilize a
+lattice and trivialize level four by finite extension as in
+\cite[p.~134]{ZP}. Thus rational Hodge tensors at the full-image
+point have finite dyadic orbit. Their geometric orbit is finite
+as well. Comparison and the fixed part theorem make them Hodge
+throughout a finite cover. This option concerns the chosen
+number-field family with its local conditions. The analytic
+density assertion above uses \cite{BBU}.
+
+\begin{remark}
+The bounds exclude detection through the defining degree. For
+the cubic sixfolds and eightfolds at $e=1$ they leave four and
+five as the possible first degrees. The determinant tensor first
+available at $j=n_0$ is outside the pairing argument.
+\end{remark}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BBU} G. Baldi, G. Binyamini and D. Urbanik, \emph{Algebraic Hodge generic points are dense}, \arxiv{2606.08882}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \emph{On the locus of Hodge classes}, J. Amer. Math. Soc. 8 (1995), 483--506.
+\bibitem{Chat} A. Chatzistamatiou, \emph{Motives of hypersurfaces of very small degree}, \arxiv{0801.2494}.
+\bibitem{D2} P. Deligne, \emph{Th\'eorie de Hodge II}, Publ. Math. IHES 40 (1971), 5--57.
+\bibitem{Weil} P. Deligne, \emph{La conjecture de Weil I}, Publ. Math. IHES 43 (1974), 273--307.
+\bibitem{Ful} W. Fulton, \emph{Intersection Theory}, second ed., Springer, 1998.
+\bibitem{Griff} P. A. Griffiths, \emph{On the periods of certain rational integrals I, II}, Ann. of Math. 90 (1969), 460--495, 496--541.
+\bibitem{VI} K. Jiang, \emph{Arithmetic Theory of Geometric Support VI. Finite Matrix Criteria for Support in Arbitrary Degree}, manuscript (2026).
+\bibitem{LZ} G. I. Lehrer and R. B. Zhang, \emph{Invariants of the special orthogonal group and an enhanced Brauer category}, \arxiv{1612.03998}.
+\bibitem{ZP} OpenAI, \emph{Effective Zilber--Pink for mixed Shimura varieties}, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints}{preprint}, December 11, 2026.
+\bibitem{SS} M. Saito and C. Schnell, \emph{Fields of definition of Hodge loci}, \arxiv{1408.2488}.
+\bibitem{Shim} I. Shimada, \href{https://home.hiroshima-u.ac.jp/ichiro-shimada/preprints/RSLT/resultant.pdf}{\emph{The fundamental group of the complement of a resultant hypersurface}}.
+\bibitem{Wang} Z. Wang, \emph{On tangential deformations of homogeneous polynomials}, \arxiv{1505.00615}.
+\end{thebibliography}
+\end{document}

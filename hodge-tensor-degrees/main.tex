@@ -1,0 +1,494 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hg}{\operatorname{Hg}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\G}{\mathbb G}
+\newcommand{\RR}{\mathbb R}
+
+\title[Degrees of Hodge tensors]{Degrees of Hodge Tensor Generators with Arbitrary Auxiliary Abelian Varieties}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Degrees of Hodge Tensor Generators with Arbitrary Auxiliary Abelian Varieties}}
+\begin{document}
+\begin{abstract}
+We determine the least maximal codimension of Hodge tensors needed
+to generate all Hodge tensors of a complex abelian variety when
+arbitrary auxiliary abelian varieties are allowed and the simple
+constituents of degree one are self-dual on the derived group.
+The answer is at most two except for specified orthogonal factors.
+We give the exact obstruction, including the triality test in
+rank four, and construct simple abelian varieties with real
+quadratic endomorphism field attaining every bound $l\ge4$.
+\end{abstract}
+\maketitle
+
+\section{Generators and the exceptional set}
+Let $A$ be a positive-dimensional polarized complex abelian
+variety, $V=H^1(A,\Q)$ with pairing $\psi$, and put
+\[
+ G=\Hg(A),\qquad D=\End_{\mathrm{HS}}V,\qquad
+ L=Z_{\mathrm{Sp}(V,\psi)}(D).
+\]
+Here $G$ is connected, $L$ is the full centralizer and
+$D=\End^0(A)^{\mathrm{op}}$. A degree $2a$ tensor carries the
+Tate normalization $(a)$. We allow rational linear combinations,
+permutations, tensor products, the polarization and its inverse,
+and contraction. On a direct sum we include the projections.
+Write $b(A)$ for the least $b$ such that on some finite product
+containing $A$ as a factor, Hodge tensors of degree at most $2b$
+generate every Hodge tensor on $V$ by these operations.
+Alternating projectors identify this question with generation
+on all powers.
+
+Over an algebraic closure write
+\[
+ V=\bigoplus_\alpha U_\alpha\otimes M_\alpha,\qquad
+ \operatorname{Lie}G^{\mathrm{der}}=\bigoplus_j S_j,\qquad
+ U_\alpha|_{\mathrm{der}}=\bigotimes_{j\in J_\alpha}R_{\alpha j}.
+\]
+The $U_\alpha$ are pairwise inequivalent irreducibles, $M_\alpha$
+are multiplicity spaces and each $R_{\alpha j}$ is nontrivial and
+irreducible on the simple ideal $S_j$. Our hypothesis is
+\begin{equation}\label{sd}
+ R_{\alpha j}\simeq R_{\alpha j}^\vee\quad\text{for all occurrences}.
+\end{equation}
+The center can act through non-self-dual characters. In particular
+CM factors are allowed.
+
+Write $u$ for the circle differential with eigenvalues $i,-i$,
+$Y=u/(2i)$, and $Y_j$ for its component in the ideal $S_j$.
+A label $R$ on $S_j$ passes the width test if
+\begin{equation}\label{width}
+ \operatorname{width}(({}^\sigma R)(Y_{\sigma j}))\le1
+       \qquad\text{for every coefficient embedding }\sigma .
+\end{equation}
+Width is largest minus smallest eigenvalue. Only the root data and
+representation are transported. Use the actual circle component
+in each target ideal.
+
+Let $\mathcal D$ consist of the following ideals, writing $l_j=l$.
+\begin{itemize}
+\item Type $D_l$, $l\ge5$, with the vector label occurring.
+\item Type $D_4$ with just one eight-dimensional label occurring,
+and both other labels failing \eqref{width}. Name the occurring
+label the vector label by triality.
+\end{itemize}
+For each such ideal choose a containing $U_\alpha$. On $l_j$
+copies each of $U_\alpha$ and $U_\alpha^\vee$ take the volume form
+of the vector representation in its $2l_j$ positions, pairing
+all other factors between the two halves. Choose nonzero fixed
+multiplicity coordinates. The resulting tensor $\Omega_j$ is
+invariant because the central characters cancel. For algebraic
+coefficients take the rational coefficient tensors in a field
+basis. These remain Hodge tensors since the invariant space is
+defined over $\Q$.
+
+\begin{theorem}\label{bound}
+Under \eqref{sd} one has
+\[
+ b(A)=
+ \begin{cases}
+  \max_{j\in\mathcal D}l_j&\mathcal D\ne\varnothing,\\
+  1&\mathcal D=\varnothing,\ G=L,\\
+  2&\mathcal D=\varnothing,\ G\ne L.
+ \end{cases}
+\]
+On a suitable product $C$ containing $A$, endomorphisms and
+polarizations, a single class in $H^1(C)^{\otimes4}(2)$, and the
+rational coefficients of the $\Omega_j$ on powers of $A$ suffice.
+\end{theorem}
+
+The disconnected orthogonal group in this problem occurs also
+in the study of exceptional classes by Moonen and Zarhin
+\cite{MZ}. For restrictions imposed by a common simple ideal on
+other weight-one realizations see Abdulali \cite[Thm.~5.5]{Abd}.
+For the CM reduction to codimension two see Milne
+\cite[Thm.~8.5]{Mil}. Our bounds concern tensor generation.
+Algebraic representatives of the displayed generators would
+give algebraic representatives of every output.
+
+\section{Stabilizers and allowable labels}
+\begin{lemma}\label{inv}
+For finitely many rational Hodge markings including a basis of
+$D$, the generated tensors in each degree are exactly the invariants
+of their joint symplectic stabilizer.
+\end{lemma}
+\begin{proof}
+Let $I$ be the Weil operator and $\tau(v)=I\bar v$. The fixed
+compact form $K$ of the symplectic group for $\tau$ is compact
+by positivity of the polarized Hermitian form. On even tensors
+$\tau$ induces a real structure fixing the markings, written
+together as $c$. For any stabilizer invariant $w$, the continuous
+map $kc\mapsto kw$ on the compact orbit is well defined.
+Approximate it uniformly coordinatewise by real polynomials on
+that real form with complex coefficients, complexify and average
+over $K$. The resulting equivariant polynomials are equivariant
+for the complex group by density. Their values at $c$ form a
+linear subspace of a finite-dimensional space, hence contain
+the limit $w$. Polarization of the homogeneous pieces and the
+symplectic first fundamental theorem \cite[Thm.~4.8]{LZ} give
+exactly the listed operations. Odd degrees vanish by $-1$.
+Descend by extension of scalars.
+\end{proof}
+All operations preserve algebraicity. K\"unneth projections on
+abelian varieties are obtained by interpolation in multiplication
+maps. Mixed divisors, diagonals, polarization powers and trace
+give the inverse pairings and contractions.
+
+\begin{lemma}\label{labels}
+Every occurring label is minuscule and passes \eqref{width}.
+After any abelian enlargement, each $S_j$ has a unique simple
+lift mapping isomorphically to it and every label there passes
+the same tests.
+\end{lemma}
+\begin{proof}
+Minimality gives surjectivity of the Hodge group projection.
+The assertion on ideals follows by semisimplicity and is compatible
+with the circle and conjugacy. Widths add in tensor products and
+the center shifts by a scalar. Every conjugate constituent occurs,
+proving \eqref{width}. Adjoint weights are among $0,\pm1$.
+In every orbit of ideals one component $Y_j$ is nonzero by
+minimality on the rational adjoint quotient. A three-term root
+string can be transported to such a component and moved by the
+Weyl group to a root nonzero there, since a root orbit spans.
+This would give width at least two, proving the minuscule assertion.
+\end{proof}
+
+By the minuscule list (see also \cite[Table~2.1]{Lom}),
+\eqref{sd} leaves the middle exterior power for $A_{2k-1}$,
+one label for $B_l,C_l,E_7$, and the vector and possibly the two
+half-spins for $D_l$, with half-spins self-dual only for even $l$.
+The two labels of $E_6$ are dual to each other. Use the low-rank
+identifications such as $D_3=A_3$.
+
+If a vector label occurs at an active $D_l$ component, its weights
+$\pm e_a$ have integral differences, so all $e_a(Y_j)$ equal
+$\pm1/2$. The half-spin weights $(\pm e_1\pm\cdots\pm e_l)/2$
+have fixed sign parity. The widths are $l/2,(l-2)/2$ for even $l$
+and both $(l-1)/2$ for odd $l$. For $l\ge5$ conjugation preserves
+the vector label, excluding half-spins even on auxiliaries.
+For $D_4$ the two remaining widths at an active place are one
+and two, and the width-one label must still pass at every other
+embedding. At most two labels occur. Distinct occurring labels
+of each simple ideal admit independent central signs on its
+simply connected cover. Indeed one self-dual minuscule label
+has nonzero order-two class modulo roots. In even type $D$ any
+two of the three nonzero classes of $(\Z/2)^2$ are independent.
+
+\begin{proposition}\label{reflection}
+Every $j\in\mathcal D$ forces $b(A)\ge l_j$.
+\end{proposition}
+\begin{proof}
+On an arbitrary enlargement reflect the vector factor throughout
+its isotypic space, acting trivially elsewhere. This preserves
+the symplectic pairing, which on that space is the vector form
+times an alternating form. Every invariant with fewer than $2l_j$
+vector slots is fixed. Indeed a general tuple spans a nondegenerate
+proper space, so one can correct the determinant by reflecting in
+its orthogonal complement without changing the tuple. Extend by
+polynomiality. The operations preserve this invariance, whereas
+$\Omega_j$ changes sign. This also excludes generation of all
+its rational coefficients.
+\end{proof}
+
+\section{Weight-one auxiliaries}
+\begin{lemma}\label{aux}
+We may work over a finite Galois CM splitting field $P$ for all
+the decompositions and intertwiners. Suppose a representation
+$R$ of the derived Lie algebra over $P$ admits shifts $c_\sigma$
+opposite at conjugate embeddings, putting the spectrum of
+$R_\sigma(Y^{\mathrm{der}})+c_\sigma$ in $\{\pm1/2\}$. Then
+\[
+ I_R|_\sigma=R_\sigma(u^{\mathrm{der}})+2ic_\sigma
+\]
+on restriction of scalars is the Weil operator of a polarizable
+weight-one structure with $P$-action.
+\end{lemma}
+\begin{proof}
+The centralizer of the Hodge circle in $G(\RR)$ is compact and
+contains a real maximal torus. Approximate a regular element of
+its Lie algebra by a rational one conjugate into the same Cartan,
+using submersivity of conjugation with the regular torus parameter.
+Its connected centralizer is a rational maximal torus compact at
+infinity. On the minimal splitting field conjugation acts by
+$-1$ on characters and is central. This gives a Galois CM field
+splitting $G$ and all its highest-weight constructions. For the
+trivial group take an imaginary quadratic field.
+
+The operator is real and squares to $-1$. The Cartan involution
+$\theta=\operatorname{Ad}(I)$ has compact form
+$\mathcal K+i\mathcal P$ for its positive and negative
+eigenspaces, by the original polarization. Average a Hermitian
+metric over its compact simply connected group and the unit
+circles of the $P$ coordinates. The real part $b$ satisfies
+$R(X)^*=-R(\theta X)$ and $a^*=\bar a$ for $a\in P$.
+Thus $I_R$ is skew-adjoint and implements $\theta$, since
+$I_R=\exp(\pi I_R/2)$ and shifts disappear in conjugation.
+The alternating form $-b(I_Rx,y)$ is derived-invariant, has
+conjugation as adjoint on $P$, and polarizes. The first two
+conditions are rational linear conditions implying skew-adjointness
+of $I_R$ for any solution. Approximate within them by a rational
+solution preserving positivity. A lattice and the Riemann relations
+give an abelian variety.
+\end{proof}
+Tensor products over $P$ are rational summands via the diagonal
+idempotent of $P\otimes P$. Individual $P$-blocks of the original
+representation are obtained in copies of $V$ by matrix idempotents
+in $D\otimes P$.
+
+\section{Central relations in four slots}
+In the splitting coordinates $L$ acts only on $U_\alpha$.
+Self-dual blocks give full orthogonal or symplectic groups and
+dual pairs give general linear groups. Consequently
+\[
+ T=Z(L)=\prod_{\alpha=\alpha^\vee}\mu_2
+        \times\prod_{\{\alpha,\alpha^\vee\},\,\alpha\ne\alpha^\vee}
+                  \G_m,\qquad Z_L(G)=T,\qquad G\cap T=Z(G).
+\]
+Here $Z_L(G)=T$ follows also from the commutant $D$.
+Keep the full character kernel
+$\Lambda=\ker(X^*(T)\to X^*(Z(G)))$, including torsion.
+
+\begin{lemma}\label{chars}
+For each $\lambda\in\Lambda$ a nonzero invariant of character
+$-\lambda$ on the original slots can be generated over a splitting
+field by rational Hodge tensors of degree two and four on an
+abelian enlargement.
+\end{lemma}
+\begin{proof}
+Write the character as a word of blocks, using duals for negative
+powers. Its length is even by $-1\in G$. By independent central
+signs each simple label occurs an even number of times. Pair equal
+labels by their invariant bilinear forms, separately for each
+ideal. This gives a nonzero multilinear form fixed also by the
+connected center. We now construct it with the allowed degrees.
+
+At each embedding a block has at most one active ideal since
+widths add. If active, self-duality gives values $\pm1/2$ and the
+central shift $c_{\alpha,\sigma}$ is zero. Otherwise the shift is
+$\pm1/2$. These shifts sum to zero over the word at every embedding
+since every conjugate relation is trivial on the center.
+For a block of nonempty support choose signs $s_\sigma=\pm1/2$
+opposite at conjugates, agreeing with the shift when inactive.
+For each nonempty subset $I$ of the support take the product
+representation shifted by zero when $I$ is active and $s_\sigma$
+otherwise, giving $W_I$ by Lemma~\ref{aux}. Let $L_s$ be the
+CM line with those signs. For each binary partition,
+\[
+ W_I\otimes_P L_s\simeq W_{I_1}\otimes_P W_{I_2}.
+\]
+The derived factors agree and the shifts total $s_\sigma$ or
+$2s_\sigma$ according to activity. This is a four-slot Hodge
+isomorphism. Iterate to single labels.
+
+For equal labels on two leaves $W,W'$ use their invariant form
+to map $W\otimes_P W'$ to $L'\otimes_P L''$. The two new CM
+lines can realize the sum of shifts at each embedding, since it
+is $-1,0$ or $1$ and opposite on conjugates. This again uses
+four slots. Include the original empty-support blocks among
+the output lines. Move input lines to the output by
+$L_s^\vee=L_{-s}(1)$ using trace duality. The shifts now sum to
+zero everywhere.
+
+Choose one embedding per conjugate pair. Replace any two rows of
+signs by their coordinatewise minimum and maximum there, extending
+by opposite signs. Equal sums give a four-slot Hodge isomorphism
+by multiplication over $P$. An adjacent sorting network sorts
+every column simultaneously. The first half of the rows are now
+constant negative on the chosen representatives and the second
+half positive. Pair them to Tate lines. In the selected embedding
+the original multilinear form has been produced up to a nonzero
+scalar. Multiplicity coordinates are adjusted by $D$.
+\end{proof}
+
+\section{Recovering the full group}
+\begin{proof}[Proof of Theorem~\ref{bound}]
+Use the trace projections $p_j:\End V\to S_j$, which are
+four-slot invariants since the trace form is nondegenerate there
+and $G$ is connected. Take rational coefficients of all these
+projections and the volumes. Include the inputs of
+Lemma~\ref{chars} for a finite generating set of $\Lambda$.
+
+Two kinds of diagram actions need further markings. For
+$A_{2k-1}$ with $k\ge2$ use the standard representation. If $d_a$
+are the successive differences of the ordered standard eigenvalues
+at an active place, then the middle exterior width is
+$\sum_a d_a\min(a,2k-a)=1$. The $d_a$ are nonnegative integers.
+Hence the standard representation has two values differing by
+one. For $D_4$ with only one current label and a second passing
+\eqref{width}, use this second label. Take these representations
+on the specified ideal alone. Shift the two extreme values to
+$\pm1/2$, choosing opposite signs at inactive conjugate places.
+Conjugation negates $Y$, as required by Lemma~\ref{aux}. For the
+resulting rational auxiliary representation $\rho$ on $W$, add
+\begin{equation}\label{mark}
+ \rho\circ\sum_{j\in\mathcal O}p_j:\End V\longrightarrow\End W
+\end{equation}
+for the orbit $\mathcal O$ of the ideal. It is Hodge since shifts
+disappear in the commutator.
+
+Let $b$ stabilize the markings and all degree-two inputs on the
+total space. Then $b_V\in L$ normalizes each simple ideal by the
+$p_j$, and preserves all its occurring labels since the absolute
+blocks cannot be permuted. By \eqref{mark} it also preserves the
+added labels, using the embedding idempotents on $W$. Thus type
+$A$ reversal is excluded, and in type $D$ the interchange of
+half-spins is excluded if a half-spin occurs, with two fixed labels
+sufficing for triality. The only remaining outer actions are
+orthogonal reflections for $\mathcal D$.
+
+Implement these reflections simultaneously on the vector factors
+and dually on duals. They preserve the pairings. Removing them
+and inner actions from $G^{\mathrm{der}}$ leaves an element of $L$
+commuting with the derived group, hence also with $G$ since its
+connected center lies in $T$. This remainder belongs to $T$.
+On $\Omega_j$ the corresponding reflection alone contributes a
+minus sign, since all other slots pair and the two halves cancel
+scalar characters. Thus no reflection remains. Write $b_V=gt$
+with $g\in G^{\mathrm{der}}$ and $t\in T$. Lemma~\ref{chars}
+forces $\lambda(t)=1$ for every generator. Character duality
+including finite components gives $t\in Z(G)$. All original
+invariants are therefore fixed, and Lemma~\ref{inv} gives
+generation. Pack the finitely many four-slot inputs in disjoint
+copies of a product and sum them. Projections recover each.
+
+For degree two alone any contraction diagram is a union of closed
+chains and paths with two free ends. On projecting the ends back
+to $V$ these yield scalars and original degree-two Hodge tensors.
+Thus the resulting tensors are precisely the $L$ invariants.
+For completeness the full stabilizer of the $G$ invariants is $G$.
+In the coordinate ring of the symplectic group take the restrictions
+of polynomials of degree at most a bound containing equations for
+$G$. This is a finite-dimensional translation module. The subspace
+vanishing on $G$ has setwise stabilizer $G$ by its common zero
+set. Take a $G$-equivariant projection onto it by reductivity.
+The module is a quotient of a sum of tensor powers by the matrix
+coefficient description, with a symplectic-equivariant section.
+The projection thus yields invariant tensors whose stabilizer
+preserves that subspace. This proves the degree-two criterion.
+Proposition~\ref{reflection} finishes the proof.
+\end{proof}
+
+If $\Lambda$ is generated by words of length at most four, the
+initial paired forms in Lemma~\ref{chars} can themselves be taken
+as inputs. The remaining quartics are projections or
+\eqref{mark}. By packing only the last two slots one may then use
+a single quartic on $A^2\times B^2$ with $B$ auxiliary, possibly
+containing $A$. For types I--III the character test is the kernel
+over $\F_2$ of the incidence matrix with rows the simple labels
+and columns the blocks, by independence of central signs.
+
+\section{Real multiplication and sharpness}
+For a simple factor $A_i$ with endomorphism center $F_i$ put
+$h_i=\dim A_i/[F_i:\Q]$ in type I and half that ratio in types II
+and III.
+\begin{corollary}
+For products of type I and II factors with each $h_i$ odd or
+less than eight, type III factors with $h_i<4$, and CM factors,
+$b(A)\le2$. For each $l\ge4$ there exists a simple complex
+abelian variety of dimension $4l$ with real quadratic endomorphism
+algebra and $b(A)=l$.
+\end{corollary}
+\begin{proof}
+For types I--III Rosati fixes each central idempotent over a
+splitting field, and the double centralizer identifies its image
+as one isotypic block. Thus \eqref{sd} holds. On the $2h_i$-dimensional
+irreducible the form is alternating in types I and II and symmetric
+in type III, by the orthogonal respectively symplectic involution
+on quaternionic multiplicities. A vector factor of dimension $2l$
+forces $2l\mid h_i$ in the alternating case since the remaining
+factor must be alternating, and $l\mid h_i$ otherwise.
+
+For sharpness put $F=\Q(\sqrt2)$ and take the quaternion algebra
+$\Delta=(-1,-\sqrt2)_F$ with generators $a,b$ in that order.
+Take $d_1=\cdots=d_{l-1}=a$ and $d_l=a+b/2$. On $V=\Delta^l$ set
+\[
+ h(x,y)=\sum_i\bar x_i d_i y_i,\quad
+ \psi=\Tr_{F/\Q}\operatorname{Trd}_{\Delta/F}h.
+\]
+This is a skew Hermitian form with nondegenerate alternating trace.
+Let $G_1$ be the connected right-module isometry group and
+$G_2=\SL_1(\Delta)$. Restrict scalars of their action $gxq^{-1}$
+and call the image $G_0$. In split coordinates with
+$J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$
+and $\bar X=J^{-1}X^tJ$, stack the matrices into a $2l$ by two
+matrix. Then $h(X,Y)=J^{-1}X^tD_0Y$ with symmetric blocks $Jd_i$
+in $D_0$. Over an algebraic closure the representation at each
+embedding is the vector of $\mathrm{SO}_{2l}$ times the standard
+of $\SL_2$. These are irreducible on distinct ideals, giving
+commutant exactly $F$.
+
+At the Hamilton place $\sqrt2>0$ use
+$(I_1x)_i=d_ix_i/\sqrt{-d_i^2}$. Then
+$\operatorname{Trd}h(x,I_1x)=-2\sum\sqrt{-d_i^2}|x_i|^2$.
+At the other place take $a=J$ and
+$b=\operatorname{diag}(2^{1/4},-2^{1/4})$. The matrix $D_0$
+is negative definite, its last block having eigenvalues
+$-1\pm2^{1/4}/2$. Take $I_2X=XJ$. Now
+$\operatorname{Trd}h(X,I_2X)=\operatorname{tr}(X^tD_0X)<0$
+for $X\ne0$. This gives the polarized circle for the convention
+$i\psi(v,\bar v)>0$ on the holomorphic part.
+
+Its conjugates under $G_0(\RR)^\circ$ cannot all lie in a proper
+rational subgroup. Their differential span contains the first
+orthogonal and second special linear real ideals by simplicity,
+then rationality gives their conjugates. Avoid the countably many
+proper closed analytic conditions by Baire. A lattice gives an
+abelian variety with Hodge group $G_0$, dimension $4l$ and
+endomorphism algebra $F$, hence simple.
+
+For $l\ge5$ the vector label gives the claimed bound. At $l=4$
+over $F(i)$ the split quaternion description gives discriminant
+$\prod\operatorname{Nrd}(d_i)=1+\sqrt2/4$ modulo squares.
+Its norm is $7/8$, and it is totally positive, so it is neither
+a square nor a negative square over $F$ and stays nonsquare over
+$F(i)$. A Galois element changes the sign of the determinant of
+a matrix reducing the form to the standard one. It interchanges
+the two spin labels while fixing the vector. At the first place
+one spin width equals two, so neither label passes all conjugates.
+This puts the ideal in $\mathcal D$ also for $l=4$.
+\end{proof}
+
+\begin{remark}
+For comparison, outside \eqref{sd} take a balanced Weil type
+$2d$-fold with complex Hodge group $\SL_{2d}$ on standard plus
+dual. The circle has $d$ entries each of $1/2,-1/2$ in $Y$.
+The width of highest weight $\sum b_k\omega_k$ is
+$\sum b_k\min(k,2d-k)$, so even on auxiliaries only trivial,
+standard and dual occur on the lifted ideal. For degree below
+$2d$, invariance under $\mu_{2d}$ forces equal numbers of standard
+and dual slots. Hence the torus scaling these by $t,t^{-1}$ fixes
+all outputs, whereas the two determinant lines have weights
+$\pm2d$. This proves a generation obstruction for each nonzero
+Weil class without deciding its algebraicity.
+\end{remark}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Abd} S. Abdulali, \emph{Hodge structures on abelian varieties of type III}, \arxiv{math/0410024}.
+\bibitem{LZ} G. I. Lehrer and R. B. Zhang, \emph{The Brauer category and invariant theory}, \arxiv{1207.5889}.
+\bibitem{Lom} D. Lombardo, \emph{On the $\ell$-adic Galois representations attached to nonsimple abelian varieties}, Ann. Inst. Fourier 66 (2016), 1217--1245.
+\bibitem{Mil} J. S. Milne, \emph{The Tate conjecture over finite fields}, \href{https://www.jmilne.org/math/articles/2007e.pdf}{AIM lecture notes}, 2007.
+\bibitem{MZ} B. J. J. Moonen and Yu. G. Zarhin, \emph{Weil classes on abelian varieties}, \arxiv{alg-geom/9612017}.
+\end{thebibliography}
+\end{document}

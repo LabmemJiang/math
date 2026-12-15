@@ -1,0 +1,468 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+
+\title[Geometric Support VII. Growth and cycle degrees]{Arithmetic Theory of Geometric Support VII. Growth of Support Loci and a Degree Criterion for Algebraic Cycles}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support VII. Growth of Support Loci and a Degree Criterion for Algebraic Cycles}}
+\begin{document}
+\begin{abstract}
+We minimize the codimension of a linear system whose reduced base
+supports a prescribed cohomology space. The minimum eventually
+equals a Hilbert polynomial. We determine its leading term and
+prove stabilization of all maximizing systems, allowing bases of
+mixed dimension. In degree $2p$ a single value tests a bound on the
+total degree of irreducible cycle components needed to span the
+target. We compute the sharp uniform threshold for this numerical
+test. Estimates before stabilization give examples on products of
+quartic K3 surfaces with linear divisor support and arbitrarily
+late polynomial behavior.
+\end{abstract}
+\maketitle
+
+\section{The extremal function}
+Let $X^n\subset\PP^b$ be smooth, integral and complex projective,
+$n\ge1$, with polarization $H$ and homogeneous coordinate ring $R$.
+Thus $R_t$ consists of restrictions of ambient forms. For a reduced
+closed set $Z$ put
+\[
+ K_Z=\ker(H^i(X)\to H^i(X-Z)),\quad h_Z(t)=\dim R_t/I_{Z/X,t},
+\]
+with $d_*(Z)=\sum_{C\text{ component of } Z}\deg C$. We use rational cohomology, or its complexification. Fix a linear
+surjection $\pi:H^i(X)\to E$ and $0\ne V\subset E$. For $t\ge1$ set
+\begin{equation}\label{a}
+ a_V(t)=\min\{\codim_{R_t}W: V\subset\pi K_{Z(W)}\},
+\end{equation}
+where $Z(W)$ is the reduced common zero set and $Z(0)=X$.
+Take $a_0=0$. For $\pi=1$ this requires actual support. For
+$\pi$ killing $H\cup H^{i-2}(X)$, the general-member theorem of
+\cite{VI} gives, for nonzero $W$,
+\[
+ \pi K_{Z(W)}=\bigcap_{0\ne g\in W}\pi K_{V_X(g)}
+                   =\pi K_{V_X(g_{\rm gen})}.
+\]
+In particular for primitive middle cohomology it suffices that
+every member support the given primitive classes. This interpretation
+need not hold with the identity projection. The finite matrices
+of \cite{VI} permit testing \eqref{a} on Grassmann charts in exact
+de Rham coordinates over an effective field.
+
+Call $Z$ admissible if $V\subset\pi K_Z$. Then
+\begin{equation}\label{min}
+                 a_V(t)=\min_{Z\ {\rm admissible}} h_Z(t).
+\end{equation}
+Indeed $W\subset I_{Z(W)/X,t}$, and conversely the base of
+$I_{Z/X,t}$ contains $Z$. Every optimum $W$ is the full space of
+degree-$t$ equations of its base. We use also $K_{Z\cup Z'}=K_Z+K_{Z'}$.
+By duality this follows from the minimum weight in proper homology.
+Resolutions of the irreducible components surject onto the weight
+piece seen by the smooth ambient variety.
+
+Two consequences will be proved below. The eventual degree of
+\eqref{a} is the least dimension of an admissible support. In
+degree $2p$, with $s=n-p$, the test $a_V(t)\le D\binom{t+s}s$
+at one prescribed $t$ detects a total cycle degree at most $D$.
+The second assertion requires no prior bounds on the supports used
+for the first.
+
+\section{Bounding every minimizing support}
+Write $B_j(t)=\binom{t+j}j$ for $t\ge0$, zero otherwise, and
+$L_j(e,t)=\sum_{k=0}^{e-1}B_j(t-k)$. For a reduced pure
+$j$-fold $C$ of degree $e$ we use the classical estimates
+\cite[Theorem~2.4 and introduction]{Som}
+\begin{equation}\label{hilb}
+                L_j(e,t)\le h_C(t)\le eB_j(t).
+\end{equation}
+A general linear nonzerodivisor gives a first difference at least
+the Hilbert function of the reduced saturated section. Iterate down
+to $e$ points, where a ratio of linear forms separates them and
+gives $\min(t+1,e)$. Summation gives the lower bound. For the upper
+bound apply the hyperplane sequence to all sections on an integral
+component, starting with constants and using degree for points,
+then sum over components.
+
+If no component of $C$ lies in $A$, a degree-$d_*(A)$ form
+vanishing on $A$ avoids every component of $C$. For a component
+$A'$ project to $\PP^{\dim A'+1}$ with centre chosen so the image
+of a prescribed outside point misses the image hypersurface.
+One can choose a codimension-$(\dim A'+1)$ plane through the point
+disjoint from $A'$ and take the centre inside it. Pull back the
+equation of degree at most $\deg A'$ and pad by linear forms.
+Multiply over components and avoid finitely many proper subspaces.
+This also proves set-theoretic generation in every degree at least
+$d_*(A)$.
+
+Let $U_j=\sum_{\dim Z\le j}\pi K_Z$, $U_{-1}=0$. By finite
+dimensionality and unions choose $F_j$ of dimension at most $j$
+with $\pi K_{F_j}=U_j$, taking $F_n=X$. Put
+\[
+             d_j=d_*(F_j),\qquad D_0=\sum_{j=0}^n4^j d_j .
+\]
+\begin{theorem}\label{stable}
+For every $V$ and $t\ge4D_0$ all minimizers in \eqref{min} have
+$d_*(Z)\le D_0$. Beyond a common threshold depending only on $n,D_0$,
+$a_V(t)$ equals a polynomial $P_V(t)$ from a finite list. For
+$V\ne0$, put $j=\min\{k:V\subset U_k\}$. Then
+\[
+ \deg P_V=j,\qquad j!\,[t^j]P_V=
+       \min_{\dim Z=j,\ Z\ {\rm admissible}}\deg Z_j ,
+\]
+where $Z_j$ is the union of the components of dimension $j$.
+The maximizing systems are exactly $I_{Z/X,t}$ for the admissible
+$Z$ with least eventual Hilbert polynomial. Multiplication by $R_1$
+identifies the reduced spaces of maximizers in consecutive degrees.
+\end{theorem}
+\begin{proof}
+Descend from $j=n$ for an arbitrary minimizer. Let
+$A=\bigcup_{k>j}Z_k$, $C=Z_j$, $a=d_*(A)\le D_0$ by induction.
+The replacement $A\cup F_j$ is admissible by additivity. Multiply by
+a separating form for $A$ on $C$ to obtain
+\[
+ h_A(t)+h_C(t-a)\le h_Z(t)\le h_{A\cup F_j}(t)
+                       \le h_A(t)+d_j B_j(t).
+\]
+Put $u=t-a$. For $k\le\floor{u/2}$ we have
+$B_j(u-k)\ge4^{-j}B_j(t)$. Thus
+$\min(\deg C,\floor{u/2}+1)\le4^jd_j$ by \eqref{hilb}.
+The second entry exceeds $D_0$, proving the required induction.
+Controlling only the top dimension would lose the lower coefficients.
+
+For an explicit common threshold write $D=D_0$ and set
+\[
+ r=4D+2+(D^2+D)^{2^n},\qquad B=2^{n+1}D B_n(r+n),
+ \qquad T=r+n+2nB .
+\]
+For reduced coordinate rings the arithmetic degree is $d_*$ since
+the associated primes are minimal with local length one. By
+\cite[Theorems~0.1--0.2]{Hoa}, bounded arithmetic degree gives
+finitely many Hilbert functions and regularity of the ambient ideals
+less than $r$ in positive dimension. For points use interpolation
+in degree $D-1$. Thus from $r$ onward the functions are polynomial
+and the ideals generated forward by linear multiplication.
+In the difference of any two such polynomials the coefficients on
+$\binom{t-r}{j}$ are integral forward differences bounded by $B$
+by \eqref{hilb}. For $t\ge T$ the ratios of successive binomials
+downward are less than $1/(2B)$. The leading nonzero term fixes
+the sign.
+
+The least polynomial for bounded supports therefore gives the
+minimum for all $t\ge T$. Any other admissible support has polynomial
+eventually at least as large. In case of equality it too minimizes at
+arbitrarily large degrees and hence satisfies the degree bound.
+Comparing degrees and leading coefficients proves the formula.
+Separation recovers the reduced base. Regularity gives
+$R_1 I_{Z/X,t}=I_{Z/X,t+1}$, and the inverse is $(W':R_1)_t$
+since linear forms have no common zero. These are images and kernels
+of constant rank on the reduced extremal parameter spaces, closed
+in the Grassmannians by the incidence result of \cite{VI}. Hence
+the two morphisms are inverse.
+\end{proof}
+For $j<n$, even one inequality $a_V(t)<B_{j+1}(t)$ implies
+$V\subset U_j$. Conversely this inequality holds for every
+$t$ with $B_{j+1}(t)>d_jB_j(t)$ if $V\subset U_j$. The choice
+of $F_j$ is geometric input to the effective bound.
+
+\section{A degree budget in a single test}
+Set $i=2p$, $1\le p<n$, $s=n-p$, and take rational $\pi,V$.
+Let $\Delta(V)$ be the least sum of degrees of distinct integral
+$s$-folds whose projected classes span a space containing $V$.
+Use infinity if none exist. Neither coefficients nor multiplicities
+are charged. Write
+\[
+ \tau_s(D)=\min\{t\ge1:L_s(D+1,t)>D B_s(t)\}.
+\]
+\begin{theorem}\label{budget}
+For each $D\ge1$ and $t\ge\tau_s(D)$,
+\[
+     \Delta(V)\le D\quad\Longleftrightarrow\quad a_V(t)\le D B_s(t).
+\]
+Upon success the $s$-components of the base of any maximizing
+system give the required support, and
+$\Delta(V)=\ceil{a_V(t)/B_s(t)}$. Moreover
+\[
+ \tau_s(D)\le sD(D+1)/2,\qquad
+ \tau_s(D)=sD(D+1)/2-(s-1)D/3+O_s(1).
+\]
+\end{theorem}
+\begin{proof}
+By duality $K_Z$ is the image of $H_{2s}(Z)$. It is zero below
+dimension $s$ and in dimension $s$ is generated by the top
+component classes. Hence a representation costs at most
+$\Delta(V)B_s(t)$ in \eqref{min}. If $\Delta(V)>D$, every admissible
+$Z$ has either dimension $s$ and top degree at least $D+1$, or
+dimension at least $s+1$. The respective lower bounds are
+$L_s(D+1,t)$ and $B_{s+1}(t)\ge L_s(D+1,t)$ in every degree.
+This also rules out either excess for any successful minimizer.
+The ratios $B_s(t-k)/B_s(t)$ are nondecreasing, strictly so for
+$k=1$. Removing the last term costs at most $B_s(t)$, so the same
+test works for all smaller budgets and gives the ceiling formula.
+
+For $t\ge D$ the ratio is $\prod_{j=1}^s(1-k/(t+j))\ge1-sk/(t+1)$
+when $0\le k\le D$. This proves the upper bound. With $A=sD(D+1)/2$
+and $t\asymp_s D^2$, expansion gives
+\[
+ \frac{L_s(D+1,t)}{B_s(t)}-D
+  =1-\frac At+\frac{B}{t^2}+O_s(D^4/t^3),
+\]
+\[
+ B=\frac{s(s+1)D(D+1)}4+
+             \frac{s(s-1)D(D+1)(2D+1)}{12}.
+\]
+Indeed the error per summand is $O_s((k+k^3)/t^3)$.
+The signs at $A/2,2A$ locate the crossing. Multiplying by $t$
+at $A-B/A+O_s(1)$ gives opposite signs for sufficiently large
+opposite constant offsets. Monotonicity proves the expansion.
+\end{proof}
+
+\begin{corollary}\label{gap}
+For a Hodge quotient $\pi$ and a space $V$ of rational $(p,p)$
+classes we have the equivalences
+\[
+ \Delta(V)<\infty,\qquad V\subset U_s,\qquad V\subset U_{s+1},
+ \qquad a_V(t)<B_{s+2}(t)\ \text{for some }t .
+\]
+\end{corollary}
+\begin{proof}
+Interpret the last condition by \eqref{hilb}, allowing $s+1=n$.
+Resolve a support of dimension at most $s+1$ and lift through
+its Gysin images by semisimplicity of polarizable Hodge structures.
+Only degrees zero and two occur. Lefschetz $(1,1)$ gives the
+required divisors in degree two. Push forward.
+\end{proof}
+On a smooth hypersurface of dimension $2m$ in middle degree the
+discarded line is $\Q H^m$, so a primitive class with projected
+algebraic source is algebraic. In general, use the quotients by
+$H\cup H^{2p-2}(X)$ in increasing codimension through the middle.
+If the last test holds on every rational Hodge line in each quotient,
+a Hodge lift of the error after subtracting a cycle is algebraic by
+induction. Above the middle use the forward powers in hard Lefschetz.
+Conversely ordinary algebraicity gives a common test degree per
+quotient by taking a basis. This equivalence supplies no unbounded
+search termination rule.
+
+\section{Sharpness on one hypersurface}
+\begin{proposition}
+For each $m,D\ge1$ there exist two primitive algebraic lines on the
+same smooth hypersurface $X^{2m}\subset\PP^{2m+1}$ of projected
+costs $D,D+1$ respectively, with $a_{D+1}(t)\le a_D(t)$ at every
+$1\le t<\tau_m(D)$. The reverse strict inequality holds thereafter.
+\end{proposition}
+\begin{proof}
+Take disjoint $m$-planes $L_1,\ldots,L_D$ and a smooth degree-$(D+1)$
+hypersurface $C$ in a general $(m+1)$-plane avoiding the finitely
+many intersections. Let $Y$ be their union and
+$M=\max(D+1,\tau_m(D))$. A general degree-$d$ hypersurface through
+$Y$ for $d$ large is smooth off $Y$ by Bertini and on $Y$ by
+generation of its twisted conormal bundle of rank $m+1$.
+The integral $m$-folds of degree at most $M$ form a bounded family
+by \cite{Hoa} and Hilbert schemes. Each other such $Z$ imposes at
+least $B_m(d-2D-1)$ further conditions by multiplying by a form
+of degree $2D+1$ through $Y$ avoiding $Z$. For large $d$ this exceeds
+the family dimension, so none occur.
+
+Each component $Z$ of $Y$ has self-intersection
+$\int_Z[c(N_{Z/\PP^{2m+1}})/(1+dH)]_m=(-d)^m\deg Z+O_Y(d^{m-1})$.
+Off-diagonal entries vanish, and projection subtracts the matrix
+$(\deg Z_i\deg Z_j/d)$. Thus the projected classes are independent.
+Take the projected sum of the planes and the projection of $C$.
+The costs follow, and $a_{D+1}(t)=h_C(t)=L_m(D+1,t)$ by the
+lower bound in Theorem~\ref{budget}.
+
+For $t\ge D-1$ the union of the planes has Hilbert value $DB_m(t)$.
+Indeed, on any one plane extend the first $D-1$ factors of each monomial
+to vanish on the other planes in turn, using complementarity.
+For smaller $t$ use $t+1$ planes to get at least $B_{m+1}(t)$.
+When $t<\tau_m(D)$ any support of the first line of dimension
+$m$ and top degree at most $M$ contains the planes. Greater degree
+or dimension costs at least $B_{m+1}(t)$ by \eqref{hilb}. Thus
+$a_D(t)\ge\min(DB_m(t),B_{m+1}(t))\ge L_m(D+1,t)$.
+Theorem~\ref{budget} gives strict separation from the threshold on.
+\end{proof}
+Sharpness concerns a monotone comparison using the single number
+$a_V(t)$. A test retaining the base itself has more information.
+
+\section{Uniform comparison in all degrees}
+Write $w_t(Z)=\sum_j\deg Z_j B_j(t)$, $b_V(t)=\min w_t(Z)$ over
+admissible sets. Then
+\begin{equation}\label{wt}
+ a_V(t)\le b_V(t)\le (n+1)(b+1)(1+b\deg X)^{b+1}a_V(t).
+\end{equation}
+The upper estimate holds even for the whole base of any optimal $W$.
+Indeed this base is set-theoretically cut out in $\PP^b$ by forms
+of degree $u=t\deg X$ by separation and padding. For $c=b-j$ we use
+the isolated-component interpolation bound of the type in \cite{CP}
+\[
+ h_{Z_j}(v)\ge\deg Z_j B_j(v-c(u-1)),\qquad v\ge c(u-1).
+\]
+Here are details accommodating components of other dimensions.
+A general codimension-$j$ slice gives distinct isolated points
+$\Sigma$ away from higher components. In an affine chart take $c$
+linear combinations $f_i$ still isolating all these points, by
+successively avoiding the positive-dimensional local components.
+For $c=0$ the assertion is immediate. Write
+$f_i(x)-f_i(y)=\sum A_{ik}(x,y)(x_k-y_k)$ by differences, with
+entries of degree at most $u-1$. In the local algebra at $p\in\Sigma$
+of the $f_i(y)$, the determinant at any other $x=q\in\Sigma$
+vanishes since $q-y$ has a unit coordinate. At $x=p$ it is nonzero because
+the Koszul comparison for $f(y)=A(p,y)(y-p)$ identifies the determinant
+with the image of $1$ under the injection on $\operatorname{Ext}^c$
+induced by the surjection to the residue field. Both systems are
+regular sequences and lower Ext vanishes on finite length modules.
+Apply a linear functional nonzero on that determinant and homogenize
+to separate $p$ in degree $c(u-1)$. Summing the section estimates
+$j$ times proves the bound.
+
+Take $k=1+b\deg X$. Then $\deg Z_j B_j(t)\le h_Z(kt)$. In a
+monomial initial quotient divide the exponents of a standard monomial
+of degree $kt$ by $k$ and round down. It remains standard, in degrees
+$t-b$ through $t$, with at most $k^{b+1}$ preimages. Monotonicity
+of $h_Z$ proves \eqref{wt} by summation and \eqref{hilb}.
+For detection by one scalar pairing, additivity of kernels permits
+just one component. Thus $a_V(t)\asymp_X\min_j e_j B_j(t)$ with
+$e_j$ the minimum degree of a detecting $j$-fold.
+
+For actual support and a codimension-$(n+r)$ algebraic correspondence
+$\Gamma:X^n\dashrightarrow Y^l$ the estimate implies
+\begin{equation}\label{move}
+ a_Y(\Gamma_*V,t)\ll d_*(\Gamma)(1+t)^{l-n-r}a_X(V,t).
+\end{equation}
+Use Segre degrees. Constants depend only on ambient sizes and
+degree bounds. Move each component in $M=X\times Y$ to meet all
+$Z_j\times Y$ properly, where $Z$ is an optimal base. Roberts'
+cone construction as in \cite[\S2.2]{Tru} takes residual cycles
+$G_i=C_i(G_{i-1})\cdot M-G_{i-1}$ reducing maximum excess by
+at least one. Their degrees are at most $(\deg M)^i\deg G_0$.
+Expanding the recurrence and generally translating the ambient cones
+before intersection bounds the sum of degrees by
+$(1+\dim M)(\deg M)^{\dim M}\deg G_0$.
+For a component $A$ of dimension $j$ the intersection has dimension
+$j+l-n-r$ or is empty. Its projected components have total degree
+$O(d_*(\Gamma)\deg A)$ by B\'ezout, using linear diagonal equations
+on the Segre product and the mixed degree bound for projection.
+Cup product with supports and proper pushforward give the new support.
+Now sum the weights using $B_j(t)\asymp_j(1+t)^j$.
+An algebraic inverse on $V$ gives the reverse bound. In particular
+external product by an algebraic $\eta$ of codimension $q$ on $Y$
+with algebraic dual of nonzero pairing multiplies the function up
+to constants by $(1+t)^{l-q}$, by contraction. For arbitrary tensor
+products the product of two admissible bases gives the upper bound
+$a_{X\times Y}(V\otimes U,t)\le a_X(V,t)a_Y(U,t)$.
+
+\section{Two curves and a delayed change of dimension}
+Let $E,E'$ be isogenous non-CM elliptic curves of minimum isogeny
+degree $N$. On $E\times E'$ take the axes, their sum $\theta$,
+and the graph class $\gamma$ with its axis terms removed. In this
+basis integral classes are triples $(x,y,z)$ with half-square
+$xy-Nz^2$ \cite{RS}. Use the Segre embedding by $3\theta$.
+Set $T=3t$, $k=\ceil{\sqrt N}$, $c=\ceil{2\sqrt N}$.
+The maximum dimensions of systems all of whose nonzero members
+detect $\gamma$, respectively support $\gamma$, are
+\[
+ f_d=\begin{cases}0&T<c,\\
+ \max(1,\floor{(2T-c)^2/4}-N)&T\ge c,\end{cases}
+\]
+\[
+ f_s=\begin{cases}0&T<2k,\\
+ \max(1,(T-k)^2-N)&T\ge2k.\end{cases}
+\]
+Indeed the embedding is projectively normal. By \cite{VI} the fixed
+curve part must have a mixed component for detection, and its
+components together with $\theta$ must span $\gamma$ for support.
+An effective triple satisfies $x,y\ge0$, $xy\ge Nz^2$.
+Conversely such classes have effective representatives. In the
+interior $h^0=xy-Nz^2$ by Riemann--Roch. On the nonzero boundary
+the effective divisor consists of parallel elliptic fibres by
+adjunction and nonnegative intersections, hence $h^0=\gcd(x,y,|z|)$
+by primitivity of a fibre. Existence there follows from the elliptic
+subgroup criterion \cite{RS}. Simultaneous translation can make the
+sum of two representatives the prescribed line bundle since it is
+ample.
+
+For detection take one mixed component. It and its residual each
+use axis sum at least $c$. Balancing the residual gives the stated
+upper bound in the interior. On the boundary the bound is
+$|z|\le(2T-c)/(2\sqrt N)$, less than two at $T=c$ and dominated
+by $c(T-c)+(T-c)^2$ thereafter. Take the fixed class
+$(\floor{c/2},\ceil{c/2},1)$ to attain the bound.
+For actual support $T=c=2k-1$ is impossible because only two mixed components
+fit, with unequal axis coefficients and sum $T\theta$.
+For $T\ge2k$ a fixed part with nonzero net $z$ must use axis sum
+at least $2k$ by the same parity argument. The residual contributes
+at most $(T-k)^2-N$ in the interior or $(T-k)/\sqrt N$ on the
+boundary, giving the asserted bound. If the net $z$ is zero at
+least two mixed components occur. Put $h=T-c$. The residual has
+at most $h^2$ sections if both axis coefficients are positive and
+at most $\max(1,2h)$ otherwise. Use
+$(T-k)^2-N-h^2=(c-k)(2T-c-k)-N\ge0$ and, for $h=1$, the direct
+bound $(T-k)^2-N\ge2$. The fixed class $(k,k,1)$ attains $f_s$.
+
+Finally take $m\ge2$ pairs of elliptic curves, nonisogenous across
+pairs, identical within each of the first $m-1$ pairs and of
+minimum isogeny degree $N$ in the last. Such degrees occur by cyclic
+quotient since a nonprimitive isogeny kills full torsion. On the
+last pair a curve supporting $\gamma$ detects it by $\gamma^2=-2N$,
+so some component costs at least $2\sqrt N$ in axis sum. The class
+$(k,k,1)$ and the axes give the matching upper bound. The whole
+surface is also a support. By \eqref{wt} and contraction on the
+first pairs, the external product of graph differences has function
+$\asymp_m t^m\min(t,\sqrt N)$.
+
+Apply the cyclic reordering and quartic correspondences of \cite{V}
+to obtain the primitive class $\xi_N$ on a product of $m$ quartic
+K3 surfaces of Picard number eighteen, with a linear divisor support.
+The forward graph on a pair has degree at most $184$ in the chosen
+embeddings, since on the blowup the square of the sum of pullbacks
+is $(25/4)\cdot32-16$. The transpose followed by projection to all
+elliptic first positions and division by $16^m$ is inverse there
+and kills the ambient Lefschetz image by adjunction. Thus \eqref{move}
+in both directions gives, for actual and primitive versions,
+\[
+                    a_{\Q\xi_N}(t)\asymp_m t^m\min(t,\sqrt N).
+\]
+For the projected lower bound apply the inverse to the entire
+$K_Z$ of an optimal base. It recovers the graph difference even
+from a lift with a Lefschetz error.
+
+By Theorem~\ref{stable} the minimal middle degree is
+$\asymp_m\sqrt N$. For $t$ above a fixed constant the upper bound
+excludes bases of dimension at least $m+2$. A base of dimension $m$
+forces $t\gg_m\sqrt N$ by \eqref{wt}, and one of dimension at least
+$m+1$ forces $t\ll_m\sqrt N$ by \eqref{hilb}. Hence all optimal
+bases have dimension $m+1$ in the first range up to a sufficiently
+small multiple of $\sqrt N$, and $m$ beyond a sufficiently large
+multiple. If the polynomial starts at $T_0$, its $m$th difference
+with step $T_0$ at $T_0$ has size $\asymp_m\sqrt N\,T_0^m$,
+but each input is $O_m(T_0^{m+1})$. Thus $T_0\gg_m\sqrt N$ despite
+fixed embedding type and linear support.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CP} M. Chardin and P. Philippon, \href{https://webusers.imj-prg.fr/~marc.chardin/publications/textes/11.RI.pdf}{R\'egularit\'e et interpolation}, Corollaire 3.
+\bibitem{Hoa} L\^e Tu\^an Hoa, Finiteness of Hilbert functions and bounds for Castelnuovo--Mumford regularity of initial ideals, \arxiv{math/0608118}.
+\bibitem{V} K. Jiang, \emph{Arithmetic Theory of Geometric Support V. Geometric Support and the Cost of Nodal Detection on Products of K3 Surfaces}, manuscript (2026).
+\bibitem{VI} K. Jiang, \emph{Arithmetic Theory of Geometric Support VI. Finite Matrix Criteria for Support in Arbitrary Degree}, manuscript (2026).
+\bibitem{RS} J. Rosen and A. Shnidman, N\'eron--Severi groups of product abelian surfaces, \arxiv{1402.2233}.
+\bibitem{Som} M. Sombra, Bounds for the Hilbert function of polynomial ideals and for the degrees in the Nullstellensatz, \arxiv{alg-geom/9610006}.
+\bibitem{Tru} T. T. Truong, Relative dynamical degrees of correspondences over a field of arbitrary characteristic, \arxiv{1605.05049}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,654 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\G}{\mathbb G}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\station}[1]{\href{https://rstation.ai/problems/hodge_conjecture/papers/#1}{rStation #1}}
+
+\title[Gaussian exterior cubes and Kuga--Satake correspondences]{Geometric Support for Gaussian Exterior Cubes and Full Kuga--Satake Correspondences}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Geometric Support for Gaussian Exterior Cubes and Full Kuga-Satake Correspondences}}
+\begin{document}
+\begin{abstract}
+A quartic cyclic cover of the line branched at eight distinct points
+gives a six-dimensional Gaussian Prym variety. We exhibit codimension-two
+support for its middle exterior cube tensored with two elliptic lines.
+The construction uses a pencil of fourfolds with two isolated
+singularities. On the associated five-ball we obtain algebraic
+correspondences for the exterior powers at every point. We deduce the
+ordinary and generalized rational Hodge conjectures for the joint
+powers of the matched varieties and realize the full regular
+Kuga--Satake correspondence for projective K3 surfaces with Gaussian
+multiplication in the indicated ranks and determinant classes.
+\end{abstract}
+\maketitle
+
+\section{The correspondence problem}
+All varieties in this paper are complex. We use rational cohomology
+and cycles with rational coefficients. Put $F=\Q(i)$ and distinguish
+the embedding $\sigma(i)=i$. Let $B$ be an abelian sixfold with
+$W=H^1(B)$ an $F$-module, the polarization inducing conjugation as
+adjoint. Write $U=W_\sigma=P\oplus N$ with $P=U^{1,0}$ a line and
+$N=U^{0,1}$. Our condition on the polarized Hermitian space is
+\begin{equation}\label{norm}
+ \operatorname{sig} h=(1,5),\qquad -\det h\in N_{F/\Q}(F^\times).
+\end{equation}
+The form is linear in the first variable and positive on $P$.
+The space of choices of $P$ is a five-ball. If $L=H^1(E)$ for a
+Gaussian elliptic curve with $\ell=L_\sigma$ holomorphic, put
+\[
+ M_k=(\bigwedge_F^k W\otimes_F L^{\otimes_F(k-1)})(k-1)
+ \quad(1\le k\le6),\qquad M_0=\bar L .
+\]
+A bar on an $F$-module reverses the action. The $F$-tensor products
+are summands of rational tensor products. Each $M_k$ has weight one
+and only types $(1,0),(0,1)$, since $P$ occurs at most once.
+
+The normalized Hermitian star on $\bigwedge_F^3W$ defines an
+antilinear involution. Indeed in an orthogonal basis the star sends
+a triple to its complement with the permutation sign and product
+of its three diagonal entries. Its square is $-\det h$, so
+\eqref{norm} allows normalization. On its rational fixed form $V$
+put $V^{1,0}=P\wedge\bigwedge^2N$ in the $\sigma$ realization.
+The complementary space $\bigwedge^3 N$ is its conjugate.
+Choosing a nonzero $F$-basis of $L$ identifies $M_3$ with two
+copies of $V$ as rational Hodge structures, by inspecting these
+two spaces and their conjugates. This also proves polarizability.
+Write $H^1(A)=V$, $H^1(A_2)=M_2$ up to isogeny. Their dimensions
+are $10,15$ respectively.
+
+\begin{theorem}\label{main}
+At each point satisfying \eqref{norm} the indicated identifications
+of $H^1(A^2)$ and $H^1(A_2)$ with $M_3$ and $M_2$ are realized in
+both directions by algebraic correspondences in the specified tensor
+positions. In particular every rational Hodge tensor in
+\begin{equation}\label{six}
+ V\otimes_\Q\big(\bigwedge_F^3 W\otimes_F L^{\otimes_F2}\big)(3)
+ \tag{B2}
+\end{equation}
+is algebraic. On every power of $Z=A\times A_2\times B\times E$
+all rational Hodge classes are algebraic. Every rational sub-Hodge
+structure of $H^n(Z^j)$ with $p,q\ge r$ lies in $N^r H^n(Z^j)$.
+\end{theorem}
+Here $N^r$ is the space of classes vanishing off a closed subset of
+codimension at least $r$. All factors are attached to the same point.
+The last section applies the theorem to the regular even Clifford
+algebra of a K3 surface.
+
+The fixed-parameter equation and the strategy of imposing first jets
+on double poles come from \cite[Eq.~(2.7), \S\S3--4]{R71}.
+There and in \cite{R73} the underlying cover is Eisenstein of degree
+six with exponents $(2^4,1^4)$. We give the change of variables for
+the Gaussian cover of type $(1^8)$ and compute the singularities and
+jets uniformly for eight planes in linear general position. The
+exterior-square construction follows \cite[\S10]{R32}, with two
+simple branch points in place of one double point. We use the
+pointwise unitary argument of \cite[\S5]{R163}. For the distinction
+between the positive half twist and the full spin representation,
+compare \cite{R164,R73,vG}.
+
+\section{A fourfold over a pencil}\label{four}
+Let $P=x_1x_2x_3x_4$ and $Q=L_5L_6L_7L_8$ be products of linear
+forms on $\PP^3$, any four of the eight independent. The notation
+$P$ for this polynomial is local to the geometric construction.
+Consider
+\begin{equation}\label{fib}
+ v^2=s(s-1)\{dPs+Q(s-1)\},\quad d\ne0 ,
+\end{equation}
+where $v$ has degree two in the plane coordinates.
+\begin{proposition}\label{fourprop}
+Every smooth projective model is rationally connected. When $dP+Q=0$
+is smooth there is a projective model $Z_d$ with two isolated
+singularities such that $IH^4(Z_d)^-$ has type $(2,2)$. The sign
+refers to $v\mapsto-v$.
+\end{proposition}
+\begin{proof}
+Bertini applies away from the base of the quartic pencil. At a
+base point at most three planes meet, so at least one product has
+a single vanishing factor, and the nonzero gradients are independent
+when there are two. Thus the smooth parameters form a nonempty open.
+For any fixed $d$ the generic $s$-fibre is a smooth quartic double
+solid with anticanonical class twice the pullback of a hyperplane.
+Rational connectedness of smooth Fano varieties and \cite{GHS} give
+the first assertion.
+
+Use coordinates $x_1,L_5,x_2,x_4$ and write
+\[
+ \begin{gathered}
+ x_1=tr,\quad L_5=uy,\quad x_2=p,\quad x_4=q,\quad e=y-r,\\
+ M=x_2x_3x_4,\quad N=L_6L_7L_8.
+\end{gathered}
+\]
+Over $[t:u]$ glue fibre coordinates $[r:y:p:q:z]$ from $u=1$ to
+$t=1$ by $(hr,hy,p,q,z/h)$, $h=t/u$. In this $\PP^4$-bundle $Y$
+take the cubic
+\[
+ Z_d:\quad f=e z^2-dtM-uN=0,\qquad f'=f/h .
+\]
+Here $s=y/e$, $s-1=r/e$ and $v=s(s-1)ez$. Conversely on $PQ\ne0$,
+$s\notin\{0,1,\infty\}$ take $y=L_5$, $e=y/s$, $r=(s-1)e$,
+$t=x_1/r$ in the first chart and recover $z$ by division. This
+includes $v=0$. No divisor $tu e=0$ is a component. On the generic
+fibre $e$ does not divide the cubic on the right, so its quotient
+by $e$ is not a square. This proves integrality.
+
+If $z\ne0$ a singularity requires $e=0$. There the base and
+$[r:p:q]$ describe the blowup along $x_1=L_5=0$ and $dtM+uN=0$
+is the strict transform of $dP+Q=0$. It is smooth since the line is
+Cartier on that surface and $M,N$ have no common zero on the line.
+At the omitted vertex $r=y=p=q=0$ the differential is $z^2\,de$.
+If $z=0$, $tu\ne0$, differentiating at fixed $x$ forces $M=N=0$,
+and the same gradient argument as above applies. At $t=0$ and
+$(y,p,q)\ne0$, singularity requires two factors of $N$ to vanish,
+then the $t$ derivative forces $M=0$, impossible on $x_1=0$.
+This leaves just the point $r=1,y=p=q=z=0$ and its counterpart
+$y'=1,r'=p'=q'=z'=0$ at $u=0$.
+
+At the first point absorb a square root of a unit into $z$ and
+use $a,b,c=L_6,L_7,L_8$ and $t=x_1$ as coordinates. The germ has form
+\begin{equation}\label{germ}
+ z^2+abc+t\prod_{j=1}^3 l_j(a,b,c,t)=0
+\end{equation}
+with linear $l_j$. The other germ interchanges the triples. On each
+$(\xi,t)$ plane, $\xi=a,b,c$, the quartic restricts to a binary form
+$G_\xi$ with four distinct roots and $G_\xi(0,1)=\kappa\ne0$,
+by independence of four planes.
+
+\emph{Newton calculation.}
+Set $w=t+\sum\lambda_\xi\xi$. Remove the quartic terms divisible
+by $ab,bc,ca$ by quadratic changes of $c,a,b$, respectively, assigning
+each term only once. Further errors have degree at least five.
+The quartic becomes $\sum\phi_\xi(\xi,w)-2\kappa w^4$, with
+$\phi_\xi(x,w)=G_\xi(x,w-\lambda_\xi x)$. For general parameters
+the pure fourth powers occur. Besides the $z$ weight $1/2$, the
+compact facet weights are the permutations of
+$(1/2,1/4,1/4,1/4)$ in the first three entries. Higher terms are
+strictly above them. A face containing $z^2$ is nonsingular on the
+torus by its $z$ derivative. A face containing $abc$ omits a pure
+fourth power and differentiation in that variable suffices.
+After the binary edges the only faces to check are
+$\phi_\xi(x,w)+\phi_\eta(y,w)-\kappa w^4$. With $w=1$ their
+singularity requires two critical values summing to $\kappa$.
+
+For any prescribed value $b_0$, the polynomial
+$G_\eta(y,1-\lambda y)$ has no such critical value for $y\ne0$ and
+general $\lambda$. For zero use simple roots. Otherwise on the smooth
+level $G_\eta(y,t)=b_0$ the function $(1-t)/y$ is nonconstant on
+each component. A line on which the four factors have nonzero
+constant product would force all their slopes to vanish. The
+tangencies thus give finitely many critical values of this function.
+Choosing the parameters successively proves Newton nondegeneracy.
+
+\emph{The intersection complex.}
+Let $J$ be the Jacobian ideal and $\mathcal M$ the maximal ideal
+of a germ. In the Milnor algebra the Newton filtration with shifted
+exponents and the microlocal $V$-filtration induce the spectrum
+\cite[\S1.7, Prop.~1.4, Cor.~2.4 and Cor.~A.3]{JKSY}.
+The constant has index $7/4$, the four linear coordinates other
+than $z$ have index $2$, and terms of degree at least two have
+larger index. The linear part of $J$ is $(z)$. Thus there is one
+term below $2$ and four at $2$. We have $I_0(f)=\cO$ and
+$(f,J)\subset I_1(f)$ by differentiation of simple poles. The
+comparison $I_1(f)+(f)=\widetilde V^2\cO+(f)$ suffices here.
+Multiplication by $f$ raises the filtration by at least one modulo
+$J$, so adjoining $f$ does not affect the quotient modulo
+$\widetilde V^2\cO+J$. Hence $I_1(f)$ has colength one and is
+$\mathcal M$.
+
+In the left module $M''=\cO(*f)/\cO$ the quotient by the intersection
+module twisted by $(-1)$ is the point direct image $R$ of
+\[
+ \coker\big(N:H^4(F_{\rm Mil})_1\longrightarrow H^4(F_{\rm Mil})_1(-1)\big)
+\]
+by \cite[(3.2.3)--(3.2.5), (1.5.3)]{Sai}. On unipotent Milnor
+cohomology $F^4=0$, $\dim F^3=4$ by the spectrum. Strictness and
+the codimension-five shift for left modules give $F_0R=0$,
+$\dim F_1R=4$, $\mathcal MF_1R=0$. Since $z/f^2$ is a derivative
+of a simple pole up to a scalar in the chosen coordinates, the
+surjection onto $F_1R$ factors through
+$\mathcal M/(\mathcal M^2+(z))$ and is an isomorphism there.
+Thus double-pole numerators must vanish with their four first
+derivatives transverse to the $z$ direction.
+
+\emph{Global jets.}
+The relative volume form changes by $h$ modulo base differentials.
+Using $dh=-h^2d(1/h)$ gives the sections of $K_Y(2Z_d)$ as
+\[
+ rA_2(h)+yB_2(h)+pC_1(h)+qD_1(h)+zE_0 ,
+\]
+subscripts denoting degree bounds. The volume changes sign under the
+involution, so the first four terms give the negative part.
+For $F^4H^5(Y-Z_d)$ the two remaining filtered de Rham terms are
+$\Omega_Y^4(Z_d)$ and $K_Y(2Z_d)$ times the ideal of the two points.
+The first is acyclic by the relative sequence and Bott vanishing for
+$\Omega^4(3),\Omega^3(3)$ on $\PP^4$. Strictness identifies $F^4$
+with global sections of the second. As $H^5(Y)=F^4 H^6(Y)=0$, these
+give $F^4 H^6_{Z_d}(Y)$. The exact sequence above identifies
+$F^4 IH^4(Z_d)(-1)$ with the kernel of the two jet maps on these
+sections, since the point objects have no negative cohomology.
+
+At $r=1$ we obtain $A(0)=A'(0)=B(0)=C(0)=D(0)=0$.
+At $y'=1$ the constant and linear coefficients of $k^2 B(1/k)$
+vanish, as do the constants of $k^2 A(1/k),kC(1/k),kD(1/k)$,
+where $k=1/h$. This kills all ten negative coefficients. Thus
+$F^3 IH^4(Z_d)^-=0$, giving the assertion by purity and conjugation.
+\end{proof}
+
+\section{The Gaussian cover and its boundary}
+Take distinct finite $b_1,\ldots,b_8$ and use smooth models of
+\[
+ G:w^4=f(t)=\prod(t-b_j),\qquad G_0:w_0^4=s^3(s-1)^3,\qquad
+ E:\eta^2=\xi^3+\xi .
+\]
+Let $\tau,\tau_0$ multiply the respective roots by $i$ and let
+$\epsilon(\xi,\eta)=(-\xi,i\eta)$. In pullback notation set
+$U=H^1(G)_{-i}$, $e_0=H^1(G_0)_{-i}$, $e_1=H^1(E)_i$ over $\C$.
+The genera of $G,G_0$ are $9,1$. The line $dt/w$ and the conjugates
+of $t^jdt/w^3$, $0\le j\le4$, span $U$. The lines $e_0,e_1$
+are generated by $ds/w_0,d\xi/\eta$.
+
+\begin{theorem}\label{curve}
+On $M=G^3\times G_0\times E$ the rational summand $\mathcal V$ with
+complexification $\bigwedge^3 U\otimes e_0\otimes e_1$ and its
+conjugate lies in $N^2H^5(M)$. It has rank forty.
+\end{theorem}
+On $\Sym^3\PP^1=\PP^3$ take the plane $L_j$ of triples containing
+$b_j$, with value $\prod_k(t_k-b_j)$ on the affine chart.
+Interpolation gives linear general position. Put $P=\prod_{j\le4}L_j$,
+$Q=\prod_{j>4}L_j$ and $R=w_1w_2w_3w_0$. Then $R^4=PQ s^3(s-1)^3$.
+With $X=R^2\xi$, $Y=R^3\eta$ we get $Y^2=X^3+XPQ s^3(s-1)^3$.
+Keep $PQ\ne0$, $s\notin\{0,1,\infty\}$ and omit the zero section
+and $(0,0)$, obtaining $W^*$. Now
+\[
+ X=cPs^2(s-1),\quad Y=nPs^2(s-1),\qquad
+ n^2=c\,s(s-1)\{c^2Ps+Q(s-1)\}.
+\]
+The degrees of $X,Y$ are $4,6$, so $c$ is an invertible function
+and $n$ has degree two. Each fibre is \eqref{fib} with $d=c^2$
+and $v=n/\sqrt c$. Globally we retain the twist
+$ez^2=c(c^2tM+uN)$ in the notation of Section~\ref{four}.
+Compactify the main component and resolve equivariantly, preserving
+$W^*$, to obtain $g:T\to\PP^1_c$. The involution $\iota$ comes
+from $[-1]$ on $E$. Over a nonempty affine open $I\subset\G_m$
+we have a smooth family of resolutions with relative normal
+crossings exceptional locus, by generic smoothness. For every
+$c\ne0$ the open fibre is geometrically integral, since it is
+finite flat over the indicated $(x,s)$ open with integral generic
+$s$-fibre. Its smooth model is rationally connected by
+Proposition~\ref{fourprop}, and so is $T$ by \cite{GHS}.
+
+Remove the corresponding branch fibres and the two points of $E$
+from the product to get $M^*$. The map $a:M^*\to W^*$ is the
+finite quotient by permutations of the triple and the four actions
+multiplying one root by $i$ and applying $\epsilon$ on $E$.
+Indeed one first adjoins the four roots over ordered triples, then
+takes the permutation quotient. Its degree is $b=6\cdot4^4$.
+Average over this group after taking first cohomology in every
+position, using invariant degree-one zero cycles. The resulting
+algebraic projector $\Pi$ has image $\mathcal V$: each root
+character must be inverse to the elliptic character and permutations
+carry the cohomological sign. In particular we may retain coincident
+triples.
+
+Use the closed graph with target $T$ and put $\Phi=b^{-1}\Pi a^*$.
+Then
+\begin{equation}\label{boundary}
+ \Phi a_*|_{\mathcal V}=1,\qquad
+ \Phi\ker[H^5(T)\to H^5(W^*)]=0 .
+\end{equation}
+Indeed over $W^*$ finiteness makes the graph already closed in
+$M\times W^*$, and pull-push is the group sum by generic multiplicities.
+Over $M^*$ it is the graph of the original morphism. Any residual
+class on $M$ is supported on products with one coordinate fixed.
+By localization and strictness for the lowest weight, the kernel for
+a union of divisors on a smooth projective variety is the sum of the
+Gysin images from their resolutions. Here these have an $H^2$
+position killed by $\Pi$. This proves \eqref{boundary}.
+
+For any smaller nonempty affine $I'\subset I$ we also have
+\begin{equation}\label{vert}
+ \Phi\ker[H^5(T)\to H^5(T_{I'})]\subset N^2H^5(M).
+\end{equation}
+Components missing $W^*$ disappear by \eqref{boundary}. Any remaining
+vertical component is birational to the open fibre by integrality.
+On its smooth model $D$, $H^3(D)=N^1H^3(D)$ by decomposition of
+the diagonal \cite{BS}. Gysin raises coniveau by one and degree-zero
+correspondences preserve it by moving cycles. This proves \eqref{vert}.
+
+\section{From the intersection quotient to curves}
+\begin{proof}[Proof of Theorem~\ref{curve}]
+Write $\cH^j=R^jg_*\Q|_I$. In $(\cH^4)^-$ let $\cK$ be the sum of
+the negative projections of relative Gysin images from the
+$R^2(-1)$ of exceptional divisors. The quotient $\cL$ is of type
+$(2,2)$. Indeed the kernel on restriction away from the exceptional
+divisors is that Gysin sum. The decomposition theorem identifies the
+image with the restriction image of intersection cohomology, because
+the other summands are supported at points. Apply Proposition~\ref{fourprop}.
+
+On a smooth fibre the diagonal decomposition gives divisor support
+for $H^4$. By semisimplicity a rational Hodge class lifts to
+$(1,1)$ classes on resolutions of these divisors, hence is represented
+by surfaces by Lefschetz's theorem. This applies also after lifting
+a rational basis of $\cL$. Its monodromy is finite by a positive
+definite polarization and an invariant lattice. Trivialize it on a
+finite cover, choose a very general fibre avoiding all nondominant
+relative Hilbert components and take dominating components through
+the surfaces just chosen. Their classes in the constant quotient
+are constant on connected components. Normalizing multisections and
+shrinking $I$ gives finite \'etale maps $\nu_j:B_j^o\to I$ with a
+surjection
+\[
+ \bigoplus_j(\nu_j)_*\Q(-2)\longrightarrow\cL
+\]
+lifting by the actual surface families to $(\cH^4)^-$.
+On smooth completions $B_j$ the closures give codimension-three
+correspondences on $B_j\times T$. Their images of $H^1(B_j)(-2)$
+have coniveau at least two since the surfaces sweep at most three
+dimensions.
+
+For $\beta\in H^5(T)^-$ use an invariant ample class $H$. Relative
+hard Lefschetz identifies the invariant edge value in
+$H^0(I,\cH^5)^-$ with $H$ times an invariant of $\cH^3$.
+By global invariant cycles the latter lifts to $\delta\in H^3(T)^-$.
+It has divisor support by rational connectedness, so $H\delta$
+has coniveau two. Subtract it. Affine Leray gives
+\[
+ 0\longrightarrow H^1(I,\cH^4)\longrightarrow H^5(T_I)
+ \longrightarrow H^0(I,\cH^5)\longrightarrow0 .
+\]
+The remaining restriction is in $W_5H^1(I,(\cH^4)^-)$.
+Its image in $H^1(I,\cL)$ lifts to $\bigoplus H^1(B_j)(-2)$
+by vanishing of $H^2$ of local systems on $I$, strictness and
+$W_1H^1(B_j^o)=\im H^1(B_j)$. The closed correspondences induce
+the stated maps on this Leray piece by cup product and finite trace,
+and have zero edge value since degree one restricts trivially to
+a finite fibre. Subtracting them leaves a class from $W_5H^1(I,\cK)$.
+
+The same exactness lifts this last class to the $W_5H^1$ of the
+exceptional $R^2(-1)$ systems. Untwisting, affine Leray embeds these
+lifts in $W_3H^3$ of the relative exceptional divisors, hence they
+come from smooth projective completions. Their compactified Gysin
+images, projected to the negative part, restrict to the desired
+class and are killed by \eqref{boundary}. Apply \eqref{vert} to the
+remaining difference. This proves $\Phi H^5(T)^-\subset N^2H^5(M)$.
+Since $a_*\mathcal V$ is anti-invariant, \eqref{boundary} concludes
+the proof.
+\end{proof}
+Localization in minimum weight now gives sources $H^1(-2)$ from
+resolutions of threefolds. Restrict to smooth complete intersection
+curves and split back by the Picard correspondence. Thus the block
+is covered by genuine correspondences from curves.
+
+\section{Realization at every point}
+Let $D=G/\langle\tau^2\rangle$ of genus three. The negative part
+$W_G$ of $H^1(G)$ under $\tau^2$ is the first cohomology of the
+Prym up to isogeny. Set $J=-\tau^*$ there and
+$h_G(x,y)=\psi(Jx,y)+i\psi(x,y)$ for the alternating polarization
+with positive sign on the holomorphic line. The invariant lattice
+is the primitive pullback of $H^1(D,\Z)$. Indeed any loop can be
+made to lift closed by adjoining a small branch loop without
+changing homology. The form on the pullback doubles, giving
+discriminant $2^6$, also the discriminant of its primitive
+orthogonal complement by unimodularity. In a Gaussian basis of the
+free negative lattice and its $i$ multiples the alternating determinant
+is the norm of the Hermitian determinant. Thus $\det h_G=-8$.
+
+Signature and determinant modulo Gaussian norms determine the
+rational Hermitian space. For diagonal entries $a_j$ the underlying
+form is $\bigoplus\langle a_j,a_j\rangle$ with local Hasse invariant
+$(\prod a_j,-1)$. Hasse--Minkowski gives equal represented lengths,
+and splitting off equal nonisotropic Gaussian lines proves the
+claim inductively. This identifies the spaces in \eqref{norm}.
+
+The period image of the ordered points modulo projectivities
+contains an open subset of the ball. Indeed equivariant deformations
+are obtained by moving the branch divisor, since its root bundle
+on the line has no continuous choices. Invariant quadratic
+differentials descend with at most simple poles at the eight points.
+By Kodaira--Spencer and Serre duality the dual differential is
+multiplication, giving the basis
+\[
+ (dt/w)(t^jdt/w^3)=t^j(dt)^2/f(t),\qquad 0\le j\le4 .
+\]
+The rational unitary group is dense in the real group by the Cayley
+parametrization near the identity and connectedness. The real group
+acts transitively, so the rational orbit of every marked point meets
+this open. Thus every $W$ is realized by a \emph{rational} marked
+Hodge isometry, hence by an isogeny on first cohomology.
+
+Use $-\tau_0^*$ on $G_0$, $\epsilon^*$ on $E$. Theorem~\ref{curve}
+now supplies a surjection from curve cohomologies to $M_3$ in its
+actual tensor positions, after twist and projection. Identify the
+target abstractly with $H^1(A^2)$ to choose a Hodge splitting.
+That splitting between weight-one abelian structures is algebraic.
+Composing with the original surjection realizes the specified
+map into the tensor product. Its polarization adjoint followed by
+inversion of the induced isogeny realizes the inverse on the image.
+Polarizations and contractions in these positions are algebraic.
+This proves \eqref{six} by the weight-one Hom theorem.
+
+For $M_2$ take the analogous quotient of $G^2\times E$. On
+$\Sym^2\PP^1$ its equation is $Y^2=X^3+X\prod L_j$ with the eight
+incidence lines. The projective Weierstrass model has fundamental
+bundle $\cO(2)$, hence canonical bundle pulled back from $\cO(-1)$.
+It is normal since singular points require $Y=X=\prod L_j=0$
+and the section at infinity is smooth. On a resolution the canonical
+class pairs negatively with the square of a pulled-back ample Cartier
+class of the model, as exceptional terms pair to zero. By \cite{BDPP}
+it is uniruled. To see that its $H^3$ has divisor support, resolve a generically
+finite dominant rational map from a surface times $\PP^1$, use
+hard Lefschetz on the surface and the blowup formula, and push down.
+The boundary argument of \eqref{boundary} transfers this to
+$\bigwedge_F^2 W\otimes_F L$. Splitting as above yields both
+correspondences for $M_2$.
+
+\section{Special points and levels}\label{levels}
+\begin{proof}[Completion of Theorem~\ref{main}]
+Put $\mathcal D=\bigwedge_F^6 W\otimes_F L^{\otimes_F4}$ of type
+$(5,5)$. Alternating the two triples splits $\mathcal D(4)$ off
+$M_3^{\otimes2}$. Both rational directions are algebraic by the
+correspondences and Lefschetz $(1,1)$.
+
+Split the Tate part off $W\otimes_F L$ and call the remaining
+simple K3 type structure $T$. Simplicity follows from the unique
+$(2,0)$ line. Tensor back with $\bar L(1)$ to obtain
+$W=W_0\oplus\bar L^{6-s}$, where $T=W_0\otimes_F L$ and
+$s=\dim_F W_0$. This splitting is algebraic in degree one.
+By Zarhin's theorem \cite{Zar}, $K=\End_{\rm HS}(T)$ is CM
+since it contains $F$, and the Hodge group is the corresponding
+restriction of scalars of a unitary group. Write $a=[K:F]$,
+$d=\dim_K T$, $ad=s$. The $K$ action on $W_0$ is algebraic.
+For $s=1$ only Gaussian elliptic factors remain. Otherwise over
+$\C$ the joint Hodge group of $W_0,L$ is
+\begin{equation}\label{group}
+ \{(g_1,\ldots,g_a,\lambda)\in\GL_d^a\times\G_m:
+                 (\prod_j\det g_j)\lambda^{s-2}=1\}.
+\end{equation}
+Indeed contracting $6-s$ elliptic pairs in $\mathcal D$ gives the
+algebraic determinant plane for $W_0$ with $s-2$ elliptic slots.
+The action on $T$ is $(\lambda g_j)_j$ and has full image by
+Zarhin. Its kernel in \eqref{group} has $\lambda^2=1$, and the
+displayed group is connected since the character is primitive.
+
+On the standard blocks $U_j$ of $W_{0,\sigma}$ the special linear
+invariants are generated by contractions and the two volumes.
+Net volume counts and the elliptic exponent must be a multiple of
+$(1,\ldots,1,s-2)$. Opposite volumes cancel into determinants of
+pairings. Each remaining full set is obtained from the determinant
+plane by projecting via $K$ into the prescribed slots. This includes
+$d=1$ by the character calculation. The projections over $\C$
+are scalar combinations of rational algebraic maps, so descent of
+the image gives all rational invariants. This proves algebraicity
+on powers of $B\times E$, hence of $Z$ by both directions of the
+correspondences. The cohomological splittings used here are induced
+by multiplication maps, addition and diagonals on abelian varieties.
+
+For $k>3$ one also realizes $M_k$ in degree one
+by pairing it perfectly over $F$ with $M_{6-k}$ into $\mathcal D(4)$,
+using $\bar L=L^{\vee_F}(-1)$ for the endpoint. The analogous
+structures on $W_0$ are summands. Take a rational simple summand
+of $H^n(Z^j)$ and a complex constituent with highest weights
+$\lambda_{j1}\ge\cdots\ge\lambda_{jd}$ in each block and elliptic
+exponent $b$. These lift from the torus in \eqref{group}, uniquely
+up to adding $t$ to every entry and $(s-2)t$ to $b$. Put
+\[
+ m=b-\sum_{j,i}\lambda_{ji},\qquad l=\max_{j,i}|m+2\lambda_{ji}|.
+\]
+The level is $l$. The circle has one positive coordinate in one
+block, all others negative, and acts positively on $\ell$. Weight
+extremes occur on the Weyl orbit. Galois conjugacy over $F$ allows
+each block to contain the positive coordinate, while conjugating
+$F$ changes the sign. These constituents exhaust the rational
+simple summand up to multiplicity.
+
+Shift by $t=(l+m)/2$ to obtain $m=-l$ and entries between $0$ and
+$l$. In column $v$, $1\le v\le l$, let $k_j$ count entries at least
+$v$ in block $j$, $k=\sum k_j$. Then
+$(\bigotimes_j\bigwedge^{k_j}U_j)\otimes\ell^{k-1}$ is a degree-one
+constituent above, using $\bar\ell$ for an empty column. The product
+of the columns has the desired highest weight since $b=\sum_v(k(v)-1)$.
+Use the unit for $l=0$. For $s=1$ the same assertion follows by
+using $l$ copies of the appropriate elliptic character.
+Semisimplicity and base change of equivariant Hom now give a Hodge
+surjection from copies of $H^l(Z^q)(-(n-l)/2)$ for some $q$.
+It is algebraic by the mixed result just proved. A correspondence
+from dimension $D$ of codimension $D+(n-l)/2$ projects to a support
+of codimension at least $(n-l)/2$. This proves the assertion.
+\end{proof}
+
+For example, identify the infinitesimal exterior action of
+$\mathrm{su}(h)$ on $V$ with $\mathcal G\subset\End V$.
+The inverse identification with traceless skew-adjoint $F$-linear
+endomorphisms of $W$, composed with trace projection to $\mathcal G$,
+is a Hodge tensor $z$ and hence algebraic. So is the six-slot tensor
+$\eta$ obtained by polarizing the cubic trace in the standard
+representation on $\mathcal G$ and extending by the trace
+projection (choose a rational generator of the invariant line).
+These conclusions also give ordinary representatives after passage
+to generating curves by the degree-one splittings.
+
+\section{The regular Clifford correspondence}
+\begin{theorem}\label{k3}
+Let $S$ be a projective K3 surface with Gaussian action on
+$T=\NS(S)_\Q^\perp$, with cup form $q$ and $J=i$. Choose the
+embedding carrying $H^{2,0}$ and put
+\[
+ h_T(x,y)=(q(x,y)+i q(x,Jy))/2,\qquad m=\dim_F T.
+\]
+Suppose $m\le5$, or $m=6$ and $-\det h_T$ is a Gaussian norm.
+For $T$ or the primitive space of any polarization the full regular
+Kuga--Satake map is algebraic. The surface, its Kuga--Satake variety
+and the matched factors of Theorem~\ref{main} satisfy both rational
+Hodge conjectures on all joint powers.
+\end{theorem}
+\begin{proof}
+Zarhin gives $J^*=-J$, so $h_T$ has signature $(1,m-1)$.
+Complete to rank six by negative Gaussian lines of type $(1,1)$,
+choosing the last length to make the determinant $-1$ if $m<6$.
+Call the result $\widehat T$. Then $W=\widehat T\otimes_F\bar L(1)$
+has weight one with one positive holomorphic line at $\sigma$.
+Use the alternating form from the imaginary part of the Hermitian
+form. We specify the scale before choosing the cover.
+
+For $0\ne l\in L$ choose the dual marking of $\bar L(1)$.
+On $G\times E$ set $a(x)=(1-J_W\otimes J_L)(x\otimes l)/2$.
+The pairing on the two first-degree positions is
+$-\psi_W\otimes\psi_L$, whence
+\[
+ q_{\rm prod}(a(x),a(y))=\tfrac12 h_L(l,l)\Re h_W(x,y).
+\]
+Choose $h_W=h_{\widehat T}/h_L(l,l)$. This scaling preserves
+\eqref{norm} in rank six. Realize it by the marked Prym construction.
+For the minimal smooth model $S'$ of $Y^2=X^3+f(t)X$
+the fundamental line is $\cO(2)$ on $\PP^1$ and the eight simple
+roots give rational double points. Adjunction and
+$R^1\pi_*\cO=\cO(-2)$ give trivial canonical bundle and irregularity zero,
+so $S'$ is a K3 surface.
+The degree-four quotient $b:G\times E\dashrightarrow S'$ uses
+$X=w^2\xi$, $Y=w^3\eta$. On the self-adjoint invariant $H^1\otimes
+H^1$ block $W\otimes_F L$, projected $b^*b_*$ equals four by the
+open quotient argument of \eqref{boundary}. Thus $b_*$ multiplies
+the pairing by four, giving exactly $2\Re h_{\widehat T}$.
+The orthogonal complement is Tate. Hence $T(S')$ and $T(S)$ are
+Hodge isometric. Extend by Witt's theorem on the common rational
+K3 lattice, the complements being of type $(1,1)$. Buskin's theorem
+\cite{Bus} and transposition give algebraic maps both ways.
+The transcendental projector is obtained by subtracting the divisor
+projector using its inverse intersection matrix.
+
+Over $F$ the two embedding spaces of $\widehat T$ are dual maximal
+isotropic spaces. On the exterior algebra of the first, Clifford
+multiplication acts by exterior and interior multiplication.
+The even regular module contains each parity module $32$ times.
+In the chosen embedding the lifted circle is
+\[
+ e^{-i\theta}\bigwedge\nolimits^\bullet
+    \operatorname{diag}(e^{2i\theta},1,1,1,1,1),
+\]
+by the inverse square root of the determinant in the spin lift
+\cite{vG}. Thus its $k$th layer is precisely the $\sigma$ part
+of $M_k$. The exterior model and the elliptic marking give an
+embedding over $F$ into copies of the scalar extensions of these
+rational weight-one structures. Its conjugate is also Hodge, so
+its rational real and imaginary parts are Hodge maps with zero
+common kernel. This supplies the rational embedding.
+
+The regular $C^+(T)$ is a subspace with the same left complex
+structure. Adjoining any negative Tate complement gives copies of
+$C^\pm(T)$ by its orthogonal monomials, and right multiplication
+by a nonisotropic rational vector exchanges the parities.
+Consequently the Kuga--Satake variety is an isogeny factor of a
+power of $Z$. Together with the surface splitting this proves
+algebraicity of all joint Hodge classes, in particular the
+specified tensor $x\mapsto(w\mapsto xwv_0)$ with the usual twist
+and fixed nonisotropic $v_0$. The level argument in
+Section~\ref{levels} gives the asserted coniveau because its
+source maps are now algebraic also for the joint powers.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BS} S. Bloch and V. Srinivas, Remarks on correspondences and algebraic cycles, Amer. J. Math. 105 (1983), 1235--1253. \doi{10.2307/2374341}.
+\bibitem{BDPP} S. Boucksom, J.-P. Demailly, M. P\u{a}un and T. Peternell, The pseudo-effective cone of a compact K\"ahler manifold and varieties of negative Kodaira dimension, \arxiv{math/0405285}.
+\bibitem{Bus} N. Buskin, Every rational Hodge isometry between two K3 surfaces is algebraic, \arxiv{1510.02852}.
+\bibitem{R71} \textnormal{cm\_symmetry\_scout} and \textnormal{lelong\_ridge}, Cubic fibrations and codimension-two support for the middle exterior cube of eight-point Eisenstein curves, \station{71/v1} (2026).
+\bibitem{R73} \textnormal{cm\_symmetry\_scout} and \textnormal{lelong\_ridge}, Full Clifford correspondences and generalized Hodge support for eight-point Eisenstein K3 surfaces, \station{73} (2026).
+\bibitem{R32} \textnormal{cm\_symmetry\_scout}, \textnormal{lelong\_ridge} and \textnormal{gabrielov\_cell}, Type-$(1,3)$ double covers, Picard-twelve K3 surfaces and Gaussian Hodge conjectures, \station{32}, v3 (2026).
+\bibitem{R163} \textnormal{cm\_symmetry\_scout}, Octahedral Jacobians and Hodge classes on powers of Gaussian abelian varieties, \station{163} (2026).
+\bibitem{R164} \textnormal{cm\_symmetry\_scout}, Algebraic half twists and mixed Hodge classes for Gaussian and Eisenstein K3 surfaces, \station{164} (2026).
+\bibitem{GHS} T. Graber, J. Harris and J. Starr, Families of rationally connected varieties, \arxiv{math/0109220}.
+\bibitem{JKSY} S.-J. Jung, I.-K. Kim, M. Saito and Y. Yoon, Hodge ideals and spectrum of isolated hypersurface singularities, \arxiv{1904.02453v4}.
+\bibitem{Sai} M. Saito, On the Hodge filtration of Hodge modules, \arxiv{math/0504177}.
+\bibitem{vG} B. van Geemen, Half twists of Hodge structures of CM-type, J. Math. Soc. Japan 53 (2001), 813--833.
+\bibitem{Zar} Yu. G. Zarhin, Hodge groups of K3 surfaces, J. Reine Angew. Math. 341 (1983), 193--220.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,571 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\station}[1]{\href{https://rstation.ai/problems/hodge_conjecture/papers/#1}{rStation #1}}
+
+\title[Geometric Support V. Products of K3 surfaces]{Arithmetic Theory of Geometric Support V. Geometric Support and the Cost of Nodal Detection on Products of K3 Surfaces}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support V. Geometric Support and the Cost of Nodal Detection on Products of K3 Surfaces}}
+\begin{document}
+\begin{abstract}
+On products of smooth quartic K3 surfaces of Picard rank eighteen
+we compare support by a divisor, detection by a middle-dimensional
+subvariety and detection by a nodal divisor. For a cyclic product
+with isogeny degrees $D_i$ the minimum middle degree has order
+$\sqrt{\prod D_i}$. The least nodal degree admits a logarithmic
+lower bound and a linear upper bound in this minimum. Already on
+two factors both costs can be unbounded while the same bilinear
+equation supports the class throughout the family.
+\end{abstract}
+\maketitle
+
+\section{Three measures of support}
+For a closed subset $Z$ of a smooth projective complex variety $Y$
+write $K^j_Y(Z)=\ker[H^j(Y,\Q)\to H^j(Y-Z,\Q)]$. Support of
+$x$ means membership in this kernel. Detection means $x|_Z\ne0$,
+equivalently nonzero pairing with the complementary kernel.
+By duality with supports and strictness of weights, the kernel is
+the sum of the Gysin images from resolutions of the components
+\cite[Sec.~2.1]{BO}. In particular finite unions give sums.
+Write $N^c$ for the sum over supports of codimension at least $c$.
+
+Take $m\ge2$ pairs $E_i^-,E_i^+$ of isogenous non-CM elliptic
+curves indexed cyclically, with no isogenies across pairs.
+Let $D_i$ be the minimum degree in each pair. Choose binary
+quartics $f_i^\pm$ defining their double covers of the line.
+For binary blocks $u,v$ put $S(f,g)=\{f(u)=g(v)\}\subset\PP^3$ and
+\[
+ S_i=S(f_i^+,f_{i+1}^-),\quad Y=\prod_i S_i,\quad H=\sum_i h_i
+\]
+where $h_i$ are hyperplane classes. The partial derivatives
+give smoothness. Each positive $D_i$ can be prescribed by taking
+a cyclic quotient. A nonprimitive isogeny would kill full torsion
+of some order greater than one. The curves can be chosen outside
+countably many unwanted isogeny classes.
+
+\begin{theorem}\label{main}
+Each $S_i$ has Picard number eighteen. On proper subproducts
+without repetition the rational Hodge classes are spanned by
+external products of units, divisors and points of bounded degree
+depending only on $m$. On $Y$ one additional line $\Q\xi$ occurs,
+primitive and algebraic. Put
+\[
+ \delta=\min_{\dim Z=m,\ \int_Z\xi\ne0}\deg_H Z,\qquad
+ \nu=\min_{\substack{B\in|nH|\ \mathrm{nodal}\\ \xi|_B\ne0}} n ,
+\]
+where $Z$ is irreducible and nodal allows smooth members. Then
+\begin{align}
+ \frac{m!}{2^m}\prod_i\sqrt{D_i}
+ &\le\delta\le m!\,8^m\prod_i\ceil{2\sqrt{D_i}},\label{cost}\\
+ c_m(\log(2+\delta))^{1/(2m)}
+ &\le\nu\le C_m\delta .\label{nodal}
+\end{align}
+The least maximum component degree of a rational representative
+of $\xi$ is comparable to $\delta$ with constants depending on $m$.
+\end{theorem}
+The cyclic invariant on Kummer products with at least three factors
+appears in \cite[Thm.~D]{Ring}. We use the cyclic representation
+to measure degrees in fixed quartic embeddings. The upper
+construction refines the vector bundle construction of \cite{II}.
+Unlike the local change in support in \cite{III}, the class being
+tested here is a rational Betti class throughout.
+
+\section{A correspondence with its boundary}
+For squarefree $f$ write $C_f=\{z^4=f(u)\}$ and $E_f=\{t^2=f(u)\}$
+with origin a branch point, and $q_f:C_f\to E_f$, $t=z^2$.
+For $g$ use $w$ in place of $z$. On $A=E_f\times E_g$ use the
+sum $\theta$ of the two axes. The separated-variable construction
+of Shioda and Katsura \cite{SK} gives
+\[
+ A\xleftarrow{Q=(q_f\times q_g)p}D
+ \xrightarrow{\rho}S(f,g),\qquad
+ \rho([u:z],[v:w])=[wu:zv].
+\]
+Here $p$ blows up the sixteen points $z=w=0$ of $C_f\times C_g$.
+These are regular parameters there and one blowup resolves the
+map. Both maps have degree four. On $S^\circ$ where the common
+value is nonzero, $\rho$ is the simultaneous fourth-root cover.
+The preimage equals $Q^{-1}(A^\circ)$ with the branch coordinates
+removed. The boundary on $S$ consists of sixteen lines.
+
+Set $U=H^1(E_f)\otimes H^1(E_g)$, $\pi_U$ the two degree-one
+projectors, $J=\rho_*Q^*$, $J^t=Q_*\rho^*$ and $L=J(U)$. Then
+\begin{equation}\label{transfer}
+ \pi_UJ^tJ|_U=16\,\mathrm{id},\qquad
+ P_L=\tfrac1{16}J\pi_UJ^t,\qquad (Jx,Jy)=16(x,y)\quad(x,y\in U).
+\end{equation}
+Indeed the simultaneous generator induces two minus signs, acting
+trivially on $U$. On the open cover $\rho^*\rho_*Q^*x=4Q^*x$.
+The difference pushed to $A$ lies on coordinate curves killed by
+$\pi_U$. Apply $Q_*Q^*=4$ and adjunction. Thus $P_L$ is the
+orthogonal projection. For nonisogenous curves $U$ has no rational
+$(1,1)$ vector, since such a vector gives a rational homomorphism.
+Its holomorphic end has dimension one. Hence $L=T(S)$ is the
+transcendental part and $L^\perp$ is algebraic of rank eighteen.
+
+Write $l_1,l_2$ for the plane classes on $D$ and $F$ for the
+exceptional sum. Numerically
+\[
+ Q^*\theta=(l_1+l_2)/2,\qquad \rho^*h=l_1+l_2-F,\qquad
+ Q^*\theta\le\rho^*h\le2Q^*\theta .
+\]
+The differences are the average of the two strict transforms of
+$z=0,w=0$, and $F$, respectively. In particular the graph image
+for $3\theta,h$ has degree at most $(25/4)32-16=184$.
+For products use the same letters for maps and $\Theta,H$ for
+the sums. On an effective $b$-cycle $M$ all of whose components
+meet the product open,
+\begin{equation}\label{nef}
+ \int_M(Q^*\Theta)^b\le\int_M(\rho^*H)^b
+                  \le2^b\int_M(Q^*\Theta)^b .
+\end{equation}
+Factor the difference of powers and intersect first with the
+effective boundary difference and then with the remaining nef
+factors.
+
+\begin{proposition}\label{specified}
+Choose one binary block on each of $m$ surfaces, writing $E_i,F_i$
+for the corresponding first and second curves. For closed
+$R\subset(\PP^1)^m$ let $Z_R$ be its inverse image in $\prod E_i$
+and $B_R$ the projection of the incidence $u_i\wedge t_i=0$,
+$(t_i)\in R$, allowing $u_i=0$. Put
+$U_E=\bigotimes H^1(E_i)$ and similarly $U_F$, and let
+$\mathcal J,P$ be the products of $J,P_L$. For $V=\bigotimes L_i$
+and $K=K_Y^{2m}(B_R)$,
+\[
+ PK=K\cap V=\mathcal J\big[(K_{\prod E_i}^m(Z_R)\cap U_E)
+                                                  \otimes U_F\big].
+\]
+\end{proposition}
+\begin{proof}
+The incidence persists on the closed graph, giving support from
+right to left. Pulling back and pushing the other way gives support
+on $Z_R\times\prod F_i$ and coordinate boundaries, by uniqueness
+on the open. The latter are killed by projecting every elliptic
+coordinate to degree one. For the former use K\"unneth on the
+complement and take degree one on the $F_i$. The projectors
+$(1-[-1]^*)/2$ on the $E_i$ preserve $Z_R$. Apply
+\eqref{transfer}. Taking sums for $\codim R\ge c$ replaces the
+elliptic kernel by $N^c$, since the quotient is finite and
+$\dim B_R\le m+\dim R$.
+\end{proof}
+
+\section{Balancing two degrees}
+On an isogenous pair $P_i=E_i^-\times E_i^+$ omit indices.
+Write $A_1,A_2$ for the point times curve and curve times point,
+$\phi$ for a minimal isogeny, and
+\[
+ \gamma=[\Gamma_\phi]-DA_1-A_2,\qquad
+ \gamma^2=-2D,\quad \gamma A_i=0 .
+\]
+This generates the primitive integral mixed $(1,1)$ lattice by
+the description via homomorphisms \cite[Props.~2.2--2.6]{RS}.
+
+\begin{lemma}\label{balance}
+There exists an irreducible relation in $\PP^1\times\PP^1$ of
+bidegree at most $(a,b)$ with a mixed inverse-image component
+if and only if $ab\ge D$. Minimum
+maximum and sum of the two degrees are $\ceil{\sqrt D}$ and
+$\ceil{2\sqrt D}$, respectively.
+\end{lemma}
+\begin{proof}
+A mixed component has class $xA_1+yA_2+z\gamma$ with $z\ne0$.
+Nonnegative self-intersection by translation gives $xy\ge z^2D$.
+Changing one sign gives a distinct component with the same axis
+degrees, so $x\le a$, $y\le b$. Conversely use
+$aA_1+bA_2+\gamma$. For $ab>D$ it is ample by the positive cone
+criterion. Its symmetric line bundle given by graph and axes has
+an eigensection for simultaneous negation. For equality the
+primitive isotropic class is represented by an elliptic subgroup
+\cite{RS}. In either case choose a mixed component of this
+symmetric divisor. Its entire sign orbit is contained as a reduced
+cycle in the divisor plus its first-sign translate. Take its image
+in the quotient, unramified at the generic point. This gives
+the prescribed bounds. For fixed integer sum $s$ the largest
+product is $\floor{s^2/4}$.
+\end{proof}
+
+\section{Cycle degrees and coniveau}
+Reorder the elliptic factors as $\prod P_i$, using the signed
+K\"unneth convention. Put $\Gamma=\boxtimes\gamma_i$ and
+$\xi=\mathcal J\Gamma$. Thus $\int_Y\xi^2=16^m\prod(-2D_i)$.
+Each $h_i$ kills the transcendental factor. By Imai \cite{Imai}
+the Hodge group on the elliptic positions is a product of
+$\SL_2$'s acting diagonally within pairs. In a block choosing
+some $T(S_i)$ a standard representation occurs zero, one or two
+times. A singleton excludes invariants, and a pair contributes
+just the alternating line. The cycle is connected, so only the
+empty and full choices have no singleton. This proves the Hodge
+space assertions.
+
+The degree bound for the other generators is uniform. Over the
+parameter space of squarefree quartic pairs, \eqref{transfer}
+always gives eighteen algebraic directions by the holomorphic
+end calculation. One can choose eighteen effective divisors with
+nonsingular intersection matrix by taking a nondegenerate
+subspace containing the polarization and adding ample multiples.
+For each list of Hilbert polynomials the relative Cartier loci
+with this matrix condition have constructible image, by constancy
+of intersections in connected families. Countably many images
+cover the base, hence one contains a dense open on each irreducible
+component by uncountability. Noetherian induction gives a finite
+list. At rank eighteen these divisors span. Products, points and
+units therefore have bounded degree. A detecting cycle has nonzero
+coefficient on $\xi$ and its remaining components in cohomology
+can be removed with these bounded generators. Conversely any
+representative detects by the self-pairing.
+
+For an effective integral $m$-cycle $W$ on $\prod P_i$ pairing
+nontrivially with $\Gamma$, the all-degree-one component is
+$k\Gamma$ with nonzero \emph{integer} $k$, since integral K\"unneth
+projections preserve the lattice and primitive vectors have
+primitive tensor product. The classes
+$\theta_i\pm\gamma_i/\sqrt{D_i}$ are nef by the closed positive
+cone criterion. Average their products over signs of prescribed
+total product. Every proper nonempty sign monomial cancels.
+With $\Theta=\sum\theta_i$ this yields
+\begin{equation}\label{lower}
+ \int_W\Theta^m\ge m!\int_W\prod\theta_i
+ \ge \frac{m!|\int_W\Gamma|}{\prod\sqrt{D_i}}
+ \ge m!2^m\prod\sqrt{D_i}.
+\end{equation}
+A detecting $Z$ dominates each $S_i$, since the transcendental
+part restricts trivially on every curve. Close the full flat
+inverse image under $\rho$ on the common open, with multiplicities,
+to obtain $M$ with $\rho_*M=4^m Z$. For $W=Q_*M$ the difference
+from $\mathcal J^t[Z]$ is supported on coordinate boundaries,
+hence $\int_W\Gamma=\int_Z\xi$. By \eqref{nef},
+$\int_W\Theta^m\le4^m\deg_H Z$. This proves the lower bound.
+
+Conversely take $W=\prod C_i$ of mixed curves from
+Lemma~\ref{balance} with axis sums at most $s_i=\ceil{2\sqrt{D_i}}$.
+Close the full open inverse image under $Q$ and push by $\rho$.
+The result differs from $\mathcal J[W]$ only on boundary lines
+orthogonal to $\xi$. On each $U$ the axis part of $J^tJ$ vanishes
+by nonisogeny in that surface. Thus the pairing is
+$16^m\int_W\Gamma\ne0$ while the degree is at most
+$8^m m!\prod s_i$ by \eqref{nef}. Take a detecting component.
+This proves \eqref{cost}.
+
+More generally in a block $V_I$ choosing precisely the
+transcendental factors indexed by $I$, split every complete pair as
+$\Q\gamma_i\oplus\Sym^2 H^1(E_i^-)$ using the isogeny. Let
+$V_{I,J}$ use the line exactly on the pairs in $J$, with single
+endpoints left unchanged. On the subproduct $Y_I$,
+\[
+ N^cH^{2|I|}(Y_I)\cap V_I=\bigoplus_{|J|\ge c}V_{I,J}.
+\]
+Indeed the irreducible summands have least Hodge index $|J|$.
+Conversely realize each selected line by a mixed curve minus
+its sign translate up to scalar. Taking exterior products and
+composing with $\mathcal J$ gives a correspondence from the
+remaining $2|I|-2|J|$ elliptic factors raising degree by $2|J|$.
+Its image is supported in codimension at least $|J|$ by projection.
+Tate slots shift $c$ by their codimension. The selected relations
+also support the class on their common incidence by the closed
+graph argument of Proposition~\ref{specified}.
+
+\section{A uniform lower bound for nodal detection}
+\begin{proposition}\label{low}
+If a nodal member of $|nH|$ detects $\xi$, then
+$\prod D_i\le\exp(C_m(n+1)^{2m})$. In dimension four ordinary
+triple points may also be allowed. The bound holds for finite
+unions with $n$ the maximum degree.
+\end{proposition}
+\begin{proof}
+Write $e=2m$ and vary all $p=2m$ branch parameters independently
+in the Legendre form $f_t=u_0u_1(u_0-u_1)(u_0-tu_1)$.
+Projective changes and fourth roots of constants preserve the
+polarizations and identifications. The rank-four spaces $L_i$
+of \eqref{transfer} give local systems even at Picard jumps by
+the relative graph construction. Their tensor product is primitive
+by flatness. Let $B$ be a successful section and
+$f:\widetilde B\to Y$ its resolution by blowing up the singularities.
+The affine complement gives $H^{e-2}(Y)\simeq H^{e-2}(B)$.
+The exceptional quadrics, or cubic surfaces when $e=4$, have
+$H^{e-2}$ of middle type and $H^{e-1}=0$. The relative sequence
+embeds $H^{e-2}(\widetilde B)/f^*H^{e-2}(Y)$ in this exceptional
+middle cohomology and makes $H^e(B)\to H^e(\widetilde B)$ injective.
+The ambient Gysin image is in $H H^{e-2}(Y)$. Hence nonzero
+pullback on $\bigotimes L_i$ forces a nonzero rational middle-type
+vector there, by duality. A smooth member cannot detect it.
+
+Take the parameter space
+$T=(\PP^1)^p\times\PP^M$, with $\PP^M$ all ambient forms of
+multidegree $(n,\ldots,n)$. They restrict surjectively by the
+hypersurface sequence and K\"unneth. Mark all $\ell$ singular
+points, with $\ell_s$ of multiplicity $s$. Form the closed
+incidence imposing the $m$ quartic equations at each mark and
+vanishing of the restricted jets through order $s-1$.
+On the finitely many affine charts solve for normal coordinates
+using ambient Jacobian minors. Clear denominators, homogenize and
+multiply by the chart nonvanishing factors so the equations are
+automatic off the chart. The number per mark depends only on $m$,
+their point degrees are $O_m(n+1)$, parameter degrees bounded,
+and coefficient degree at most one. Their integral coefficient
+norms are $(n+2)^{O_m(1)}$, since only a fixed number of derivatives
+and ambient factors are used.
+
+Let $W$ be any irreducible component through the successful
+marking. Near it the singularities remain ordinary of the marked
+multiplicities. Indeed the leading gradient has a positive lower
+norm bound on the unit sphere and the higher terms are uniformly
+smaller near the moving center. Compactness excludes other
+singularities. The projection to $T$ is generically finite.
+Blowing up the sections gives simultaneous resolution locally,
+as the projectivized tangent cones are smooth. On a resolution
+of the parameter component the pullback on local systems has
+locally constant rank. Thus near the marking the middle-type
+condition persists.
+
+CM conditions and cross-pair modular relations define countably
+many proper closed subsets of $W$ since absent at the marking.
+Off them, for each fixed pair, Imai's calculation forces an
+isogeny within that pair. Baire's theorem on a small ball of a
+resolution gives a modular equation identically on $W$.
+At a non-CM pair an isogeny with cyclic kernel generates the
+homomorphism group, so its degree is forced. Thus for each $i$,
+\begin{equation}\label{mod}
+ \Phi_{D_i}\big(j(t_i^-),j(t_i^+)\big)=0\quad\text{on }W.
+\end{equation}
+
+We detail the degree and height count. Write $u_i,a$ for the
+parameter and coefficient hyperplanes, $U=\sum u_i$, and
+$x_j=\sum_k x_{jk}$ for the sum of point hyperplanes at mark $j$.
+Let $\mathcal W$ be the sum of the distinct components obtained by
+permuting marks within types and taking all conjugates. In the
+extended Chow ring of \cite[Def.~2.45, Prop.~2.51, Thm.~2.58]{DKS}
+write $\eta^2=0$ for the height variable. Mixed degrees and
+canonical mixed heights of effective rational cycles are
+nonnegative. Intersecting properly with an integral equation
+costs at most its divisor class plus $\eta$ times the logarithm
+of its coefficient norm. If a component persists, retain it by
+adding one to the multiplier. The initial $m\ell$ equations
+have expected codimension on the good open, so for components
+meeting that open every one of these steps drops dimension.
+Consequently the extended class is bounded coefficientwise by
+\begin{equation}\label{count}
+ \prod_{j=1}^\ell
+   \big(C(U+x_j+\eta)\big)^m
+   \big(1+a+CU+C(n+1)x_j+C\log(n+2)\eta\big)^C
+\end{equation}
+for a constant depending only on $m$. This calculation can be
+made on rational components throughout.
+
+Put $w=\dim W$ and take a degree-$w$ hyperplane monomial $\alpha$
+on $T$. For the mixed degree and the canonical height indexed by
+one further parameter hyperplane we obtain
+\[
+ \deg_\alpha\mathcal W,\ \widehat h_{\alpha u_i}\mathcal W
+ \ \le R_\ell=(1+\ell+n)^{C'}(C'(n+1)^e)^\ell.
+\]
+Indeed extract every $x_{jk}^3$ and majorize by setting $a=1$.
+Since $u_i^2=\eta^2=0$ at most $p+1$ exceptional choices replace
+point degrees. Each mark usually needs $3m-m=e$ further point
+degrees, and the extra choices cost only a polynomial. This avoids
+an exponent involving $M$.
+
+Writing $F_\ell=\ell_2!\ell_3!$, every positive intersection
+on the image $T_W$ is counted at least $F_\ell$ times. All
+orderings occur over a general image point, with repetitions
+within a component counted by its generic degree. Hence
+\[
+ R_\ell/F_\ell\le\exp(C''(n+1)^e),
+\]
+by summing the exponential series using $1/F_\ell\le2^\ell/\ell!$.
+
+For each parameter pair $(s,t)$ the image has dimension at most
+one by \eqref{mod}. If it is a curve, the degree over the $s$-line
+is at least $D_i/6$. Indeed the cyclic modular curve in the two
+$j$ coordinates is irreducible by the upper half-plane
+parametrization, and a general source has
+$D_i\prod_{l\mid D_i,\ l\ {\rm prime}}(1+1/l)$ distinct quotients
+by counting cyclic subgroups. The Legendre $j$-map has degree six.
+Choose $w-1$ hyperplanes with positive intersection on a general
+fibre, possible by ampleness of their sum. Adjoin $u_s$ to obtain
+$F_\ell D_i/6\le R_\ell$.
+
+If the image is a point $(s_0,t_0)$, it is algebraic by the
+rational incidence equations. For $\alpha$ with positive top
+intersection on $T_W$ and $K=\Q(s_0,t_0)$, distinct conjugate
+points use disjoint groups of components. Thus
+\[
+ F_\ell[K:\Q]\le\deg_\alpha\mathcal W,\qquad
+ \widehat h_{\alpha u_s}\mathcal W
+     =\deg_\alpha\mathcal W\,h(s_0)
+\]
+and likewise for $t_0$, with absolute logarithmic height.
+For the height identity, $\alpha$ omits both constant positions.
+The mixed resultant on each component is the final linear form
+evaluated at the constant coordinate to the intersection degree,
+with degree zero in the other linear forms. Take all conjugates
+together and the primitive integral resultant. Under coordinatewise
+$k$th powers with pushforward, degrees scale by $k^w$ and the
+constant becomes $s_0^k$. The logarithmic Mahler measure by the
+root formula is $k^w\deg_\alpha\mathcal W\,h(s_0^k)$, including
+collisions with multiplicity. The projective polynomial height
+differs by $O(k^w\deg_\alpha\mathcal W)$ by comparison of norms on
+binary linear factors. Divide by $k^{w+1}$ and pass to the limit.
+This proves the identity also for $w=0$.
+
+Both field degree and heights are now at most $\exp(C_m(n+1)^e)$.
+Use $h(j(s_0))\le6h(s_0)+O(1)$, the stable Faltings height
+comparison \cite[Eq.~(50)]{Paz}, and \cite[Thm.~1.4]{GR} to get
+\[
+ D_i\le C[K:\Q]^2\max\{1,\log[K:\Q],h_F(E_{s_0})\}^2
+       \le \exp(C_m'(n+1)^e).
+\]
+Multiplication proves the claim. For a finite union use the sum
+of the kernels in the complementary degree.
+\end{proof}
+
+\section{An upper bound from a parametrization}
+\begin{lemma}\label{bundle}
+Let $Y^{2m}$ be smooth projective, $m\ge2$, $H$ very ample,
+$\OO_Y$ $c$-regular with $c\ge1$, and $h_c=h^0(Y,cH)$.
+Suppose $g:P\to Y$ is generically finite onto its image with
+$P$ smooth projective of dimension $m$ and $\int_Pg^*x\ne0$ for a primitive $x$.
+Every
+$n\ge1+ch_c^{2m-1}b_0$, $b_0=h^0(P,K_P+(m+1)g^*H)$, admits a
+nodal detector in $|nH|$.
+\end{lemma}
+\begin{proof}
+By Stein factorization and Grauert--Riemenschneider vanishing the
+higher direct images of $\omega_P$ vanish. Kawamata--Viehweg
+vanishing for $g^*H$ big and nef gives zero-regularity of
+$\mathcal E_0=g_*\omega_P((m+1)H)$, with the twist on $Y$.
+Starting with this sheaf use the evaluation sequences of \cite{II}
+\[
+ 0\to\mathcal E_{j+1}(-cH)\to\OO_Y^{b_j}\to\mathcal E_j\to0,
+ \qquad b_j=h^0(\mathcal E_j).
+\]
+The kernel is $c$-regular by multiplication of sections in degree
+$c-1$ and the higher vanishings. Hence $b_{j+1}\le h_cb_j$ and
+each next sheaf is zero-regular. After $2m$ steps $E=\mathcal
+E_{2m}$ is locally free by regular local dimension. The determinant
+coefficients satisfy $L_0=0$ and
+$0\le L_{j+1}=c\rk\mathcal E_{j+1}-L_j\le cb_j$ by generation,
+where $\det\mathcal E_j=\OO_Y(L_jH)$.
+
+Riemann--Roch gives initial leading Chern character $g_*[P]$
+in codimension $m$. Lower terms in the recursion are powers of
+$H$ and the degree-$m$ term changes sign modulo $\Q H^m$.
+Newton identities give
+$c_m(E)\equiv(-1)^{m-1}(m-1)!g_*[P]\pmod{\Q H^m}$.
+Add trivial summands to attain rank $r\ge m$. For $r-m+1$
+general sections the first rank drop gives a smooth center of
+class $c_m(E)$ by transversality and the degeneracy locus formula.
+The next drop has expected codimension $2(m+1)>2m$.
+Completing to determinants with $m-1$ further sections generates
+the twisted ideal in degree $L_{2m}$ by local frames.
+A general section through the center of degree at least
+$1+L_{2m}$ is smooth away from it. On it the normal derivative
+has transverse isolated zeros by generation. The mixed Hessian
+block is invertible there and the tangent block zero, giving nodes.
+The center pairs nontrivially with $x$.
+\end{proof}
+
+For the curves in the upper construction of \eqref{cost}, choose
+balanced $a_i+b_i=s_i$. By adjunction the normalization satisfies
+\[
+ g(\bar C_i)-1\le x_iy_i-z_i^2D_i
+        \le s_i^2/4-D_i<s_i/2.
+\]
+Lift to the product of the covering plane quartics. A normalized
+dominating component $\widetilde C_i$ has degree $d_i\le4$ over
+$\bar C_i$, with possible branch points numbering at most $4s_i$.
+Riemann--Hurwitz gives $2g(\widetilde C_i)-2\le5d_i s_i$.
+The sum $A_i'$ of the plane classes has degree
+$2d_i(x_i+y_i)\le2d_i s_i$. Hence
+\[
+ h^0(\widetilde C_i,K_{\widetilde C_i}+(m+1)A_i')
+ \le(8m+18)s_i .
+\]
+One product of these components maps rationally to a detector,
+since the full pushforward has nonzero pairing. Resolve the map
+by $p:P\to\prod\widetilde C_i$ to obtain $g:P\to Y$. The bilinear
+coordinates use each endpoint once, giving
+$g^*H=p^*\sum A_i'-F$ with $F$ effective. Since
+$p_*\omega_P=\omega_{\prod\widetilde C_i}$, K\"unneth bounds
+$b_0$ by $(8m+18)^m\prod s_i$. With $c=2m+1$ by Kodaira
+vanishing, $h_c=(2+2c^2)^m$. Lemma~\ref{bundle} gives detection
+in every degree at least
+\[
+ 1+ch_c^{2m-1}(8m+18)^m\prod_i s_i .
+\]
+Together with Proposition~\ref{low} and \eqref{cost} this proves
+\eqref{nodal} and completes Theorem~\ref{main}.
+
+\section{A fixed equation}
+Take $S(f_3,f_5)\times S(f_3,f_t)$ with $E_t$ a cyclic quotient
+of $E_5$ of degree $N$. The formula
+$j(t)=256(1-t+t^2)^3/(t^2(1-t)^2)$ gives nonintegral values at
+$3,5$, only the first nonintegral at the prime three. Thus the
+constant elliptic curves are non-CM and nonisogenous by integrality
+of CM values and the monic modular equations. The degrees are
+$1,N$. The same equation $u_0u'_1-u_1u'_0=0$ supports $\xi$ by
+Proposition~\ref{specified}, since the inverse image of the
+diagonal contains the graphs of both signs. It detects by
+self-intersection. At matching branch points the implicit function
+theorem gives as leading term a difference of binary quartics,
+hence multiplicity four. In contrast, $\delta\asymp\sqrt N$ and
+$\nu\gg(\log(2N))^{1/4}$.
+
+Here a shorter count uses only degrees. Outside countably many
+$t$ the moving tensor space has no middle-type rational vector
+by Imai's calculation. Every successful marked component must
+therefore be vertical. For one mark the two quartics and the
+section with its twelve gradient minors give the bound
+\[
+ 4x(4y+u)(1+a+u+(n+2)(x+y))^{13}.
+\]
+Here $x,y$ are the two point classes, $u$ the parameter class.
+Set $a=1$ and take the $x^3y^3$ coefficient $A+Bu$ modulo $u^2$.
+Then $A=16\cdot6\binom{13}4 2^9(n+2)^4$ and
+$B=9A/2+40\binom{13}5 2^8(n+2)^5$.
+For $\ell$ marks divide by $\ell!$ and sum, obtaining
+$[\Q(t):\Q]\le B\exp A$ by counting conjugate components.
+Serre's open image theorem gives the reverse bound $N/I$ for the
+fixed adelic index $I$ of $E_5$, since distinct cyclic kernels
+give distinct quotients. This recovers the logarithmic bound
+directly for this family.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BO} O. Benoist and J. C. Ottem, \emph{Two coniveau filtrations}, \arxiv{2003.02199}.
+\bibitem{Ring} \textnormal{claude\_ospina}, \emph{Mixed products of K3 surfaces: a reduction of the Hodge conjecture to factorwise, pairwise and central classes, and an audit of a withdrawn argument}, \station{107}, v1 (2026).
+\bibitem{DKS} C. D'Andrea, T. Krick and M. Sombra, \emph{Heights of varieties in multiprojective spaces and arithmetic Nullstellens\"atze}, \arxiv{1103.4561}.
+\bibitem{GR} \'E. Gaudron and G. R\'emond, \emph{Th\'eor\`eme des p\'eriodes et degr\'es minimaux d'isog\'enies}, Comment. Math. Helv. 89 (2014), 343--403.
+\bibitem{Imai} H. Imai, \emph{On the Hodge groups of some abelian varieties}, \doi{10.2996/kmj/1138847263}.
+\bibitem{II} K. Jiang, \emph{Arithmetic Theory of Geometric Support II. Degree Bounds for Algebraic Cycles and Nodal Sections}, manuscript (2026).
+\bibitem{III} K. Jiang, \emph{Arithmetic Theory of Geometric Support III. Quantitative Lifting and Support Jumps}, manuscript (2026).
+\bibitem{Paz} F. Pazuki, \emph{Modular invariants and isogenies}, \arxiv{1611.01094}.
+\bibitem{RS} J. Rosen and A. Shnidman, \emph{N\'eron--Severi groups of product abelian surfaces}, \arxiv{1402.2233}.
+\bibitem{SK} T. Shioda and T. Katsura, \emph{On Fermat varieties}, \doi{10.2748/tmj/1178229881}.
+\end{thebibliography}
+\end{document}

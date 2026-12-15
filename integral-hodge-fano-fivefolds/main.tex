@@ -1,0 +1,398 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+
+\title[Fano fivefolds over the rationals]{Explicit Fano Fivefolds over the Rationals Violating the Integral Hodge Conjecture}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Explicit Fano Fivefolds over the Rationals Violating the Integral Hodge Conjecture}}
+\begin{document}
+\begin{abstract}
+We give four quadrics over the rationals defining a smooth Fano
+fivefold on which every complex surface has even degree. The index
+of the cycle classes in the integral Hodge lattice in degree six is
+two or four. A second explicit system gives index two in every odd
+dimension at least five. The construction prescribes two reductions
+independently. One tests smoothness, the other controls the Witt
+index of the generic quadric. We also determine the odd-degree
+threshold for very general intersections of four quadrics.
+\end{abstract}
+\maketitle
+
+\section{Two congruences}
+Order the coordinates of $\PP^9$ as
+$(X_0,\ldots,X_9)=(A,B,C,D,u,v,w,p,q,r)$ and put
+\begin{align*}
+ G_0&=A^2+uv+pq,& G_1&=B^2+uw+pr,\\
+ G_2&=C^2+vw,&G_3&=D^2+qr .
+\end{align*}
+We use $0^0=1$. Write $h$ for the hyperplane class and $I_j$
+for the subgroup of $\Z$ consisting of degrees of integral cycles
+of dimension $j$, with signed coefficients allowed.
+
+\begin{theorem}\label{example}
+The common zero set $X$ over $\Q$ of
+\begin{equation}\label{first}
+ F_i=22G_i+12\sum_{a=0}^9 a^iX_a^2,\qquad 0\le i\le3,
+\end{equation}
+is a smooth Fano fivefold. Over $\C$ we have
+\[
+ H^6(X,\Z)=\Z\epsilon,\quad h^3=16\epsilon,\qquad
+ 4\Z\epsilon\subseteq\cl\CH^3(X)\subseteq2\Z\epsilon .
+\]
+The assertion persists under arbitrary integral changes of the
+coefficients by multiples of $33$.
+\end{theorem}
+
+The class $\epsilon$ is an integral Hodge class. Thus the obstruction
+occurs in a free group and disappears over $\Q$. For the rational
+Hodge conjecture on intersections of four quadrics see
+\cite[Prop.~7.4]{Vial}. We use specialization of degrees, as in
+the hypersurface setting of \cite{Paulsen}. The quadric criterion
+in one direction goes back to the single-quadric result of
+Colliot-Th\'el\`ene \cite[Appendix~A]{HT}. See also
+\cite[Lemma~3.1 and proof of Thm.~4.2]{Oh}. The converse below
+uses a cycle on the total quadric. In Section~\ref{precise} we
+arrange for a degree-two subvariety to survive in characteristic
+zero, settling the index for a different system.
+
+\section{The degree ideal}
+Let $X^n\subset\PP^{N-1}$ be a smooth complex complete intersection
+of $c$ quadrics $q_0,\ldots,q_{c-1}$, with $n=N-1-c\ge1$.
+Let $K=\C(\PP^{c-1})$. Denote the Witt index of
+$q_\eta=q_0+\sum_{i=1}^{c-1}t_iq_i$ over $K$ by $w(X)$, counting
+vector dimensions. Bertini off $X$ and independence of gradients
+on $X$ give generic nonsingularity.
+
+\begin{lemma}\label{odd}
+On a smooth positive-dimensional quadric over an infinite field
+of characteristic different from two, an odd-degree $j$-cycle
+implies Witt index greater than $j$.
+\end{lemma}
+\begin{proof}
+Above half the dimension all degrees are even already over the
+algebraic closure, by the split quadric calculation. Otherwise
+suppose a maximal totally isotropic space $L$ has dimension
+$w\le j$. For $w=0$ cut to a zero-cycle and use Springer's
+odd-degree theorem. For $w>0$, the section by $\PP(L^\perp)$
+is a cone with vertex $\PP L$ on the anisotropic remainder.
+Move the cycle to miss the vertex and meet this section properly.
+Indeed $j+w-1<\dim Q_\eta$, where $Q_\eta$ here denotes the
+quadric, and a general special orthogonal translate works by
+transitivity over the algebraic closure and density of rational
+points by the Cayley parametrization. Cut by $j-w$ more hyperplanes.
+An odd-degree zero-cycle off the vertex projects to one on the
+anisotropic quadric, contradicting Springer. For remainder of
+dimension at most one the complement of the vertex is empty.
+\end{proof}
+
+\begin{proposition}\label{criterion}
+For $0\le j\le n$,
+\[
+ I_j(X)=\Z\ \Longleftrightarrow\ I_j(X)\not\subset 2\Z
+ \ \Longleftrightarrow\ j<w(X).
+\]
+For $2j<n$ these conditions are equivalent to surjectivity of the
+integral cycle map onto the Hodge classes in degree $2n-2j$.
+\end{proposition}
+\begin{proof}
+The ideal contains $2^c$ by linear section. Push an odd-degree
+cycle into the generic quadric and apply Lemma~\ref{odd}.
+Conversely put $B=\PP^{c-1}$ and
+$Q=\{(x,u):\sum u_iq_i(x)=0\}\subset\PP^{N-1}\times B$.
+It is smooth by differentiation along $B$ away from $X$ and
+along $\PP^{N-1}$ over $X$. Let $H$ be the hyperplane class of
+$B$, $i:X\times B\hookrightarrow Q$, and $\pi:X\times B\to X$.
+On $Q$ the vector of values of the quadrics is a regular section
+of $\OO(2h)\otimes\Omega_B^1(1)$ with zero scheme $X\times B$.
+The Euler sequence gives
+\begin{equation}\label{euler}
+ i_*1=\sum_{a=0}^{c-1}(2h)^a(-H)^{c-1-a}.
+\end{equation}
+Close a $K$-plane $\PP^j$ in $Q$ to obtain $Z$.
+The refined pullback gives a cycle $\pi_*i^*[Z]$ of degree
+\[
+ \int_Q[Z]h^ji_*1\equiv(-1)^{c-1}\int_Q[Z]h^jH^{c-1}
+ \equiv1\pmod2.
+\]
+For $2j<n$, weak Lefschetz in integral homology and duality identify
+$H^{2n-2j}(X,\Z)$ with $\Z$ by pairing with $h^j$.
+Its rationalization is spanned by $h^{n-j}$.
+\end{proof}
+
+We use the bound $2^b$ for the dimension of an anisotropic form
+over the function field of a complex $b$-fold. On a projective
+model clear denominators with an ample bundle and substitute
+sections of degree $t$ in $N$ variables. There are $Nh^0(t)$
+unknowns and at most $h^0(2t+C)$ homogeneous equations. For
+$N>2^b$ the Hilbert polynomial gives a nonzero solution for
+large $t$.
+
+\section{The special fibres and the upper bound}
+Modulo eleven the coefficient columns in \eqref{first} are
+$(1,a,a^2,a^3)^t$. Any four are independent. A geometric common
+zero has at least five nonzero coordinates, so the Jacobian has
+rank four. A point of rank drop in characteristic zero would
+specialize projectively to one modulo eleven. The dimension theorem
+and adjunction now give dimension five and $-K_X=2h$.
+
+Modulo three the system is $G_i$. Over
+$\overline{\F}_3(x,y,z)$ the form $G_0+xG_1+yG_2+zG_3$ is the
+sum of two hyperbolic planes and
+\[
+ \langle1,x,y,z,-xy,-xz\rangle ,
+\]
+by completing $(u+yw)(v+xw)$ and $(p+zr)(q+xr)$.
+The six valuation vectors in the iterated Laurent field in
+$x,y,z$ are distinct modulo two. After multiplication by arbitrary
+nonzero squares the least valuation is still unique. The remainder
+is anisotropic. Lemma~\ref{odd} excludes odd-degree surfaces
+on the base locus, regardless of its singularities.
+
+A complex surface of odd degree would give a point of the closed
+incidence scheme for its Hilbert polynomial over a number field.
+By properness of the ambient Hilbert scheme it specializes over a
+place above three. The equations vanish on the flat closure, and
+the top-dimensional fundamental cycle keeps its degree by constancy
+of the Hilbert polynomial. This contradicts the preceding paragraph.
+An odd signed cycle would have an odd-degree component. Only the
+individual surface has been specialized.
+
+\begin{proposition}\label{four}
+For every smooth complex intersection of four quadrics of dimension
+$2m+1$, $m\ge2$, the ideal $I_m$ contains $8$. For even $m$ it
+contains $4$.
+\end{proposition}
+\begin{proof}
+Write $N=2m+6$. Corank at least two has codimension three in the
+projective space of symmetric matrices, by choosing the kernel.
+The web meets it, giving a quadric containing $\PP^{m+3}$.
+The localized top Chern class of the remaining three quadrics
+on this plane has degree eight and is supported on $X$.
+
+For the refinement take a general web with matrix $A$.
+The degree-$N$ determinant surface is smooth of corank one away
+from finitely many points, by transversality to the rank strata.
+On this open set the kernel line $R$ of
+$A:\OO^N\to\OO(1)^N$ satisfies
+$(R^\vee)^{\otimes2}=\OO(N-1)$, since the adjugate generates
+$R^{\otimes2}(N-1)$. Close the zero divisor of a general constant
+covector on $R$. Its degree, computed on a general plane section,
+is $N(N-1)/2$, odd for even $m$. Choose a component $C$ of odd
+degree. The nonsingular quotient over $\C(C)$ has rank $2m+5$
+and Witt index $m+2$ by the curve bound. Adjoining the radical
+gives a $\PP^{m+2}$. Its closure $Z$ in $Q$ over $C$ has dimension
+$m+3$. In \eqref{euler} terms containing $H^2$ vanish against
+$[Z]$. Consequently
+\[
+ \deg\pi_*i^*[Z]\equiv-4\int_Q[Z]h^{m+2}H
+             =-4\deg C\pmod8 .
+\]
+Combining with degree eight gives four. Specialize each component
+along a curve from the general locus to the given smooth system,
+after a finite base change if necessary. Flat limits preserve degrees.
+\end{proof}
+This proves Theorem~\ref{example}, since $\int_Xh^5=16$ and
+both reduction tests depend only on the residues modulo $33$.
+
+\begin{corollary}
+For every prime $\ell$ the Galois module
+$H^6_{\mathrm{et}}(X_{\overline\Q},\Z_\ell(3))$ is trivial of rank
+one. Geometric cycle classes span it for odd $\ell$ and vanish
+modulo two for $\ell=2$.
+\end{corollary}
+\begin{proof}
+By comparison, pairing with $h^2$ and trace give an integral
+Galois-equivariant isomorphism with $\Z_\ell$. The class $h^3$
+has coordinate sixteen. The degree ideal is unchanged by passage
+from $\overline\Q$ to $\C$, by the Hilbert scheme argument above.
+\end{proof}
+
+\begin{corollary}
+Fix $0<\eta<1$. Outside a set $E$ of primes satisfying
+$\sum_{p\le T,\ p\in E}\log p=O(T^\eta)$, every surface on
+$X_{\overline{\F}_p}$ of degree at most
+$c_0(\log p/\log\log p)^{1/3}$ has even degree, for sufficiently
+large good primes $p$ and sufficiently small $c_0>0$.
+\end{corollary}
+\begin{proof}
+For $2^{k-1}<p\le2^k$ use $D=\lceil 2c_0(k/\log k)^{1/3}\rceil$,
+which dominates the stated bound for large $k$.
+By \cite[Thm.~1.1]{III} the exceptional primes have total logarithmic
+weight at most $\exp(C_XD^3\log(2D))\le2^{k\eta}$ for small $c_0$
+and large $k$. Sum over the dyadic intervals. Elsewhere an
+odd-degree component would lift with its degree preserved,
+contrary to Theorem~\ref{example}.
+\end{proof}
+
+\section{An explicit index-two model}\label{precise}
+\begin{theorem}
+For every $m\ge2$ the following equations over $\Q$ cut out a
+smooth complete intersection $X'$ of dimension $2m+1$ with
+$I_m(X'_\C)=2\Z$. Its integral Hodge quotient in degree $2m+2$
+is $\Z/2$.
+\end{theorem}
+\begin{proof}
+Add $m-2$ pairs $U_j,V_j$ to the original coordinates and
+$\sum U_jV_j$ to $G_0$. The test modulo three now has index $m$.
+From the ordered pairs $(u,v),(p,q),(U_1,V_1),\ldots$ take the
+first $\floor{(m+2)/2}$, adding $A$ for odd $m$. Their coordinates
+span a vector space $L$ of dimension $m+2$. The last three forms
+vanish there and $G_0|_L$ is nonsingular modulo three.
+
+Put these coordinates first, then the rest in original order,
+calling the list $Z_0,\ldots,Z_{N-1}$, $N=2m+6$. For the least
+prime $l>N$ choose the least positive residues
+$\omega_a\equiv(\prod_{b\ne a}(a-b))^{-1}\pmod l$,
+$0\le a,b<N$. Set
+\[
+ Y_a=\sum_{k=0}^{N-1}a^kZ_k,\qquad
+ P_i=\sum_a\omega_a a^{d_i}Y_a^2,\qquad
+ (d_0,d_1,d_2,d_3)=(3,0,1,2).
+\]
+Keep $\widetilde P_0=P_0$ and delete the pure $L$ terms from
+$P_i$ for $i>0$ to form $\widetilde P_i$. Let $a_0,a_1$ have
+residue pairs $(1,0),(0,1)$ modulo $(3,l)$ respectively, in
+$[0,3l)$. Use the equations
+\[
+ F'_i=a_0G_i+a_1\widetilde P_i=0\qquad(0\le i\le3).
+\]
+Lagrange interpolation gives $\sum_a\omega_a a^e=0$ modulo $l$
+for $0\le e\le N-2$. The deleted coefficients involve
+$e\le2(m+1)+2=N-2$. Thus modulo $l$ the change to the $Y_a$
+is invertible and the coefficient matrix is a row permutation
+of a Vandermonde matrix with nonzero column weights. Smoothness
+follows as before. Modulo three the preceding specialization
+argument excludes odd degrees in dimension $m$. Yet on $\PP L$
+the last three equations vanish identically and the first cuts
+a smooth quadric of dimension $m$, giving degree two. Apply
+Proposition~\ref{criterion} and the degree pairing.
+\end{proof}
+For $m=2$ the list is $(u,v,p,q,A,B,C,D,w,r)$, $\omega_a=10-a$
+and $(a_0,a_1)=(22,12)$.
+
+\section{Thresholds for very general systems}
+Here very general excludes countably many proper closed loci of
+ordered systems. The same special forms also give rational models.
+
+\begin{theorem}\label{threshold}
+For $c=4$ put
+\[
+ w_0=\max\{\floor{(N-2)/3},\ceil{(N-8)/2}\}.
+\]
+Then $w(X)\ge w_0$ for every smooth member and equality holds for
+a very general member and on an explicit congruence class of
+integral systems.
+\end{theorem}
+\begin{proof}
+The three-variable function field gives the second lower bound.
+For the first, a common isotropic $w$-space exists if $N\ge3w+2$.
+Indeed fix that space and write the cross blocks of the forms as
+$w$ by $N-w$ matrices $B_i$. The derivative in the Grassmannian
+direction sends $\Phi$ to $(B_i\Phi+(B_i\Phi)^t)_i$.
+Failure of surjectivity produces symmetric $A_i$, not all zero,
+with $\sum A_iB_i=0$. For joint image of dimension $a$ the
+projective parameters have dimension at most
+$a(w-a)+2a(a+1)-1$, strictly less than the $a(N-w)$ independent
+conditions on the $B_i$. Thus the incidence projects dominantly,
+and hence surjectively by properness.
+
+Set $\rho=N-2w_0$. Then $4\le\rho\le8$ and $w_0\ge\rho-4$.
+Start with $\langle1,x,y,z\rangle$ and append $\rho-4$ blocks
+$auv+buw+cvw$ using disjoint variables, taking the first triples in
+\[
+ (1,x,y),\quad(1,x,z),\quad(1,y,z),\quad(z,x,y).
+\]
+Each splits a hyperbolic plane and a line of coefficient $-bc/a$.
+Add $w_0-\rho+4$ hyperbolic planes. All entries are linear in
+$1,x,y,z$. The valuation test gives index $w_0$ both over $\C$
+with these indeterminates and over $\overline{\F}_3$ with the same
+indeterminates. For each Hilbert polynomial of odd degree in
+dimension at least $w_0$, the closed image of incidence misses this
+system by Lemma~\ref{odd}. Countability and
+Proposition~\ref{criterion} give the assertion over $\C$.
+Prescribe this system modulo three and a diagonal Vandermonde
+system modulo a prime greater than $N$ to obtain the rational
+assertion by specialization.
+\end{proof}
+
+\begin{corollary}
+For a very general intersection of four quadrics the failures
+outside middle degree are as follows. The indicated orders refer
+to the integral Hodge quotient in degree $2n-2j$.
+\[
+\begin{array}{c|c|c}
+ n&j&\text{order}\\ \hline
+ 2m,\ m\ge4&m-1&2\\
+ 2m+1,\ m\ge2&m&2,\ 4\text{ or }8\ (8\text{ excluded for even }m)\\
+ 2m+1,\ m\ge5&m-1&2
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+For $2j>n$ apply integral Lefschetz. Otherwise solve
+$w_0\le j<n/2$. Proposition~\ref{four} treats the central row.
+In the other rows a general containing intersection of three
+quadrics is smooth and its Witt index exceeds $j+1$ by the
+surface bound. Intersect its degree-one $(j+1)$-cycle with the
+fourth quadric by refined pullback.
+\end{proof}
+
+\begin{proposition}
+Fix $c\ge4$, $b=c-1$. Let $\rho$ be the largest integer at most
+$2^b$ of the parity of $N$ and put $w=(N-\rho)/2$. Use all subsets
+of $\{1,\ldots,b\}$, omitting the full set if $\rho$ is odd.
+If $w\ge L=\sum_S\floor{|S|/2}$, the very general index is $w$,
+and $I_j=2\Z$ for $w\le j\le w+2^{c-3}-2$. The same conclusions
+hold on an integral congruence class.
+\end{proposition}
+\begin{proof}
+The lower bound follows from the function field estimate. Pair
+the elements of $S$ as $(a_i,b_i)$, $1\le i\le l$, and let $T$
+be the variable of the unpaired element or $1$ if none. With
+$v_0=z$ take the block
+\[
+ \sum_{i=1}^l u_i(t_{b_i}v_i-t_{a_i}v_{i-1})+Tzv_l .
+\]
+Using the parentheses as coordinates and absorbing cross terms
+in the $u_i$ gives $l$ hyperbolic planes and a line of square class
+$\prod_{d\in S}t_d$. Add $w-L$ hyperbolic planes. The valuation
+and specialization proofs of Theorem~\ref{threshold} apply.
+Removing one equation by taking general combinations gives a smooth
+intersection of index at least $w+2^{c-3}$. The last pullback
+argument again gives a cycle of degree two.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{HT} B. Hassett and Y. Tschinkel, \emph{Rationality of complete intersections of two quadrics}, with an appendix by J.-L. Colliot-Th\'el\`ene, \arxiv{1903.08979}.
+\bibitem{III} K. Jiang, \emph{Arithmetic Theory of Geometric Support III. Quantitative Lifting and Support Jumps}, manuscript (2026).
+\bibitem{Oh} Y. Ohmiya, \emph{Odd-degree cycles and rationality of Peskine sixfolds of discriminant 24}, \arxiv{2611.18921}.
+\bibitem{Paulsen} M. Paulsen, \emph{On the degree of algebraic cycles on hypersurfaces}, \arxiv{2109.06303}.
+\bibitem{Vial} C. Vial, \emph{Algebraic cycles and fibrations}, \arxiv{1203.2650}.
+\end{thebibliography}
+\end{document}

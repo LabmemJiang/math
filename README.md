@@ -2,7 +2,7 @@
 
 ## Arithmetic Theory of Geometric Support
 
-[ATGS series](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support) · Four preprints on rational Hodge classes, nodal sections and algebraic cycles.
+[ATGS series](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support) · Eight preprints on rational Hodge classes, algebraic cycles, nodal sections and degrees of support.
 
 | Paper | Author | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
@@ -10,11 +10,20 @@
 | [II. Degree Bounds for Algebraic Cycles and Nodal Sections](atgs-ii-degree-bounds/) | Kenan Jiang | [Read](atgs-ii-degree-bounds/main.pdf) | [Source](atgs-ii-degree-bounds/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/II-Degree-Bounds) |
 | [III. Quantitative Lifting and Support Jumps](atgs-iii-support-jumps/) | Kenan Jiang | [Read](atgs-iii-support-jumps/main.pdf) | [Source](atgs-iii-support-jumps/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/III-Quantitative-Lifting) |
 | [IV. Frobenius, Pole Slopes and Geometric Support](atgs-iv-pole-slopes/) | Kenan Jiang | [Read](atgs-iv-pole-slopes/main.pdf) | [Source](atgs-iv-pole-slopes/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/IV-Frobenius-and-Pole-Slopes) |
+| [V. Geometric Support and the Cost of Nodal Detection on Products of K3 Surfaces](atgs-v-k3-products/) | Kenan Jiang | [Read](atgs-v-k3-products/main.pdf) | [Source](atgs-v-k3-products/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/V-K3-Products) |
+| [VI. Finite Matrix Criteria for Support in Arbitrary Degree](atgs-vi-support-matrices/) | Kenan Jiang | [Read](atgs-vi-support-matrices/main.pdf) | [Source](atgs-vi-support-matrices/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/VI-Support-Matrices) |
+| [VII. Growth of Support Loci and a Degree Criterion for Algebraic Cycles](atgs-vii-support-growth/) | Kenan Jiang | [Read](atgs-vii-support-growth/main.pdf) | [Source](atgs-vii-support-growth/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/VII-Support-Growth) |
+| [VIII. Rigidity in the Defining Degree and Failure of Low-Degree Detection](atgs-viii-detection-rigidity/) | Kenan Jiang | [Read](atgs-viii-detection-rigidity/main.pdf) | [Source](atgs-viii-detection-rigidity/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/VIII-Detection-Rigidity) |
 
 ## Algebraic geometry and Hodge theory
 
 | Paper | Authors | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
+| [Geometric Support for Gaussian Exterior Cubes and Full Kuga–Satake Correspondences](gaussian-exterior-cube/) | Kenan Jiang | [Read](gaussian-exterior-cube/main.pdf) | [Source](gaussian-exterior-cube/main.tex) | [GitHub](https://github.com/LabmemJiang/gaussian-hodge-tate/tree/main/gaussian-exterior-cube) |
+| [Tate Classes at Good Reduction of Matched Gaussian Abelian Varieties](matched-tate-classes/) | Kenan Jiang | [Read](matched-tate-classes/main.pdf) | [Source](matched-tate-classes/main.tex) | [GitHub](https://github.com/LabmemJiang/gaussian-hodge-tate/tree/main/matched-tate-classes) |
+| [Explicit Fano Fivefolds over the Rationals Violating the Integral Hodge Conjecture](integral-hodge-fano-fivefolds/) | Kenan Jiang | [Read](integral-hodge-fano-fivefolds/main.pdf) | [Source](integral-hodge-fano-fivefolds/main.tex) | [GitHub](https://github.com/LabmemJiang/integral-hodge-fano-fivefolds) |
+| [Integral Hodge Classes on Flat Quadric Bundles over Surfaces](integral-hodge-quadric-bundles/) | Kenan Jiang | [Read](integral-hodge-quadric-bundles/main.pdf) | [Source](integral-hodge-quadric-bundles/main.tex) | [GitHub](https://github.com/LabmemJiang/integral-hodge-quadric-bundles) |
+| [Degrees of Hodge Tensor Generators with Arbitrary Auxiliary Abelian Varieties](hodge-tensor-degrees/) | Kenan Jiang | [Read](hodge-tensor-degrees/main.pdf) | [Source](hodge-tensor-degrees/main.tex) | [GitHub](https://github.com/LabmemJiang/hodge-tensor-degrees) |
 | [Defects of Chebyshev hypersurfaces and branched double solids](chebyshev-defects/) | Kenan Jiang | [Read](chebyshev-defects/main.pdf) | [Source](chebyshev-defects/main.tex) | [GitHub](https://github.com/LabmemJiang/chebyshev-defects) |
 | [Nodal sections and geometric support in primitive cohomology](nodal-primitive-support/) | Kenan Jiang | [Read](nodal-primitive-support/main.pdf) | [Source](nodal-primitive-support/main.tex) | [GitHub](https://github.com/LabmemJiang/nodal-primitive-support) |
 | [Reconstructing complete intersection cycles from second-order periods](second-order-periods/) | Kenan Jiang | [Read](second-order-periods/main.pdf) | [Source](second-order-periods/main.tex) | [GitHub](https://github.com/LabmemJiang/second-order-periods) |

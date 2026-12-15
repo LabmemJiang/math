@@ -1,0 +1,531 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\HHH}{\mathbb H}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\DR}{\mathrm{dR}}
+
+\title[Geometric Support VI. Matrix criteria]{Arithmetic Theory of Geometric Support VI. Finite Matrix Criteria for Support in Arbitrary Degree}
+\author{Kenan Jiang}
+\date{December 15, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support VI. Finite Matrix Criteria for Support in Arbitrary Degree}}
+\begin{document}
+\begin{abstract}
+For a smooth complex projective variety we compute the kernel
+of restriction to the complement of an arbitrary closed set.
+A bounded pole complex suffices even for singular or multiple
+divisors. In fixed de Rham coordinates we give polynomial matrices,
+a bound for the number of distinct kernels in a given degree
+and a field-degree bound for their representatives. A general
+member of a linear system recovers support on its base locus
+modulo the Lefschetz image. For hypersurfaces we give explicit
+residue matrices and compute the support of block equations.
+\end{abstract}
+\maketitle
+
+\section{Ambient kernels}
+Let $X$ be smooth, integral, projective of dimension $e\ge1$
+over $\C$. For a proper closed subset $Z$ put
+\[
+ K^i_Z=\ker\big(H^i(X,\C)\to H^i(X-Z,\C)\big).
+\]
+We use algebraic de Rham comparison. Algorithms for localization
+and support cohomology include \cite{OT,Wal}. Scheiblechner
+\cite[Thm.~4.2]{Sch} uses complexes with a linear pole allowance
+in the form degree for normal crossings. Here we target the image
+of the compact ambient cohomology. This permits arbitrary singular
+supports and a pole allowance starting at zero. The Frobenius
+pole problem of \cite{IV} concerns a different characteristic.
+
+For nonzero effective Cartier divisors $D_1,\ldots,D_b$ put
+$Z=\bigcap|D_j|$ and $D_I=\sum_{j\in I}D_j$. With $k\ge0$ form
+the total complex $P_k$ with terms
+\[
+ P_k^{p,a}=\bigoplus_{|I|=a+1}\Omega_X^p((k+p)D_I),
+ \qquad 0\le p\le e,\quad 0\le a<b .
+\]
+Use $d+(-1)^p\delta$ for exterior differentiation and the
+alternating inclusions adding an index. Differentiation raises
+each pole order by at most one and is linear over the ground
+field. The diagonal to singleton indices gives the ambient map.
+
+\begin{theorem}\label{poles}
+For every $i$ and $k\ge0$,
+\[
+ K^i_Z=\ker\big(H^i_{\DR}(X)\longrightarrow\HHH^i(X,P_k)\big).
+\]
+\end{theorem}
+For a single divisor with acyclic terms this means solving
+$d\eta=\beta$ for a global section in degree $i-1$ when $\beta$
+represents the ambient image in the finite complex. Agreement of
+a chosen representative only on the open complement would not
+suffice. For several equations one must keep the index differential.
+Two distinct lines in $\PP^2$ each support $H^2$, whereas their
+intersection supports zero in that degree.
+
+\begin{proof}
+Put $q=e+k$ and reverse the indices, using
+\[
+ A_q^{p,-a}=\bigoplus_{|I|=a+1}\Omega_X^p(-(q-p)D_I)
+\]
+with the alternating boundary deleting an index. Augment by
+summation $\epsilon:A_q\to\Omega_X^\bullet$. We first prove
+\begin{equation}\label{closed}
+ \im\big(\HHH^j(X,A_q)\to H^j(X)\big)
+                 =\ker\big(H^j(X)\to H^j(Z)\big).
+\end{equation}
+The augmentation followed by pullback to a resolution of any
+component of $Z$ vanishes. Below top degree there is a vanishing
+factor, and in top degree the target has smaller dimension.
+The image from $X$ is pure of weight $j$ and is detected on
+component resolutions by proper descent and strictness
+\cite{D3}. Indeed the top weight injects into the cohomology of
+level zero of a proper smooth hypercover. Extra centers can be
+tested above a component resolution by cutting a dominating
+subvariety to a generically finite cover and using trace.
+
+For the converse take the cone $C$ of $\epsilon$ and filter by
+form degree. In a local frame the row at $p$ is the Koszul complex
+of the $(q-p)$th powers of the equations, tensored with
+$\Omega_X^p$. At exponent zero the row contracts. All row homology
+sheaves are coherent and supported on $Z$. Complete along $Z$.
+Exterior differentiation is continuous since it lowers vanishing
+order by at most one. The map $C\to\widehat C$ is a quasi-isomorphism
+by exactness of completion on finite modules applied to the rows,
+whose homology is locally killed by a power of the ideal. The
+finite filtration then gives the result for the total differential.
+The same calculation on affine intersections computes the formal
+terms by acyclicity. Now $\Omega_X^\bullet\to\widehat C$ factors
+through $\widehat\Omega_X^\bullet$, which computes restriction
+to $Z$ by Hartshorne's comparison \cite[Ch.~IV]{Hart}. The
+cone sequence proves \eqref{closed}.
+
+Pair $A_q$ and $P_k$ on equal index sets by exterior product
+and trace. For degrees $p,l$ the total twist is $(p+l-e)D_I$,
+so the product is regular or zero. With $a=|I|-1$ multiply by
+$(-1)^{al+a(a+3)/2}$. The sign ratio for increasing $l$ is
+$(-1)^a$ and the two index boundaries cancel. Thus augmentation
+and diagonal are transposes. On the first hypercohomology page
+the terms match by Serre duality with twists cancelling in
+complementary degrees. The Leibniz rule makes differentials signed
+transposes, the top trace surviving by Hodge--de Rham degeneration.
+Taking homology and using finite filtrations gives a perfect pairing
+\[
+ \HHH^{2e-i}(X,A_q)\times\HHH^i(X,P_k)\longrightarrow\C .
+\]
+By duality with supports $K^i_Z$ is the annihilator of the
+right side of \eqref{closed} in degree $2e-i$. This proves the
+theorem without applying coherent duality to kernels of exterior
+differentiation.
+\end{proof}
+
+\section{Matrices on a fixed projective variety}
+Take a model over $K\subset\C$ and a very ample $H$. Put
+$V=H^i_{\DR}(X/K)$, $h=\dim V$, $W_t=H^0(X,tH)$ for $t\ge1$,
+$S_t=(\PP W_t)^b$, $1\le b\le e+1$. For $s=(g_\nu)$ let $Z_s$
+be the common zero set, $B_s=K^i_{Z_s}$. A system can be made
+equidegree by multiplying each equation by all complementary
+monomials. More than $e+1$ equations can be compressed by taking
+general combinations, since the closure of their projective
+image off the base has dimension at most $e$.
+
+\begin{theorem}\label{matrices}
+On the standard charts there are explicit polynomial matrices
+over $K$ with
+\begin{equation}\label{membership}
+ B_s=\{v\in V_\C:T(s)y=C(s)v\text{ for some }y\}.
+\end{equation}
+The numbers of rows and columns are $O_{X,H,i}((1+t)^e)$,
+and the parameter degrees are at most $(e+1)^3$.
+\end{theorem}
+\begin{proof}
+Choose $c$ such that $\Omega_X^p(lH)$ are acyclic in positive
+degrees for all $l\ge c$, for example by graded free resolutions
+on the ambient projective space. Fix $e+1$ sections $a_j$ in
+$W_c$ without common zero. Use $P_1$ for these sections and for
+$h_{\nu j}=g_\nu a_j$. In the first complex the diagonal is a
+quasi-isomorphism because the augmented index row contracts
+locally at a unit $a_j$. In the second the base set is $Z_s$.
+All terms are acyclic in positive degrees.
+
+Refine from the first to the second complex by sending
+$(\nu,j)$ to $j$ on indices. Use zero for repeated $j$'s and
+the sorting sign otherwise. The rational form is unchanged, so
+the numerator is multiplied by $\prod_{(\nu,j)\in I}g_\nu^{1+p}$.
+This commutes with the alternating differential, exterior
+differentiation and the diagonals. Take a fixed basis of source
+cohomology representatives and use its image for $C(s)$. The
+target differential into total degree $i$ gives $T(s)$.
+Theorem~\ref{poles} gives \eqref{membership}.
+
+Explicitly the numerator for $H_I=\prod_{\beta\in I}h_\beta$
+belongs to $H^0(X,\Omega_X^p((1+p)|I|(t+c)H))$. The differential
+numerator is $H_I d\alpha-(1+p)dH_I\wedge\alpha$, in local
+frames with the transition derivatives cancelling. Adding $\beta$
+multiplies by $h_\beta^{1+p}$ with the total sign. The bases are
+independent of $s$. Since there are at most $(e+1)^2$ indices,
+the degree bound follows, and the Hilbert polynomials give the
+size bound.
+\end{proof}
+For a fixed matrix, dense elimination costs $O((1+t)^{3e})$
+field operations. This excludes elimination over parameter space.
+To intersect with a fixed subspace restrict the columns of $C$.
+For an image under projection allow an unknown lift in the kernel
+of the projection instead.
+
+\section{Finiteness and fields of definition}
+\begin{theorem}\label{finite}
+The incidence $(s,v)$ with $v\in B_s$ is closed over $K$.
+Only finitely many spaces occur, each on a locally closed set.
+If $r_t$ is the number of rows and $\delta=1+(e+1)^3$, their
+number is at most
+\begin{equation}\label{limit}
+ D_t=(\dim W_t)^b\sum_{l=0}^h\delta^{lr_t}
+            \le \exp(C_{X,H,i}(1+t)^e).
+\end{equation}
+Each has representative equations and a de Rham basis together
+over an extension of $K$ of degree at most $D_t$. One may impose
+a further $K$-open condition on parameters.
+\end{theorem}
+\begin{proof}
+Duality identifies $B_s$ with the ambient homology image of $Z_s$.
+A compatible compact triangulation gives an open neighbourhood of
+$Z_{s_0}$ retracting onto it. By closedness of the family and
+compactness, $Z_s$ lies inside this neighbourhood near $s_0$.
+Thus $B_s\subseteq B_{s_0}$ locally in the complex topology.
+This gives analytic closedness. Constructibility over $K$ follows
+from \eqref{membership}. A constructible set has the same analytic
+and Zariski closures, proving closedness over $K$.
+Projectivizing in $v$ gives upper semicontinuity of dimension.
+On each constant-dimension stratum the local inclusion gives
+constancy on the finitely many connected components. Requiring
+a fixed basis to lie in the kernel on that stratum is locally
+closed.
+
+On a chart take $l$ copies of \eqref{membership} with unknowns
+$(y_j,v_j)$, $0\le l\le h$. Keep the open set of independent
+$v_j$ and $\dim B_s\le l$ together with any prescribed open
+condition. Each geometric irreducible component meeting this set
+supplies just one kernel on its open part by connectedness.
+Successive affine B\'ezout bounds the sum of degrees in all
+dimensions by $\delta^{lr_t}$, retaining components already
+contained in a new equation. Summing over charts gives
+\eqref{limit}. Slice any contributing component by general affine
+linear equations over the infinite field $K$, avoiding infinity
+and the bad closed part on each conjugate. The slice is nonempty
+and finite there. All conjugates of a chosen point occur on the
+slices of the same-dimensional components, giving the stated
+field bound.
+\end{proof}
+
+The union of the spaces remains closed even on restricting to
+the open condition $\codim Z_s\ge c_0$, since it is a finite
+union. Its ideal is recovered by eliminating parameters and
+witnesses on charts and taking radicals and intersections. Its
+linear equations define the span. These are finite procedures
+over an effective coefficient field with exact input coordinates.
+If the span has dimension $r>0$, at most $r$ supports suffice.
+The union is cut out in degree $rt$ by products of generators
+and compression. To obtain equations over $K$ take conjugate
+unions first, giving degree at most $rtD_t$ by descent of the
+generating spaces. Allowing all degrees gives the coniveau space
+$N^{c_0}H^i$ by finite dimensionality. The bound \eqref{limit}
+depends on $t$ and gives no stopping degree for this union.
+
+\section{A single hypersurface matrix}
+Let $X=(F=0)\subset\PP^{e+1}$, $e\ge2$, $d=\deg F\ge2$.
+Write $S=K[x_0,\ldots,x_{e+1}]$, $R=S/(F)$, $F_i=\partial_i F$,
+$P_X=H^e_{\DR,\pr}(X)$ and $B_g=K^e_{V_X(g)}\cap P_X$.
+For $0\ne g\in R_t$, $t\ge d$, use fixed homogeneous lifts.
+Put
+\[
+ L=et-e,\quad M=(e+1)t+d-e-2,\quad
+ \Delta_{ij}=F_i\partial_j-F_j\partial_i.
+\]
+\begin{theorem}\label{explicit}
+Define a linear-in-$g$ matrix
+\[
+ T_g:\bigoplus_{i<j}R_L\to R_M,\qquad
+ A\mapsto\sum_{i<j}(g\Delta_{ij}A_{ij}-eA_{ij}\Delta_{ij}g).
+\]
+For each Griffiths residue basis element
+$\operatorname{Res}(P\Omega/F^r)$, $\deg P=rd-e-2$,
+$1\le r\le e+1$, start with $P_r=P g^{e+2-r}$.
+For $j=r,\ldots,2$ in descending order set $u=e+2-j$ and use
+fixed linear splittings to compute
+\begin{equation}\label{reduce}
+ P_j=\sum A_iF_i,\qquad
+ P_{j-1}=\frac{g\sum\partial_i A_i-u\sum A_i\partial_i g}{j-1}.
+\end{equation}
+The columns $P_1\bmod F$ give a matrix $C_g$ of degree $e+1$
+in $g$. Then $B_g=\{v:C_gv\in\im T_g\}$.
+\end{theorem}
+
+\begin{proof}
+The residue basis uses lifts from $S/(F_i)_i$ \cite{Griff}.
+The matrix spaces use $R$, retaining the partial derivatives.
+In \eqref{reduce},
+$\deg P_j=jd+(e+2-j)t-e-2>(e+2)(d-2)$,
+the socle degree of the partial intersection, so splittings exist.
+The conormal resolution of $\Omega_X^p((1+p)t)$ has terms
+$\Omega_{\PP^{e+1}}^a((1+p)t-(p-a)d)|_X$, $0\le a\le p$.
+The twists are at least $(a+1)d$, so restriction and the Euler
+sequence give positive-degree acyclicity. Thus the target in
+Theorem~\ref{poles} with $k=1$ in middle degree is
+\[
+ \coker\left[H^0(X,\Omega_X^{e-1}(et))
+        \xrightarrow{d}H^0(X,\omega_X((e+1)t))\right]
+\]
+with denominators $g^e,g^{e+1}$.
+
+To track the ambient class inside this finite complex let $G=(g=0)$
+on the ambient space and use the quotient complex
+\[
+ Q^p=\frac{\sum_{j=0}^{p+1}\Omega^p(jX+(p+1-j)G)}
+                       {\Omega^p((p+1)G)}.
+\]
+For $i:X\hookrightarrow\PP^{e+1}$ the map
+$i_*P_1(V_X(g))[-1]\to Q^\bullet$ sends
+$\alpha/g^p$ to $(df/f)\wedge\widetilde\alpha/g^p$ for a local
+equation $f$ of $X$. Changes of lifts and frames give terms
+regular along $X$. This map is a quasi-isomorphism. Indeed the
+leading numerator of a closed form with denominator
+$f^jg^{p+1-j}$ is read modulo $f$ since $g|_X$ is a nonzerodivisor.
+Closedness gives $df\wedge\alpha=0\bmod f$, hence
+$\alpha=df\wedge\beta\bmod f$. For $j\ge2$ subtract
+\[
+ d\left(\frac{-\beta}{(j-1)f^{j-1}g^{p+1-j}}\right)
+\]
+and descend to a simple pole. The simple pole comes from the
+displayed injection. For an exact simple pole apply the same
+reduction to its primitive, whose differential has no higher
+pole, proving injectivity on cohomology. With $G=0$ the map
+recovers ordinary residue, compatibly with adding $G$.
+
+Let $E=\sum x_i\partial_i$, $\Omega=\iota_E(\dd x_0\wedge\cdots
+\wedge\dd x_{e+1})$, with contraction applied to the entire volume
+form. For $V=\sum A_i\partial_i/(F^{j-1}g^u)$ the form
+$\iota_V\Omega$ is horizontal of weight zero and has total pole
+order $e+1$. Euler's identity gives
+\[
+ d(\iota_V\Omega)=
+ \left(\frac{g\sum\partial_iA_i-u\sum A_i\partial_i g}{F^{j-1}g^{u+1}}
+              -(j-1)\frac{P_j}{F^jg^u}\right)\Omega .
+\]
+This proves \eqref{reduce} inside $Q^\bullet$ and yields the
+claimed numerator by adjunction.
+
+Finally the target numerator space is $R_M$, and the preceding
+one is $H^0(X,T_X(et+d-e-2))$. By the Euler sequence and the
+vanishing of intermediate line bundle cohomology, lift a tangent
+section to a homogeneous field $A$ with $A(F)=CF$. Subtract
+$(C/d)E$ and use the Koszul relations of the regular sequence
+$(F_i)$ to get $A=\sum A_{ij}\Delta_{ij}$ in the indicated degrees.
+Taking the residue of the divergence formula for $A/(Fg^e)$,
+using $A(F)=0$ and $\operatorname{div}\Delta_{ij}=0$, gives
+precisely the image of $T_g$ up to a common sign.
+\end{proof}
+
+For $t<d$ choose $k\ge1$ with $kt\ge d+e(d-t)$ and put
+$a=e+k-1$. Replace $e$ as multiplier of $A_{ij}\Delta_{ij}g$
+by $a$, and take $L=at-e$, $M=(a+1)t+d-e-2$. In the two-pole
+complex replace $p+1$ by $p+k$, and in the recurrence and initial
+value replace $e+2-j$ by $e+1+k-j$. Indeed
+$(p+k)t\ge(p+1)d$ and $jd+(e+1+k-j)t\ge(e+2)d$ in the required
+ranges. These are the two bounds used above.
+
+For $t\ge d$ and $h=\dim P_X$ the rank formula is
+\[
+ \dim B_g=h+\rk T_g-\rk[T_g\mid C_g].
+\]
+The number of rows is $r=\dim R_M$, where
+$\dim R_z=\binom{z+e+1}{e+1}-\binom{z-d+e+1}{e+1}$ with the
+negative degree term zero. In \eqref{limit} one may use
+$\delta=e+2$. Some matrix sizes are
+\[
+\begin{array}{c|r|r|r}
+(e,d,t)&r&\text{columns of }T_g&h\\ \hline
+(2,3,3)&109&186&6\\
+(4,3,3)&4186&15525&22\\
+(4,7,7)&471142&1386315&6666\\
+(4,7,8)&794997&2573340&6666
+\end{array}
+\]
+Exact periods against the fixed basis also suffice as input by
+inverting its cup matrix.
+
+\section{A general member and the base}
+\begin{theorem}\label{general}
+Let $0\ne W\subset H^0(X,L)$ for any line bundle $L$, with base
+set $Z$. For a general $[g]\in\PP(W)$, simultaneously for every $i$,
+\[
+ K^i_{|D_g|}=K^i_Z+c_1(L)H^{i-2}(X)
+          =\bigcap_{[f]\in\PP(W)}K^i_{|D_f|}.
+\]
+\end{theorem}
+\begin{proof}
+The middle space is supported on every member by triviality of
+$L$ off it. The assertion is immediate for a one-dimensional
+system of sections. Otherwise principalize the base ideal by
+$\pi:\widetilde X\to X$, an isomorphism off $Z$, with fixed
+divisor $E$ over $Z$. The free system has bundle $M=\pi^*L(-E)$.
+Its universal member $\mathcal Y$ is the projective bundle of
+the kernel of evaluation over $\widetilde X$. Let $Y_g$ be a
+smooth fibre of its projection to the parameter space, with
+inclusion $j_g$ in $\widetilde X$.
+
+Kernels on a finite union add by duality and weights in the
+homology Mayer--Vietoris sequence. Pull back to $|E|\cup Y_g$
+and push down using $\pi_*\pi^*=1$ to obtain
+\[
+ K^i_{|D_g|}=K^i_Z+\pi_*j_{g*}H^{i-2}(Y_g).
+\]
+On the smooth parameter open the latter map is a map of local
+systems to a constant system. Semisimplicity \cite[Sec.~4]{D2}
+splits off its constant image, so invariants already supply the
+image. By global invariant cycles they come from
+$H^{i-2}(\mathcal Y)$. The projective bundle formula leaves only
+classes from $\widetilde X$, because the relative hyperplane
+here comes from the parameter and restricts to zero on $Y_g$.
+Thus the second term is $\pi_*(c_1(M)H^{i-2}(\widetilde X))$.
+Apply the projection formula and note the correction involving
+$E$ is supported on $Z$.
+\end{proof}
+
+For hypersurfaces, $W\subset R_t$ and $t>0$, this gives
+\begin{equation}\label{project}
+ \pr K^e_Z=B_g\quad(g\text{ general in }W)
+        =\bigcap_{[f]\in\PP(W)}B_f .
+\end{equation}
+Here the projection is along the Lefschetz image, supported on
+each member. A line on a smooth quadric surface illustrates the
+distinction for the base itself. Its class line meets the primitive
+space trivially and has nonzero primitive projection.
+
+For $t\ge d$ solve over the rational function field of $W$, or
+take the minimum kernel dimension on an affine grid with entries
+$0,\ldots,2r+eh$ after fixing one coefficient to one. Indeed a
+product of maximal generic minors of $T$ and $[T\mid C]$ has
+degree at most $2r+eh$ and cannot vanish on the whole grid.
+By Theorem~\ref{general} all minima give the same space.
+
+For $e=2m$ and a nonzero rational primitive vector $v$, put
+$\mathcal S_{v,t}=\{[g]:v\in B_g\}$. It contains a projective
+$(c-1)$-plane with base of codimension $c$, $1\le c\le m$, exactly
+when $v$ is in the primitive projection of support on a degree-$t$
+base of codimension at least $c$. Indeed cut by $c$ general
+combinations of the given equations, avoiding the components at
+each preceding step, and apply \eqref{project}. Conversely use the
+plane itself. For $c=m$ the top homology of the base is spanned
+by its $m$-dimensional components and the ambient correction is
+algebraic. Thus existence of such a plane for some $t$ is
+equivalent to algebraicity of $v$, since a representative has
+support cut out in some degree. For fixed $t$ the inclusion can
+be imposed on Grassmann charts by restriction of the incidence
+equations and vanishing of all coefficients. This retains the
+base codimension condition.
+
+\section{Computable block spectra}
+Let $F=\sum_{j=1}^k F_j$ in disjoint nonempty blocks of sizes
+$n_j$, each degree $d$ with gradient zero only at the origin.
+Let $g=\sum a_jF_j$ with $k\ge2$ and distinct coefficients.
+Write $A=(\mu_d)^k/\mu_d$ and $Z=V(F_1,\ldots,F_k)$.
+
+\begin{proposition}\label{block}
+For this individual equation one has
+\[
+ B_g=P_X^A=\pr K^e_Z,\qquad
+ \dim B_g=\prod_j\frac{(d-1)^{n_j}+(-1)^{n_j}(d-1)}{d}.
+\]
+\end{proposition}
+\begin{proof}
+For a system of degree-$d$ hypersurfaces containing the smooth
+$X$, primitive monodromy invariants equal primitive projected
+support on the base. Indeed base homology gives fixed classes.
+Conversely resolve the total incidence preserving its smooth part
+over smooth parameters and its projective bundle off the base.
+The latter is dense since the base has ambient codimension at
+least two. Global invariant cycles \cite{D2} come from this
+compactification. Off the base only the parameter-degree-zero
+term of the bundle formula survives on the fibre. It belongs to
+the lowest weight of the complement in projective space, hence
+comes from projective space. Subtract this ambient class and
+project to primitives.
+
+For the pencil $uF+vg$ take local $d$th roots of $u+a_jv$.
+Loops around the distinct zeros give all block scalings. For the
+full system of block forms the same scalings generate monodromy.
+The pencil base is a positive divisor in $X$, giving the
+equalities. In the Jacobian basis a block degree $l_j$ contributes
+character exponent $l_j+n_j$ including the volume form.
+Invariance requires each such number divisible by $d$ and
+automatically gives the total residue degree. Apply the roots of
+unity filter to $(x+\cdots+x^{d-1})^{n_j}$ for the dimension.
+\end{proof}
+
+On the Fermat septic fourfold a singleton block gives zero support. The partitions $2+4$, $3+3$ and $2+2+2$ give dimensions $1116$, $900$ and $216$, respectively. In the first partition the same count gives $120$, $876$ and $120$ in pole orders two through four.
+
+\begin{corollary}
+For the Fermat hypersurface with $d<2e+2$, the primitive supports
+on $g_I=\sum_{i\in I}x_i^d$, over nonempty proper subsets $I$,
+span the largest rational primitive Hodge substructure with both
+indices at least one. In particular they span primitive coniveau one.
+\end{corollary}
+\begin{proof}
+The diagonal characters have multiplicity one and labels
+$1\le\alpha_i<d$, $\sum\alpha_i=0\bmod d$, with pole order
+$\sum\alpha_i/d$. A proper nonempty zero-sum subsequence gives
+support by Proposition~\ref{block}. Otherwise delete one term.
+The remainder is zero-sum free of length $e+1>d/2$, so by
+\cite[Thm.~8]{SC} a unit multiple has least positive representatives
+summing to less than $d$. Restoring the last term gives sum $d$,
+a holomorphic character. Every rational diagonal-stable space
+containing the original character contains this conjugate, so it
+cannot occur in the indicated largest substructure. The other
+inclusion follows from the Hodge bound on coniveau.
+\end{proof}
+
+For the septic fourfold, enumerating the $6^6$ ordered labels and
+keeping sum zero modulo seven gives $6666$. The counts with a
+zero-sum pair and triple, pair only, triple only, and neither
+are $4140,1860,630,36$. To reproduce the middle-type count, require
+the positive representatives after each unit multiplication to
+sum to $21$. This gives $1260,600,0,0$ in the same order. The
+geometric span has dimension $6630$. The $6000$ with a pair
+already come from linear supports since each binary sum factors.
+The assertion is about the span of the kernels.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{D2} P. Deligne, \emph{Th\'eorie de Hodge II}, Publ. Math. IHES 40 (1971), 5--57.
+\bibitem{D3} P. Deligne, \emph{Th\'eorie de Hodge III}, Publ. Math. IHES 44 (1974), 5--77.
+\bibitem{Griff} P. A. Griffiths, \emph{On the periods of certain rational integrals I, II}, Ann. of Math. 90 (1969), 460--495, 496--541.
+\bibitem{Hart} R. Hartshorne, \emph{On the de Rham cohomology of algebraic varieties}, Publ. Math. IHES 45 (1975), 5--99.
+\bibitem{IV} K. Jiang, \emph{Arithmetic Theory of Geometric Support IV. Frobenius, Pole Slopes and Geometric Support}, manuscript (2026).
+\bibitem{OT} T. Oaku and N. Takayama, \emph{Algorithms for D-modules --- restriction, tensor product, localization, and local cohomology groups}, \arxiv{math/9805006}.
+\bibitem{SC} S. Savchev and F. Chen, \emph{Long zero-free sequences in finite cyclic groups}, \arxiv{math/0602568}.
+\bibitem{Sch} P. Scheiblechner, \emph{Castelnuovo--Mumford regularity and computing the de Rham cohomology of smooth projective varieties}, \arxiv{0905.2212}.
+\bibitem{Wal} U. Walther, \emph{Algorithmic determination of the rational cohomology of complex varieties via differential forms}, \arxiv{math/0103013}.
+\end{thebibliography}
+\end{document}
