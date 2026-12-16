@@ -23,6 +23,8 @@
 
 | Paper | Authors | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
+| [Algebraic Cycles and Intersection Ranks over Number Fields for Abelian Eightfolds with a Quartic CM Field Action](quartic-action-eightfolds/) | Kenan Jiang | [Read](quartic-action-eightfolds/main.pdf) | [Source](quartic-action-eightfolds/main.tex) | [GitHub](https://github.com/LabmemJiang/quartic-action-eightfolds) |
+| [Prym Varieties of Cyclic Covers with One Moving Branch Fibre](moving-fibre-pryms/) | Kenan Jiang | [Read](moving-fibre-pryms/main.pdf) | [Source](moving-fibre-pryms/main.tex) | [GitHub](https://github.com/LabmemJiang/moving-fibre-pryms) |
 | [Geometric Support for Cyclic Covers and Effective Tate Twists](cyclic-covers-tate-twists/) | Kenan Jiang | [Read](cyclic-covers-tate-twists/main.pdf) | [Source](cyclic-covers-tate-twists/main.tex) | [GitHub](https://github.com/LabmemJiang/cyclic-covers-tate-twists) |
 | [Torsion in Abel–Jacobi Kernels of Fourfolds over the Rationals](abel-jacobi-torsion-fourfolds/) | Kenan Jiang | [Read](abel-jacobi-torsion-fourfolds/main.pdf) | [Source](abel-jacobi-torsion-fourfolds/main.tex) | [GitHub](https://github.com/LabmemJiang/abel-jacobi-torsion-fourfolds) |
 | [Geometric Support for Gaussian Exterior Cubes and Full Kuga–Satake Correspondences](gaussian-exterior-cube/) | Kenan Jiang | [Read](gaussian-exterior-cube/main.pdf) | [Source](gaussian-exterior-cube/main.tex) | [GitHub](https://github.com/LabmemJiang/gaussian-hodge-tate/tree/main/gaussian-exterior-cube) |

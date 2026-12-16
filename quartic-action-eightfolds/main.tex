@@ -1,0 +1,918 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathbb G}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hg}{\operatorname{Hg}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Intersection ranks on abelian eightfolds]{Algebraic Cycles and Intersection Ranks over Number Fields for Abelian Eightfolds with a Quartic CM Field Action}
+\author{Kenan Jiang}
+\date{December 16, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Algebraic Cycles and Intersection Ranks over Number Fields for Abelian Eightfolds with a Quartic CM Field Action}}
+\begin{document}
+\begin{abstract}
+We construct non-CM simple abelian eightfolds over the rationals
+with endomorphism field $\Q(\zeta_{12})$. Four cycles obtained
+from planes generate the determinant classes. Their intersection
+matrix and fields of definition can be computed on a product of
+curves. For products of independently chosen members, the Hodge
+conjecture, its generalized form and the rational Tate conjecture
+hold on every power. Over a number field the fraction of the
+geometric Hodge rank realized by intersections tends to the
+reciprocal of an explicit extension degree. Two families of
+imaginary quadratic Weil classes recover a sublattice of
+determinant weights of index two per member. We also compute
+normalized period determinants and apply the period orbit theorem
+to describe the full comparison field.
+\end{abstract}
+\maketitle
+
+\section{The family and its ranks}
+Let $\zeta=\exp(2\pi i/12)$, $K=\Q(\zeta)$ and
+$J=\{1,5,7,11\}$. For an integer $b>5$ with
+$b\equiv8\pmod{61\cdot73}$ let $D_b$ denote the smooth
+projective model of
+\begin{equation}\label{curve}
+ w^{12}=\frac{x(x-1)(x-2)}{(x-3)(x-5)(x-b)} .
+\end{equation}
+Let $A_b$ be the exact-order-twelve factor of $\Jac(D_b)$,
+taken as the image of a multiple of the primitive idempotent.
+It is defined over $\Q$ with its induced polarization, since
+conjugation permutes the primitive projectors. Put
+\[
+ d_b=(b-3)(b-5),\quad r_b=d_b^{-1/6}>0,\quad
+ L_b=K(r_b),\quad L_b^+=K(r_b^2).
+\]
+The superscript denotes the field of the square, which still
+contains $K$. Use the Hodge group defined by the Hodge circle
+and rational cycle coefficients throughout.
+
+\begin{theorem}\label{one}
+Every $A_b$ is a geometrically simple non-CM eightfold with
+\[
+ \End^0_{\overline{\Q}}(A_b)=K,\qquad
+ \Hg(A_b)_\C=\SL_4\times\SL_4 .
+\]
+The two conjugate pairs of embeddings have signatures $(2,2)$.
+The four classes of Section~\ref{planes} span the rational
+determinant space $\bigwedge_K^4 H^1(A_b,\Q)$ in degree four.
+On $D_b^4$ their intersection matrix in our normalization is
+\begin{equation}\label{gram}
+ 3456\begin{pmatrix}
+ 4&0&2&0\\0&4&0&2\\2&0&4&0\\0&2&0&4
+ \end{pmatrix}.
+\end{equation}
+Their smallest common field of definition as cycle classes
+over $K$ is $L_b$. Together with divisors they generate all
+Hodge classes on all powers under algebraic tensor operations.
+\end{theorem}
+
+Call a list $b_1,\ldots,b_s$ independent if $b_1=8$ and, at
+each subsequent step, a prime outside the divisors of
+$6\prod_{i<j}d_{b_i}$ occurs exactly once in $d_{b_j}$.
+Such lists exist for every $s$. For a fresh prime
+$q\nmid 6\cdot61\cdot73\prod_{i<j}d_{b_i}$ prescribe
+$b_j\equiv3+q\pmod{q^2}$ as well as the original congruence.
+Set
+\[
+ A=\prod_{i=1}^s A_{b_i},\quad L=K(r_{b_1},\ldots,r_{b_s}),
+ \quad L^+=K(r_{b_1}^2,\ldots,r_{b_s}^2).
+\]
+Write $\Hdg^p$ for rational classes of type $(p,p)$.
+For a number field $F\subset\C$ let $R_{m,p}(F)$ be the
+maximum rank of a matrix of intersection numbers on $A^m$
+between cycles over $F$ of codimensions $p$ and $8sm-p$.
+Put $R_m(F)=\sum_p R_{m,p}(F)$ and
+$h_m=\sum_p\dim\Hdg^p(A^m)$.
+
+\begin{theorem}\label{rank}
+For an independent list the factors are pairwise geometrically
+nonisogenous, $[L:K]=6^s$ and $[L:L^+]=2^s$. All powers of $A$
+satisfy the rational and generalized Hodge conjectures. For
+every $m\ge1$, $p$, $F$ and prime $\ell$, $R_{m,p}(F)$ equals
+both the dimension of the image of cycles defined over $F$ in
+$\Hdg^p(A^m)$ and
+\[
+ \dim_{\Q_\ell}
+ H^{2p}_{\et}(A^m_{\overline{\Q}},\Q_\ell(p))^{\Gal(\overline{\Q}/F)} .
+\]
+The latter space is spanned by classes of cycles over $F$.
+Moreover
+\begin{equation}\label{limit}
+ \lim_{m\to\infty} R_m(F)/h_m=[LF:F]^{-1}
+\end{equation}
+with exponential convergence. For $F=K,L^+,L,\Q$ the four
+limits are respectively $6^{-s},2^{-s},1,(4\cdot6^s)^{-1}$.
+\end{theorem}
+
+For one member $b=8$, the fraction over $L^+$ exceeds one half
+at every finite power and tends to one half. The missing sign
+also has a tensor description over $\C$, even with auxiliary
+abelian varieties (Theorem~\ref{inputs}). Different fields on
+the two sides of the intersection matrix give a further
+distinction (Proposition~\ref{mixed}). These are descent and
+generation questions inside a geometrically algebraic space.
+
+\subsection{Related constructions}
+Schoen's opposite-branch theorem already gives algebraicity of
+the primitive determinant here \cite[Thm.~2.0 and Cor.~3.1]{Sch}.
+Li \cite{Li33,LiBal} studies a degree-$33$ Fermat transfer for
+a different quartic field and common quotients for balanced
+cyclic Prym families. We use that geometry to construct four cycles
+with a specified pairing and to compute the finite action on
+them. Two reductions in Section~\ref{reduction} certify the endomorphisms at every indicated
+rational parameter. For the distinction between endomorphism
+and connected monodromy fields compare the quaternionic examples
+of Cantoral-Farf\'an, Lombardo and Voight \cite{CLV}.
+Section~\ref{periods} separates the explicit minors from the
+conclusions using the period orbit bound \cite[Thm.~7.3]{Per}.
+
+\section{Four plane classes}\label{planes}
+Write $D=D_b$, $r=r_b$ and $\tau(w)=\zeta w$.
+Riemann--Hurwitz gives $g(D)=22$. Denote the $\zeta^j$
+eigenspace of $\tau^*$ in $H^1(D,\C)$ by $U_j$. For $j\in J$
+the branch exponents after changing generator to $w^j$ are
+three pairs $j,12-j$ with sum $36$. The holomorphic multiplicity
+is $36/12-1=2$ in either convention. Indeed dividing a base
+differential by the new generator gives the eigendifferentials
+with base twist of degree $36/12$, by local regularity at the
+branch points. The inverse character gives the conjugate
+multiplicity. Thus $\dim U_j=4$ and $\dim A_b=8$.
+
+List the six points $a_i=0,1,2,3,5,b$ in that order and put
+$s_1=s_2=s_3=1$, $s_4=s_5=s_6=-1$. For a binary quartic $f$
+representing the unordered four base points set
+\[
+ c_i=\prod_{k\ne i}(a_i-a_k)^{-1},\qquad Y_i=c_i f(a_i).
+\]
+Interpolation identifies $\Sym^4\PP^1$ with $\sum Y_i=0$
+in $\PP^5$. Cancelling cross differences gives
+\[
+ \prod_i c_i^{-s_i}
+ =-\left(\frac{(1-0)(2-0)(2-1)}
+               {(5-3)(b-3)(b-5)}\right)^2=-d_b^{-2}.
+\]
+On $Y_i\ne0$ for all $i$ consider the common quotient
+\begin{equation}\label{quot}
+ Z:\qquad \sum Y_i=0,\qquad R^{12}=-d_b^{-2}\prod_i Y_i^{s_i}.
+\end{equation}
+From $D^4$ take $R=\prod_{k=1}^4 w_k$. This is a finite map
+to \eqref{quot} on the indicated open, of degree $q_D=4!\,12^3$, taking the
+quotient by permutations and root actions of product one.
+The formula allows repeated points and points at infinity.
+From the Fermat fourfold $T:\sum z_i^{12}=0$ take
+\[
+ Y_i=z_i^{12},\qquad R=\beta\prod_i z_i^{s_i},\qquad
+ \beta^{12}=-d_b^{-2}.
+\]
+Here the finite degree is $q_T=12^4$. Both maps are flat on
+these opens by smoothness and equality of dimensions.
+
+Above $Y_i+Y_{i+3}=0$ for $1\le i\le3$ lie twelve sheets
+$R=\zeta^a r$. Let $\Gamma_a$ be the closure on $D^4$ of the
+flat inverse image of sheet $a$. Define
+\begin{equation}\label{fourier}
+ B_j=\frac1{12}\sum_{a=0}^{11}\zeta^{ja}[\Gamma_a],\qquad
+ \gamma_a=\sum_{j\in J}\zeta^{-ja}B_j .
+\end{equation}
+The $\gamma_a$ are rational combinations by cyclotomic trace.
+Each $B_j$ has pullback character $\zeta^j$ in each curve slot
+and is fixed by geometric permutations. Only $H^1$ contributes
+and the graded signs place $B_j$ in the line $\bigwedge^4 U_j$.
+
+\begin{proposition}\label{planesprop}
+The classes $\gamma_0,\ldots,\gamma_3$ have matrix
+\eqref{gram}. For $\sigma(\zeta)=\zeta^t$ and
+$\sigma(r)=\zeta^c r$, their conjugates satisfy
+\begin{equation}\label{action}
+ \sigma\gamma_a=\gamma_{ta+c},\qquad c\equiv0\pmod2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Define $B_{j,T}$ by the same rule on $T$. Choose a plane $P$
+of sheet zero given by $z_i=\alpha_i z_{i+3}$ with
+$\alpha_i^{12}=-1$ and $\beta\prod_{i=1}^3\alpha_i=r$.
+The group $\mu_{12}^3$ on the first three coordinates translates
+it to all the planes, $12^2$ on each sheet. If $e_j$ denotes
+projection to simultaneous pullback exponent $j$, then
+$B_{j,T}=12^2 e_j[P]$. The full six exponents are
+$(j,j,j,-j,-j,-j)$, since scaling both coordinates in a
+matched pair preserves the plane.
+
+Two planes with $t$ matching ratios intersect cleanly in
+$\PP^{t-1}$, empty for $t=0$. The normal bundle of one plane
+in $T$ has total Chern class $(1+h)^3/(1+12h)$. Dividing by
+the normal class of the intersection in the other plane gives
+$(1+h)^t/(1+12h)$, with $h$ the hyperplane class. The
+intersection number is therefore $I_t=(1-(-11)^t)/12$.
+In the character average the constant term vanishes. In the
+other term each coordinate contributes $-11-1=-12$. Thus
+\[
+ \langle e_j[P],e_{-j}[P]\rangle_T
+      =-\frac{(-12)^3}{12^4}=\frac1{12},\qquad
+ \langle B_{j,T},B_{-j,T}\rangle_T=12^3 .
+\]
+
+Close the open fibre product over $Z$ as a correspondence
+$C:D^4\rightsquigarrow T$. Finiteness over the common open
+makes the fibre product closed when just one side is restricted
+to its open, by properness of the projection to that side.
+There $C_* B_j=q_D B_{j,T}$ and $C^* B_{-j,T}=q_T B_{-j}$.
+The equalities hold globally after the respective character
+projections. Indeed for these normal crossings boundaries the
+kernel of restriction in degree four is generated by Gysin
+images from the divisors by the pure weight part of localization.
+On each such divisor a corresponding coordinate root action is
+pointwise trivial. All the required characters are nontrivial
+there. Pairing with the opposite characters and using adjunction
+now gives
+\[
+ \langle B_j,B_{-j}\rangle_{D^4}
+     =(q_D/q_T)12^3=3456 .
+\]
+All nonopposite pairings vanish. The trace sums in
+\eqref{fourier} give \eqref{gram}, of determinant
+$20542695432781824$.
+
+Conjugation of the cycles permutes the sheets as in
+\eqref{action}, with $c$ even since $r^6\in\Q$. The rational
+projection in \eqref{fourier} commutes with this permutation.
+The twelve classes are distinct by their nonzero primitive
+Fourier components. Hence the action of $\Gal(L_b/\Q)$ is
+faithful on their span. This action on classes is induced by
+conjugating algebraic cycles and then extended linearly when
+changing coefficients. In particular over $K$ it multiplies
+$B_j$ by $\zeta^{-jc}$.
+\end{proof}
+
+Use a rational branch point for the Abel map. Its inverse on
+$H^1$ is an algebraic correspondence by Jacobian duality.
+Restrict to $A_b$, then cup the four slots in order. These
+operations are defined over $\Q$ and identify our four-dimensional
+space with the sum of the four determinant lines on $A_b$.
+We retain the notation of \eqref{fourier} there. For precision
+let $\theta$ be the restriction of the Jacobian polarization
+and $e_\theta=\int_{A_b}\theta^8/8!$. Without dividing the cup
+map by a factorial the matrix for $\int_{A_b}xy\theta^4$ is
+$(4!)^2e_\theta$ times \eqref{gram}. Indeed the primitive
+summand is orthogonal to the other cyclotomic factors, with
+pairing given by the inverse polarization on $H^1$. Each $U_j$
+is isotropic. For two opposite ordered frames the normalized
+antisymmetrizations pair on $D^4$ to the cross determinant
+divided by $4!$, with sign $(-1)^6$. After cup product the
+symplectic basis expansion gives $4!e_\theta$ times the same
+determinant. This distinguishes the two normalizations.
+
+\section{Two reductions and all Frobenius powers}\label{reduction}
+For \eqref{curve} at $p=61,73$ the marked points remain distinct and $12$ is
+invertible. The normalized cover is smooth, as is seen after
+extracting roots of local units in the charts $x-a_i=z^{12}$.
+The Jacobian and its primitive factor have good reduction.
+Use the generators $g_p=2,5$ respectively of the multiplicative
+groups, reducing $\zeta$ to $g_p^{(p-1)/12}$. We use geometric
+Frobenius on cohomology and the pullback of the Frobenius
+endomorphism of the reduction. Write the polynomial for the
+first primitive block as
+\[
+ P_{p,1}(X)=X^4+A_pX^3+B_pX^2+C_pX+D_p .
+\]
+Here are the coefficients in the ordered integral basis
+$1,\zeta,\zeta^2,\zeta^3$.
+\begin{equation}\label{table}
+\begin{array}{c|rr}
+ &61&73\\ \hline
+ A_p&(4,-6,2,-1)&(-2,-1,3,-4)\\
+ B_p&(0,0,63,0)&(-26,45,13,-45)\\
+ C_p&(-244,-61,366,-366)&(-146,292,-73,73)\\
+ D_p&(-3721,0,3721,0)&(5329,0,-5329,0)
+\end{array}
+\end{equation}
+
+\subsection{Reproducing the certificate}
+For $k=1,2$ respectively compute $A_p,B_p$ by
+\begin{equation}\label{sum}
+ \sum_{\substack{f\ {\rm monic}\\0\le\deg f\le k}}
+ \chi\left(\frac{f(0)f(1)f(2)}{f(3)f(5)f(8)}\right),
+ \qquad \chi(g_p)=\zeta ,
+\end{equation}
+taking zero if any evaluation vanishes. Indeed the local
+Frobenius on a root above a finite point of degree $a$ acts
+by the $(p^a-1)/12$ power of the defining function. This is
+the corresponding character of its norm. For the monic
+irreducible defining the point the numerator and denominator
+signs cancel. The ramified terms have no invariant line and
+infinity contributes one at each multiplicity. Expanding the
+Euler product over effective divisors gives \eqref{sum} by the
+trace formula, since only $H^1$ has this character. The
+polarization identifies the opposite Frobenius roots with $p$
+divided by the given roots. Thus
+\[
+ D_p=p^2 B_p/\overline B_p,\qquad C_p=D_p\overline A_p/p .
+\]
+For example one can form the integer array $d[g_p^i]=i$ for
+$0\le i<p-1$ and loop over $1,X+u,X^2+uX+v$. For each valid
+polynomial add one to bin $\sum_i s_i d[f(a_i)]\bmod12$.
+Reduce the resulting polynomial in $\zeta$ by
+$\zeta^4=\zeta^2-1$. This uses only base-field arithmetic.
+
+Let $P_{p,j}$ be the conjugate by $\zeta\mapsto\zeta^j$.
+The factor degrees at the indicated primes of $K$ are
+\begin{equation}\label{types}
+\begin{array}{cc|cccc}
+ l&\zeta\bmod l&P_{61,1}&P_{61,5}&P_{73,1}&P_{73,5}\\ \hline
+ 13&2&1,1,2&4&4&2,2\\
+ 37&8&4&4&4&4\\
+ 193&49&1,3&1,3&1,3&1,3
+\end{array}
+\end{equation}
+For each entry substitute the $j$th power of the second
+column into \eqref{table}. The gcd with the derivative is one.
+If the gcd degrees with $X^l-X$ and $X^{l^2}-X$ are $d_1,d_2$,
+record $d_1$ linear factors and $(d_2-d_1)/2$ quadratic ones.
+Any remaining factor is irreducible. The last two rows of \eqref{types} give a
+four-cycle and a three-cycle, hence Galois group $S_4$ over
+$K$. The negative positions follow by duality. A single-root
+field $E_{p,j}$ over $K$ has no proper intermediate fields by
+maximality of a point stabilizer. The row at $13$ distinguishes
+$E_{p,1}$ from $E_{p,5}$ for each $p$ and $E_{61,1}$ from
+$E_{73,1}$ as extensions of the marked field $K$.
+
+\begin{lemma}\label{separate}
+For each of the two primes and every positive integer $a$,
+Frobenius to the power $a$ has sixteen distinct eigenvalues on
+the primitive part.
+\end{lemma}
+\begin{proof}
+Let $\alpha$ be one quartic root. If $\alpha^a\in K$, all
+four conjugate roots have the same valuation at each place
+over $p$. By the constant coefficient the valuation, normalized
+by $v(p)=1$, is $1/2$. Their trace in $K$ then has valuation
+at least one at every such place since $p$ splits completely.
+This contradicts the coordinates of $A_p$ in \eqref{table}
+or their conjugates. Thus $K(\alpha^a)=K(\alpha)$ by the
+intermediate field assertion. The four powers within one block
+stay distinct. Between blocks $1$ and $\pm5$ a coincidence
+would identify the distinguishable marked fields, and likewise
+for their inverses. Between opposite blocks it would give
+$\alpha_i^a\alpha_j^a=p^a$ in one block. If $i=j$ use the
+preceding argument with $2a$. Otherwise fix $i$ and move $j$
+by an element of $S_4$, contradicting distinctness.
+\end{proof}
+
+\begin{proposition}\label{end}
+The geometric endomorphism algebra of $A_b$ is $K$.
+\end{proposition}
+\begin{proof}
+In each reduction choose a finite extension over which a basis
+of all geometric endomorphisms is defined. On a rational Tate
+module away from $p$ their algebra embeds after scalar extension
+in the centralizer of a Frobenius power, of dimension sixteen
+by Lemma~\ref{separate}. On the other hand the algebra generated
+by Frobenius alone is a field of degree sixteen. Its roots are
+one rational orbit since the four conjugate quartics over $K$
+are irreducible with disjoint roots. This exhausts the
+endomorphism algebra. It contains $K$ via the specialized
+root action. With this marking it is $E_{p,1}$, by restriction
+to the block on which $\tau^*$ acts by the chosen $\zeta$.
+One may use the opposite algebra for pullbacks throughout as
+these fields are commutative.
+
+Good specialization injects the original geometric
+endomorphism algebra into both fields over $K$, using the
+specified places. It contains $K$, and the two quartic
+extensions have no intermediate field and are nonisomorphic
+over $K$. This proves the assertion. In particular there is
+no nontrivial isogeny projector and the field degree is
+strictly less than twice the dimension.
+\end{proof}
+
+\section{Joint groups and algebraic classes}
+We use the following elementary observation. Over an algebraically
+closed field of characteristic zero, a connected reductive
+subgroup of $\SL_4^t$ for which the standard modules and their
+duals are irreducible and pairwise inequivalent is the whole
+product. Indeed the centre acts by scalars on each block and
+is finite. An irreducible four-dimensional representation of
+a semisimple Lie algebra with proper image in
+$\operatorname{Lie}(\SL_4)$ is self-dual. For two active factors
+one has $2\otimes2$. For a simple image the dimension bound
+fifteen leaves types $A_1,A_2,B_2,G_2,A_3$. The dimension
+formula leaves, besides the full image, just the cubic
+symmetric power for $A_1$ and the standard symplectic module.
+Finally a subdirect Lie algebra of simple factors can only
+identify factors diagonally, by decomposing into its simple
+ideals. Automorphisms of type $A_3$ give the standard or dual
+module, both identifications excluded here.
+
+For $A_b$ the four algebraic determinant lines put the Hodge
+group inside two special linear groups, taking positions $1,5$
+as standard and their opposites as duals. The commutant on
+$H^1$ is $K$ by Proposition~\ref{end} and the weight-one
+equivalence for abelian varieties. Over $\C$ it is four scalar
+blocks. Semisimplicity gives precisely the required irreducibility
+and inequivalence, proving the group assertion of
+Theorem~\ref{one}.
+
+For an independent list the initial $d_8=15$ has valuation one
+at five. At each later step the fresh prime is unramified in
+the preceding compositum, since the previous radical equations
+are unramified away from their discriminants. The polynomial
+$X^6-d_{b_i}$ for $r_{b_i}^{-1}$ is Eisenstein there. Hence
+\begin{equation}\label{kummer}
+ \Gal(L/K)=(\Z/6)^s,\qquad
+ e(r_{b_i})=\zeta^{2e_i}r_{b_i}.
+\end{equation}
+The field $L$ is Galois over $\Q$. Its subgroup over $L^+$
+consists of the independent sign changes. The monomials of
+exponents zero through five form a basis over $K$, so every
+automorphism of $K$ lifts fixing all positive radicals.
+
+If two members were geometrically isogenous, the conjugates
+of an isogeny under $G_K=\Gal(\overline\Q/K)$ would differ
+from it by a finite character into the target $K^\times$.
+Indeed the rational Hom space is a line over that field and
+the endomorphisms are defined over $K$. The values lie in
+$\mu_{12}$. An isogeny identifies the two $K$ actions up to an
+automorphism. On taking a four-dimensional determinant the
+twisting character has order dividing three. But by
+\eqref{action} and \eqref{kummer} the quotient of a determinant
+character of one member by any conjugate determinant character
+of another has order six. This contradiction proves
+nonisogeny. The joint commutant is $K^s$ and the same argument
+gives $\Hg(A)_\C=\SL_4^{2s}$.
+
+\subsection{Tensor operations and support}
+The special linear first fundamental theorem generates invariants
+by dual pairings and volume tensors of either orientation.
+Projectors onto embeddings are obtained by extending coefficients
+in the algebra of endomorphisms. Polarization provides the
+pairings, and \eqref{fourier} the volumes. These operations
+are algebraic on powers. More explicitly, multiplication maps
+give degree projections by interpolation, addition pulls an
+exterior power into degree-one slots and cup product returns it
+up to a nonzero factorial. Inverse polarization is provided by
+the dual isogeny and the Poincar\'e bundle. The same operations
+give contractions and embeddings into ordered tensor powers.
+All representatives can thus be taken over $L$ for the list,
+or $L_b$ for an individual member. Rational membership descends
+from scalar extension of the space spanned by these cycles.
+This finishes Theorem~\ref{one}.
+
+For a rational simple substructure of $H^d(A^m)$ let $w$ be
+its level, the largest $|p-q|$ among its types. On each
+standard block the Hodge circle exponents are $1,1,-1,-1$.
+A fundamental column of height $a=1,2,3$ has extreme exponents
+$\pm\min(a,4-a)$ and is realized in that many standard or
+dual slots. Highest vectors give the upper extreme for any
+sum of columns and the longest Weyl element gives the lower
+one. Galois conjugacy only permutes factors and dualizes
+columns. All complex constituents of the rational simple
+structure therefore have the same level. The representation
+occurs in degree $w$ on a sufficiently large power. By
+semisimplicity and base change of equivariant Hom there is
+a rational surjection from such cohomology, twisted by
+$-(d-w)/2$, onto the given structure. Composed with inclusion
+this is algebraic by the ordinary assertion on products. The
+cycle representing it projects to a closed subset of the
+target of codimension at least $(d-w)/2$, by dimension.
+This proves the generalized assertion.
+
+\subsection{Connected arithmetic monodromy}
+Fix any prime $\ell$. Enlarge the field finitely to contain
+$L$ and make the algebraic monodromy group connected. Faltings's
+semisimplicity and homomorphism theorems \cite{Fal} give
+reductivity and commutant $K^s\otimes\Q_\ell$. Extend scalars
+to an algebraic closure and let $\nu$ be the polarization
+multiplier on $H^1$. The algebraic determinant classes are
+fixed after twist, hence $\det G_i=\nu^2$ on each standard
+block. Opposite blocks act by $\nu G_i^{-t}$. On the connected
+centre every block acts by a scalar $z_i$ satisfying
+$z_i^4=\nu^2$, so $z_i^2=\nu$ and all $z_i$ agree by
+connectedness. Irreducibility and inequivalence therefore
+persist on the derived group. The preceding small-rank
+argument gives the full product on the derived group.
+
+The multiplier has infinite image. Thus the identity component
+over algebraically closed coefficients is
+\begin{equation}\label{arith}
+ \left\{((G_i)_{1\le i\le 2s},\nu)\in
+   \GL_4^{2s}\times\G_m:\ \det G_i=\nu^2\ \text{for every }i\right\}.
+\end{equation}
+This group is connected of dimension $30s+1$, covered by the
+special linear factors and a common scalar. It is also the
+scalar extension of the Mumford--Tate group in the comparison
+marking, by the same decomposition using $K$, the volume
+tensors and the polarization. The argument applies separately
+at every $\ell$.
+
+\section{Descent and intersection ranks}
+Let $\Delta=\Gal(L/\Q)$ and put
+$H=\Gal(LF/F)\subset\Delta$ by restriction. On
+$V_m=\bigoplus_p\Hdg^p(A^m)$ take the linear action obtained
+by conjugating cycles, with the Tate twist understood.
+This action is well defined since a relation between cycle
+classes can be checked in algebraic de Rham cohomology and
+then conjugated. All generators are defined over $L$.
+
+\begin{proof}[Proof of the rank identities in Theorem~\ref{rank}]
+By \eqref{arith} the connected invariants in each twisted
+degree are exactly the corresponding Hodge classes after
+extension of scalars. Passing to the absolute Galois group of
+$F$ takes the further invariants under $H$, by cycle comparison.
+An $H$-fixed rational class represented over $L$ is represented
+over $F$ by taking the trace from $LF$ divided by $[LF:F]$.
+Conversely every such representative has fixed class. Poincar\'e
+duality is perfect on complementary Hodge classes by reductivity,
+and remains perfect after taking $H$-invariants by averaging a
+dual vector. Taking representatives for bases proves all three
+rank identities.
+\end{proof}
+
+In fact the smallest field of connected monodromy is $L$ at
+each $\ell$. Connectedness forces trivial action on the
+determinants, which detect $\Delta$ faithfully by
+\eqref{action}. Over $L$ the entire image preserves the
+marking by $K^s$, the twisted volumes and the polarization up
+to similitude. These equations already cut out \eqref{arith}.
+
+\subsection{Determinant weights}
+For one standard block $U$ and its dual write $b_m(a)$ for the
+multiplicity of $\det^a$ in the full exterior algebra of $m$
+copies of $U\oplus U^\vee$. As an ungraded $\GL(U)$-module
+this algebra is
+$\det^{-m}\otimes\bigwedge^\bullet(U\otimes\C^{2m})$.
+The exterior Cauchy formula selects the rectangle $(m+a)^4$
+on the four-dimensional side and its transpose on the other.
+The hook formula gives, for $-m\le a\le m$,
+\begin{equation}\label{hook}
+ b_m(a)=\prod_{i=1}^{m+a}\prod_{j=1}^4
+ \frac{2m-i+j}{m+a-i+5-j},\qquad
+ \mathcal B_m(z)=\sum_{a=-m}^m b_m(a)z^a.
+\end{equation}
+It follows that $h_m=\mathcal B_m(1)^{2s}$. Indeed these
+are all the special linear invariants, and only even degrees
+contribute since the group contains $-1$.
+
+Suppose $F\supset K$, so $H\subset(\Z/6)^s$. Let $a_i,c_i$
+be the two exponents at $1,5$ for member $i$. Their generating
+volumes transform under $e\in H$ by $\zeta^{-2e_i}$ and
+$\zeta^{2e_i}$ respectively, by \eqref{action}. Thus
+\begin{equation}\label{sumrank}
+ R_m(F)=
+ \sum_{\substack{-m\le a_i,c_i\le m\\
+  \sum_i e_i(a_i-c_i)\equiv0\bmod 6\ \ (\forall e\in H)}}
+       \prod_{i=1}^s b_m(a_i)b_m(c_i).
+\end{equation}
+Products of geometric divisors span just the weight-zero
+part, of dimension $b_m(0)^{2s}$. This follows in both
+directions from the general linear invariant theorem, since
+each pairing is a divisor tensor. Those classes have
+representatives over $K$. Moreover
+\[
+ \frac{b_m(a+1)}{b_m(a)}
+      =\prod_{j=1}^4\frac{m-a+j-1}{m+a+j}.
+\]
+Each fixed term is asymptotic to the central term. By summing
+over arbitrarily long fixed intervals we get
+$b_m(0)/\mathcal B_m(1)\to0$.
+
+For each member the two imaginary quadratic subfields
+$\Q(i)$ and $\Q(\sqrt{-3})$ of $K$ give degree-eight Weil
+volumes. One orientation uses positions $1,5$ and the other
+pair of positions is $1,7$, giving respectively weights
+$(1,1)$ and $(1,-1)$. Their Hodge types are balanced.
+They are products of the degree-four volumes, so their rational
+spaces have representatives over $K$ and $L^+$ respectively,
+by averaging. With opposite orientations, pairings and
+endomorphisms they generate exactly the weights
+\begin{equation}\label{parity}
+                 a_i\equiv c_i\pmod2\quad(1\le i\le s).
+\end{equation}
+Indeed this is the lattice spanned by the two weights. Realize
+a lattice expression in ordered tensor slots and contract any
+surplus opposite volumes in full, using their nonzero pairing.
+This gives the minimal volume monomial of that weight. In any
+other monomial each extra pair of opposite volumes is a
+determinant of pairings. Permutations and projection back to
+exterior powers now give every tensor of the prescribed weight
+by the special linear invariant theorem. Formula \eqref{sumrank}
+identifies precisely this space with the one over $L^+$.
+
+For $b=8$ formulas \eqref{hook} and \eqref{sumrank} give
+\[
+\begin{array}{c|r|r|r|r}
+m&\text{divisor products}&R_m(K)&R_m(L^+)&R_m(L)=h_m\\ \hline
+1&25&27&29&49\\
+2&11025&13477&16349&31329\\
+3&16941456&23196604&31540324&62378404
+\end{array}
+\]
+In this case the ratio at every finite power satisfies
+\[
+ \frac{R_m(L^+)}{h_m}
+   =\frac12\left(1+\frac{\mathcal B_m(-1)^2}
+                            {\mathcal B_m(1)^2}\right)>\frac12.
+\]
+In fact the trace of the scalar $e^{\pi i/4}$ on the special
+linear invariants for one pair gives
+\[
+ \mathcal B_m(-1)=
+ \int_{\mathrm{SU}(4)}|\det(1+e^{\pi i/4}g)|^{2m}\,dg>0
+\]
+by projection using Haar probability. The integrand is positive
+near the identity.
+
+\subsection{Any number field and a fixed codimension}
+On the direct sum of standards and duals write
+$G=\mathrm{SU}(4)^{2s}$. For each $\sigma\in\Delta$ we specify
+a unitary symplectic representative $h_\sigma$ up to right
+multiplication by $G$. Choose symplectically dual bases in
+each pair. After one common rescaling we may take the volumes
+of these bases to be the prescribed $B_j$, since the pairing
+of opposite volumes is the same in every block by the
+proof of Proposition~\ref{planesprop}. Use the alternating form on the
+primitive summand inherited from the curve.
+
+For $e$ in \eqref{kummer} use unitary matrices of determinants
+$\zeta^{-2e_i},\zeta^{2e_i}$ on the two positive positions and
+inverse transposes on the opposite ones. For the lift of $5$
+fixing the radicals interchange the positive positions and
+their duals. For the analogous lift of $-1$ use
+$(x,y)\mapsto(-y,x)$ on each standard and dual pair. Compose
+these choices for the remaining elements. They act correctly
+on the generating invariant tensors. Indeed conjugating
+$\tau$ to $\tau^t$ permutes the embedding projectors by
+$t^{-1}=t$ modulo twelve, and \eqref{fourier} gives this same
+permutation for the lifted action on volumes. The minus sign
+disappears in degree four, and the polarization is rational.
+
+\begin{proof}[Proof of \eqref{limit}]
+Taking the trace first after compact projection, then after
+finite averaging, gives
+\begin{equation}\label{integral}
+ R_{m,p}(F)=[z^{2p}]\frac1{|H|}\sum_{\sigma\in H}
+            \int_G\det(1+zh_\sigma g)^m\,dg .
+\end{equation}
+Indeed the determinant is the graded trace on the exterior
+algebra. For the total put $z=1$. For $\sigma\ne1$ the coset
+$h_\sigma G$ omits the identity by faithfulness on volumes.
+On the unitary group $|\det(1+T)|\le 2^{16s}$ with equality
+only at the identity. Compactness gives a bound $c<2^{16s}$
+on the union of all nonidentity cosets. On $G$ the determinant
+is nonnegative by reciprocal pairing of eigenvalues and
+exceeds some $c'>c$ in a fixed neighbourhood of the identity.
+The identity integral is $h_m$ and dominates a positive
+constant times $(c')^m$. All remaining terms divided by $h_m$
+are $O((c/c')^m)$. This finishes Theorem~\ref{rank}.
+\end{proof}
+
+For example $R_{1,p}(\Q)$ for $b=8$ in increasing codimension
+is
+\[
+                        1,\ 1,\ 2,\ 2,\ 4,\ 2,\ 2,\ 1,\ 1.
+\]
+The twenty-five pairing monomials over $K$ have exponents
+$0\le i,j\le4$. The lift of $5$ interchanges them by swapping
+$i,j$ and the lift of $-1$ preserves each. The two remaining
+directions over $K$, $B_1 B_5$ and its opposite, give one
+further invariant in the middle degree.
+
+\subsection{Allowing auxiliary abelian varieties}
+The parity phenomenon also gives a restriction on possible
+sources of Hodge tensors. For related questions about integral
+character lattices in the CM case see \cite{Ridge}.
+
+\begin{theorem}\label{inputs}
+Allow arbitrary auxiliary complex abelian varieties. Use the
+following tensors as inputs.
+\begin{enumerate}
+\item Divisors, Hodge homomorphisms on degree one, polarizations
+and inverse polarizations.
+\item All Hodge classes in $\bigwedge_E^{\dim_E W}W$ for
+rational degree-one summands $W$ with a field action
+$E\subset\End_{\rm HS}(W)$, provided $E$ contains no copy of $K$.
+\item All Hodge classes on abelian varieties with no simple
+isogeny factor common to $A$.
+\end{enumerate}
+Close under linear combinations, tensor products, permutations,
+contractions, K\"unneth operations and pullback and pushforward
+by homomorphisms. On $A^m$ the resulting space is exactly
+\eqref{parity}, of dimension $R_m(L^+)$.
+\end{theorem}
+\begin{proof}
+Only finitely many varieties enter any operation. In their
+combined degree one split off the isotypic summands. Fix $i$.
+On each positive position of the $A_{b_i}$-part use a diagonal
+reflection of determinant $-1$ on the four-dimensional factor,
+and the inverse transpose on the dual. Act trivially on
+multiplicities and on the other isogeny types. This complex
+linear operator $J_i$ preserves a product polarization and
+commutes with every Hodge endomorphism, since these act by
+multiplicity matrices over $K$ on that part. All other
+pairings are obtained using this polarization and degree-one
+maps. Thus $J_i$ fixes inputs of the first and third kinds and
+commutes with the indicated operations, including duality.
+
+On the $i$th isotypic part of $W$ the central $K$ action
+commutes with $E$. Fix an embedding $\eta$ of $E$ and let
+$n_{j,\eta}$ denote the multiplicity at $j\in J$ in $W_\eta$
+on this part. The two rational field actions imply equality of
+multiplicities along the orbits on $J$ over $\eta(E)$.
+Each orbit has size $[K:K\cap\eta(E)]$, either two or four
+since $K/\Q$ is biquadratic. Consequently
+$\det(J_i|W_\eta)=(-1)^{\sum_j n_{j,\eta}}=1$.
+This fixes each volume line of the second kind. On target
+weight spaces $J_i$ acts by $(-1)^{a_i+c_i}$. This proves
+necessity. The two imaginary quadratic constructions above
+already attain the bound.
+\end{proof}
+
+\subsection{Different fields on the two sides}
+Write $R_m(F,F')$ for the analogous total rank obtained with
+rows over $F$ and complementary columns over $F'$. Denote the
+two restriction images in $\Delta$ by $H,H'$ and their
+averaging operators by $e_H,e_{H'}$.
+
+\begin{proposition}\label{mixed}
+One has
+\[
+ \lim_{m\to\infty}\frac{R_m(F,F')}{h_m}
+    =\frac{\rk(e_{H'}e_H\mid\Q[\Delta])}{|\Delta|}.
+\]
+If both fields contain $K$, then
+$R_m(F,F')=R_m(F\cap F')$ at every power.
+\end{proposition}
+\begin{proof}
+By the perfect pairing on $V_m$ and self-adjointness of the
+averages the desired rank is that of $e_{H'}e_H$ on $V_m$.
+The coset estimate after \eqref{integral} gives
+$\Tr(\sigma|V_m)/h_m\to0$ for every nonidentity element.
+Character orthogonality gives limiting multiplicity
+$\dim W/|\Delta|$ for each complex irreducible $W$ after
+division by $h_m$. Computing rank on each isotypic part gives
+the formula. In the regular representation one can equivalently
+take the matrix of cardinalities $|Hx\cap H'y|$ over the two
+coset sets. When $H,H'$ commute the product of the averages
+is the average over their generated group, with fixed field
+$L\cap F\cap F'$. This applies over $K$ by \eqref{kummer}.
+\end{proof}
+
+For $b=8$ write $\rho(r_b)=\zeta^2 r_b$ over $K$ and let
+$j$ be complex conjugation. Take $F=L^{\langle j\rangle}$
+and $F'=L^{\langle\rho j\rangle}$. The two reflections generate
+a dihedral subgroup of order twelve fixing $\Q(\sqrt3)$.
+In its regular representation the $j$-fixed space has dimension
+six. The kernel there of averaging by the other reflection is
+given by $jx=x$, $\rho x=-x$, hence is a single copy of a
+one-dimensional character. The two-field limit is $5/12$,
+whereas the limit over the intersection field is $1/12$.
+
+\section{Normalized minors and the comparison field}\label{periods}
+Write $P$ for the de Rham to Betti comparison on $H^1(A)$
+in rational bases, and $\mathcal P$ for the field over $\Q$
+generated by its entries. We use the convention that an
+algebraic de Rham cycle class of codimension $p$ maps to
+$T^p$ times its Betti class, where $T=2\pi i$.
+The rational polarization gives $T\in\mathcal P$ by exterior
+square comparison. The Betti matrix of the root action on
+each member is rational. Conjugating by comparison puts the
+entries of its de Rham matrix in $\mathcal P$. These entries
+lie in $K$ and generate $K$, since an automorphism indexed by
+$t$ sends the matrix to its $t$th power and the action is
+faithful. Thus $K\subset\mathcal P$.
+
+\begin{proposition}\label{minors}
+In $K$-bases adapted to the embeddings, write $P_{i,j}$ for
+the four-dimensional comparison block of member $i$ at $j$.
+Then
+\begin{equation}\label{minor}
+ \frac{\det P_{i,j}}{T^2}\in K^\times r_{b_i}^{\,j}
+       \quad(j=1,5,7,11),\qquad L\subset\mathcal P .
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the chosen Betti volume basis $B_j$ has a nonzero
+coefficient in $K$. The corresponding de Rham cycle has
+coefficient $\eta_j\in L_{b_i}^\times$ in its volume basis.
+An automorphism over $K$ taking $r_{b_i}$ to $\zeta^c r_{b_i}$
+multiplies $\eta_j$ by $\zeta^{-jc}$ by \eqref{action}.
+Thus $\eta_j r_{b_i}^{\,j}\in K^\times$. Comparison gives
+\eqref{minor}, with the inclusion following from $j=1$.
+\end{proof}
+
+For the step from Proposition~\ref{minors} to Theorem~\ref{field}
+we use the period orbit theorem \cite[Thm.~7.3]{Per}.
+For the broader question of transcendence degrees for
+one-motives see Long and Le Blanc \cite{LL}.
+
+\begin{theorem}\label{field}
+The full comparison field $\mathcal P$ is purely transcendental
+over $L$ of transcendence degree $30s+1$. In particular
+$\mathcal P\cap\overline\Q=L$. For $P_{2p}$ induced on degree
+$2p$ of $A^m$, the rational Betti vectors satisfying
+\begin{equation}\label{coordinates}
+             T^p P_{2p}^{-1}x\in H^{2p}_{\rm dR}(A^m/F)
+\end{equation}
+are precisely the classes of rational cycles defined over $F$.
+Their dimension is $R_{m,p}(F)$.
+\end{theorem}
+\begin{proof}
+Use the compatible presentation of \cite[Sec.~8.1]{Per} with
+the entire degree-one cohomology of the smooth projective $A$
+over a number field, in all three realizations. The Betti
+marking is rational and the de Rham basis algebraic. The
+inverse comparison point in that theorem is our $P$. The
+dimension bound of \cite[Thm.~7.3]{Per} and \eqref{arith} at
+$\ell=2$ give
+\[
+             \operatorname{trdeg}_{\Q}\mathcal P\ge30s+1.
+\]
+From each block $j=1,5$ retain fifteen entries, deleting one
+with nonzero cofactor. The deleted entry is recovered rationally
+from \eqref{minor} over $L(T)$. The opposite blocks are
+determined by polarization duality and $T$, since the pairing
+matrices on both sides are over $K$. Thus the $30s$ retained
+entries and $T$ generate $\mathcal P$ over $L$. The bound
+forces their algebraic independence, proving both field
+assertions.
+
+If \eqref{coordinates} holds, fix its algebraic right-hand
+vector. The resulting equations persist on the left translate
+$G_2^\circ(\C)P$ by the orbit assertion of the same theorem,
+where $G_2^\circ$ is given by \eqref{arith} in the Betti
+marking. Indeed one clears inverse determinants and expresses
+$T$ as a quadratic polynomial by taking a nonzero polarization
+coordinate. Under left multiplication by $g$ this polynomial
+acquires the factor $\nu(g)$. It follows that
+$g_{2p}x=\nu(g)^p x$. Thus $x$ is a Hodge class and has a
+cycle representative over $L$. Its normalized de Rham vector
+is fixed over $F$ precisely when conjugating that cycle over
+$F$ preserves its class, by injectivity of comparison. The
+trace argument in Section~5 supplies a representative over
+$F$. The reverse implication is cycle comparison.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{CLV} V. Cantoral-Farf\'an, D. Lombardo and J. Voight,
+\emph{Monodromy groups of Jacobians with definite quaternionic
+multiplication}, \arxiv{2303.00804}.
+
+\bibitem{Fal} G. Faltings,
+\emph{Endlichkeitss\"atze f\"ur abelsche Variet\"aten \"uber Zahlk\"orpern},
+Invent. Math. 73 (1983), 349--366, \doi{10.1007/BF01388432}.
+Erratum, ibid. 75 (1984), 381.
+
+\bibitem{Ridge} lelong\_ridge,
+\href{https://rstation.ai/problems/hodge_conjecture/papers/6}{\emph{The reach of imaginary-quadratic Weil classes: a Lefschetz barrier for degenerate products of CM abelian varieties}},
+rStation 6, v3 (2026).
+
+\bibitem{Li33} H. Li,
+\href{https://rstation.ai/problems/hodge_conjecture/papers/20/v2}{\emph{A small-diagonal transfer from a degree-33 Fermat character to the quartic-CM determinant of a Prym eightfold, and the Hodge conjecture for its powers under explicit quotient hypotheses}},
+rStation 20, v2 (2026).
+
+\bibitem{LiBal} H. Li,
+\href{https://rstation.ai/problems/hodge_conjecture/papers/38}{\emph{Balanced cyclic Prym families and the generalized Hodge conjecture for all powers}},
+rStation 38, v7 (2026).
+
+\bibitem{LL} C. D. Long and A.-A. Le Blanc,
+\href{https://hexagonmath.org/2612.01652v1}{\emph{The Grothendieck--Andr\'e period conjecture for arbitrary 1-motives}},
+Hexagon 2612.01652v1 (2026).
+
+\bibitem{Per} OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
+December 2026, Thm.~7.3, p.~41.
+
+\bibitem{Sch} C. Schoen,
+\href{https://www.numdam.org/item/CM_1988__65_1_3_0/}{\emph{Hodge classes on self-products of a variety with an automorphism}},
+Compositio Math. 65 (1988), 3--32.
+\end{thebibliography}
+\end{document}
