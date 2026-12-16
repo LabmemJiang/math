@@ -1,0 +1,374 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\AJ}{\operatorname{AJ}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Torsion in Abel--Jacobi kernels]{Torsion in Abel--Jacobi Kernels of Fourfolds over the Rationals}
+\author{Kenan Jiang}
+\date{December 16, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Torsion in Abel-Jacobi Kernels of Fourfolds over the Rationals}}
+\begin{document}
+\begin{abstract}
+For each $n\ge2$ we give a smooth projective threefold over the
+rationals and a curve on it. By varying a second curve we obtain
+fourfolds carrying arbitrarily many independent cycles of order
+$n$ in the complex Abel--Jacobi kernel. The cycles are defined
+over the rationals and detected by the Walker lift. A single
+finite extension for each $n$ kills their continuous cycle classes
+at all primes. The construction uses a degree obstruction on a
+bad fibre, read one coefficient at a time by residues on the
+auxiliary curve.
+\end{abstract}
+\maketitle
+
+\section{The construction}
+Write $\CH^p$ for integral Chow groups and use the subscript
+$\mathrm{alg}$ for algebraic equivalence to zero. We use
+$J^5(Y)=J(H^5(Y,\Z(3)))$ for the intermediate Jacobian.
+
+\begin{theorem}\label{main}
+For every integer $n\ge2$ there are a smooth projective threefold
+$X/\Q$, a smooth curve $B\subset X$ and a number field $L$ with
+the following property. For each $h\ge1$ there is a smooth
+projective curve $C_h/\Q$ with rational points $P_1,\ldots,P_h,
+P_\infty$ such that on $Y_h=X\times C_h$ the cycles
+\[
+ z_i=B\times(P_i-P_\infty)
+\]
+are killed by $n$ over $\Q$ and induce an injection
+\[
+ (\Z/n)^h\hookrightarrow
+ \ker\left(\AJ:\CH^3(Y_{h,\C})_{\rm alg}\longrightarrow
+                              J^5(Y_{h,\C})\right).
+\]
+All varieties in this statement are geometrically integral, and
+the Betti cohomology of $Y_h$ is torsion-free. The Walker lift
+is injective on this subgroup. For every prime $\ell$ the images
+of the $z_i$ in $H^6_{\rm cont}(Y_{h,L},\Z_\ell(3))$ vanish.
+\end{theorem}
+
+In particular the same cycles generate $(\Z/n)^h$ in the Chow
+groups over $\Q$ and $\overline\Q$. Every finite abelian group
+embeds in a group of this form. The ordinary Abel--Jacobi map
+to its algebraic image cannot be universal among regular
+homomorphisms in these examples.
+
+Ottem and Suzuki \cite[Thm.~1.1 and Cor.~1.2]{OS} obtained
+nonuniversality in codimension three using a pencil of Enriques
+surfaces and an elliptic factor. We use the regular lift and
+curve functoriality of \cite{Suz}. Scavia and Suzuki
+\cite[Thm.~1.4 and Sec.~5]{SS} give examples of noninjectivity
+for continuous cycle classes over number fields and discuss
+external products. Here the exponent and the number of generators
+can be prescribed separately. The same threefold and the same
+extension $L$ work for every number of generators at fixed $n$.
+
+\section{A degree obstruction in a smooth ambient space}
+Fix an odd prime $p\nmid n$. In $M=\PP^1\times\PP^5$ use
+coordinates $[t_0:t_1]$, $[u_0:v_0:u_1:v_1:u_2:v_2]$ and put
+\[
+ G_i=t_0^nu_i^n-t_1t_0^{n-1}v_i^n,\qquad
+ D=\PP^1\times\PP\langle u_0,v_0\rangle .
+\]
+Choose three integral forms $F_i$ of bidegree $(n,n)$ reducing
+modulo $p$ to a common nonzero multiple of $G_i$. Require
+$F_1|_D=F_2|_D=0$, and require $X=V(F_0,F_1,F_2)$ and
+$B=V_D(F_0)$ to be smooth of expected dimensions over $\Q$.
+We give explicit forms in Section~\ref{explicit}.
+
+The complete intersections are geometrically connected by
+ampleness. Write $a,b$ for the two hyperplane classes.
+Integral weak Lefschetz in homology and duality give
+\[
+ H^4(X_\C,\Z)\simeq\Z^2,\qquad
+ \xi\longmapsto\left(\int_X a\xi,\int_X b\xi\right).
+\]
+All integral cohomology is free, using the universal coefficient
+theorem in the middle degree and $H_2(X_\C,\Z)=\Z^2$.
+Let $\epsilon,\delta$ be the two basis vectors and
+$\gamma=\epsilon+\delta$. The bidegree on $D$ gives
+\begin{equation}\label{gamma}
+                   [B]=n\gamma,\qquad \int_X a\gamma=1.
+\end{equation}
+
+\begin{lemma}\label{degree}
+Every curve in the geometric fibre $X_0=V(G_0,G_1,G_2)$
+has $a$-degree divisible by $n$. The same holds on $X_\C$.
+\end{lemma}
+\begin{proof}
+On a component dominating the line, put $t=t_1/t_0$.
+At least one $v_i$ is nonzero generically. Thus $u_i/v_i$ is an
+$n$th root of $t$ and generates an extension of degree $n$
+over $\overline{\F}_p(t)$ by the valuation at zero. Vertical
+components have degree zero. A complex curve can first be
+replaced by an algebraic point on the same Hilbert component
+preserving both degrees, then specialized above $p$ by taking
+its flat closure in $M$. The fundamental cycle preserves the
+degree and is contained in $X_0$ by flatness. This uses no
+regularity of the entire special zero set.
+\end{proof}
+
+One may additionally prescribe the line
+$R=\{[1:0]\}\times\PP\langle v_1,v_2\rangle$ in $X$.
+Then $[R]=\delta$ and the full cycle image is
+$n\Z\epsilon\oplus\Z\delta$ by Lemma~\ref{degree}.
+Here is an existence argument for this alternative.
+The first linear system through $R$ is free off $R$ and restricts
+to the complete system on $D$. The other two systems through
+$D\cup R$ are free elsewhere by products of linear forms.
+Bertini applies outside $D\cup R$ and on $D$ for the first
+equation. Along $B$ the other two normal rows on the four normal
+directions to $D$ are arbitrary, by multiplying a normal coordinate
+by a nonvanishing power of $u_0$ or $v_0$ and a base monomial.
+Along $R$ all three normal rows on five normal directions are
+arbitrary, using powers of $v_1$ or $v_2$ and $t_1t_0^{n-1}$
+for the base derivative. In each case rank drop has codimension
+three, greater than the curve dimension. The allowed congruence
+class is Zariski dense in this linear space since the $G_i$
+satisfy the incidences. The explicit system below needs only
+\eqref{gamma} and Lemma~\ref{degree}.
+
+\section{Reading the coefficients on a curve}
+Choose a positive integer $s$ with $p^s>h+1$.
+Take the smooth projective model of
+\begin{equation}\label{curve}
+ y^n=x\prod_{i=1}^h\prod_{j=0}^{n-1}(x-i-jp^{s+1}).
+\end{equation}
+The roots are distinct and simple. The equation is geometrically
+irreducible by a simple zero, and the $nh+1$ finite zeros and
+infinity are totally ramified. The genus is $nh(n-1)/2$.
+The points above $i$ and infinity are rational and
+$\operatorname{div}(x-i)=n(P_i-P_\infty)$. Write
+$\eta_i\in H^1(C_{h,\C},\Z/n(1))$ for their Kummer classes.
+
+We detail the specialization used with finite coefficients.
+In this section $\Lambda=\Z/n$, and we suppress constant twists
+after adjoining roots of unity. Let $\mathcal M$ be a smooth
+projective model over a discrete valuation ring of residue
+characteristic $p$ and characteristic zero fraction field.
+Use geometric fibres and write $k$ for the algebraically closed
+residue field. Let $\mathcal X\subset\mathcal M$ be any closed
+subscheme. Consider a class of the form
+$\sum_i A_i\boxtimes\eta_i$ on the generic ambient variety
+times \eqref{curve}, supported on a closed set $Z$ of codimension
+at least $r$ inside the ambient product, with
+$Z\subset\mathcal X_{\bar\eta}\times C_h$.
+
+\begin{lemma}\label{read}
+For each $l=1,\ldots,h$, $\operatorname{sp}(A_l)$ has support
+of codimension at least $r$ in $\mathcal M_k$ contained in
+$\mathcal X_k$. One may take a union of limits of generic fibres
+over the curve of the horizontal components of $Z$.
+\end{lemma}
+\begin{proof}
+Work over a complete field with algebraically closed residue field
+after unramified extension and completion. Normalize $v(p)=1$.
+Finite extensions of constants are allowed. Smooth proper base
+change gives total-space lifts of the $A_i$ over the strictly
+henselian trait. The data and the vanishing on the complement
+descend after finite extension by continuity of finite-coefficient
+cohomology. At the curve generic point the $\eta_i$ are
+represented by the functions $x-i$.
+
+Set $z=x-l$. On $s<v(z)<s+1$ exactly $n$ roots lie in the
+inner cluster and all others lie outside. Each inner factor is
+$z$ times a principal unit, each outer one a constant times a
+principal unit. Taking binomial series for their $n$th roots
+splits the cover on this annulus after adjoining a constant root.
+Fix a branch. For each horizontal component use homogeneous
+coordinates of its generic fibre in the appropriate relative
+Hilbert scheme embedded in projective space. On a smaller closed
+annulus, numerators and denominators of the finitely many nonzero
+coordinates have finitely many candidate lowest Laurent terms,
+by uniform convergence. The values of these terms are affine in
+$v(z)$ with integral slopes. Avoiding finitely many crossings
+makes each leading term unique and forces all minimal coordinates
+in any one projective tuple to have the same slope.
+
+Choose a rational value $\theta$ there and $c$ with $v(c)=\theta$.
+Use the Gauss valuation in $t=z/c$ on the chosen branch.
+Substitution of the series into the completed Gauss field gives
+a discrete valuation of the curve function field with residue
+field $k(t)$, since this already holds for the rational subfield.
+The minimal coordinates reduce, after common scaling, to scalar
+multiples of the same monomial in $t$. Their projective ratios
+are constant. Thus the flat Hilbert limits descend to $k$,
+lie inside $\mathcal X_k$ and have the original fibre dimensions.
+Let $S$ be the union of their supports. Components vertical over
+the curve have disappeared.
+
+Over the Gauss valuation ring delete these horizontal closures
+from the smooth ambient model, leaving a smooth open with special
+fibre $(\mathcal M_k-S)_{k(t)}$. Multiply the $x-i$ by constant
+$n$th powers to make them units, extending constants if necessary.
+Their reductions are constants times $t^{\delta_{il}}$.
+The lifted sum using these units vanishes generically on the open.
+It vanishes on the special fibre too. Indeed for a total-space
+class $a$ and uniformizer $\pi$, the localization residue satisfies
+\[
+                    \partial_\pi([\pi]\cup a_\eta)=a_s .
+\]
+This follows from the residue of the uniformizer, smooth base
+change and compatibility with cup product \cite{Stacks}.
+Now use the constant open $\mathcal M_k-S$ over $k[t]_{(t)}$.
+The residue at $t=0$ of the specialized sum reads precisely
+$\operatorname{sp}(A_l)$ up to a common sign. It vanishes there,
+as required.
+\end{proof}
+
+For data over a number field a complex support can be used in
+this argument. Compare finite-coefficient Betti and \'etale
+cohomology and spread the support over a finite type parameter
+space over $\overline\Q$. On a dense open of the irreducible
+locus of definition, generic base change for the open complement
+and constructibility make the restriction kernel a locally
+constant submodule of the constant ambient cohomology. Shrink
+also for the dimensions and incidences. Taking a closed
+algebraic point transfers the vanishing to a number field.
+This argument applies to a support chosen after passing to $\C$.
+
+\section{The integral lattice}
+Write $V=H^5(Y_{h,\C},\Z)$ and $N=N^2 V$, the subgroup of
+classes vanishing off some closed set of codimension at least
+two. We retain the actual subgroup, before saturation.
+K\"unneth gives freeness of $V$ and all other integral cohomology.
+With twists suppressed we claim
+\begin{equation}\label{test}
+ \gamma\boxtimes\sum_i c_i\eta_i\in\im(N\to V/nV)
+             \quad\Longrightarrow\quad c_i=0\pmod n\quad(1\le i\le h).
+\end{equation}
+In fact it suffices that this finite-coefficient class have such
+a support. Push forward by $i:X\hookrightarrow\PP^1\times\PP^5$
+on the first factor. The degree becomes eleven and the support
+has codimension at least five. Lemma~\ref{read} puts
+$c_l\operatorname{sp}(i_*\gamma)$ on a subset of $X_0$ of
+dimension at most one in the smooth sixfold. In degree ten the
+support image is generated by the curve classes with coefficients
+in $\Lambda$. This follows by removing singularities and
+intersections of components, then applying purity on the smooth
+strata. Pair with $a$. Lemma~\ref{degree} gives zero, whereas
+smooth proper comparison in the ambient space and the projection
+formula give $c_l$ by \eqref{gamma}. This proves \eqref{test}.
+
+By Suzuki's theorem on the Walker factorization and its
+compatibility with curves \cite[Thm.~1.1 and Lemma~2.2]{Suz},
+the regular lift lands in $J(N(3))$. The correspondence
+$B\times\Delta_{C_h}$ dominates the source curve and acts on
+lattices by
+\[
+ H^1(C_h,\Z)\longrightarrow N,\qquad v\longmapsto n\gamma\boxtimes v .
+\]
+Represent the torsion point $\sum c_i(P_i-P_\infty)$ in the
+Jacobian by $v/n$ with $v$ integral. The Kummer and exponential
+sequences identify its reduction $v\bmod n$ with $\sum c_i\eta_i$
+up to sign. The Walker value is represented by
+$\gamma\boxtimes v\in N_\R$. A real vector maps to zero in the
+Jacobian of a weight $-1$ lattice precisely when it belongs to
+the lattice, since the real subspace meets $F^0$ trivially.
+Thus \eqref{test} proves injectivity. In $V$ the same vector is
+integral, so the ordinary Abel--Jacobi value is zero. The
+principal divisors in \eqref{curve} give the order bound over
+$\Q$. This also proves the asserted failure of universality.
+
+\section{One extension for all primes}
+The class of $B$ in geometric \'etale cohomology modulo $n$
+vanishes by \eqref{gamma}. By continuity it already vanishes
+in $H^4_{\rm et}(X_L,\Z/n(2))$ for a finite $L/\Q$. For
+$\ell^a\Vert n$ the multiplication triangle for continuous
+cohomology makes its $\Z_\ell$-class divisible by $\ell^a$.
+The other factor is killed by $\ell^a$ in $\Z_\ell$-cohomology.
+Their external product is zero. For $\ell\nmid n$ this follows
+directly from torsion. The extension only involves $B$ on $X$,
+so it works simultaneously for all $h$. This completes
+Theorem~\ref{main} subject to the choice of equations.
+
+\section{Equations and a smoothness certificate}\label{explicit}
+Take the least odd prime $p\nmid n$ and use the six coordinates
+\[
+ w=(u_0,u_0+u_1,u_0+u_2,v_0,v_0+v_1,v_0+v_2).
+\]
+Put
+\[
+ A=\begin{pmatrix}2&-1&0&-2&0&1\\-1&-2&3&2&2&-4\\-1&0&1&0&-1&1\end{pmatrix},
+ \quad
+ A'=\begin{pmatrix}0&0&1&2&1&2\\2&1&-3&1&-2&1\\0&2&-2&-2&2&0\end{pmatrix}.
+\]
+Let $f(z)$ be the product of the twenty maximal minors of $A+zA'$
+with increasing column order. Modulo $101$ the data are
+\[
+ \deg f=60,\quad f(0)=53,\quad [z^{60}]f=33,\quad
+                        \operatorname{Res}(f,f')=56 .
+\]
+To reproduce them, start with $1$ and for each triple of columns
+multiply by the signed sum over the six permutations, using
+coefficient convolution throughout. Take the determinant modulo
+$101$ of the $119$ by $119$ matrix with the $59$ successive right
+shifts of the descending coefficient list of $f$ followed by
+the $60$ shifts for $f'$, padding with zeros.
+
+Choose a prime $l$ avoiding the divisors of
+$np f(0)[z^{60}]f\operatorname{Res}(f,f')$.
+One can use $101$ when $101\nmid n$. Set
+\[
+ (F_i)_{i=0}^2=l(G_i)_{i=0}^2+
+      p(t_0^n A+t_1^n A')(w_1^n,\ldots,w_6^n)^t
+\]
+with column vectors. The required reduction at $p$ is immediate.
+
+Modulo $l$ each minor vanishes simply, away from zero and infinity,
+and no two vanish together, since $z=(t_1/t_0)^n$ is unramified
+there. Every pair of columns is independent. If the columns
+with $w_j\ne0$ span three dimensions, the $w$-derivatives have
+full rank. Otherwise precisely three columns are active since
+their weighted sum vanishes and no two triples are dependent
+at the same point. Their matrix $U$ has rank two with kernel
+spanned by the active powers $v=(w_j^n)$. For a left null vector
+$u$, the adjugate is proportional to $vu^t$. Simplicity of the
+determinant zero gives $u^tU'v\ne0$ in a base parameter.
+This supplies the missing derivative. Thus the projective
+Jacobian has full rank, also in characteristic zero by properness.
+
+On $D$ the last two equations vanish by the row sums in each
+block of three. Modulo $l$ the first, divided by $p$, becomes
+\[
+       (t_0^n+t_1^n)u_0^n+(-t_0^n+5t_1^n)v_0^n .
+\]
+The two coefficients divide the respective first and last
+three-column determinants, so their zeros are simple and disjoint.
+This proves smoothness of $B$ and finishes the construction.
+
+For $n=2$, $h=1$ one may use $p=3$, $l=101$, $s=1$.
+The curve is $y^2=x(x-1)(x-10)$, and
+$B\times((1,0)-P_\infty)$ has order two detected by
+\eqref{test}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{OS} J. C. Ottem and F. Suzuki, \emph{A pencil of Enriques surfaces with non-algebraic integral Hodge classes}, \arxiv{1906.08994}.
+\bibitem{SS} F. Scavia and F. Suzuki, \emph{Non-injectivity of the cycle class map in continuous $\ell$-adic cohomology}, \arxiv{2208.06713}.
+\bibitem{Suz} F. Suzuki, \emph{Factorization of the Abel--Jacobi maps}, \arxiv{2012.04802}.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/0EYU}{Tag 0EYU} and \href{https://stacks.math.columbia.edu/tag/095T}{Tag 095T}.
+\end{thebibliography}
+\end{document}

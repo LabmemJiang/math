@@ -2,7 +2,7 @@
 
 ## Arithmetic Theory of Geometric Support
 
-[ATGS series](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support) · Eight preprints on rational Hodge classes, algebraic cycles, nodal sections and degrees of support.
+[ATGS series](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support) · Twelve preprints on rational Hodge classes, algebraic cycles, nodal sections and degrees of support.
 
 | Paper | Author | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
@@ -14,11 +14,17 @@
 | [VI. Finite Matrix Criteria for Support in Arbitrary Degree](atgs-vi-support-matrices/) | Kenan Jiang | [Read](atgs-vi-support-matrices/main.pdf) | [Source](atgs-vi-support-matrices/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/VI-Support-Matrices) |
 | [VII. Growth of Support Loci and a Degree Criterion for Algebraic Cycles](atgs-vii-support-growth/) | Kenan Jiang | [Read](atgs-vii-support-growth/main.pdf) | [Source](atgs-vii-support-growth/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/VII-Support-Growth) |
 | [VIII. Rigidity in the Defining Degree and Failure of Low-Degree Detection](atgs-viii-detection-rigidity/) | Kenan Jiang | [Read](atgs-viii-detection-rigidity/main.pdf) | [Source](atgs-viii-detection-rigidity/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/VIII-Detection-Rigidity) |
+| [IX. Asymptotic Ranks of Algebraic Cycles and the Hodge Conjecture](atgs-ix-asymptotic-ranks/) | Kenan Jiang | [Read](atgs-ix-asymptotic-ranks/main.pdf) | [Source](atgs-ix-asymptotic-ranks/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/IX-Asymptotic-Ranks) |
+| [X. Recovering Geometric Support by Traces and Degeneration](atgs-x-traces-degeneration/) | Kenan Jiang | [Read](atgs-x-traces-degeneration/main.pdf) | [Source](atgs-x-traces-degeneration/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/X-Traces-and-Degeneration) |
+| [XI. Integral Supports and Multisections of Quadric Surface Bundles](atgs-xi-quadric-multisections/) | Kenan Jiang | [Read](atgs-xi-quadric-multisections/main.pdf) | [Source](atgs-xi-quadric-multisections/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/XI-Quadric-Multisections) |
+| [XII. Degree Distributions of Algebraic Cycles on Self-Products](atgs-xii-degree-distributions/) | Kenan Jiang | [Read](atgs-xii-degree-distributions/main.pdf) | [Source](atgs-xii-degree-distributions/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/XII-Degree-Distributions) |
 
 ## Algebraic geometry and Hodge theory
 
 | Paper | Authors | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
+| [Geometric Support for Cyclic Covers and Effective Tate Twists](cyclic-covers-tate-twists/) | Kenan Jiang | [Read](cyclic-covers-tate-twists/main.pdf) | [Source](cyclic-covers-tate-twists/main.tex) | [GitHub](https://github.com/LabmemJiang/cyclic-covers-tate-twists) |
+| [Torsion in Abel–Jacobi Kernels of Fourfolds over the Rationals](abel-jacobi-torsion-fourfolds/) | Kenan Jiang | [Read](abel-jacobi-torsion-fourfolds/main.pdf) | [Source](abel-jacobi-torsion-fourfolds/main.tex) | [GitHub](https://github.com/LabmemJiang/abel-jacobi-torsion-fourfolds) |
 | [Geometric Support for Gaussian Exterior Cubes and Full Kuga–Satake Correspondences](gaussian-exterior-cube/) | Kenan Jiang | [Read](gaussian-exterior-cube/main.pdf) | [Source](gaussian-exterior-cube/main.tex) | [GitHub](https://github.com/LabmemJiang/gaussian-hodge-tate/tree/main/gaussian-exterior-cube) |
 | [Tate Classes at Good Reduction of Matched Gaussian Abelian Varieties](matched-tate-classes/) | Kenan Jiang | [Read](matched-tate-classes/main.pdf) | [Source](matched-tate-classes/main.tex) | [GitHub](https://github.com/LabmemJiang/gaussian-hodge-tate/tree/main/matched-tate-classes) |
 | [Explicit Fano Fivefolds over the Rationals Violating the Integral Hodge Conjecture](integral-hodge-fano-fivefolds/) | Kenan Jiang | [Read](integral-hodge-fano-fivefolds/main.pdf) | [Source](integral-hodge-fano-fivefolds/main.tex) | [GitHub](https://github.com/LabmemJiang/integral-hodge-fano-fivefolds) |

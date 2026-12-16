@@ -1,0 +1,749 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\pr}{\mathrm{prim}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hg}{\operatorname{Hg}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Geometric Support X. Traces and degeneration]{Arithmetic Theory of Geometric Support X. Recovering Geometric Support by Traces and Degeneration}
+\author{Kenan Jiang}
+\date{December 16, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support X. Recovering Geometric Support by Traces and Degeneration}}
+\begin{document}
+\begin{abstract}
+For a smooth projective variety we recover the ranks of all its
+cycle class maps, on every power, from three dimensions of odd
+geometric coniveau. A single CM elliptic curve suffices, and a
+finite list can be given in terms of Betti numbers. We then
+recover supports themselves. From one support on a product with
+a very general complete intersection of nonnegative canonical
+degree we extract a common support for all primitive coefficients
+at a cost bounded by the degree of its general fibre. Two
+successive residues give a number field version with explicit
+elliptic curves. On powers of a very general curve a symplectic
+decomposition computes both coniveau filtrations relative to
+an arbitrary fixed variety.
+\end{abstract}
+\maketitle
+
+\section{A trace and a dimension formula}
+Let $X$ be smooth projective and geometrically integral. Over
+$\C$ use rational Betti cohomology. Over a finite field use
+geometric $\Q_\ell$-cohomology with $\ell$ invertible in the
+field, allowing finite extensions for cycles and supports. Write
+\[
+ N^r H^i(X)=\sum_{\codim S\ge r}
+ \ker\big(H^i(X)\longrightarrow H^i(X\setminus S)\big)
+\]
+for geometric coniveau, equal to the whole space for $r\le0$.
+Each finite sum is supported on the union. Write $A^p$ for the
+coefficient span of classes of codimension $p$ cycles, so
+$A^p(X)=N^pH^{2p}(X)(p)$ by purity. Put
+\[
+ C^p(X)=N^pH^{2p+1}(X)(p),\qquad
+ c_p(X)=\dim C^p(X),\qquad c_{-1}=0.
+\]
+The following computation distinguishes the image of cycles
+from the space allowed by Hodge types.
+
+\begin{theorem}\label{rank}
+There is an elliptic curve $E$, CM over $\C$ and ordinary over a
+finite extension in the finite field case, such that for all
+$Y=X^u$ and $p\ge0$, with $T=H^1(E)$,
+\begin{align}
+ (1\otimes\pi_E^1)C^p(Y\times E)&=A^p(Y)\otimes T,\label{middle}\\
+ c_p(Y\times E)-c_p(Y)-c_{p-1}(Y)&=2\dim A^p(Y).\label{count}
+\end{align}
+One curve works for all $\ell$ in the finite field case. For a
+number field model and finitely many places of good reduction
+one can use a single CM curve, after finite extension, on the
+complex fibre and at all the specified places.
+\end{theorem}
+
+Here $\pi_E^1$ subtracts from the diagonal the two projectors
+given by the origin. The proof uses the following curve
+correspondence fact, also useful when there is no separation
+of CM fields.
+
+\begin{lemma}\label{trace}
+Set $V=H^{2p}(Y)(p)$ and $B=(1\otimes\pi_E^1)C^p(Y\times E)$.
+For any elliptic curve $E$ one has $A^p(Y)\otimes T\subset B$.
+If $f:T\to B\subset V\otimes T$ is a Hodge map or a Galois
+map over a finite extension, its partial trace belongs to
+$A^p(Y)$.
+\end{lemma}
+\begin{proof}
+The inclusion is exterior product. By \cite[Prop.~1.3]{ACV},
+$C^p$ is the image of $H^1$ of a possibly disconnected smooth
+projective curve under an algebraic correspondence. Composing
+with the projector gives the same assertion for $B$. After
+defining the data over a common field, semisimplicity on the
+curve side lifts $f$ to this source. Homomorphisms of Jacobians
+realize the lift, by the weight-one Hodge equivalence or
+Tate's theorem \cite{Tate}. Composing and contracting the two
+elliptic slots by the diagonal and the degree-one projector
+represents the trace by a cycle. The assertion extends by
+scalars to the space of such maps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rank}]
+First work over $\C$. Let $H$ be the joint Hodge group of the
+cohomology of $X$ and $F$ a Galois splitting field of a maximal
+rational torus. Choose an imaginary quadratic field $K$ outside
+$F$ and a curve with CM by $K$. The joint group is
+$H\times U_K$, where $U_K$ is the norm-one torus. Indeed a
+proper connected subdirect product would give a common
+positive-dimensional quotient up to isogeny. The quadratic
+character defining the torus cannot occur in a torus quotient
+of $H$, since the latter splits over $F$.
+
+Over algebraic closure split $T$ into its two CM lines. Every
+irreducible $H$-type occurring in $B$ occurs with both signs.
+An automorphism fixing $F$ and exchanging the lines preserves
+its highest weight, and $B$ descends. If a nontrivial type
+occurs, one of its conjugates has a nonzero Hodge circle
+exponent. Otherwise the circle acts trivially on the entire
+rational sum of these isotypes, contrary to minimality of $H$.
+That exponent is even and has magnitude at least two. With the
+matching sign in $T$ we get magnitude at least three, impossible
+for an effective weight-one structure. Thus $B\subset
+V^H\otimes T$. On either line a vector $v\otimes e$ in $B$
+defines an equivariant map taking $e$ to that vector and killing
+the other line. Lemma~\ref{trace} puts $v$ in the scalar
+extension of $A^p(Y)$. Descent gives \eqref{middle}. Stopping
+before the trace shows that the largest rational effective
+weight-one substructure of $V\otimes T$ is $\Hdg^p(Y)\otimes T$.
+The dimension lost on imposing actual support is therefore
+$2(\dim\Hdg^p(Y)-\dim A^p(Y))$.
+
+Over a finite field of characteristic $p_0$, use for $F$ the
+joint splitting field of the Frobenius polynomials of $X$,
+independent of $\ell$. Choose $K$ outside $F$ in which $p_0$
+splits. An ordinary curve with endomorphism algebra $K$ exists
+over a finite extension, by taking a generator of a principal
+power of a prime over $p_0$ as Weil number \cite{Honda}. Write
+$Q$ for the field size after extension. The eigenvalues
+$\pi,\bar\pi$ on $T$ have valuations $0,v(Q)$ in opposite order
+at the two primes, so their ratio is never torsion.
+
+Every eigenvalue $\alpha$ on $V$ belongs to $F$, has complex
+absolute values one and is a unit away from $p_0$. Unless it
+is a root of unity, Kronecker's theorem gives a place over
+$p_0$ with $v(\alpha)<0$. For either elliptic eigenvalue
+$\beta$, this place extends to $FK$ with $v(\beta)=0$ by
+splitting and disjointness. Hence $\alpha\beta$ cannot occur
+in $B$, a semisimple image of curve cohomology with integral
+eigenvalues. In each remaining generalized eigenspace tensored
+with one elliptic line, only actual eigenvectors can occur in
+$B$. Taking a common power now makes the first factors fixed
+and keeps the elliptic lines distinct. The line-by-line trace
+argument applies over $\overline{\Q}_\ell$, giving
+\eqref{middle} without semisimplicity on $V$.
+
+The outside projections give $C^p(Y)$ and $C^{p-1}(Y)$ by
+restriction at the origin and integration over the curve,
+with inverse exterior products. These operations respect the
+indicated coniveau shifts, also directly by the curve image
+description and composition of correspondences. This proves
+\eqref{count}. For simultaneous choice use the compositum of
+the splitting fields. Prescribe splitting at all specified
+rational primes and use potential good reduction and ordinary
+reduction at split primes for the chosen CM curve \cite{CM}.
+\end{proof}
+
+\begin{corollary}\label{list}
+Given bounds $b_i$ for the Betti numbers, put
+$h=\sum_i v_2(b_i!)$. For $t$ specified places use
+$1+(t+1)h$ different primes $s$ congruent to $-1$ modulo
+$8\prod_{p_0\ {\rm odd}}p_0$, the product over their odd
+residue characteristics. Choose an elliptic curve for each
+CM field $\Q(\sqrt{-s})$. On each fibre the minimum of the
+left side of \eqref{count} over this list is $2\dim A^p(Y)$.
+For a single complex or finite field fibre $1+h$ curves suffice,
+with the same splitting prescription when applicable.
+\end{corollary}
+\begin{proof}
+The weights on the graded pieces generate the character lattice
+of the torus by faithfulness. The Galois group of its splitting
+field acts faithfully on the separate weight sets, so the
+two-part of its order divides $2^h$. The Frobenius roots give
+the same bound at each place. The square classes of the $-s$
+are independent by valuations, hence some field escapes the
+compositum. For every other curve the exterior product still
+gives the lower bound.
+\end{proof}
+
+\section{Recovering a common support}
+Fix an embedding of $X$ and let $\deg_\Sigma$ add the degrees
+of all reduced irreducible components, including those of
+different dimensions. For $Z\subset X\times Y$ let
+$d_{\rm hor}(Z)=\deg_\Sigma Z_y$ for general $y$. In the rest
+of the paper the ground field is $\C$ unless otherwise stated.
+For a middle summand $P\subset H^m(Y)$ with specified projection
+define $U_Z^i(P)$ by taking the span of all contractions in $P$
+of the $H^i(X)\otimes P$ projections of
+\[
+ \ker\big(H^{i+m}(X\times Y)\longrightarrow
+ H^{i+m}((X\times Y)\setminus Z)\big).
+\]
+
+\begin{theorem}\label{very}
+Take $Y$ very general in either of the following families.
+\begin{enumerate}
+\item Smooth complete intersections of dimension $m\ge1$ in
+$\PP^{m+c}$ of degrees $d_j\ge2$ with $\sum d_j\ge m+c+1$.
+Take $P=H^m(Y)_{\pr}$, with the ambient powers removed.
+\item Hyperelliptic curves of genus $g\ge1$, including elliptic
+curves. Take $P=H^1(Y)$.
+\end{enumerate}
+For every closed $Z$ of codimension at least $r$ there is a
+closed $S\subset X$ such that
+\begin{equation}\label{one}
+ \codim S\ge r,\quad \deg_\Sigma S\le d_{\rm hor}(Z),\quad
+ U_Z^i(P)|_{X\setminus S}=0
+\end{equation}
+for every $i$. In particular, writing $p_Y$ for the indicated
+projector,
+\[
+ (1\otimes p_Y) N^r H^{i+m}(X\times Y)=N^rH^i(X)\otimes P.
+\]
+For the curves the last equality holds also over $\Z$ and
+$\Z/n$. For all integral or finite coefficients at once the
+common support bound in \eqref{one} can be replaced by
+$2g\,d_{\rm hor}(Z)$.
+\end{theorem}
+
+We give the local construction and then explain why a single
+limit suffices over $\Q$. A very general choice throughout can
+accommodate countably many fixed varieties $X$.
+
+\subsection{Transporting a marked support}
+In the smooth parameter base mark the components of $Z$ by
+relative Hilbert schemes. There are countably many finite
+lists of polynomials. Stratify each parameter scheme so the
+ambient spaces with the marked closed subsets are locally
+topologically trivial pairs, by proper stratified isotopy.
+Refine by generic flatness and Noetherian induction to fix
+the horizontal components and their general fibre polynomials
+and degrees. Discard on the base the closures of the images of
+nondominating strata and the closed exceptions to the open
+images of dominating ones. Thus any marking over a remaining
+point lies on a connected smooth dominant stratum. Its
+fundamental group has finite-index image on the base, as seen
+by a generically finite multisection, finite \'etale over an
+open whose fundamental group surjects onto that of the base.
+The entire restriction kernel is invariant under this subgroup.
+The coefficient spaces transport with $X$ fixed.
+
+A general arc towards a prescribed boundary point has generic
+point in the required open. Lift it to the multisection after
+a finite base change and join its marking to the original one
+inside the stratum. We may use algebraic arcs and take local
+parameters on their normalizations. Only the punctured arc
+requires local triviality.
+
+\begin{lemma}\label{neck}
+Suppose a degeneration of the moving factor has a chart
+\[
+ \prod_{\nu=1}^{b_j} z_{j\nu}=s^{e_j}\quad(1\le j\le c),
+ \qquad \sum_j(b_j-1)=m,\quad e_j\ge1 .
+\]
+For $s>0$ let $\tau_s$ be the real torus with radii
+$s^{\theta_{j\nu}}$, positive exponents summing in each block
+to $e_j$, and the exponents except the last of each block
+independent over $\Q$ together with $1$. A single $S$ with
+the codimension and degree bounds in \eqref{one} supports
+the slants by $[\tau_s]$ of all transported classes in the
+marked kernel.
+\end{lemma}
+\begin{proof}
+Each horizontal component defines a rational map to a fixed
+projective Hilbert scheme of $X$ on the moving factor. Clear
+denominators in projective coordinates in the chart. Include
+nonzero analytic functions whose nonvanishing avoids the
+indeterminacy and nonflat loci and the images of vertical
+components. Such functions can be taken from local equations
+of the algebraic closures, since a general fibre is integral.
+
+Use the displayed relations to normalize every monomial
+$s^a\prod z_{j\nu}^{a_{j\nu}}$ to have minimum exponent zero
+in each block. Distinct normalized monomials have distinct
+weights $a+\sum\theta_{j\nu}a_{j\nu}$, since the differences
+from each last exponent and then the minimum recover the block.
+Absolute convergence on a smaller chart permits this regrouping.
+There are only finitely many terms below any fixed weight.
+After division by the leading monomial the tail goes uniformly
+to zero on the tori by majorization at a fixed small radius.
+Thus every required nonvanishing holds eventually. Tied lowest
+projective coordinates have the same monomial, whose phase
+cancels. The Hilbert points converge uniformly to constants.
+
+Take $S$ to be the union of the reduced supports of these
+limits. A pure-dimensional generic fibre has pure-dimensional
+limiting support here. Indeed take a curve through the limit
+with generic point in the pure-dimensional locus of the
+family, and use flat closure and the dimension formula over a
+discrete valuation ring on the components. Multiplicities
+can only increase the degree relative to the reduced union.
+This gives the bounds in \eqref{one}.
+
+A compact subset of $X\setminus S$ times $\tau_s$ eventually
+misses the marking, by closedness of the universal families.
+Choose such a compact subset homotopy equivalent by inclusion
+to the complement, using a triangulation of the pair. Slant
+products now restrict to zero there. Flat transport makes the
+result independent of $s$. The argument works with arbitrary
+constant coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{very}]
+For the complete intersection choose $1\le b_j\le d_j$ with
+$\sum b_j=m+c$. Degenerate each equation to a product of
+hyperplanes, exactly $b_j$ through the chosen point and all
+these vanishing factors independent there. Add $t$ times a
+general form of the prescribed degree nonzero there. After
+$t=s^e$, absorbing the units into one coordinate per block
+gives the chart of Lemma~\ref{neck} by the inverse function
+theorem. Adjunction gives a holomorphic form by a numerator of
+degree $\sum d_j-m-c-1$ nonzero at the point. Taking residues
+in the last variable of each block gives a unit times
+$\bigwedge_{j,\nu<b_j} dz_{j\nu}/z_{j\nu}$. Its torus period
+tends to a nonzero multiple of $(2\pi i)^m$. The torus is
+primitive since it lies in an ambient ball.
+
+Deligne's monodromy theorem in the form of
+\cite[Props.~4.1--4.2]{ABPZ} gives connected group symplectic
+in odd dimension and special orthogonal in even dimension.
+The degree condition excludes the exceptional cases, and the
+primitive standard representation is absolutely irreducible.
+The orbit of the torus under the finite-index subgroup thus
+spans primitive homology. We may move the monodromy to the
+class being contracted, since the marked kernel is stable.
+Consequently the same $S$ works for the entire orbit, hence
+for all primitive coefficients. The reverse inclusion follows
+by exterior product.
+
+For hyperelliptic curves bring two branch points together.
+The neck $uv=s^e$ gives the nonseparating vanishing circle.
+Order the $2g+2$ branch points along a real line. The double
+lifts of consecutive intervals form a chain with adjacent
+intersection numbers $\pm1$ and all other pairings zero.
+The first $2g$ have intersection determinant one by expansion
+along the first row. They are an integral basis. Paths to
+the collisions may be perturbed into the requisite open and
+lifted separately after base change. Applying the lemma to
+all these circles and taking the union gives the integral and
+finite bounds. There is no K\"unneth torsion term from a curve.
+Over $\Q$, nonzero powers of the transvections along this chain
+act irreducibly. A nonzero invariant subspace pairs nontrivially
+with a circle, thus contains it and then all its neighbors.
+One limit therefore suffices as before.
+\end{proof}
+
+\begin{corollary}\label{degree}
+Let $U\subset H^{2r}(X,R)$ with $R=\Z$ or $\Q$, $b=\dim X-r\ge0$.
+Let $s_R$ be the minimum degree of a support of codimension at
+least $r$ for $U$, counting just the $b$-dimensional components
+and taking infinity if none exists. On the product with the
+very general curve $C$ above, use $L\boxtimes A$, where $L$
+defines the embedding and $\deg A=a>0$. The analogous minimum for
+$U\otimes H^1(C,R)$ equals $(b+1)a\,s_R$. Every reduced pure
+minimizer is a product with $C$. Over $\Q$ one nonzero vector
+in $H^1(C)$ suffices.
+\end{corollary}
+\begin{proof}
+After removing the components being counted, the remainder of
+codimension at least $r+1$ contributes no supported cohomology
+in degrees at most $2r+1$, by stratification and purity.
+A single primitive circle and a class pairing to one recover
+the whole of $U$ by Lemma~\ref{neck}. For a given rational
+vector choose a circle pairing nontrivially. Thus
+\[
+ \deg Z=(b+1)a\deg Z_y+
+ \int_{[Z]}\operatorname{pr}_X^*c_1(L)^{b+1}\ge (b+1)a\,s_R.
+\]
+Products attain the bound. At equality each component projects
+to dimension at most $b$ on $X$ and hence is a product.
+\end{proof}
+
+\section{Two residues and an arithmetic family}
+For rational $U\subset H^i(X)$ put $d_r(U)$ equal to the least
+$\deg_\Sigma S$ for a support of codimension at least $r$.
+Let $d_{r,E}(U)$ minimize $d_{\rm hor}(Z)$ with the same
+codimension requirement for $U\otimes H^1(E)$. These numbers
+are zero for $U=0$ and infinity for an empty feasible set.
+
+\begin{theorem}\label{number}
+Suppose the embedded $X$ is defined over a number field $K$
+with a fixed complex embedding. For odd primes $q$ put
+\[
+ E_q:\qquad y^2=x^3+x^2+q .
+\]
+Outside finitely many $q$, for all $r$ and $i=2r$ the support
+bound \eqref{one} holds for $P=H^1(E_q)$ and all $Z$ of
+codimension at least $r$. In particular
+\[
+ d_{r,E_q}(U)=d_r(U),\qquad
+ (1\otimes\pi^1)N^rH^{2r+1}(X\times E_q)
+      =N^rH^{2r}(X)\otimes H^1(E_q).
+\]
+For arbitrary $i$ and each fixed integer $D\ge0$, after excluding
+a finite set depending on $D$, \eqref{one} holds whenever
+$d_{\rm hor}(Z)\le D$. Then the two minima agree after truncation
+at $D+1$. One may prescribe finitely many powers of $X$ at once.
+\end{theorem}
+
+\subsection{A local extraction}
+Let $\mathcal X$ be smooth projective over a characteristic-zero
+discrete valuation ring with perfect residue field, with the
+given embedding extending. Write $k$ for the algebraic closure
+of the residue field. We use geometric fibres and allow finite
+constant extensions. For clarity we give the finite-coefficient
+calculation in a form applying to a cluster of branch points.
+Let $C$ be the smooth connected model of
+$y^b=\prod_j(x-a_j)$ with distinct roots, $b$ invertible in
+$k$. Suppose on an open interval of slopes $\theta$ the set
+$J=\{j:v(a_j-a)>\theta\}$ is fixed, all other valuations are
+strictly smaller, and $b$ divides $|J|$. Put $z=x-a$.
+
+\begin{lemma}\label{res}
+Fix a support $Z$ of codimension at least $r$ on the geometric
+generic product with $C$. For $\Lambda=\Z/n$, $n$ invertible
+in $k$, one can choose a branch and a functional
+$e:H^1(C,\mu_n)\to\Lambda$ such that the middle component
+$\sum A_j\otimes\eta_j$ of each class supported by $Z$ satisfies
+\begin{equation}\label{two}
+ \left.\sum_j e(\eta_j)\operatorname{sp}(A_j)
+                  \right|_{\mathcal X_k\setminus S}=0.
+\end{equation}
+Here twists are identified geometrically. The same closed
+$S\subset\mathcal X_k$ works at all finite levels, with
+$\codim S\ge r$ and $\deg_\Sigma S\le d_{\rm hor}(Z)$.
+For a Kummer class $[x-a_j]$ defined on $C$ the reading is
+one inside the cluster and zero outside. A lift at level $2^u$
+of a class with odd reading modulo two has unit reading.
+\end{lemma}
+\begin{proof}
+Work over a complete field after unramified extension to
+algebraically closed residue field. On the given annulus choose
+one branch of $y$. It is a constant times $z^{|J|/b}$ times
+convergent binomial series of units with leading term one.
+On a compact subinterval only finitely many terms of each
+nonzero Laurent series can realize minimum valuation. For a
+finite list of rational functions apply this to numerators
+and denominators. Avoiding finitely many intersections of
+the affine weights $v(c_m)+m\theta$ gives unique leading
+terms. Restriction to a branch is injective by integrality.
+
+First do this for the projective Hilbert coordinates of the
+generic fibres of all horizontal components. Compare their
+leading weights too. On a smaller open interval all tied
+minimum coordinates within one list have the same exponent.
+Choose rational $\theta$ there and a constant $c$ of that
+valuation after extension. The Gauss valuation for $t=z/c$
+extends to the function field using the chosen branch in the
+completed Gauss field. Its residue field is $k(t)$ and the
+value group is that of the extended constants. The Hilbert
+limits are constant over $k$ since the common power of $t$
+cancels. Their values are unchanged as $\theta$ varies in the
+smaller interval. Take the union $S$ of their reduced supports.
+Flat closure gives the dimension and degree bounds as in
+Lemma~\ref{neck}. Vertical components disappear at the generic
+curve point.
+
+Descend the finite-coefficient data and zero restrictions to
+a finite extension, using continuity of \'etale cohomology.
+The $A_j$ lift to the smooth proper model over a strictly
+henselian base by proper and smooth base change \cite{Stacks}.
+The degree-two curve term, represented using a point, vanishes
+at the generic point. Represent the $\eta_j$ by Kummer functions
+$f_j$ using $\Pic(C)[n]$. We can take a finite set of generators
+and refine the slope choice at this level without changing
+$S$. Multiply by constant $n$th powers after extension to make
+the functions valuation units. Their reductions are
+$\lambda_j t^{m_j}$ with $\lambda_j\in k^\times$. Put
+$e(\eta_j)=m_j\bmod n$. Equivalently, normalize the valuation
+by a constant and take the order at zero of the residue.
+Changing representatives adds a multiple of $n$ to the order.
+This proves additivity, compatibility with reduction and the
+stated readings by the two expansions of $x-a_j$.
+
+Over the Gauss valuation ring remove the horizontal flat
+closures from the smooth model. Its special open fibre is the
+constant $(\mathcal X_k\setminus S)_{k(t)}$. On this smooth open
+the class $A_0+\sum A_j\cup[f_j]$ extends and vanishes on the
+generic fibre. For a total class $w$ and a uniformizer $\pi$,
+localization gives
+$\partial_\pi([\pi]\cup w_\eta)=w_s$ by smooth pullback of the
+trait residue and the module rule. Hence the special restriction
+vanishes. Take the second residue at $t=0$ on the constant open
+over $k[t]_{(t)}$. The constant term disappears and the other
+terms give \eqref{two} up to a common sign.
+\end{proof}
+
+\subsection{Comparing supports of bounded degree}
+\begin{lemma}\label{bounded}
+For a fixed $D$, outside finitely many places of $K$, every
+geometric special support on $X$ of total degree at most $D$
+has a characteristic-zero counterpart with the same dimensions
+and degrees of components and the same restriction kernels
+under smooth proper comparison in all degrees for rational
+$\ell$-adic coefficients, $\ell$ invertible at the place.
+\end{lemma}
+\begin{proof}
+A degree $e$ integral subvariety is cut out set-theoretically by
+forms of degree at most $e$. To separate an outside point take
+a general linear projection to projective space of dimension
+one higher than the variety, with the fibre of that point
+missing it. Pull back an equation of the image. Taking products
+handles unions. Consequently finitely many coefficient spaces
+suffice, intersecting the resulting zero loci with $X$.
+
+In characteristic zero stratify by Noetherian induction,
+allowing finite-type covers to separate geometric components.
+At a geometric generic point descend the decomposition over
+a finite extension and shrink until the pieces are flat and
+geometrically integral, with degrees fixed and the same union
+and noncontainments. Resolve the pair on this generic fibre
+to compactify the smooth open $U=X\setminus S$ by a smooth
+projective variety with simple normal crossings boundary and
+a map to $X$ identical on $U$. Spread out and stratify again,
+including all boundary intersections. The empty open is
+immediate. After deleting finitely many places all parameter
+strata may be taken smooth over the base, with these properties
+and covering all geometric parameters by constructibility.
+
+Lift a marked special point on a smooth stratum over a strictly
+henselian trait. Compactly supported cohomology of $U$ is
+computed from the compactification and the alternating complex
+of boundary intersections. Smooth proper base change compares
+it on the two fibres compatibly with its map to $H^*(X)$,
+using extension by zero followed by proper pushforward.
+Compatibility of pushforward also follows by duality from
+pullback. For $d=\dim X$ the required kernel is the annihilator
+of the image of $H_c^{2d-i}(U)\to H^{2d-i}(X)$. This identifies
+the kernels themselves.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{number}]
+Take $q>2$ unramified in $K$, with good reduction of the
+embedding at a place above $q$. We can first replace a given
+complex $Z$ by a marking over $\bar K$ preserving the kernel and
+horizontal degrees. Spread the components over a finite-type
+parameter space and take an algebraic point on a connected
+open stratum of topological triviality of the pair with these
+degrees fixed. The ambient space is constant. Define the marking
+over a finite extension.
+
+The cubic has no rational root, since a root $-u$ would give
+$q=u^2(u-1)$ for a positive integer $u$. Its discriminant is
+$-q(4+27q)$. At $q$ two roots near zero are at distance of
+valuation $1/2$ and the third reduces to $-1$. Inertia exchanges
+the near pair. The cubic field is ramified at $q$, so no root
+belongs to $K$. The image over $K$ on $E_q[2]$ is therefore
+$S_3$. The node has split tangent cone $y^2=x^2$ and
+$v(j)=-1$. Tate uniformization \cite{Sil} gives an inertia
+transvection on the $2$-adic representation, nontrivial modulo
+two, acting trivially on $H^*(X)$ by good reduction. A conjugate
+has different fixed line even modulo two. Positive powers lie
+in the group of the extension defining $Z$. The two unipotent
+one-parameter subgroups in their Zariski closure generate
+$1\times\SL_2$.
+
+The kernel for this particular $Z$ is thus invariant under
+$1\times\SL_2$ over $\Q_2$. The central negative identity
+separates the curve degree one from the outer degrees, and
+the matrix span on the standard representation gives
+\[
+ U_Z^i(T)\otimes T\ \subset\
+ \ker\big(H^{i+1}(X\times E_q)\longrightarrow
+             H^{i+1}((X\times E_q)\setminus Z)\big),
+ \qquad T=H^1(E_q).
+\]
+We have descended this rational inclusion by comparison.
+
+Choose integral representatives of a basis after scaling and
+lift $[x-a]$ modulo two for a near root $a$ to
+$H^1(E_q,\Z_2(1))$, using freeness. A single power of two kills
+the restrictions of all their products with this lift, since
+they vanish rationally. Apply Lemma~\ref{res} at each level
+$2^u$, with $0<\theta<1/2$ and the near pair as cluster.
+All readings of the lift are units. On the complement of the
+same $S$ in the special fibre the scaled coefficients thus
+vanish at every level. Taking inverse limits of finite
+cohomology groups and inverting two proves support there for
+the specialized coefficient space. For $d_{\rm hor}(Z)\le D$
+Lemma~\ref{bounded} transports the kernel back. Betti comparison
+and faithful scalar extension give \eqref{one} over $\Q$.
+Exterior product gives the other inequality of the minima.
+
+When $i=2r$, the displayed inclusion, twisted by $r$, lies
+in an effective weight-one structure. Tensoring with both
+elliptic types forces each coefficient to have type $(0,0)$
+after twist. For a rational coefficient $v$ apply
+Lemma~\ref{trace} to $t\mapsto v\otimes t$ to obtain
+$2v\in A^r(X)$, with no degree restriction. Choose once a
+common support of degree $D_0$ for this finite-dimensional
+cycle space. It works whenever $d_{\rm hor}(Z)\ge D_0$.
+For smaller supports use Lemma~\ref{bounded} with $D_0$.
+Taking the finite union of exceptions over relevant $r$
+proves the theorem.
+\end{proof}
+
+\section{Powers of the auxiliary curve}
+Let $M^r$ denote the largest rational Hodge substructure with
+both type indices at least $r$, taken on effective cohomology,
+and write $\mathcal D_r^j=M^r H^j/N^r H^j$. Let $C$ be a very
+general hyperelliptic curve of genus $g\ge1$ and $V=H^1(C)$.
+For a partition $\lambda$ of length at most $g$ write
+$W_\lambda$ for the irreducible symplectic module realized
+in traceless degree $l=|\lambda|$ in the tensor algebra of
+$V$, with $W_\varnothing=\Q$. Index the copies by $\nu$ in
+\[
+ H^b(C^k)=\bigoplus_{\lambda,\nu} W_\lambda(-a),
+ \qquad a=(b-l)/2\ge0 .
+\]
+
+\begin{theorem}\label{power}
+For either filtration $F=N,M$ and simultaneously for all powers,
+\begin{align*}
+ F^rH^j(X\times C^k)
+ &=\bigoplus_{i+b=j,\lambda,\nu}
+           F^{r-a}H^i(X)\otimes W_\lambda(-a),\\
+ \mathcal D_r^j(X\times C^k)
+ &=\bigoplus_{i+b=j,\lambda,\nu}
+           \mathcal D_{r-a}^i(X)\otimes W_\lambda(-a).
+\end{align*}
+The same formulas hold for a very general curve of genus $g$,
+and for a very general polarized abelian variety of dimension
+$g$ with multiplicities taken from its exterior algebra.
+\end{theorem}
+
+\begin{proof}
+Curve projectors come from the diagonal and a point. Pairing,
+inverse pairing and permutations are algebraic. The symplectic
+first fundamental theorem therefore realizes all equivariant
+projections and transfers between the tensor powers with the
+indicated Tate shifts by correspondences, including rational
+matrix units since the group is split \cite{ABPZ,Vial}.
+Correspondences preserve rational coniveau with the appropriate
+shift \cite{AK,BO}.
+
+Let $K_l$ be the joint kernel of all pair contractions in
+$V^{\otimes l}$. It is spanned by the symplectic translates of
+$L^{\otimes l}$ for one Lagrangian $L$. Indeed in a symplectic
+basis the insertion maps are transposes up to sign of contractions
+for the ordinary positive dot product. Their images span the
+orthogonal complement. Each type of smaller weight size occurs
+in lower degree by realizing the fundamental columns as wedges
+and taking the highest tensor product. Any map from this lower
+degree into degree $l$ requires an insertion by the first
+fundamental theorem. The remaining highest vectors use only
+positive positions for the diagonal torus, hence belong to
+$L^{\otimes l}$ for the standard $L$. This also proves the dual
+assertion, with all multiplicities.
+
+Collide $g$ disjoint pairs of branch points, keeping two
+distinct. The normalization of the limit is a connected
+rational curve, so cutting the $g$ necks leaves a connected
+surface. Dual loops crossing one neck each show that their
+circles span a Lagrangian in homology. For $C^l$ apply
+Lemma~\ref{neck} to products of these circles, allowing repetitions
+by choosing independent radius exponents in the different
+factors. Every resulting contraction of a supported class
+belongs to $N^r H^i(X)$.
+
+The connected monodromy is all of $\Sp(V)$. Indeed the
+transvections of the chain used in Theorem~\ref{very} give
+the squares $v^2$ in its Lie algebra $\Sym^2 V$. Brackets
+give $vw$ when the pairing is nonzero. Given $\Sym^2 U$ and
+a new $z$ pairing nontrivially with $U$, the vectors pairing
+nontrivially span $U$, so all $Uz$ are obtained. Induction
+along the chain proves the claim even after finite-index
+restriction. The marked kernel is invariant under that
+restriction. The dual spanning assertion now separates all
+coefficients of the $K_l$ component. Exterior product proves
+the reverse inclusion, and reinserting pairs and point classes
+proves the formula for $N$.
+
+For $M$ the joint Hodge group is $\Hg(X)\times\Sp(V)$.
+Indeed outside the countably many proper Hodge loci for the
+joint tensor constructions \cite{CDK}, Hodge tensors remain
+of their type under transport. On their span monodromy preserves
+a lattice and a positive polarization and so is finite.
+Connected monodromy fixes them pointwise. This supplies the
+second factor and projection gives the first. Both extreme
+types $(l,0),(0,l)$ occur in $W_\lambda$, since either of the
+holomorphic and antiholomorphic Lagrangians contains the
+entries of a highest tensor in adapted coordinates. Thus the
+coefficient space must have both indices at least $r-a$.
+Conversely that condition suffices. Taking quotients gives
+the second formula.
+
+Finally the upper inclusion for $N$ specializes from a very
+general point to a prescribed smooth fibre. Carry a marking
+along a parameter curve after finite base change and take its
+flat closure. Codimension is preserved, and the compact core
+of the special complement misses nearby supports in a smooth
+trivialization. Thus transported classes retain support.
+Specialize the full curve family with level structure to the
+hyperelliptic curve above. The symplectic summands transport
+and $X$ stays fixed, giving the desired upper bound on the
+general fibre. The opposite inclusion is always algebraic.
+For Jacobians the Abel map and the Poincar\'e divisor give
+inverse degree-one identifications. Exterior powers split
+algebraically by addition, cup product and interpolation on
+multiplication maps. Specialize principally polarized varieties
+to these Jacobians and pass to other polarization types by the
+finite isogeny correspondence obtained from maximal isotropic
+subgroups of the polarization kernel. In each case connected
+monodromy contains that of the hyperelliptic family, giving
+the same Hodge argument.
+\end{proof}
+
+For $X$ a point compare the results for powers of general
+abelian varieties discussed in \cite{Vial}. For fixed $X$ the
+quotient formula retains exactly its obstructions to the
+generalized Hodge conjecture. In degree $2r$ only $l=0$ can
+contribute Hodge classes. Hence the ordinary conjecture on
+$X$ is likewise equivalent to its validity on all the indicated
+products, including the factor $X$ by the degree-zero projector.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ACV} J. D. Achter, S. Casalaina-Martin and C. Vial, \href{https://www.math.colostate.edu/~achter/math/dcg0915.pdf}{\emph{On descending cohomology geometrically}}, Proposition 1.3.
+\bibitem{AK} D. Arapura and S.-J. Kang, \emph{Functoriality of the coniveau filtration}, \arxiv{math/0501347}.
+\bibitem{ABPZ} H. Arg\"uz, P. Bousseau, R. Pandharipande and D. Zvonkine, \emph{Gromov--Witten theory of complete intersections via nodal invariants}, \arxiv{2109.13323}.
+\bibitem{BO} O. Benoist and J. C. Ottem, \emph{Two coniveau filtrations}, \arxiv{2003.02199}.
+\bibitem{CDK} E. Cattani, P. Deligne and A. Kaplan, \emph{On the locus of Hodge classes}, \arxiv{alg-geom/9402009}.
+\bibitem{CM} M. Chenal, \href{https://algant.eu/documents/theses/chenal.pdf}{\emph{Applications of complex multiplication of elliptic curves}}, master's thesis, Padova and Bordeaux, 2012, Ch.~5.
+\bibitem{Honda} T. Honda, \emph{Isogeny classes of abelian varieties over finite fields}, J. Math. Soc. Japan 20 (1968), 83--95.
+\bibitem{Sil} J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, GTM 151, Springer, 1994, Ch.~V.
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, \href{https://stacks.math.columbia.edu/tag/0EYU}{Tag 0EYU} and \href{https://stacks.math.columbia.edu/tag/095T}{Tag 095T}.
+\bibitem{Tate} J. Tate, \href{https://pazuki.perso.math.cnrs.fr/index_fichiers/Tate66.pdf}{\emph{Endomorphisms of abelian varieties over finite fields}}, Invent. Math. 2 (1966), 134--144.
+\bibitem{Vial} C. Vial, \emph{Generic cycles, Lefschetz representations, and the generalized Hodge and Bloch conjectures for abelian varieties}, \arxiv{1803.00857}.
+\end{thebibliography}
+\end{document}

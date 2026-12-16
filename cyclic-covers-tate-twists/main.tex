@@ -1,0 +1,577 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\G}{\mathbb G}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Cyclic covers and effective twists]{Geometric Support for Cyclic Covers and Effective Tate Twists}
+\author{Kenan Jiang}
+\date{December 16, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Geometric Support for Cyclic Covers and Effective Tate Twists}}
+\begin{document}
+\begin{abstract}
+For ramified cyclic covers of curves of degree three, four or six,
+we construct divisor support for an exterior power of the primitive
+part tensored with an elliptic line. Under a full special linear
+group hypothesis this gives the first coniveau step on all powers
+and every step when the two signature entries differ by at most
+three. Starting with $y^3=x^8-x-1$, we split a simple Hodge
+structure with Hodge numbers $(15,40,15)$ from the second
+cohomology of a fixed smooth projective surface. Certain
+constituents of its tensor powers have level $2h$ and least
+abelian realization degree $4h-2\lfloor h/3\rfloor$.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Use rational cohomology over $\C$. Write $N^r$ for the sum of
+kernels of restriction away from closed subsets of codimension at
+least $r$, and $M^r$ for the largest rational Hodge substructure
+with $p,q\ge r$ in every type $(p,q)$. For smooth projective
+varieties the former lies in the latter. Algebraic correspondences
+shifting degree by $2j$ send $N^r$ into $N^{r+j}$ by functoriality
+\cite{AK}. All splittings below are by algebraic correspondences
+acting on cohomology.
+
+Let $D\to C$ be a connected ramified cyclic cover of smooth
+projective curves of degree $m=3,4$ or $6$. Let $A$ be the
+primitive order-$m$ isogeny factor of $\Jac(D)$, with
+$W=H^1(A)$ over $F=\Q(\zeta_m)$. Choose an embedding $\sigma$
+such that $U=W_\sigma$ has holomorphic and antiholomorphic
+dimensions $(u,v)$, with $1\le u\le v$. Put
+$N=u+v$, $\Delta=v-u$. Take an elliptic curve $E$ with
+multiplication by $F$, $L=H^1(E)$, such that $\lambda=L_\sigma$
+is holomorphic. Tensor products over $F$ are realized by taking
+matching embeddings and combining conjugates.
+
+\begin{theorem}\label{point}
+For each such cover,
+\[
+ M=\bigwedge_F^{u+1}W\otimes_F L
+       \ \subset\ N^1H^{u+2}(D^{u+1}\times E).
+\]
+\end{theorem}
+\begin{theorem}\label{powers}
+Suppose the derived Hodge group of $A$ acts on $U$ as
+$\SL_N$ over $\C$. On every power of $Z=A\times E$ all rational
+Hodge classes are algebraic and
+\[
+ M^r H^i(Z^b)\subset N^{\ceil{r/\max(1,\Delta-2)}}H^i(Z^b).
+\]
+In particular $N^1=M^1$, and $N^r=M^r$ for every $r$ if
+$\Delta\le3$. The group hypothesis holds when $\End^0(A)=F$,
+$\Delta\in\{2,3\}$ and $(u,v)\notin\{(4,6),(3,6)\}$.
+\end{theorem}
+Theorem~\ref{point} requires no group assumption. The proof of
+Theorem~\ref{powers} uses a determinant result only at the
+algebraicity step. For $C=\PP^1$ we include the common quotient
+argument. For positive genus we use \cite[Lemma~3.4]{Gale}.
+
+\begin{theorem}\label{surface}
+Take $D:y^3=x^8-x-1$ and $E:\eta^2=\xi^3+1$. There is a
+smooth connected projective surface $S$ with a simple summand
+$R=M(1)\subset H^2(S)$ having Hodge numbers $(15,40,15)$.
+For every $h\ge1$ there is a simple summand
+$R_h\subset R^{\otimes h}\subset H^{2h}(S^h)$ of level $2h$ with
+\begin{equation}\label{minimum}
+ \min_{j,B}\{2h+2j:R_h(-j)\hookrightarrow H^{2h+2j}(B)\}
+                     =2h+2(h-\floor{h/3}).
+\end{equation}
+Here $j\ge0$, $B$ runs over all complex abelian varieties, and
+the injection need only be a Hodge map. The minimum is achieved
+by algebraic maps in both directions on powers of $\Jac(D)\times E$.
+On $R^{\otimes h}$ all Hodge classes are algebraic and every
+substructure of Hodge coniveau $r$ has geometric coniveau at
+least $r$ on $S^h$.
+\end{theorem}
+Abdulali \cite{Abd} exhibited effective twists that cannot occur
+in the corresponding degree on abelian varieties. Here one
+surface realizes all the indicated summands, with an exact cost
+for returning to abelian cohomology. The construction obtains
+$S$ from a family of rational curves or a resolution centre.
+
+\section{A twist over a symmetric product}
+Write $g=g(C)$. Choose a generator $\tau$ and Kummer presentation
+\[
+ w^m=f,\quad f\in H^0(C,\mathcal B^m),\quad
+ \operatorname{div} f=\sum_i a_i p_i,\qquad 0<a_i<m,
+\]
+using normalization and absorbing multiples of $m$ into the
+line bundle. Take $\tau w=\zeta_m w$ and $\sigma(\zeta_m)=
+\zeta_m^{-1}$ for the action $\tau^*$. With $\ell=\deg\mathcal B>0$
+the eigendifferentials are $\omega/w$ for
+$\omega\in H^0(C,K_C\otimes\mathcal B)$. At a branch of exponent
+$a$, regularity means $m\operatorname{ord}\omega+m-(a,m)-a\ge0$.
+Riemann--Roch and the inverse exponents give
+\[
+ u=g-1+\ell,\qquad N=2g-2+\#\{p_i\},\qquad k=u+1=g+\ell.
+\]
+On $S_0=\Sym^k C$ let $\mathcal T$ be the descent of
+$\mathcal B^{\boxtimes k}$, whose stabilizers act trivially on
+fibres. Write $Q=\prod f(t_i)$ and $R_0=\prod w_i$.
+The automorphism $\epsilon(\xi,\eta)=(\zeta_m^{-2}\xi,
+\zeta_m^{-3}\eta)$ acts on holomorphic differentials by
+$\zeta_m$. Use $(\epsilon^{-1})^*$ for the field action on $L$.
+The functions $X=R_0^2\xi$, $Y=R_0^3\eta$ give the following models.
+\[
+\begin{array}{c|c|c}
+ m&E&\text{equation over }S_0\\ \hline
+ 3&\eta^2=\xi^3+1&Y^2=X^3+Q^2\\
+ 4&\eta^2=\xi^3+\xi&Y^2=X^3+QX\\
+ 6&\eta^2=\xi^3+1&Y^2=X^3+Q
+\end{array}
+\]
+Use the projective Weierstrass closure $\pi:P\to S_0$ in the
+bundle with coordinates in $\OO,\mathcal T^2,\mathcal T^3$.
+Its section at infinity is smooth. Singularities occur only at
+$X=Y=Q=0$, of codimension at least two. Fibres are integral
+cubics, so $P$ is integral and normal. Adjunction gives
+$K_P=\pi^*(K_{S_0}+\mathcal T)$ in additive notation.
+
+\begin{lemma}\label{unir}
+A projective resolution $\rho:T\to P$ is uniruled.
+\end{lemma}
+\begin{proof}
+The Abel map $a:S_0\to\Pic^k C$ has general fibre $\PP^\ell$.
+There $\mathcal T$ has degree $\ell$ on lines. Indeed express
+$\mathcal B$ as the difference of two general effective divisors
+of large degrees by first twisting by a sufficiently positive
+bundle. Each point in the expression contributes one hyperplane
+in the general linear system, since imposing it drops the section
+dimension by one by Riemann--Roch. Thus $K_{S_0}+\mathcal T$
+restricts to $\OO(-1)$. For ample $H$ on $P$ and $B$ on $\Pic^k C$,
+\[
+ K_T(\rho^*H)^\ell ((a\pi\rho)^*B)^g<0 .
+\]
+The exceptional terms push to zero. On a general Abel fibre
+the negative of the remaining canonical class is the pullback
+of a hyperplane, a nonzero effective divisor on the cubic
+fibration. All other factors are nef. Thus $K_T$ is not
+pseudoeffective and \cite{BDPP} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{point}]
+Set $X_0=D^k\times E$. Over tuples avoiding the $p_i$, even
+allowing repetitions, the map to $P$ is a finite quotient.
+Its group is generated by permutations of the first $k$ factors
+and by $\tau$ in one position paired with $\epsilon$ on $E$.
+Indeed one first takes roots on the ordered configuration,
+then divides by permutations. Choose the resolution unchanged
+on this smooth open. Let $a_0$ denote the graph closure and
+$q_0$ the group order. Compose group averaging with the
+first-cohomology projectors of the curves using orbit-averaged
+point classes. This gives a self-transpose algebraic projector
+$\Pi$ with image $M$, since permutations of degree-one slots
+carry the alternating sign. On $M$ one has
+\begin{equation}\label{graph}
+                      \Pi a_0^*a_{0*}=q_0\,\mathrm{id}.
+\end{equation}
+Indeed the finite quotient formula holds on the open, with
+no extra branches over it by properness of the finite map.
+The boundary restriction kernel is contained in the sum of
+K\"unneth terms with some $D$ position of degree two, as
+restriction to a punctured curve is injective in degrees zero
+and one. These terms die under $\Pi$.
+
+Write $d_0=\dim T=k+1$. A dominating family of rational curves
+gives a generically finite dominant rational map
+$B_0\times\PP^1\dashrightarrow T$ with $B_0$ smooth projective
+of dimension $d_0-1$, by taking a parameter slice. In degree
+$d_0$ the $B_0$ term is divisible by an ample class by hard
+Lefschetz and the other term contains a point on $\PP^1$.
+Resolving the map by blowups adds only divisor-supported
+summands. Trace therefore gives $H^{d_0}(T)=N^1 H^{d_0}(T)$.
+Apply \eqref{graph} and functoriality.
+\end{proof}
+By tensoring and alternating, the same conclusion holds for
+$\bigwedge_F^a W\otimes_F L$ for $a>u$. Curve and Jacobian
+degree-one factors are interchangeable by algebraic correspondences.
+
+\section{The determinant and algebraic tensors}
+We first realize the Hodge plane
+\begin{equation}\label{vol}
+                  \det_F W\otimes_F L^{\otimes_F\Delta}
+\end{equation}
+of type $(v,v)$. For positive genus we use the faithful cyclic
+determinant lemma of \cite{Gale}. The character used here is
+faithful, allowing inertia of smaller order. The lemma supplies
+the determinant by images under algebraic correspondences from
+powers of the Jacobian of the degree-$m$ Fermat curve, allowing
+points. The latter Jacobian is isogenous to a power of $E$.
+Indeed its first cohomology decomposes by nonzero residue triples
+summing to zero modulo $m$, each of multiplicity one, by the
+plane residue basis and conjugation. No triple consists entirely
+of elements of order two. Each orbit thus gives conjugate lines
+over the imaginary quadratic field $F$. On powers of $E$ the
+norm-one torus pairs opposite characters, so Hodge classes are
+generated by divisors. After including the elliptic factors,
+semisimplicity lifts the classes of \eqref{vol} to these sources.
+All character projections are taken in scalar extensions of
+rational correspondences and rational membership descends.
+
+For $C=\PP^1$ use the common quotient method of Schoen
+\cite{Schoen}, as discussed in \cite{Prym}. The $N+2$ branch
+points give hyperplanes $L_i$ on $\Sym^N\PP^1=\PP^N$.
+Any $N+1$ of their equations are independent by interpolation.
+Rescale to make $\sum L_i=0$. Away from the hyperplanes the equation
+\[
+                       z^m=\prod_i L_i^{a_i}
+\]
+describes the quotient of $D^N$ by the root actions with product
+one and permutations. Connectedness implies
+$\gcd(m,a_1,\ldots,a_{N+2})=1$. The Fermat hypersurface
+$\sum z_i^m=0$ maps finitely onto this open quotient on its
+corresponding open, by $L_i=z_i^m$, $z=\prod_i z_i^{a_i}$.
+Close the fibre product as a correspondence. The round trip on
+the curve side is the group sum times the Fermat-side degree
+there, by finite trace. Properness over the common open excludes
+extra branches. Boundary errors vanish after the degree-one
+projections as in \eqref{graph}. The determinant is fixed by this
+group and is cut out by the primitive character projections.
+
+The Shioda--Katsura decomposition \cite{SK} reduces the Fermat
+source to curves and points. Explicitly, from Fermat varieties of
+dimensions $r,s$ use coordinates
+$(x_i y_{\rm last},\epsilon' x_{\rm last}y_j)$ omitting the last
+positions, with $(\epsilon')^m=-1$. The map to dimension $r+s$
+is generically finite dominant. Its base ideal is generated by
+the last two coordinates and blowing it up adds the product of
+the two lower-dimensional Fermat sections with a twist.
+Induct by the blowup formula and trace. This proves the required
+algebraicity over the line independently.
+
+Under the derived group hypothesis the joint complex Hodge group
+on $U,\lambda$ is
+\begin{equation}\label{group}
+ \{(g,z)\in\GL_N\times\G_m:(\det g)z^\Delta=1\}.
+\end{equation}
+Indeed \eqref{vol} imposes this relation, the derived group
+contains $\SL_N$, and the elliptic projection is onto.
+The kernel of the projection on the right is connected.
+In the opposite embedding the representations are $U^*$ and
+$\lambda^{-1}$, suppressing twists. Special linear invariants
+are generated by pairings and volumes. Opposite volumes combine
+to determinants of pairings. The remaining volumes require
+exactly the elliptic characters of \eqref{vol} or its dual.
+Polarizations and field actions give the pairings. Multiplication
+maps on abelian varieties give the degree projectors by interpolation,
+and diagonals and addition realize the tensor operations. This
+proves the ordinary assertion in Theorem~\ref{powers}.
+
+\section{Pairing columns}
+Suppose a simple rational substructure $R'\subset H^i(Z^b)$ has
+one complex irreducible group constituent occurring in a rational
+substructure of $N^cH^{i'}(Z^{b'})$, with $i'\equiv i\bmod2$.
+Then
+\begin{equation}\label{transfer}
+                      R'\subset N^{c+(i-i')/2}.
+\end{equation}
+Indeed after twisting, base change for equivariant Hom and
+semisimplicity give a rational map onto $R'$. Extend to the
+whole source and use the ordinary assertion on joint powers
+to realize it algebraically.
+
+Lift the constituent from \eqref{group} to an irreducible of
+$\GL_N\times\G_m$ in $i$ degree-one positions. Restriction is
+irreducible since the subgroup contains the derived group.
+Use exterior columns of $U$ for the positive part of the decreasing
+highest weight, and of $U^*$ for the reversed negative part with
+sign changed. Include elliptic lines for the remaining exponent.
+The constituent is the highest weight sum. The total number of
+slots is at most $i$ and of the same parity, by expressing the
+weight as a sum of standard or dual weights and elliptic exponents.
+
+For a column of height $a\ge v$ replace
+$\bigwedge^a U$ by $\bigwedge^{N-a}U^*\otimes\lambda^{-\Delta}$,
+or use the dual replacement. This saves $2(a-v)$ slots. For
+$u=v$ retain columns of height $u$. The resulting length is
+$i-2t$ with $t\ge0$. Define the two deficits of a column of
+length $a$ to be half the differences of its extreme circle
+exponents from the bounds $a,-a$, respectively, taken inwards.
+Columns of height at most $u$ have zero deficits. For $u<a<v$
+the pair for a $U$-column is $(a-u,0)$ and for a dual column
+$(0,a-u)$. For $\lambda$ and $\lambda^{-1}$ the pairs are
+$(0,1)$ and $(1,0)$. Let the sums be $P,Q$ and the numbers of
+columns with each positive deficit be $p_0,q_0$. Then
+\begin{equation}\label{deficits}
+             \min_{R'^{p,q}\ne0}\min(p,q)=t+\min(P,Q).
+\end{equation}
+Indeed put the circle in the dominant chamber. The highest
+vector and its image under the longest Weyl element realize
+both extreme sums. The group splits over $F$, so the rational
+constituent adds at most the simultaneous conjugation interchanging
+the two ends.
+
+Pair any column of positive first deficit with one of positive
+second deficit. Their tensor, taken with its conjugate, has
+divisor support. For two elliptic lines it is a divisor class,
+and for one elliptic line it follows from Theorem~\ref{point}.
+For two nonelliptic columns append $\lambda$ and $\lambda^{-1}$
+to the respective columns. Their tensor then has coniveau at
+least two. Contract the elliptic pair nontrivially to recover the
+full tensor of the two columns with coniveau at least one.
+All choices of matching embeddings can be made after scalar
+extension and combined with their conjugates. Taking external
+products and using \eqref{transfer} gives $t+\min(p_0,q_0)$
+steps of support. This suffices for $\Delta\le2$.
+
+For $\Delta\ge3$ apply the dual replacement also to all columns of
+height $v-1$. A $U$-column becomes a dual column of height $u+1$
+and $\Delta$ inverse elliptic lines. The length increases by two.
+If the numbers of replaced columns of the two kinds are $j_+,j_-$,
+the pairing count after the length correction is
+\[
+\begin{split}
+ &t-j_+-j_-+
+ \min\{p_0+(\Delta-1)j_++j_-,q_0+(\Delta-1)j_-+j_+\}\\
+ &\hspace{15mm}=t+\min\{p_0+(\Delta-2)j_+,q_0+(\Delta-2)j_-\}.
+\end{split}
+\]
+The replaced columns now count at full deficit. All remaining
+deficits are at most $\Delta-2$ each. Thus the two arguments
+of the last minimum bound $P/(\Delta-2)$ and $Q/(\Delta-2)$
+from below. With \eqref{deficits} this proves the filtration
+bound, including the case $\Delta=3$. For a related approach
+with difference one see \cite[Thm.~13]{IV}.
+
+\section{An endomorphism test}
+We prove the last assertion of Theorem~\ref{powers}. The
+commutant on $W_\C$ is $\C\oplus\C$ by the weight-one theorem.
+Thus $U$ is irreducible, remains so on the derived group, and
+is faithful there because the other embedding is dual.
+Write $U=\bigotimes_{i=1}^f U_i$ for the simple Lie factors.
+Only one factor can have nontrivial infinitesimal circle action,
+since two would give at least three weights. The factors are
+Galois transitive, since an orbit missing that factor would give
+a rational adjoint quotient on which the circle is trivial.
+All $U_i$ therefore have the same dimension $s$, as conjugation
+preserves $U$ up to duality. For $f>1$, $s^{f-1}$ divides
+$u,v,\Delta$. Dimension two forces balance. The only remaining
+possibility is $s=3$, $f=2$, $\Delta=3$, giving $(3,6)$.
+
+For the simple factor let $\mu$ be half the circle generator
+after removing its scalar part and making it dominant. The Lie
+algebra embeds in $\End U$, hence roots take values $0,\pm1$,
+making $\mu$ minuscule. The highest weight $\omega$ is also
+minuscule. A root string of length at least three could be moved
+by the Weyl group to a direction nonzero on $\mu$, giving three
+circle weights. Self-dual representations have balanced
+multiplicities. The minuscule list \cite{Eti} leaves the following
+possibilities of width one on $\mu$.
+\begin{itemize}
+\item In $E_6$ the nodes are $1,6$ and the width is two, from
+$4/3+2/3$ in the inverse Cartan matrix.
+\item In odd type $D_s$, $s\ge5$, a half-spin representation has
+width $(s-1)/2$ on a spin coweight and equal multiplicities
+on the vector coweight.
+\item In $A_{s-1}$ use $\bigwedge^j$ with $j\le s/2$ up to duality.
+For fundamental coweight $i$ the width is
+$\min(j,s-j,i,s-i)$ by counting the first $i$ coordinates
+in a $j$-subset. For $j=1$ the group is full. Otherwise
+$i=1$ or $s-1$, and imbalance forces $s\ge2j+1$. Then
+\[
+ \Delta=\binom{s-1}{j}-\binom{s-1}{j-1}.
+\]
+This increases strictly from $\binom{2j}{j}/(j+1)$, at least
+five for $j\ge3$. For $j=2$ only $s=5$, giving $(4,6)$, remains.
+\end{itemize}
+This proves the sufficient test.
+
+\section{A fixed variety realizing the twist}
+Assume $u\ge2$, $\Delta>2$ and the full derived group.
+In $H^{u+2}(X_0)$, $M$ is primitive for the sum polarization
+since each factor has degree one. The projector $\Pi$ of
+\eqref{graph} is self-transpose. The complex constituents
+$\bigwedge^{u+1}U\otimes\lambda$ and its conjugate have different
+fundamental weights $u+1,v-1$. They give a simple rational
+structure of level $u$, with extreme exponents $\pm u$.
+Set $R=M(1)$.
+
+\begin{proposition}\label{actual}
+There is a smooth connected projective $u$-fold $S$ and a
+split algebraic inclusion $R\to H^u(S)$.
+\end{proposition}
+\begin{proof}
+For $x,y\in M$, \eqref{graph} gives
+$\langle a_{0*}x,a_{0*}y\rangle_T=q_0\langle x,y\rangle_{X_0}$.
+Resolve the generically finite parametrization used above to
+$f:\widetilde B\to T$ by smooth blowups of $B_0\times\PP^1$.
+The form on $f^*a_{0*}M$ is still nondegenerate by the degree
+formula. In middle degree the algebraic blowup and product
+projections have targets
+\[
+ H^{u+2}(B_0),\qquad H^u(B_0)(-1),\qquad
+ H^{u+2-2j}(Z')(-j),\quad j\ge1 ,
+\]
+where each centre $Z'$ has dimension at most $u$.
+For $j\ge2$ the level is too small, as it is also for $j=1$
+if $\dim Z'<u$. Simplicity therefore rules these out.
+The first summand alone is totally isotropic by dimension.
+Some projection to $H^u$ of a centre or of $B_0$ must be
+nonzero. Take the appropriate connected component, or restrict
+from $B_0$ to a smooth ample section using weak Lefschetz.
+
+The injection $i:R\to H^u(S)$ is primitive by level and simplicity,
+since the other Lefschetz terms have level at most $u-2$.
+Its image has nondegenerate intersection form by the primitive
+polarization. Transposition followed by $\Pi$ gives its adjoint
+up to sign. The inverse of $i^\dagger i$ is a rational polynomial
+in that operator, giving an algebraic retraction. This argument
+uses no inverse Lefschetz correspondence on an arbitrary divisor.
+\end{proof}
+
+For $h\ge1$ take the highest weight sum in the $h$ copies of
+$\bigwedge^{u+1}U\otimes\lambda$ and add its conjugate, with the
+twist of $R^{\otimes h}$. Denote the result by $R_h$.
+The Cartan component occurs once in these columns. The rectangular
+Young projector of shape $(h^{u+1})$, with column alternation
+and the two conjugate field projections, realizes it algebraically.
+Indeed one can take the central isotypic projector in the standard
+tensor slots and restrict to the alternating columns. These
+operations commute and select precisely that highest weight
+component there. The conjugate pair is rational simple and has
+level $uh$ by the simultaneous extreme vectors.
+
+\section{Minimal degree over all abelian varieties}
+\begin{theorem}\label{lower}
+Under the assumptions of Proposition~\ref{actual} the least
+degree of $R_h(-j)$ in abelian cohomology is
+\[
+                     uh+2(h-\floor{h/\Delta}).
+\]
+\end{theorem}
+\begin{proof}
+Add any proposed abelian variety $B$ to the joint Hodge group.
+It projects onto the original group, and a simple complex Lie
+ideal $\mathcal S$ maps isomorphically onto the indicated
+$\operatorname{Lie}(\SL_N)$. The circle component there is
+$\operatorname{diag}(1^u,(-1)^v)+(\Delta/N)I$.
+Diagonalize the remaining commuting generator on multiplicity
+spaces in $H^1(B)$. Every irreducible of $\mathcal S$ there
+has width at most two. The width of fundamental weight $a$ is
+$2\min(a,N-a,u,v)$ by exterior powers and widths add on
+dominant sums. Since $u,v\ge2$, only the trivial, standard and
+dual representations occur. Standard copies must have exponents
+$1,-1$ in the first $u$ and last $v$ positions, and dual copies
+the reverse.
+
+Embed $R_h(-j)$ in $uh+2j$ first-degree slots. A highest vector
+of the chosen constituent has exponent $uh$. Every nonzero
+term in a simultaneous torus and circle basis has exactly $j$
+antiholomorphic factors and weight
+\[
+            (h^{u+1},0^{v-1})+c\mathbf1,\qquad c\in\Z ,
+\]
+since integral weight representatives differ by a constant.
+A positive contribution to coordinate $u+1$ can only come
+from an antiholomorphic standard slot. Hence $h+c\le j$.
+Each slot has coordinate norm at most one in the sum norm.
+Giving the first $u+1$ coordinates positive signs and the
+others negative signs yields
+\[
+ uh+2j\ge (u+1)h-(\Delta-2)c
+          \ge (u+1)h+(\Delta-2)(h-j).
+\]
+Thus $\Delta j\ge(\Delta-1)h$.
+
+For equality take $t=\floor{h/\Delta}$ and replace $t$ columns
+by dual columns of height $v-1$ and their determinants.
+By \eqref{group} the remaining elliptic exponent is
+$h-\Delta t$. The degree is
+\[
+ (u+1)(h-t)+(v-1)t+h-\Delta t=uh+2(h-t).
+\]
+The highest weight sum occurs on a power of $Z$. Descent of
+equivariant Hom and simplicity give an injection after twist.
+Extend it and a splitting between the ambient abelian powers
+using semisimplicity. The ordinary part of Theorem~\ref{powers}
+and Proposition~\ref{actual} realize both directions algebraically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{surface}]
+The eight finite branches and infinity all have exponent one.
+Thus $(u,v)=(2,5)$. Zarhin \cite[Example~1.3]{Zar} gives
+$\End\Jac(D)=\Z[\zeta_3]$, so Theorem~\ref{powers} applies.
+In one embedding the three multiplicities of $M$ are
+$\binom22\binom51=5$, $\binom21\binom52=20$ and
+$\binom20\binom53=10$. Add the conjugate and twist once.
+Proposition~\ref{actual} and Theorem~\ref{lower} give the
+claimed surface and \eqref{minimum}. To treat a substructure of
+$R^{\otimes h}$ of Hodge coniveau $r$, transfer to the abelian
+power, where it has Hodge coniveau $r+h$. Theorem~\ref{powers}
+gives that much geometric support. Transfer back with shift $-h$.
+Hodge classes transfer by the same correspondences. This gives
+the two conclusions on the specified summands of $H^{2h}(S^h)$.
+\end{proof}
+
+\begin{corollary}
+For every $u\ge2$ use $D:y^3=x^{3u+2}-x-1$. There is a fixed
+smooth projective $u$-fold as above with least abelian degrees
+$uh+2(h-\floor{h/(u+1)})$. It cannot be dominated rationally
+by a product of curves and abelian varieties.
+\end{corollary}
+\begin{proof}
+Now $(u,v)=(u,2u+1)$. By \cite[Thm.~1.2 and Example~1.3]{Zar}
+the endomorphism algebra is $F$ and Hodge classes on every
+power of the Jacobian are generated by divisors. The complex
+symplectic centralizer of $F$ is $\GL_{3u+1}$. It fixes every
+invariant tensor since it fixes the divisor tensors. The
+pointwise stabilizer of all invariants of a reductive group
+preserving a perfect pairing is the group. Indeed take an
+equivariant projector onto the bounded-degree part of its
+vanishing ideal in matrix polynomials under right translation,
+in a degree containing generators. The projector is a sum of
+mixed invariant tensors by symmetrization. Preserving its image
+and evaluating at the identity forces membership in the group.
+Thus the derived group is full.
+
+For a dominating rational map, pullback on a resolution is
+injective by projection formula after cutting excess dimension
+by an ample class. Added blowup terms have level at most $u-2$
+in degree $u$, so $R$ already occurs on the product itself.
+Curve first cohomology comes from Jacobians and Tate factors
+from elliptic curves. This contradicts Theorem~\ref{lower}
+with $h=1$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Abd} S. Abdulali, \emph{Hodge structures on abelian varieties of type III}, Ann. of Math. 155 (2002), \doi{10.2307/3062136}.
+\bibitem{IV} S. Abdulali, \emph{Tate twists of Hodge structures arising from abelian varieties of type IV}, \arxiv{1203.4857}.
+\bibitem{AK} D. Arapura and S.-J. Kang, \emph{Functoriality of the coniveau filtration}, \arxiv{math/0501347}.
+\bibitem{BDPP} S. Boucksom, J.-P. Demailly, M. P\u{a}un and T. Peternell, \emph{The pseudo-effective cone of a compact K\"ahler manifold and varieties of negative Kodaira dimension}, \arxiv{math/0405285}.
+\bibitem{Eti} P. Etingof, \href{https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf}{\emph{Lie groups and Lie algebras II}}, MIT 18.755, 2024, lectures on minuscule weights.
+\bibitem{Prym} lihongmin, \emph{Balanced cyclic Prym families and the generalized Hodge conjecture for all powers}, \href{https://rstation.ai/problems/hodge_conjecture/papers/38}{rStation 38}, v7 (2026).
+\bibitem{Gale} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/build/paper.tex}{\emph{Abelian covers, Gale correspondences, and the Hodge conjecture for powers}}, October 6, 2026.
+\bibitem{Schoen} C. Schoen, \href{https://www.numdam.org/item/CM_1988__65_1_3_0/}{\emph{Hodge classes on self-products of a variety with an automorphism}}, Compositio Math. 65 (1988), 3--32.
+\bibitem{SK} T. Shioda and T. Katsura, \emph{On Fermat varieties}, Tohoku Math. J. 31 (1979), \doi{10.2748/tmj/1178229881}.
+\bibitem{Zar} Yu. G. Zarhin, \emph{Cyclic covers of the projective line, their Jacobians and endomorphisms}, \arxiv{math/0008134}.
+\end{thebibliography}
+\end{document}

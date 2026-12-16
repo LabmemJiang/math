@@ -1,0 +1,392 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Geometric Support XII. Degree distributions]{Arithmetic Theory of Geometric Support XII. Degree Distributions of Algebraic Cycles on Self-Products}
+\author{Kenan Jiang}
+\date{December 16, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support XII. Degree Distributions of Algebraic Cycles on Self-Products}}
+\begin{document}
+\begin{abstract}
+For two bounded families of quadric surface bundles, we determine how
+much of the rational Hodge space on a self-product is spanned by
+subvarieties below a given degree. The parameter is the square root
+$n$ of a cyclic isogeny degree. On the $m$th power the middle
+degree threshold is of order $n^m$. The exponent required for a
+strict majority of all Hodge classes grows only as $\sqrt m$.
+We determine its limiting constant for each family. An integral
+lattice estimate on a symmetric power gives the lower bound even
+when arbitrary rational linear combinations are allowed.
+\end{abstract}
+\maketitle
+
+\section{Models and thresholds}
+Work over $\C$. Take a non-CM elliptic curve $A$ and a cyclic
+isogeny $\phi:A\to B$ of degree $N=n^2$ with $n=3^j$.
+Use the two smooth fourfolds $f:X\to S$ of \cite{XI}.
+We recall precisely the data used below. Write $p_A,p_B$ for the
+quotients by negation. Label the two-torsion $a_i,b_i=\phi(a_i)$,
+starting with the origin. Let $l_i,l'_i$ be linear forms cutting
+out their images on the two quotient lines.
+
+\begin{enumerate}
+\item In the elliptic case $S=\PP^1_A\times B$. Put
+$M_i=\OO_B([b_i]-[0])$. In the bundle of lines of $\bigoplus M_i$
+use $\sum_i l_i X_i^2=0$ after trivializing $M_i^2$.
+The discriminant cover is $T=A\times B$. Use the relative
+hyperplane plus the two point polarizations from the base.
+\item In the rational case blow up the sixteen grid points on
+$\PP^1_A\times\PP^1_B$. Use the simple degeneration model of
+$\sum_i l_i l'_i x_i^2=0$. Over a diagonal exceptional curve
+divide the corresponding basis vector by the exceptional parameter.
+At every other exceptional curve make the elementary transformation
+along a maximal isotropic hyperplane of the rank-two reduction
+and divide the form by the exceptional parameter. Here
+$T=\operatorname{Km}(A\times B)$. Use the relative hyperplane
+plus a fixed sufficiently positive base twist as in \cite{XI}.
+\end{enumerate}
+In both cases the discriminant is smooth, possibly disconnected,
+and has rank-three fibres. The data of the two marked elliptic
+curves and their two-torsion matching belong to bounded families.
+In particular the graph of $\phi$ is not used in the polarization.
+On a product take the sum polarization. We impose no cap on the
+generic degrees of horizontal components.
+
+Let $F_{m,p}(D)$ be the rational span of the classes of irreducible
+codimension-$p$ subvarieties of $X^m$ of degree at most $D$.
+Let $D_{m,p}$ be the least bound spanning the rational Hodge
+classes of that codimension. If a reduced support of pure
+codimension $p$ must work for all these classes, measure its
+degree by adding the degrees of its components.
+
+\begin{theorem}\label{cost}
+The rational Hodge conjecture and its generalized form hold for
+all powers in both families. For each $m\ge1$, $0\le p\le4m$,
+\begin{equation}\label{D}
+ D_{m,p}\asymp_m n^{\floor{\min(p,4m-p)/2}} .
+\end{equation}
+The same estimate holds for the least total degree of a common
+support.
+\end{theorem}
+Indeed duality with supports in this degree gives the span of the
+top-dimensional component classes. A basis chosen among generators
+costs at most their maximum degree times the Hodge dimension,
+bounded in terms of $m$. We will also compute the exponents for
+a prescribed fraction of the rank. The comparison in \eqref{D}
+is for fixed $m$. In contrast to the linear systems in \cite{VII}
+the degree here is that of the cycle components themselves.
+
+\section{Keeping the two elliptic curves separate}
+Write $\sigma$ for the involution of $T/S$, $\pi:F\to T$ for the
+scheme of lines, and $F\xleftarrow{p_0}I\xrightarrow{q_0}X$ for
+incidence. Let $H$ denote the relative hyperplane on $X$ and
+$g$ half the Pl\"ucker class on $F$, so $\pi_*g=1$.
+Use the algebraic maps
+\[
+ Cy=q_{0*}p_0^*(g\,\pi^*y),\qquad
+ Lx=\pi_*(g\,p_{0*}q_0^*x).
+\]
+\begin{lemma}\label{split}
+In every degree there is an isomorphism with algebraic inverse
+\[
+\begin{split}
+ H^i(S)\oplus H^{i-2}(T)(-1)\oplus H^{i-4}(S)(-2)&\longrightarrow H^i(X),\\
+ (x,y,z)&\longmapsto f^*x+Cy+\tfrac12H^2 f^*z .
+\end{split}
+\]
+Both directions have bounded degrees and denominators in the families.
+\end{lemma}
+\begin{proof}
+One has $LC=\sigma^*$. The composition is represented by a
+two-cycle supported on $T\times_S T$ by refined intersection.
+The diagonal and the involution graph are its only surface
+components. On the generic quadric, lines of the same ruling
+have intersection zero and opposite rulings have intersection one.
+Also $Lf^*=0$ by integration along a line and $f_*C=0$ by
+dimension. First read $z$ by $f_*$, subtract its contribution,
+read $y$ by $\sigma^* L$, then recover $x$ by
+$\tfrac12 f_*(H^2\,\cdot)$. For surjectivity, the three nonzero
+higher direct images of $f$ are the constant sheaf, the direct
+image from $T$ and the constant sheaf, in degrees $0,2,4$ up to
+twist. At a cone the hyperplane specializes to the sum of the two
+rulings. Thus the Leray second page already has the stated source
+dimension in total degree $i$. All the maps use fixed incidence
+data and bounded operations as detailed below.
+\end{proof}
+
+The blowup formula and pullback and half pushforward for the
+Kummer quotient express its cohomology as the invariants under
+simultaneous negation on $A\times B$ and sixteen Tate lines.
+These are bounded algebraic operations as well. Write
+$W_A=H^1(A)$ and $W_B=H^1(B)$. Temporarily act by the two
+independent special linear groups, with standard characters
+$x,y$, ignoring Tate shifts. Lemma~\ref{split} gives the total
+characters
+\begin{equation}\label{characters}
+ \chi_{\rm ell}=(6+x)(2+y),\qquad \chi_{\rm rat}=60+xy .
+\end{equation}
+In the first case the base contributes $2(2+y)$ twice, and
+$T$ contributes $(2+x)(2+y)$. In the second the blown-up base
+has total rank twenty and $T$ contributes $20+xy$.
+
+The Hodge group acts through the diagonal $\SL_2$ after using
+$\phi$. Indeed a proper connected reductive subgroup of $\SL_2$
+would be a torus or trivial, contrary to the non-CM hypothesis.
+By the symplectic first fundamental theorem, tensor invariants
+are generated by pairings. The elliptic diagonals and the
+isogeny graph realize these algebraically. This proves ordinary
+algebraicity. For the generalized assertion each simple constituent
+of degree $i$ is a twist of $\Sym^a W_A$ of level $a$.
+Its source is in $H^a(A^a)$, and every required Hodge map is
+again algebraic by the pairing argument and Lemma~\ref{split}.
+A correspondence from this $a$-dimensional source shifting degree
+by $i-a$ projects onto a set of codimension at least $(i-a)/2$.
+This proves the asserted geometric coniveau, also for sums of
+copies. Holding $A$ fixed and varying its cyclic quotient therefore
+preserves the rational Hodge structures and coniveau dimensions.
+
+\section{Cost of a symmetric power}
+For a signed rational cycle use the sum of component degrees
+weighted by the absolute coefficients.
+\begin{lemma}\label{linear}
+A fixed number of operations by bounded correspondences in the
+above families takes an integral cycle of degree $D$ to a class
+representable with weighted degree at most $CD$ and bounded
+denominator.
+\end{lemma}
+\begin{proof}
+Replace ample classes by uniformly very ample multiples. For
+intersection in a smooth projective ambient variety use the
+moving estimate of \cite[Lemma~2.2]{Truong}. The constants
+can be taken uniformly here. In the projection proof, each
+residual step costs at most the ambient degree as a factor, with
+at most the ambient dimension many steps. For proper intersection
+cut the product by general combinations of the bilinear equations
+of the diagonal in the Segre embedding. Until the expected
+codimension is reached there is no fixed component. At the
+generic points of the desired components the final equations
+generate the diagonal ideal since the diagonal is a regular
+embedding. Their intersection multiplicities thus count the
+refined intersection, giving the product degree bound. Products
+with a fixed variety and pushforwards under projection obey the
+same linear estimate. Fixed line bundles can be expressed as
+differences of relatively very ample ones over a finite
+stratification. Moving and intersection preserve integrality,
+so only the fixed rational coefficients contribute denominators.
+\end{proof}
+
+Decompose first under the two independent groups in
+\eqref{characters}. Schur's lemma leaves one diagonal invariant
+in each copy of $\Sym^r W_A\otimes\Sym^r W_B$, and none in
+unequal pairs. Let $I_{m,p,r}$ be the sum of these lines for
+the indicated isotypic component in degree $2p$.
+\begin{theorem}\label{layers}
+There is $C_m\ge1$, uniform in the two families, such that
+\begin{align*}
+ \bigoplus_{i\le r}I_{m,p,i}&\subset F_{m,p}(C_m n^r),\\
+ D<n^r/C_m\quad&\Longrightarrow\quad
+ F_{m,p}(D)\subset\bigoplus_{i<r}I_{m,p,i}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Maps to the $r$th symmetric power are spanned by pairings on
+the same side followed by symmetrizing $r$ free slots. Indeed
+identify duals using the alternating form and apply the pairing
+theorem. Pairing two output slots dies upon symmetrization.
+Insertion of inverse forms gives the reverse maps. Point classes,
+first-degree projectors, diagonals and signed geometric permutations
+implement all these operations with bounded cost. The remaining
+$r$ pairings are between different curves.
+
+Factor $\phi=\psi\theta$ through $C_0$ with both degrees equal
+to $n$ using the subgroup of order $n$ in the cyclic kernel.
+The pushforward of $C_0$ by
+\[
+ z\longmapsto (\widehat\theta z,\psi z)\in A\times B
+\]
+has degree $2n$ for the sum of the point classes. Its mixed
+component acts by $\widehat\theta_*\psi^*=\theta^*\psi^*=\phi^*$.
+Take the external product of $r$ copies and symmetrize on
+each side. The resulting map is nonzero on $\Sym^r$, so
+it gives the unique invariant line. Lemma~\ref{linear} gives
+the upper bound after insertion into $X^m$.
+
+Conversely, let a single irreducible $Z$ have nonzero projection
+to $I_{m,p,r}$. Select a direct summand and same-side operations
+as above detecting that projection. No isogeny between sides
+is used in this extraction. After clearing bounded denominators
+we have an integral cycle $Z'$ on $A^r\times B^r$ of weighted
+degree $O_m(\deg Z)$ inducing a nonzero map
+\[
+             c\,\Sym^r\phi^*:\Sym^r W_B\to\Sym^r W_A .
+\]
+For the integral lattice take the permutation invariants of the
+integral tensor power. The individual first-cohomology
+K\"unneth projections are integral and the correspondence acts
+integrally. The Smith factors of $\phi^*$ are $1,N$ by cyclicity.
+The tensor power of the first Smith vector still has primitive
+image. Consequently $c$ is a nonzero integer.
+
+Take invariant holomorphic differentials with
+$\int(i/2)\omega\wedge\bar\omega=1$. The pullback multiplier
+of $\phi$ has modulus $n$. It follows that
+\[
+ \left|\int_{Z'}\omega_B^{\boxtimes r}
+                    \wedge\bar\omega_A^{\boxtimes r}\right|
+       =2^r|c|n^r .
+\]
+In the corresponding flat product metric the integrand has
+pointwise norm bounded in terms of $r$ alone, even for varying
+elliptic moduli. The volume formula on the regular locus bounds
+the integral by a constant times the weighted degree. Thus
+$\deg Z\gg_m n^r$. Applying this separately to every generator
+and every higher layer proves the second inclusion, without a
+denominator assumption on subsequent linear combinations.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{cost}]
+Every $W_A$ slot occurs in the middle summand of Lemma~\ref{split}
+with at least one Tate shift. Layer $r$ uses at least $r$ slots
+of each kind and $r$ shifts, hence $2p\ge4r$. Dualizing the
+summands gives $2(4m-p)\ge4r$. At the largest allowed $r$ use
+$r$ factors of $W_A\otimes W_B(-1)$ in $H^4$, take the two
+highest symmetric powers and their invariant line. Fill the
+remaining codimension $p-2r$ on the other $m-r$ factors by
+Tate classes from the splitting, available in every codimension
+zero through four. Now apply Theorem~\ref{layers}.
+\end{proof}
+
+\section{A prescribed fraction of the rank}
+Set $d_m(r)=\sum_p\dim I_{m,p,r}$ and $h_m=\sum_r d_m(r)$.
+For $0<\rho<1$ let $D_m(\rho,n)$ be the least $D$ with
+$\sum_p\dim F_{m,p}(D)>\rho h_m$.
+\begin{theorem}\label{distribution}
+With strict comparison throughout,
+\[
+ q_m(\rho)=\min\{q:\sum_{r\le q}d_m(r)>\rho h_m\},\qquad
+ D_m(\rho,n)\asymp_m n^{q_m(\rho)}.
+\]
+For $\rho_m\to\rho\in(0,1)$ one has
+\[
+ \frac{q_m(\rho_m)}{\sqrt m}\longrightarrow F_a^{-1}(\rho),
+ \qquad
+ F_a(x)=\frac{4a^{3/2}}{\sqrt\pi}\int_0^x t^2 e^{-at^2}\,dt ,
+\]
+where $a=3$ for the elliptic base and $a=16$ for the rational base.
+\end{theorem}
+\begin{proof}
+The degree comparison follows from Theorem~\ref{layers}.
+Use $x=2\cos\theta$, $y=2\cos\varphi$ in \eqref{characters}
+and write $P(\theta,\varphi)=\chi(x,y)$. Weyl integration on
+two copies of $\mathrm{SU}(2)$ gives
+\begin{align*}
+ d_m(r)&=\frac4{\pi^2}\int_0^\pi\!\!\int_0^\pi
+ P^m\sin\theta\sin\varphi
+ \sin((r+1)\theta)\sin((r+1)\varphi)\,d\theta\,d\varphi,\\
+ h_m&=\frac2\pi\int_0^\pi P(\theta,\theta)^m\sin^2\theta\,d\theta.
+\end{align*}
+At the origin write
+$P/b=1-\alpha\theta^2-\beta\varphi^2+O((\theta^2+\varphi^2)^2)$.
+The triples $(b,\alpha,\beta)$ are $(32,1/8,1/4)$ and
+$(64,1/32,1/32)$. The second family has another maximum at
+$(\pi,\pi)$ with equal contribution since the sine signs cancel.
+Write $\epsilon=1,2$ respectively. Off fixed small neighbourhoods
+of the maxima there is an exponential saving.
+
+Rescale angles by $m^{-1/2}$ and put $z=(r+1)/\sqrt m$. Then
+\[
+ h_m\sim\frac{\epsilon b^m}{2\sqrt\pi(\alpha+\beta)^{3/2}m^{3/2}},
+ \qquad
+ \frac{m^2d_m(r)}{b^m}
+ =\frac{\epsilon z^2e^{-az^2}}{4\pi(\alpha\beta)^{3/2}}+o(1).
+\]
+Indeed the rescaled nonoscillatory factors converge in $L^1$
+by Gaussian domination, giving uniform errors on bounded
+$z$-intervals. Use
+\[
+ \int_0^\infty u\sin(zu)e^{-\alpha u^2}\,du
+   =\frac{\sqrt\pi z}{4\alpha^{3/2}}e^{-z^2/(4\alpha)},\qquad
+ a=\frac1{4\alpha}+\frac1{4\beta}.
+\]
+Dividing by $h_m$ and summing for $r\le x\sqrt m$ gives the
+stated integral by Riemann sums. It has mass one and is strictly
+increasing on the positive axis. This gives quantile convergence.
+\end{proof}
+
+For a strict majority the constants are approximately $0.627956$
+and $0.271913$. They describe the exponent first determined
+as $n\to\infty$ for fixed $m$, then scaled as $m\to\infty$.
+The constants in the degree estimates may depend on $m$.
+
+For comparison with the finite rank tests of \cite{IX}, define
+\[
+ w_j=\sum_{i=0}^j\binom ji(-2)^{j-i}h_i,\qquad
+ K_m=\sum_{i=0}^m\binom mi\binom i{\floor{i/2}}w_{m-i}.
+\]
+Both test fractions $(1+w_m/h_m)/2$ and $(1+K_m/h_m)/2$
+tend to $1/2$ by \cite{IX}, so Theorem~\ref{distribution} applies.
+The former tests intersection rank, the latter permits one-step
+contraction. The same exponent works for intersection rank with
+both degrees bounded. The inverse splitting and its transpose
+transfer dual tests at the same cost. Dual elliptic isotypes
+pair perfectly, as do their invariant parts by reductivity.
+Our construction realizes both sides, and intersection rank
+is bounded above by span dimension.
+
+Here is an integer calculation of the finite exponents. Set
+\[
+ c(s,r)=\binom{s}{(s-r)/2}-\binom{s}{(s-r)/2-1},\qquad
+ u_m(l,r)=\sum_{s=0}^m\binom ms l^{m-s}c(s,r)
+\]
+with invalid lower indices giving zero. Subtracting adjacent
+weights gives the multiplicity $c(s,r)$ in $s$ standard slots.
+Thus
+\[
+ d_m^{\rm ell}(r)=u_m(6,r)u_m(2,r),\qquad
+ d_m^{\rm rat}(r)=\sum_s\binom ms60^{m-s}c(s,r)^2 .
+\]
+For $m=2$ these rows are $(185,48,1)$ and $(3601,120,1)$.
+The three entries below give $q_m$ for the strict majority,
+the intersection test and the contraction test in that order.
+\[
+\begin{array}{c|cc}
+ m&\text{elliptic}&\text{rational}\\\hline
+ 1&(0,1,1)&(0,1,1)\\
+ 4&(0,1,1)&(0,1,1)\\
+ 8&(1,2,2)&(0,1,1)\\
+ 16&(2,2,3)&(0,1,1)\\
+ 25&(2,3,3)&(0,1,1)
+\end{array}
+\]
+In particular a fixed exponent of $n$ yields a vanishing
+proportion in the iterated limit, although all classes are
+algebraic on every power.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{VII} K. Jiang, \emph{Arithmetic Theory of Geometric Support VII. Growth of Support Loci and a Degree Criterion for Algebraic Cycles}, manuscript (2026).
+\bibitem{IX} K. Jiang, \emph{Arithmetic Theory of Geometric Support IX. Asymptotic Ranks of Algebraic Cycles and the Hodge Conjecture}, manuscript (2026).
+\bibitem{XI} K. Jiang, \emph{Arithmetic Theory of Geometric Support XI. Integral Supports and Multisections of Quadric Surface Bundles}, manuscript (2026).
+\bibitem{Truong} T. T. Truong, \emph{Relative dynamical degrees of correspondences over a field of arbitrary characteristic}, \arxiv{1605.05049}.
+\end{thebibliography}
+\end{document}

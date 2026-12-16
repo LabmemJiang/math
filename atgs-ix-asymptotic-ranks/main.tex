@@ -1,0 +1,490 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathbb G}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Geometric Support IX. Asymptotic ranks]{Arithmetic Theory of Geometric Support IX. Asymptotic Ranks of Algebraic Cycles and the Hodge Conjecture}
+\author{Kenan Jiang}
+\date{December 16, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Arithmetic Theory of Geometric Support IX. Asymptotic Ranks of Algebraic Cycles and the Hodge Conjecture}}
+\begin{document}
+\begin{abstract}
+For the powers of a fixed smooth projective variety we compare
+three ranks, summed over all codimensions. The ratio of numerical
+rank to Hodge rank tends either to zero or to the reciprocal of
+a positive integer. In the latter case one finite group cuts out
+the algebraic classes inside the Hodge classes on every power.
+A limsup strictly above one half, even for the larger rank modulo
+homological equivalence, is equivalent to the rational Hodge
+conjecture on all powers. We give a finite rank test, a construction
+by contraction and a variant using a single simple abelian variety
+in odd cohomology.
+\end{abstract}
+\maketitle
+
+\section{Three ranks}
+Let $X$ be smooth, connected and projective over $\C$, of dimension
+$d>0$. Use rational coefficients and set $V=H^*(X)$, $b=\dim V$.
+On $X^m$ write
+\[
+ H_m=\bigoplus_p\Hdg^p(X^m),\qquad
+ A_m=\bigoplus_p\cl\CH^p(X^m)_{\Q}\subset H_m,
+\]
+where $\Hdg^p$ denotes rational classes of type $(p,p)$.
+Let $h_m,a_m$ be their dimensions and $n_m$ the rank on $A_m$ of
+$\langle x,y\rangle=\int_{X^m}xy$. Thus $n_m$ counts cycles modulo
+numerical equivalence and $n_0=a_0=h_0=1$. The pairing on $H_m$ is
+perfect by duality and semisimplicity of polarizable Hodge structures.
+
+Let $G$ be the smallest rational algebraic subgroup of $\GL(V)$
+containing the Hodge circle, acting with exponents $p-q$. It is
+connected and reductive. Indeed one may twist the even and odd
+pieces to weights zero and one, respectively, and use polarizability.
+By K\"unneth, $H_m=(V^{\otimes m})^G$. This identification does
+not require algebraicity of the cohomological degree projections.
+Geometric permutations use graded signs.
+
+\begin{theorem}\label{ratio}
+The limit $\lambda=\lim_m n_m/h_m$ exists. Either it is zero,
+with $n_m/h_m=O_X(m^{-1/2})$, or it is $1/e$ for a positive
+integer $e$, with exponential convergence. In the second case
+$n_m=a_m$ for all $m$. There is a group $\Gamma$ of order $e$
+acting compatibly with external products such that
+\[
+ A_{m,\C}=H_{m,\C}^{\Gamma}\qquad(m\ge0).
+\]
+\end{theorem}
+
+\begin{theorem}\label{criterion}
+Put $r=\dim G$ and $s=2(2dr)^r$, taking $s=2$ for $r=0$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $A_j=H_j$ for all $j$.
+\item $\limsup a_m/h_m>1/2$.
+\item $\limsup n_m/h_m>1/2$.
+\item $A_s=H_s$.
+\item $n_{2s}>h_{2s}-2h_s+2$.
+\end{enumerate}
+One may replace $r$ in the cutoff by $b^2$.
+\end{theorem}
+The cutoff bounds the exponent of the self-product. The degrees
+of the generating cycles form a separate problem. The input for
+the last condition can be a single nonzero intersection minor of
+sufficient size. We first describe how to use such data on a power
+to produce cycles on a smaller power. Throughout, the rank tests
+are criteria for a fixed $X$.
+
+\section{Contractions on one power}
+Write $m=kR+\ell$ with $1\le k\le m$, $0\le\ell<k$. On $X^m$
+take $R$ disjoint blocks $Y=X^k$ with projections $p_j$ to the
+block and $q_j$ to the remaining factors. For spaces
+$B\subset A_m$, $L\subset A_k$, use $c\in L$ and $\alpha,\beta\in B$
+to form
+\begin{equation}\label{operations}
+\begin{split}
+ F_{j,c}(\alpha)&=q_{j*}(\alpha\,p_j^*c),\\
+ C_{j,c}(\alpha,\beta)&=p_{j*}(\beta\,q_j^*F_{j,c}(\alpha)).
+\end{split}
+\end{equation}
+Write $C$ for the span of $L$ and these outputs. They can be
+computed on Chow groups. We allow sums of classes of different
+codimensions. For $1\le q\le\dim L$ with $2q\le h_k$ put
+\begin{equation}\label{K}
+\begin{split}
+ w_t(q)&=\sum_{i=0}^t\binom ti(-2q)^{t-i}h_{ki+\ell},\\
+ K(q)&=\sum_{j=0}^R\binom Rj\binom j{\floor{j/2}}q^j w_{R-j}(q).
+\end{split}
+\end{equation}
+The parameters $m,k$ in $K$ are understood.
+
+\begin{proposition}\label{one}
+If $2\dim B>h_m+K(q)$ then $\codim_{H_k}C<q$. For $q=1$ one
+may start with $L$ spanned by a point, so that the first operation
+is restriction at that point.
+\end{proposition}
+\begin{proof}
+Otherwise choose independent $u_1,\ldots,u_q\in C^\perp$ in $H_k$
+and independent $c_1,\ldots,c_q\in L$. On $V^{\otimes k}$ take
+\[
+ Dv=\sum_i\langle c_i,v\rangle u_i,\qquad S=\sum_{j=1}^R D_j
+\]
+with $D_j$ acting in block $j$. This even equivariant map $D$
+has rank $q$ and square zero. By the projection formula,
+\begin{equation}\label{orth}
+ \langle D_j\alpha,\beta\rangle
+   =\sum_i\langle u_i,C_{j,c_i}(\alpha,\beta)\rangle=0 .
+\end{equation}
+Consequently $2\dim B\le h_m+\dim\ker(S|H_m)$.
+
+Choose $v_i\in H_k$ dual to the $c_i$. Their span and that of
+the $u_i$ give $q$ trivial pairs. Choose a $G$-complement $W$ of
+the $u_i$ inside $\ker D$. Thus $V^{\otimes k}$ is a sum of
+$W$ and $q$ copies of the standard two-dimensional representation
+of an auxiliary $\operatorname{Lie}(\SL_2)$, with raising operator $D$.
+By binomial inversion
+$w_t(q)=\dim(W^{\otimes t}\otimes V^{\otimes\ell})^G$.
+On a tensor product of $j$ standard representations the raising
+operator has nullity $\binom j{\floor{j/2}}$. Each irreducible
+contributes one highest weight vector and one vector of weight
+zero or one, according to parity. Expanding the blocks now gives
+\begin{equation}\label{count}
+ \dim\ker(S|H_m)=K(q),\qquad
+ h_m=\sum_{j=0}^R\binom Rj(2q)^j w_{R-j}(q).
+\end{equation}
+This contradicts the hypothesis.
+\end{proof}
+
+\begin{lemma}\label{asym}
+For fixed $k,q$ and $R\to\infty$,
+\[
+ h_m\sim c_G b^m m^{-r/2},\qquad
+ K(q)/h_m\sim \sqrt{b^k/(\pi qR)},\qquad c_G>0.
+\]
+\end{lemma}
+\begin{proof}
+On a maximal compact subgroup of $G_\C$ take probability Haar
+measure and the character $\chi$ of $V_\C$. Then $h_m=\int\chi^m$.
+The representation is self-dual by Poincar\'e duality, hence
+$\chi$ is real. Faithfulness and the fixed unit give $|\chi|<b$
+away from the identity. For a unitary realization $\rho$,
+\[
+ \chi(\exp Z)=b-\tfrac12\|d\rho(Z)\|_{\rm HS}^2+O(\|Z\|^3).
+\]
+The quadratic form is definite. Outside a small neighbourhood
+there is an exponential saving. Inside, rescale by $m^{-1/2}$ and
+apply Gaussian domination. This argument works also for disconnected
+compact matrix groups with the same properties, and a continuous
+amplitude multiplies the leading coefficient by its value at the
+identity. For a finite group use its identity term directly.
+For related character integrals see \cite{ST}.
+
+Divide the summands on the right of \eqref{count} by $h_m$.
+The resulting probability law is bounded termwise by the binomial
+law with parameters $R,2q/b^k$ times $O_X(m^{r/2})$, since
+$w_t(q)\le(b^k-2q)^t b^\ell$. Outside distance $R^{2/3}$ from
+the mean the total is smaller than any inverse power. In the
+central interval use
+$2^{-j}\binom j{\floor{j/2}}\sim\sqrt{2/(\pi j)}$ uniformly
+and take expectations. The endpoint $2q=b^k$ is deterministic.
+\end{proof}
+For any fixed $k$ the second condition of Theorem~\ref{criterion}
+therefore supplies an $m$ for Proposition~\ref{one} with $q=1$.
+This proves the equivalence of the first three conditions.
+
+\section{The intersection rank}
+Write $w=w_R(1)$ and $K=K(1)$.
+\begin{proposition}\label{exchange}
+If the pairing on $A_k$ is degenerate, then $n_m\le K$. If it
+is nondegenerate and $A_k\ne H_k$, then $2a_m\le h_m+w$.
+In particular
+\begin{equation}\label{exp}
+ 2n_m>h_m+w\quad\Longrightarrow\quad A_k=H_k,\qquad
+ 0\le w\le b^\ell(b^k-2)^R .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Take a nonzero radical vector $u$ and let $c$ be a point.
+The map $D$ of Proposition~\ref{one} is now algebraic. Thus
+$S(A_m)$ lies in the radical of $A_m$ by \eqref{orth}, giving
+$a_m-K\le a_m-n_m$.
+
+In the second case choose nonisotropic $u\in A_k^\perp$ inside
+$H_k$, and $e\in A_k$ the sum of the unit and a point. Use
+\[
+ Dv=\frac{\langle e,v\rangle}{\langle e,e\rangle}u+
+     \frac{\langle u,v\rangle}{\langle u,u\rangle}e.
+\]
+The first term pairs to zero on $A_m\times A_m$ by \eqref{orth}.
+The second is a scalar multiple of its transpose. The commuting
+operators $D_j$ are diagonalizable with eigenvalues in
+$\{0,1,-1\}$. Hence $\sum_j3^{j-1}D_j$ has kernel exactly the joint
+kernel, by the largest nonzero digit. Its dimension inside $H_m$
+is $w$, using $\langle e,u\rangle^\perp$ in place of $W$.
+The dimension comparison gives the assertion. Finally
+$2K\le h_m+w$ by \eqref{count}, since twice the central binomial
+coefficient is at most $2^j$ for $j\ge1$.
+\end{proof}
+
+\begin{corollary}\label{construct}
+Given two lists of cycles on $X^m$ whose intersection matrix has
+rank $z$ with $2z>h_m+w$, one can generate $H_k$ using at most
+$h_m+h_k$ strict increases of the two spans.
+\end{corollary}
+\begin{proof}
+Start $B$ with both lists and $C$ with the unit and a point.
+Adjoin the second outputs of \eqref{operations} to $C$ using $c\in C$,
+and adjoin $p_j^*u\,q_j^*F_{j,c}(\alpha)$ to $B$ for $u,c\in C$.
+Include homogeneous components. At stabilization the proof of
+Proposition~\ref{exchange} applies to $C,B$. Indeed the first
+operation gives orthogonality and the second preserves $B$ in
+the radical case. The pairing on $B$ has rank at least $z$.
+Both alternatives for a proper $C$ give a contradiction.
+Multilinearity permits keeping entire lists for the indicated
+number of rounds, then extracting a basis on $X^k$ by intersection
+numbers alone.
+\end{proof}
+
+\section{From the square to all powers}
+\begin{lemma}\label{standard}
+If $n_2=a_2$, the Lefschetz standard conjecture $B(X)$ holds
+and $n_j=a_j$ for every $j$.
+\end{lemma}
+\begin{proof}
+We give the correspondence argument in the spirit of
+\cite[Sec.~4]{Kleiman}. Regard $A_2$ as the algebra of algebraic
+operators on $V$ in all degrees. These preserve parity. For the
+operators of $t,u$ the supertrace of their product is
+$\int_{X^2}t\,\tau^*u$ by intersection with the diagonal,
+where $\tau$ exchanges factors. Thus the supertrace pairing is
+perfect. The Jacobson radical pairs to zero since every product
+with an element of it is nilpotent. The algebra is semisimple.
+
+Let $L$ be cup product with an ample class. In every complex
+matrix block solve $[L,[L,F]]=-2L$ using Jordan chains. For
+$Le_j=e_{j+1}$ in a chain of length $a+1$ use
+$Fe_j=j(a+1-j)e_{j-1}$. This linear equation has a rational
+solution. Keep only its degree shift $-2$, by codimension of
+correspondences. In the adjoint Lefschetz representation on
+$\End V$, $(\operatorname{ad}L)^2$ is an isomorphism from weight
+$-2$ to weight $2$, as the grading acts on $H^i$ by $i-d$.
+The solution is therefore the usual lowering operator $\Lambda$.
+
+On products take sums over factors. The grading now gives
+algebraic degree projections. In fixed degree the eigenvalues
+$j(a+1-j)$ of $L\Lambda$ distinguish the positions $j$ since
+$2j-a$ is fixed. Thus the primitive summands and inverse Lefschetz
+maps are algebraic. Pairing opposite chain positions with the
+primitive polarization signs gives a positive definite form on
+the real Hodge classes by Hodge--Riemann, using algebraic operators
+against Poincar\'e duality. Its restriction to $A_j$ proves the claim.
+\end{proof}
+In particular $n_m>K_{m,2}(1)$, where the subscripts specify
+$m,k$, suffices for $B(X)$. If $B(X)$ fails, the upper bound for
+$n_m/h_m$ is $(1+o(1))b\sqrt{2/(\pi m)}$.
+
+\begin{proof}[Proof of Theorem~\ref{ratio}]
+If $n_2<a_2$, use Proposition~\ref{exchange} and Lemma~\ref{asym}.
+Otherwise apply Lemma~\ref{standard}. Choose the orthogonal sum
+$Q$ of rational primitive polarizations transported along the
+Lefschetz chains, with signs such that $Q(x,J\bar y)$ is positive
+Hermitian for the Weil operator $J$. Both $Q$ and its inverse
+are algebraic relative to Poincar\'e duality.
+
+Lower arbitrary indices of $A_{m,\C}$ with $Q$, obtaining spaces
+of mixed tensors. They contain the identity, are closed under
+products and contractions, and allow ordinary permutations since
+degree projections correct the odd-odd signs. They are also closed
+under Hermitian adjoints. Indeed after raising the indices back,
+one has conjugation and factors $J$ or $J^{-1}$ on all positions.
+These differ by the degree sign and the simultaneous $J$ fixes
+the Hodge tensors. This uses no algebraic representative for $J$.
+
+By Schrijver's mixed tensor theorem \cite[Thm.~1 and Cor.~1.1]{Sch}
+these are exactly the invariants of their pointwise unitary
+stabilizer $K_A$. Nondegeneracy follows from the identity tensor.
+The group $K_H=G_\C\cap U(V_\C)$ is connected, maximal compact
+and Zariski dense in $G_\C$. Indeed $G_\C$ is stable under
+Hermitian adjoints since it is defined over $\Q$, preserves $Q$
+and contains $J$. Apply polar decomposition. We have $K_H\subset
+K_A$ and both groups preserve $Q$ and fix the unit.
+
+Apply Lemma~\ref{asym}'s character calculation to both groups.
+If the dimensions differ then
+\[
+ n_m/h_m\sim c_X m^{-(\dim K_A-\dim K_H)/2},\qquad c_X>0 .
+\]
+Otherwise $K_H=K_A^\circ$, and $\Gamma=K_A/K_H$ acts on every
+$H_{m,\C}$ with the stated fixed space. Its order $e$ satisfies
+\[
+ |n_m-h_m/e|\le(1-1/e)(b-\epsilon)^m
+\]
+for some $\epsilon>0$ by compactness off the identity component.
+This gives the required rate.
+\end{proof}
+
+When $\lambda>0$, projection onto $H_k$ along the nontrivial
+$G$-types is algebraic. Indeed this rational projector is the
+$K_H$-average, hence commutes with $K_A$ by normality. Use the
+mixed tensor conclusion and rational descent. Moreover for
+$t\in H_k$ the monic polynomial with roots its distinct translates
+has degree at most $e$ in the symmetric algebra. Its coefficient
+of index $i$ belongs to the block symmetric part of $A_{ki,\C}$.
+The equation at $t$ is rational linear in the coefficients,
+so there is also a solution over $\Q$. For $e=2$ the sign
+space is the rational orthogonal complement of $A_k$ in $H_k$.
+External products of pairs of its elements are algebraic.
+
+The strict threshold has a tensor explanation. On a $b$-dimensional
+orthogonal space with trivial group take as available tensors the
+invariants of a reflection fixing the unit. Their pairings are
+perfect and their proportion is $(1+(1-2/b)^m)/2$. One line
+is missing already in the first power although its tensor square
+is available. This model describes the limit of an argument by
+contractions alone.
+
+\section{A bound for the power}
+\begin{proof}[Completion of Theorem~\ref{criterion}]
+For $k=s$, $m=2s$, one has $w=h_{2s}-4h_s+4$.
+Thus (5) implies (4) by \eqref{exp}, and (1) implies (5) since
+$h_s\ge ds+1$. Assume (4). Multiplying by units and restricting
+at points gives $A_j=H_j$ for $j\le s$. In particular the compact
+groups in the proof of Theorem~\ref{ratio} are available.
+
+Put $\Delta=s/2$. The projective closure of $G_\C$ in the
+compactification of the matrix space has degree at most $\Delta$.
+Indeed the automorphism conjugates over $\Q$ of the complexified
+circle cocharacter generate $G_\C$ as an algebraic group. Their
+generated closed group descends by taking reduced row echelon
+bases in each bounded degree of its ideal, so minimality applies.
+Starting at the identity, multiply on the right by a conjugate
+torus and take closure. Until the group is reached there must be
+a choice increasing dimension, since otherwise the irreducible
+closure is stable under all generators. The resulting product
+of $r$ cocharacters gives a dominant generically finite map
+$\G_m^r\to G_\C$. Matrix entries have exponents between $-d$ and
+$d$ in each variable. Pull back $r$ general affine hyperplanes
+and clear denominators by $\prod z_i^d$. The degrees are at most
+$2dr$. The slice avoids infinity and the exceptional set of the
+parametrization, so B\'ezout gives the bound. The trivial group
+has degree one. Preservation of the Poincar\'e form makes the
+group closed in affine matrix space.
+
+Equations of degree at most $\Delta$ separate the group from each
+outside point. Indeed project the closure to $\PP^{r+1}$ from a
+hyperplane in a codimension-$(r+1)$ linear space through the
+point disjoint from the closure, avoiding the point in the centre.
+The restriction is finite by ampleness and the image hypersurface
+has degree at most $\Delta$. Pull back its equation, using the
+original equation in the hypersurface case.
+
+Let $F$ be the polynomials of degree at most $\Delta$ on matrices
+and $I$ those vanishing on $G_\C$. Under right translation
+$f(M)\mapsto f(Mg)$ take a $G_\C$-equivariant projector onto $I$.
+By symmetrization, $\End F$ embeds equivariantly in a direct
+sum of mixed tensors of length at most $2\Delta$. Any matrix
+fixing the ordinary invariant tensors through length $s$ preserves
+the inverse pairing and hence fixes these mixed invariants.
+It preserves $I$. Evaluating at the identity shows it belongs
+to $G_\C$. Applying this to $K_A$ gives $K_A=K_H$ and (1).
+The argument only requires an upper bound on the degree, which
+also proves the uniform version.
+\end{proof}
+For any prescribed $m\ge s$ one may instead require \eqref{exp}
+with $k=s$. Under (1) this inequality holds by \eqref{count}
+since the term $j=R$ is positive. Corollary~\ref{construct}
+produces the classes up to the cutoff. Closing these under the
+mixed tensor operations gives all higher invariants by the same
+stabilizer argument and \cite{Sch}.
+
+\section{An odd isotypic test}
+Let $T=H^1(P)$ for a simple complex abelian variety $P$.
+Write $N^p$ for geometric coniveau, the sum of kernels of
+restriction off closed sets of codimension at least $p$.
+Take the $T$-isotypic summands
+\[
+ U_m=\left(\bigoplus_p H^{2p+1}(X^m)(p)\right)_T,\quad
+ B_m=\left(\bigoplus_p N^p H^{2p+1}(X^m)(p)\right)_T .
+\]
+Denote their dimensions by $t_m,z_m$ and the pairing rank on
+$B_m$ by $v_m$. The pairing on $U_m$ is perfect since $T$ is
+polarized. All three numbers vanish at $m=0$. In \eqref{K}
+replace $h_j$ by $t_j$, taking $q=1$, to get $w_i^T,K^T$.
+
+\begin{theorem}
+Either $2z_m>t_m+K^T$ or $2v_m>t_m+w_R^T$ implies $A_k=H_k$.
+If $z_u>0$ for some $u$, then $v_m/t_m\to\lambda$ and the
+conditions of Theorem~\ref{criterion} are equivalent both to
+$B_m=U_m$ for all $m$ and to $\limsup z_m/t_m>1/2$.
+\end{theorem}
+\begin{proof}
+The coniveau summands are images of first cohomology of curves
+under algebraic correspondences \cite[Prop.~1.3]{ACV}. Each copy of
+$T$ is so obtained by semisimplicity and the realization of maps
+between weight-one structures by homomorphisms of abelian varieties.
+
+For two such inputs and $c\in A_k$ the projection to $H_k$ of
+$C_{j,c}(\alpha,\beta)$ belongs to $A_k$. Indeed the contraction
+of the two source correspondences defines a correspondence
+from a product of curves. In each homogeneous degree its trivial
+isotypic output comes from the rational $(1,1)$ part of
+$H^1\otimes H^1$ on the source, by functoriality of the isotypic
+decomposition. These classes are divisors. Only the curve
+projections are needed algebraically. Fix the displayed order of
+odd inputs, whose interchange changes a sign.
+
+Take $C$ spanned by these projected outputs and a point.
+If it is proper use $u'\in C^\perp$ nonzero in the argument
+of \eqref{orth}. The operator preserves $U_m$ after the indicated
+twists and sends $B_m$ into its perpendicular. Taking $T$-types
+in \eqref{count} gives nullity $K^T$, proving the first test.
+If $A_k$ has a radical, its vector gives an algebraic operator
+preserving curve images, so $v_m\le K^T$. Otherwise if $A_k$
+is proper the exchange proof gives $2z_m\le t_m+w_R^T$.
+This proves the second test.
+
+Now take an algebraic inclusion $i:T\to B_u$ in one degree.
+If all powers satisfy the conjecture, extend any Hodge map
+$T\to U_m$ along $i$ by semisimplicity. Its extension from the
+odd cohomology of $X^u$ is algebraic by duality on $X^{u+m}$.
+This gives $B_m=U_m$. Conversely $t_m\ge(\dim T)h_{m-u}$ for
+$m\ge u$ by external product. This lower bound absorbs the same
+polynomial loss in Lemma~\ref{asym}, so $K^T/t_m\to0$ and
+the strict limsup suffices.
+
+If $A_2$ is degenerate the radical estimate already gives the
+limit zero. Otherwise algebraic Lefschetz operators preserve the
+curve images, so primitive polarizations give $v_m=z_m$.
+The algebraic polarizations give an algebraic adjoint $i^\dagger$.
+The inverse of $i^\dagger i$ exists by positivity and is a
+rational polynomial in it. Thus $i$ has an algebraic retraction
+and $i(T)$ carries a $K_A$-action of character $\psi$.
+Algebraic maps from $T$ to the twisted odd part complexify to
+all $K_A$-maps from $i(T)$ to $V_\C^{\otimes m}$, by extending
+with this retraction and using mixed tensor reconstruction.
+Parity follows from $-1$ on the circle. The Hodge analogue uses
+$K_H$. All Hodge endomorphisms of $T$ are algebraic. Hence for
+$c_T=\dim_\Q T/\dim_\Q\End_{\rm HS}(T)$,
+\[
+ z_m=c_T\int_{K_A}\bar\psi\chi^m,\qquad
+ t_m=c_T\int_{K_H}\bar\psi\chi^m .
+\]
+The common amplitude at the identity is $\dim T$. The character
+estimate proves the claimed limit.
+\end{proof}
+One can take any simple isogeny factor of the Albanese when it
+is nonzero. The supported copy in the converse supplies the
+map from a curve with which to start the construction.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ACV} J. D. Achter, S. Casalaina-Martin and C. Vial, \href{https://www.math.colostate.edu/~achter/math/dcg0915.pdf}{\emph{On descending cohomology geometrically}}, Proposition 1.3.
+\bibitem{Kleiman} S. L. Kleiman, \emph{The standard conjectures}, Motives, Proc. Sympos. Pure Math. 55, Part 1, AMS, 1994, 3--20.
+\bibitem{Sch} A. Schrijver, \emph{Tensor subalgebras and first fundamental theorems in invariant theory}, \arxiv{math/0604240}.
+\bibitem{ST} M. Stolz and T. Tate, \emph{Asymptotics of matrix integrals and tensor invariants of compact Lie groups}, \arxiv{math/0610720}.
+\end{thebibliography}
+\end{document}
