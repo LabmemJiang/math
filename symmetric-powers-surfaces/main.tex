@@ -1,0 +1,424 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Alb}{\operatorname{Alb}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Maps from symmetric powers to surfaces]{Dominant Rational Maps from Symmetric Powers of Curves to Surfaces of Positive Geometric Genus}
+\author{Kenan Jiang}
+\date{December 20, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Dominant Rational Maps from Symmetric Powers of Curves to Surfaces of Positive Geometric Genus}}
+\begin{document}
+\begin{abstract}
+Let $C$ be a smooth projective complex curve and let $n\ge3$.
+Every dominant rational map from $C^{(n)}$ to a smooth
+projective surface of positive geometric genus factors
+through the Abel map and an abelian surface quotient of
+$\Jac(C)$ with connected kernel. In particular a K3 surface
+dominated in this way has Picard number at least seventeen.
+For a given curve, some K3 surface occurs precisely when the
+Jacobian has an abelian surface quotient. The proof uses
+three curve factors to force a pulled-back two-form to have
+rank two, and connectedness of the general fibre of an
+addition map to descend the rational map.
+\end{abstract}
+\maketitle
+
+\section{The factorization}
+All varieties are over $\C$. Let $C$ be a smooth projective
+integral curve, choose $o\in C$, and write $J=\Jac(C)$.
+For an effective divisor $D$ of degree $n$ let
+\[
+             a_n:C^{(n)}\longrightarrow J,\qquad
+                         D\longmapsto[D-no]
+\]
+be the Abel map of the symmetric power. A different choice
+of $o$ only translates the map.
+
+\begin{theorem}\label{main}
+Let $S$ be a smooth projective integral surface with
+$p_g(S)=h^0(S,\Omega_S^2)>0$ and let $n\ge3$. For every
+dominant rational map $f:C^{(n)}\dashrightarrow S$ there
+exist a quotient $q:J\to A$ with connected kernel onto an
+abelian surface and a generically finite dominant rational
+map $h:A\dashrightarrow S$ such that
+\begin{equation}\label{factor}
+                           f=h\circ q\circ a_n .
+\end{equation}
+Conversely any such $q$ and $h$ give a dominant rational
+map for every $n\ge3$.
+\end{theorem}
+
+\begin{corollary}\label{k3}
+Every target in Theorem~\ref{main} has $p_g=1$. If it is
+a K3 surface, its Picard number satisfies $\rho(S)\ge17$.
+For a fixed $C$, a K3 surface dominated by $C^{(n)}$ for some
+$n\ge3$ exists if and only if $J$ has an abelian surface
+quotient. In that case one K3 surface works for all $n\ge3$.
+\end{corollary}
+
+The role of symmetry is visible on the ordered product $C^n$.
+The pullback of a holomorphic two-form is represented by the
+same alternating matrix on every pair of distinct positions.
+A moving divisor furnishes a second matrix, which is Hermitian.
+With a third position available, the vanishing of their cup
+product gives an equation on every entry of the alternating
+matrix. Positivity on a two-factor slice then forces rank two.
+This works for $n=3$, where squaring the pulled-back form
+would give zero for dimension reasons alone.
+
+For the related problem of domination of K3 surfaces by
+products of two curves see Moonen \cite[Thm.~B and
+Sec.~7]{Moonen}. The calculation here uses both a third
+factor and permutation invariance. It concerns a single
+dominant rational map, for which the divisor and the form
+come from the same graph.
+
+\section{A moving divisor and a two-form}
+Put $X=C^n$, let $\epsilon:X\to C^{(n)}$ be the quotient,
+and set $F=f\circ\epsilon$. Choose a nonzero
+$\sigma\in H^0(S,\Omega^2_S)$ and a very ample divisor $H$
+on $S$. Resolve the graph by
+\[
+                  X\xleftarrow{\ b\ }\widetilde X
+                        \xrightarrow{\ p\ }S ,
+\]
+with $b$ birational and $\widetilde X$ smooth projective.
+Write $\omega=F^*\sigma$ and $L=b_*p^*[H]$.
+The form, defined first on the regular locus of the map,
+extends across codimension at least two on $X$, and
+$b^*\omega=p^*\sigma$ by equality on a dense open set.
+Dominance gives $\omega\ne0$. The projection formula gives
+\begin{equation}\label{cup}
+ L\cup\omega=b_*(p^*[H]\cup b^*\omega)
+            =b_*p^*([H]\cup\sigma)=0 .
+\end{equation}
+The last vanishing holds on the surface by type.
+This argument uses multiplicativity of the morphism
+pullback on the resolution. On $X$ the class $L$ is that
+of the moving transform of a general member of $|H|$.
+Both $L$ and $\omega$ are permutation invariant.
+
+\subsection{The common matrices}
+Let $u_1,\ldots,u_g$ be a basis of $H^0(C,\Omega_C^1)$
+orthonormal for the form
+$\int_C\ii u_a\wedge\overline{u_b}=\delta_{ab}$. Use
+superscripts for the pullbacks to the various positions,
+and write $h_i$ for the point class of position $i$.
+We use the same notation for holomorphic forms and their
+cohomology classes. By K\"unneth and permutation symmetry,
+\begin{equation}\label{omega}
+       \omega=\sum_{i<j}\sum_{a,b} M_{ab}\,u_a^i\wedge u_b^j,
+                   \qquad M^t=-M,\quad M\ne0 .
+\end{equation}
+Interchanging the two positions changes the order of the
+one-forms, which accounts for the sign.
+
+The component of $L$ of type $(1,0)$ in position $i$ and
+$(0,1)$ in position $j$ is likewise given by one matrix
+independent of the ordered pair $i\ne j$. Writing its
+coefficients as $\ii H_{ab}$, reality and interchange of
+positions give $H_{ab}=\overline{H_{ba}}$. A common unitary
+change of basis diagonalizes this Hermitian matrix and
+preserves alternation and rank in \eqref{omega}. In the
+new basis write the alternating matrix again as $M$. Then
+\begin{equation}\label{divisor}
+       L=d\sum_i h_i+
+         \ii\sum_{i\ne j}\sum_a\lambda_a\,u_a^i\wedge
+                                      \overline{u_a^j},
+                      \qquad \lambda_a\in\R .
+\end{equation}
+
+\begin{lemma}\label{positive}
+For a general slice $C^2\subset X$ obtained by fixing all
+but two positions,
+\begin{equation}\label{square}
+         0<(L|_{C^2})^2=2\left(d^2-\sum_a\lambda_a^2\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The restriction of \eqref{omega} to that pair is nonzero
+since $M\ne0$. Thus the induced rational map from the slice
+is dominant and generically finite. The indeterminacy locus
+in $X$ has codimension at least two and meets the general
+slice in at most finitely many points. Hence the restricted
+linear system has no fixed curve. Two general members have
+positive intersection on the open set over which the map
+is finite, since two general hyperplanes meet $S$ there in
+positive degree. The remaining local intersection numbers
+are nonnegative.
+
+To compute the square take the two positions to be $1,2$.
+The point terms contribute $2d^2$ and their mixed products
+with the cross terms vanish. Only opposite ordered pairs
+can contribute to the remaining products. Reordering their
+one-forms into pairs on the individual curves gives
+\[
+ \int_{C^2}
+ (\ii u_a^1\wedge\overline{u_a^2})\wedge
+ (\ii u_b^2\wedge\overline{u_b^1})=-\delta_{ab}.
+\]
+Both orders occur, giving the second term of \eqref{square}.
+\end{proof}
+
+\begin{proposition}\label{rank}
+The matrix $M$ of \eqref{omega} has rank two.
+\end{proposition}
+\begin{proof}
+Take three distinct positions, say $1,2,3$. In
+\eqref{cup} consider the component on $u_a^1 u_b^2 h_3$,
+where juxtaposition denotes the cup product. The term
+$d h_3$ pairs with positions $(1,2)$ in $\omega$ to give
+$dM_{ab}$. The two remaining contributions use the terms
+of $\omega$ on $(1,3)$ and $(2,3)$ against the cross terms
+of \eqref{divisor}. Pairing in the third position and using
+$M_{ba}=-M_{ab}$ gives $-\lambda_b M_{ab}$ and
+$-\lambda_a M_{ab}$. Consequently
+\begin{equation}\label{pair}
+                  (d-\lambda_a-\lambda_b)M_{ab}=0 .
+\end{equation}
+
+If the rank were at least four, some principal Pfaffian of
+order four would be nonzero. One product in its expansion
+would give four distinct indices $a,b,c,e$ with
+$M_{ab}M_{ce}\ne0$. By \eqref{pair},
+\[
+  \sum_j\lambda_j^2\ge
+  \tfrac12(\lambda_a+\lambda_b)^2+
+  \tfrac12(\lambda_c+\lambda_e)^2=d^2,
+\]
+contradicting Lemma~\ref{positive}. A nonzero alternating
+matrix has even rank, so the rank is two.
+\end{proof}
+
+\section{An abelian surface quotient}
+Let $s=a_n\circ\epsilon:X\to J$ be the sum of the Abel maps
+of the $n$ factors. Pullback along $C\to J$ identifies
+invariant one-forms on $J$ with holomorphic one-forms on $C$.
+Proposition~\ref{rank} expresses the matrix in
+\eqref{omega} as $M_{ab}=u_a'v_b'-v_a'u_b'$ for two
+independent coefficient vectors. Let $u,v$ be the invariant
+one-forms on $J$ corresponding to these combinations of the
+original basis on $C$. Since two holomorphic one-forms on
+one curve have zero exterior product, we obtain
+\begin{equation}\label{wedge}
+                       \omega=s^*u\wedge s^*v .
+\end{equation}
+We next show that their common annihilator determines a
+quotient of the required dimension.
+
+\begin{lemma}\label{sumdim}
+Let $D$ be the image of a curve in a positive-dimensional
+abelian variety $A$, containing the origin and generating
+$A$. Its $m$-fold sum $D_m$ has dimension
+$\min(m,\dim A)$.
+\end{lemma}
+\begin{proof}
+Each $D_m$ is closed and irreducible. If $D_{m+1}$ has the
+same dimension as $D_m$, all translates $D_m+x$ with $x\in D$
+equal $D_{m+1}$ by irreducibility. Thus $D_m$ is stable under
+all differences of points of $D$ and hence under $A$.
+It follows that $D_m=A$. Before that happens the dimension
+increases by one at each step.
+\end{proof}
+
+\begin{proposition}\label{quotient}
+There is an abelian surface quotient $q:J\to A$ with
+connected kernel such that $u,v$ descend to a basis of
+$H^0(A,\Omega_A^1)$. The map $r=q\circ s$ is surjective.
+\end{proposition}
+\begin{proof}
+Let $B$ be the largest abelian subvariety of $J$ on which
+$u$ and $v$ both vanish. It exists because the sum of two
+such subvarieties still has this property, so one of maximal
+dimension contains all others. Put $q:J\to A=J/B$.
+The forms descend to $A$ and remain independent. In
+particular $\dim A\ge2$.
+
+Consider the resolution of Section~2 and take a connected
+component $Z$ of a smooth general fibre of $p$. Over a
+general point of $S$ the form $\sigma$ is nonzero and $p$
+is smooth. By \eqref{wedge} and $b^*\omega=p^*\sigma$,
+the common kernel of $(sb)^*u$ and $(sb)^*v$ equals the
+vertical tangent space. Indeed the two independent factors
+of a decomposable nonzero two-form both annihilate its
+kernel. Thus the two forms restrict to zero on $Z$.
+
+The image of $\Alb(Z)\to J$ induced by $sb|_Z$ is the
+abelian subvariety generated by differences of points of
+$sb(Z)$. Both forms vanish on it, since pullback by the
+Albanese map identifies invariant forms with holomorphic
+one-forms of $Z$. This image lies in $B$. Consequently
+$qs b$ is constant on each such component. The image of
+$(p,qs b)$ in $S\times A$ has finite general fibre over
+$S$ and therefore dimension two. Its projection to $A$
+is $r(X)$, giving $\dim r(X)\le2$.
+
+The image $D$ of the based curve in $A$ generates $A$,
+and $r(X)=D_n$. By Lemma~\ref{sumdim} this has dimension
+$\min(n,\dim A)$. Since $n\ge3$ and $\dim A\ge2$, the only
+possibility is $\dim A=2$. Thus $r$ is surjective and the
+descended forms give a basis.
+\end{proof}
+
+This step uses the images of the general fibre components to
+determine the dimension of an algebraic quotient. The complex
+linear decomposition \eqref{wedge} alone does not identify
+a rational subspace of the first cohomology of $J$.
+
+\section{Connectedness and descent}
+It remains to control a possible finite intermediate cover of
+the abelian surface. Here the number of factors enters again.
+
+\begin{lemma}\label{connected}
+For any quotient $q:J\to A$ onto an abelian surface with
+connected kernel, the general fibre of $r=q\circ s:C^n\to A$
+is connected when $n\ge3$.
+\end{lemma}
+\begin{proof}
+Write $\gamma:C\to A$ for the based curve. Its differential
+vanishes at only finitely many points because $\gamma$ is
+nonconstant. Translation identifies the remaining tangent
+directions with points of $\PP(\Lie A)$. This direction map
+extends over the whole smooth projective curve and is
+nonconstant. Otherwise a nonzero invariant one-form on $A$
+would vanish on $\gamma(C)$, contrary to injectivity of
+pullback along $q$ and the isomorphism on one-forms for the
+Abel map. The direction map to $\PP^1$ is therefore finite.
+
+The differential of addition has image the sum of these
+tangent lines at the noncritical coordinates. When its rank
+is less than two, all nonzero directions agree. There is
+at most one parameter for their common value, finitely many
+choices of points in each of its fibres, and finitely many
+choices for any coordinate with zero differential. The
+critical locus of $r$ has dimension at most one. In $C^n$
+its codimension is at least two.
+
+Take the Stein factorization \cite[Tag 0A18]{Stacks}
+\[
+                      C^n\xrightarrow{r'} A'
+                           \xrightarrow{\nu} A .
+\]
+The intermediate variety is normal and connected, $r'$ has
+connected fibres and $\nu$ is finite. Suppose $\nu$ ramifies
+at the generic point of a prime divisor $E$ of $A'$. Near
+that point the source of $\nu$ is smooth and $E$ has a local
+equation. Its pullback by the surjection $r'$ has a
+codimension-one component dominating $E$, as is seen by
+pulling the equation back over the generic point of $E$.
+The differential of $\nu$ drops rank along $E$. The chain
+rule then forces the differential of $r$ to drop rank along
+this component, a contradiction. Purity of the branch locus
+\cite[Tag 0BMB]{Stacks} makes $\nu$ finite \'etale.
+
+The map $r_*:\pi_1(C^n)\to\pi_1(A)$ is onto already on the
+first factor. Indeed the Abel map induces an isomorphism on
+integral first homology, and the connected kernel of $q$
+gives a surjection on fundamental groups of the two complex
+tori. Their fundamental groups are abelian. Since $r$ lifts
+to the connected finite cover $A'$, the subgroup corresponding
+to that cover must be all of $\pi_1(A)$. Thus $\nu$ has
+degree one, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $q$ from Proposition~\ref{quotient}. By
+Lemma~\ref{connected} and generic smoothness, the general
+fibre of $r$ is smooth and connected, hence geometrically
+integral. The descended $u,v$ span the invariant one-forms
+of $A$. On the dense open set where $F$ is regular of rank
+two and $\sigma$ is nonzero at its image, \eqref{wedge}
+therefore gives
+\[
+                       \ker\dd F=\ker\dd r .
+\]
+The restriction of $F$ to a general fibre of $r$ has zero
+differential at its general point. In characteristic zero
+the rank there is the dimension of the image, so the map
+is constant on that fibre. Equivalently the closure of the
+image of $(r,F)$ projects birationally to $A$. It is the
+graph of a rational map $h:A\dashrightarrow S$. Dominance
+of $F$ makes $h$ dominant, hence generically finite since
+both varieties are surfaces. Since $\epsilon$ is surjective,
+$F=h\circ q\circ s$ gives \eqref{factor}. Conversely
+Lemma~\ref{sumdim} gives $q a_n(C^{(n)})=A$, proving
+dominance for every indicated $n$.
+\end{proof}
+
+\section{Surface invariants}
+\begin{proof}[Proof of Corollary~\ref{k3}]
+Pullback by the generically finite rational map $h$ injects
+$H^0(S,\Omega_S^2)$ into $H^0(A,\Omega_A^2)$, a line.
+Hence $p_g(S)=1$.
+
+For a smooth projective surface $V$ let $T(V)$ be the
+orthogonal complement of $\NS(V)_\Q$ in $H^2(V,\Q)$ for the
+intersection form. Resolve $h$ by a sequence of blowups
+$\beta:\widetilde A\to A$ and a generically finite map
+$\eta:\widetilde A\to S$. Pullback by $\eta$ is injective
+by the degree formula. If $x\in T(S)$, then $\eta^*x$ is
+orthogonal to every divisor on $\widetilde A$ by the
+projection formula. In particular it is orthogonal to all
+exceptional curves, so it belongs to $\beta^*T(A)$. Thus
+there is an injection $T(S)\hookrightarrow T(A)$.
+
+For a K3 surface $S$ the second Betti number is $22$, while
+for $A$ it is $6$. Projectivity of $A$ gives $\rho(A)\ge1$.
+It follows that
+\[
+                    22-\rho(S)\le6-\rho(A)\le5 .
+\]
+Finally if $J$ has an abelian surface quotient, quotienting
+by the connected component of the kernel gives such a
+quotient with connected kernel. The Kummer surface of this
+abelian surface is a K3 surface admitting a dominant rational
+map from it. The converse direction of Theorem~\ref{main}
+works for every $n\ge3$. Necessity follows from the forward
+direction.
+\end{proof}
+
+In particular, if $J$ is simple of dimension greater than
+two, no symmetric power of the indicated degrees dominates
+a K3 surface. For a prescribed K3 surface one still needs
+the map from the abelian surface in \eqref{factor}. The
+Picard inequality is a necessary condition. The third position in
+\eqref{pair} and the codimension estimate in
+Lemma~\ref{connected} explain the restriction to $n\ge3$.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Moonen} B. Moonen,
+\emph{The Deligne--Mostow list and special families of surfaces},
+\arxiv{1607.04296}.
+
+\bibitem{Stacks} The Stacks Project Authors,
+\emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/0A18}{Tag 0A18}
+(Stein factorization) and
+\href{https://stacks.math.columbia.edu/tag/0BMB}{Tag 0BMB}
+(purity of branch locus).
+\end{thebibliography}
+\end{document}

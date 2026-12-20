@@ -23,6 +23,8 @@
 
 | Paper | Authors | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
+| [Rigidity and Low-Dimensional Algebraization for an Equalizer in the K-Theory of Abelian Schemes](abelian-formal-k-classes/) | Kenan Jiang | [Read](abelian-formal-k-classes/main.pdf) | [Source](abelian-formal-k-classes/main.tex) | math |
+| [Dominant Rational Maps from Symmetric Powers of Curves to Surfaces of Positive Geometric Genus](symmetric-powers-surfaces/) | Kenan Jiang | [Read](symmetric-powers-surfaces/main.pdf) | [Source](symmetric-powers-surfaces/main.tex) | math |
 | [Algebraic Cycles and Intersection Ranks over Number Fields for Abelian Eightfolds with a Quartic CM Field Action](quartic-action-eightfolds/) | Kenan Jiang | [Read](quartic-action-eightfolds/main.pdf) | [Source](quartic-action-eightfolds/main.tex) | [GitHub](https://github.com/LabmemJiang/quartic-action-eightfolds) |
 | [Prym Varieties of Cyclic Covers with One Moving Branch Fibre](moving-fibre-pryms/) | Kenan Jiang | [Read](moving-fibre-pryms/main.pdf) | [Source](moving-fibre-pryms/main.tex) | [GitHub](https://github.com/LabmemJiang/moving-fibre-pryms) |
 | [Geometric Support for Cyclic Covers and Effective Tate Twists](cyclic-covers-tate-twists/) | Kenan Jiang | [Read](cyclic-covers-tate-twists/main.pdf) | [Source](cyclic-covers-tate-twists/main.tex) | [GitHub](https://github.com/LabmemJiang/cyclic-covers-tate-twists) |
@@ -42,6 +44,7 @@
 
 | Paper | Authors | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
+| [The Saha Basis and the Algebra of Convergent Multiple t-Values](convergent-multiple-t-values/) | Kenan Jiang | [Read](convergent-multiple-t-values/main.pdf) | [Source](convergent-multiple-t-values/main.tex) | math |
 | [Smooth affine cubics and tests for motivic periods](affine-cubic-periods/) | Kenan Jiang | [Read](affine-cubic-periods/main.pdf) | [Source](affine-cubic-periods/main.tex) | [GitHub](https://github.com/LabmemJiang/period-conjecture-cubics) |
 | [Rational functions and a stable Stokes criterion for periods](rational-stokes/) | Kenan Jiang | [Read](rational-stokes/main.pdf) | [Source](rational-stokes/main.tex) | math |
 | [Frobenius certificates and joint periods of Dwork quintic threefolds](dwork-quintic-periods/) | Kenan Jiang | [Read](dwork-quintic-periods/main.pdf) | [Source](dwork-quintic-periods/main.tex) | [GitHub](https://github.com/LabmemJiang/dwork-quintic-periods) |

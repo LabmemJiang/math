@@ -1,0 +1,591 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathbb G}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\mot}{\mathrm{mot}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[Convergent multiple $t$-values]{The Saha Basis and the Algebra of Convergent Multiple $t$-Values}
+\author{Kenan Jiang}
+\date{December 20, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={The Saha Basis and the Algebra of Convergent Multiple t-Values}}
+\begin{document}
+\begin{abstract}
+The space of convergent motivic multiple $t$-values in weight
+$w\ge2$ has dimension $F_w$, where $F_w$ is the $w$th Fibonacci
+number. In level-two word coordinates it omits precisely the
+words ending in the weight-one letter that carry no positive
+Tate factor. This upper bound and Charlton's independence
+theorem give Saha's basis. We determine the conductor of the
+convergent algebra in the word algebra, its minimal homogeneous
+generators and their relations. Taking periods gives spanning
+and the dimension bound for real values. For numerical
+independence we apply OpenAI's period orbit theorem and
+realization comparisons to the level-two path torsor. This
+also gives Hoffman's derivation deleting a final one on the
+algebra of real values.
+\end{abstract}
+\maketitle
+
+\section{Convergent values}
+Use decreasing summation indices. For $i_1\ge2$ and
+$i_2,\ldots,i_d\ge1$, put
+\begin{equation}\label{series}
+ t(i_1,\ldots,i_d)=
+ \sum_{\substack{n_1>\cdots>n_d>0\\ n_j\ {\rm odd}}}
+           \frac{1}{n_1^{i_1}\cdots n_d^{i_d}},
+ \qquad w=i_1+\cdots+i_d .
+\end{equation}
+Write $T_w$ for the rational span at weight $w$, with
+$T_0=\Q$ and $T_1=0$. The product of two such sums is
+obtained by interlacing the two ordered lists and combining
+equal indices. In particular $T=\sum_{w\ge0}T_w$ is an
+algebra. We keep the question of directness of this sum
+separate from the definition.
+
+Set $F_0=0$, $F_1=1$ and $F_{w+2}=F_{w+1}+F_w$. For
+$w\ge2$ consider the indexed family
+\begin{equation}\label{sahafam}
+ \mathcal B_w=\bigl(t(a_1+1,a_2,\ldots,a_d)\ \big|\
+      a_j\in\{1,2\},\ \textstyle\sum_j a_j=w-1\bigr).
+\end{equation}
+Hoffman \cite[Conjs.~2.1--2.3]{Hoffman} asks about a
+derivation deleting the last index when it is one, the
+dimension $F_w$, and the basis \eqref{sahafam} proposed
+by Saha \cite{Saha}. We denote motivic lifts by a superscript
+$\mot$ and use $C_w$ for the span of the convergent motivic
+values, with $C_0=\Q$, $C_1=0$ and $C=\bigoplus_w C_w$.
+
+\begin{theorem}\label{main}
+For $w\ge2$ the family $\mathcal B_w^{\mot}$ is a basis of
+$C_w$ and $\dim_\Q C_w=F_w$. Consequently $\mathcal B_w$
+spans $T_w$ and $\dim_\Q T_w\le F_w$.
+\end{theorem}
+
+Charlton \cite[Cors.~7.15--7.16 and Rem.~7.17]{Charlton}
+proved independence of the convergent motivic family and
+identified the gap between the ambient bound $F_{w+1}$
+and the proposed $F_w$. The upper bound here comes from
+the right factors in the infinitesimal coaction. Only the
+absence of a convergent value of weight one is needed once
+closure under that operation is established.
+
+\begin{theorem}\label{numbers}
+With the period orbit theorem \cite[Thm.~7.3]{Period} and the
+realization and extension comparisons of \cite[Secs.~3--4]{Odd}
+as in Section~\ref{path}, the period map is injective on $C$,
+also after extending coefficients to $\overline\Q$. Thus
+$T=\bigoplus_w T_w$, the family $\mathcal B_w$ is a basis
+of $T_w$ for $w\ge2$, and $\dim_\Q T_w=F_w$. The rule
+\begin{equation}\label{delete}
+ \partial\,t(i_1,\ldots,i_d)=
+ \begin{cases}
+ t(i_1,\ldots,i_{d-1})&i_d=1,\\
+ 0&i_d>1
+ \end{cases}
+\end{equation}
+defines a derivation of $T$.
+\end{theorem}
+
+We prove Theorem~\ref{main} in Section~\ref{cuts}, describe
+the algebra in Section~\ref{algebra}, and pass to numerical
+independence in Section~\ref{path}.
+
+\section{The missing suffix}\label{cuts}
+\subsection{Level-two coordinates}
+We use weight $r$ for the motivic weight index of a Tate
+extension by $\Q(r)$. Let
+\[
+ U=\Q\langle f_1,f_3,f_5,\ldots\rangle_{\rm sh},\qquad
+ H=U\otimes_\Q\Q[f_2] .
+\]
+The subscript indicates the shuffle product. Adjacent odd
+letters denote an ordered word, and $u\cdot f_2^e$ denotes
+its product with the external polynomial factor. The weight
+of a letter is its subscript. The empty word is $1$.
+The left unipotent coaction on $H$ is
+\begin{equation}\label{split}
+          \Delta(u\cdot f_2^e)=
+               \sum_{u=vw} v\otimes (w\cdot f_2^e).
+\end{equation}
+
+We recall the choices involved in these coordinates.
+In $\mathrm{MT}(\Z[1/2])$ the positive extension spaces in
+degree one have a single generator in weight one coming
+from the unit $2$, one in each higher odd weight, and none
+in positive even weight. The degree-two extensions vanish.
+By the mixed Tate description of Deligne and Goncharov
+\cite[Secs.~1--2]{DG} and Deligne's level-two construction
+\cite[Secs.~3--5 and 7]{Deligne}, choosing free Lie generators
+identifies the graded dual of the unipotent enveloping algebra
+with $U$. Split the Betti weight filtration compatibly with
+real Frobenius. The real path and the letters $0,1,-1$ are
+fixed under complex conjugation in the Betti framing.
+The real effective part has even nonnegative powers of the
+Tate parameter. Nonnegativity can also be read from the
+length filtration of each finite path matrix, starting with
+length zero. We normalize $f_1$ by $\log^{\mot} 2$ and may take
+$f_2=\zeta^{\mot}(2)$. We use the resulting coaction-preserving
+embedding of the convergent values in $H$. The odd-letter
+coordinates beyond weight one depend on a choice of splitting.
+
+\subsection{Right factors of cuts}
+Let $\mathcal L_r$ be the weight-$r$ part of the augmentation
+ideal of $U$ modulo its square. Projecting the first factor
+of $\Delta$ to $\mathcal L_r$ gives the infinitesimal
+coaction $D_r$.
+
+\begin{lemma}\label{closure}
+For every positive odd $r\le w$,
+\[
+               D_r C_w\subset\mathcal L_r\otimes C_{w-r}.
+\]
+\end{lemma}
+\begin{proof}
+In the convention of Charlton write
+$k=(i_d,\ldots,i_1)$, so convergence means $k_d\ge2$.
+We can use $\widetilde t^{\mot}=2^w t^{\mot}$ throughout this
+calculation. Consider the three sums in
+\cite[Prop.~5.7, (27)--(29)]{Charlton}. In the first a
+prefix is cut off, leaving either a suffix retaining $k_d$
+or the empty index. In the other two sums a segment
+$k_i,\ldots,k_j$ is replaced in the right factor by
+\[
+            b=k_i+\cdots+k_j-r.
+\]
+The cut condition is $r<k_i+\cdots+k_j-1$, so $b\ge2$.
+Even for $j=d$ the new last index is admissible. Regularized
+terms on the left cause no restriction on the right.
+For $r=1$ one may also use \cite[Prop.~5.9]{Charlton}
+directly, since only an initial one of $k$ can be removed.
+At full weight the right factor is a scalar.
+\end{proof}
+
+Taking the coefficient of the one-letter word $f_r$ defines
+a functional on $\mathcal L_r$. Indeed a shuffle of two
+positive-length words has length at least two. We can restrict
+this functional to the coaction algebra if the latter is given
+as a subalgebra of $U$. This avoids any assumption that
+$\mathcal L_r$ is one-dimensional. By \eqref{split}, composing
+with $D_r$ gives
+\begin{equation}\label{extract}
+ \partial_r(f_su\cdot f_2^e)=\delta_{rs}u\cdot f_2^e,\qquad
+ \partial_r(1\cdot f_2^e)=0,\qquad
+ \partial_r C_w\subset C_{w-r}.
+\end{equation}
+The last inclusion is Lemma~\ref{closure}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $x\in C_w$ and fix any word $u=f_{r_1}\cdots f_{r_h}$
+of weight $w-1$ in odd letters. Apply
+$\partial_{r_1},\ldots,\partial_{r_h}$ in this order.
+By \eqref{extract} the result is in $C_1=0$. In $H$ the
+only possible contribution is the coefficient of $u f_1$
+in $x$ times $f_1$. A term with positive $f_2$ exponent
+has too little weight in odd letters to survive. Thus $C$
+is contained in
+\begin{equation}\label{allowed}
+ W=\operatorname{span}_\Q\{u\cdot f_2^e\mid e>0\
+  \text{ or }\ u=1\ \text{ or the last letter of }u
+                             \text{ differs from }f_1\}.
+\end{equation}
+The exception for positive Tate exponent is essential. For
+instance $f_1\cdot f_2$ survives in weight three.
+
+Let $U(x)$ denote the Hilbert series of $U$. The series for
+one odd letter is $x/(1-x^2)$, whence
+\[
+ U(x)=\frac{1}{1-x/(1-x^2)},\qquad
+ W(x)=\frac{U(x)}{1-x^2}-xU(x)
+      =1+\frac{x^2}{1-x-x^2}.
+\]
+For $w\ge2$ the coefficient is $F_w$. There are $F_w$
+compositions of $w-1$ into ones and twos. Independence of
+$\mathcal B_w^{\mot}$ by \cite[Cors.~7.15--7.16]{Charlton}
+therefore proves equality $C_w=W_w$ in every weight.
+Applying the period map gives the assertions on spanning
+and dimension for \eqref{series}.
+\end{proof}
+
+\subsection{An intrinsic kernel}
+Let $\operatorname{pr}_1$ be projection of the entire right
+factor in \eqref{split} to weight one. For every $w\ge1$
+we have a short exact sequence
+\begin{equation}\label{sequence}
+ 0\longrightarrow C_w\longrightarrow H_w
+ \xrightarrow{(1\otimes\operatorname{pr}_1)\Delta}
+ U_{w-1}\otimes\Q f_1\longrightarrow0 .
+\end{equation}
+Indeed $u f_1$ maps to $u\otimes f_1$, and the other basis
+elements map to zero. Suffixes of the allowed words, with
+their Tate factor retained, are again allowed. Thus $C$
+is a graded subcomodule. By \eqref{sequence} it is the
+largest one whose weight-one space vanishes.
+
+In weight four the excluded words are $f_3 f_1$ and
+$f_1 f_1 f_1 f_1$. The three retained coordinates are
+$f_1 f_3$, $f_1 f_1\cdot f_2$ and $1\cdot f_2^2$. The
+same space has Saha indices $(2,1,1),(2,2),(3,1)$, in
+decreasing summation convention.
+
+\section{Multiplication and the derivation}\label{algebra}
+In a shuffle the last letter belongs to one of the two final
+positions of the input words. Formula \eqref{allowed} therefore
+makes $C$ a subalgebra. Put $X=f_1$ and $Y=f_2$, and order the
+odd letters by increasing weight. Write $P$ for the subalgebra
+generated by all Lyndon words in odd letters except $f_1$.
+Powers of $X$ below are shuffle powers.
+
+\begin{theorem}\label{presentation}
+The inclusions and the conductor ideal are given by
+\begin{equation}\label{conductor}
+ H=P[X,Y],\qquad C=P\oplus YP[X,Y],\qquad
+                 \{a\in H:aH\subset C\}=YH .
+\end{equation}
+A minimal family of homogeneous generators of $C$ consists
+of the indicated Lyndon generators of $P$ together with
+$b_m=YX^m$ for $m\ge0$. All relations over $P$ are generated
+by
+\begin{equation}\label{quadratic}
+                   b_i b_j=b_0 b_{i+j}\qquad (i,j\ge0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Lyndon factorization for the shuffle algebra
+\cite[Sec.~2]{Deligne}, $P$ is polynomial on its displayed
+generators and $U=P[X]$. A Lyndon word of length greater
+than one cannot end in the least letter, since that
+one-letter suffix would be smaller than the word. The same
+final-letter restriction holds in products of our generators.
+The Hilbert series of $P$ is $(1-x)U(x)$, the series of odd
+words including the empty word after removing all $u f_1$.
+This proves that $P$ spans exactly the allowed part at
+$Y$-degree zero. Equation \eqref{allowed} gives the direct sum.
+
+If $aH\subset C$, both $a$ and $aX$ reduce modulo $Y$ to
+elements of $P$. Since $X$ is an indeterminate over $P$,
+the reduction of $a$ must vanish. The reverse inclusion is
+immediate. The description of $C$ shows that the proposed
+generators suffice. Reducing modulo $Y$ proves minimality
+of the Lyndon generators. Taking the coefficient of $Y$
+and then the augmentation of $P$ kills products of elements
+of positive weight, whereas the $b_m$ map to distinct
+monomials $X^m$. This proves minimality for the remaining
+generators. Finally \eqref{quadratic} reduces a product of
+$r\ge1$ of the $b_i$ with index sum $s$ to $b_0^{r-1}b_s$.
+The images $Y^rX^s$ and $1$ are linearly independent over
+$P$, proving completeness of the relations.
+\end{proof}
+
+In particular $C[1/Y]=H[1/Y]$, and two is the least weight
+of a nonzero homogeneous multiplier carrying all of $H$ into
+$C$. Since $t(2)=3\zeta(2)/4$, taking periods in
+\eqref{conductor} shows that for any convergent alternating
+Euler sum $z$ of weight $w$, the product $t(2)z$ is a rational
+linear combination of $\mathcal B_{w+2}$. This applies also
+to $z=(\log 2)^w$. This spanning consequence uses no numerical
+independence.
+
+\begin{proposition}\label{derivation}
+On $C$ the operator $\partial_1$ is a derivation and acts by
+\eqref{delete} on motivic values. For $w\ge3$ it maps $C_w$
+onto $C_{w-1}$, and its kernel has basis the members of
+$\mathcal B_w^{\mot}$ whose last index exceeds one. The kernel
+has dimension $F_{w-2}$.
+\end{proposition}
+\begin{proof}
+The first letter of a shuffle comes from exactly one of the
+two words. Deleting an initial $f_1$ is therefore a derivation.
+For its normalization take the weight-one functional sending
+the unipotent logarithm of $2$ to $1$. In Charlton's reversed
+index convention the initial-one term in
+\cite[Prop.~5.9]{Charlton} has coefficient two for the
+rescaled values. The terminal-one term vanishes for a
+convergent index. The integral normalization in
+\cite[preprint, Def.~4.3]{Charlton} and the proof of
+\cite[Prop.~5.7]{Charlton} give
+$\widetilde t^{\mot}=2^w t^{\mot}$. Passing back to
+\eqref{series} changes the coefficient to
+$2\cdot2^{w-1}/2^w=1$. Reversing the index gives
+\eqref{delete}. Appending a final one gives the bijection
+from $\mathcal B_{w-1}^{\mot}$ onto the members of
+$\mathcal B_w^{\mot}$ on which deletion is nonzero. The claims
+follow from Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Small weights}
+Combining the first identities in \cite[Appendix~A]{Hoffman}
+gives
+\begin{align*}
+ b'_1&=t(2)\log 2=t(2,1)+\tfrac12 t(3),\\
+ b'_2&=t(2)(\log 2)^2=2t(2,1,1)+t(3,1)+t(2,2).
+\end{align*}
+In the second line the alternating double sums cancel and
+the term $t(4)/4$ equals $t(2,2)$. Thus
+$(b'_1)^2=t(2)b'_2$ is the first nontrivial example of
+\eqref{quadratic}. With the numerical derivation of
+Theorem~\ref{numbers} these identities give
+$\partial b'_1=t(2)$ and $\partial b'_2=2b'_1$.
+
+\section{The period map at level two}\label{path}
+We spell out which comparison result enters the numerical
+argument. Hao \cite[Secs.~6.1--6.2]{Hao} treats this level-two
+path comparison for three generating families of Euler sums
+in Zlobin's problem. The ambient series in that problem is
+$1/(1-x-x^2)$. The passage to convergent odd denominators
+here requires the subtraction $xU(x)$ in the proof of
+Theorem~\ref{main}.
+
+\subsection{The orbit input and the finite object}
+We use the orbit theorem of OpenAI \cite[Thm.~7.3 and
+Sec.~8.1]{Period} in the following form. For a compatibly
+presented system at a number field point write $c$ for the
+Betti to de Rham comparison. Suppose the identity component
+of the Zariski closure of the $2$-adic image, in the Betti
+marking, is the scalar extension of the rational group $G$.
+For a polynomial $F$ in the matrix entries over $\overline\Q$,
+the theorem gives
+\begin{equation}\label{orbit}
+       F(c^{-1})=0\quad\Longrightarrow\quad
+       F(hc^{-1})=0\quad(h\in G(\C)).
+\end{equation}
+For the presentations and the comparison of Tate extensions
+we use the constructions in \cite[Secs.~3--4]{Odd}. We apply
+them with one additional puncture and the unit $2$ in weight
+one. These two points require specifying the level-two system.
+
+On $Z=\PP^1\setminus\{0,1,-1,\infty\}$ take the path along
+the real interval from the tangent $+1$ at $0$ to the tangent
+$-1$ at $1$. Let $\mathcal C_N$ be
+the full tensor subcategory of $\mathrm{MT}(\Z[1/2])$
+generated by $\Q(1)$ and the dual of the functions of length
+at most $N$ on this path torsor, closed under duals and
+subquotients. Write $H_N$ for its Betti group, $P_N$ for its
+torsor of tensor isomorphisms from Betti to de Rham, and
+$c_N$ for the comparison point.
+
+\begin{proposition}\label{injective}
+With the inputs of Theorem~\ref{numbers}, evaluation
+\[
+              \overline\Q[P_N]\longrightarrow\C,\qquad
+                         f\longmapsto f(c_N)
+\]
+is injective for each finite $N$.
+\end{proposition}
+
+\subsection{A compatible presentation}\label{compatible}
+For distinct ordinary rational endpoints $o,r$ and $j\ge1$
+use the pair $(Z^j,D)$, where $D$ is the union of the
+adjacent equalities in the chain
+\[
+                     o,t_1,\ldots,t_j,r .
+\]
+The normalized bar and face comparison of
+\cite[Sec.~3]{Odd} identifies the length-at-most-$j$ path
+functions in the relative group $H^j(Z^j,D)$. In the
+normalization the reduced cochains contribute one copy
+of $\Q(-1)[-1]$ for each finite puncture. There are three
+such copies here. Inserting an endpoint, repeating a
+coordinate and forgetting a coordinate obey the same
+cosimplicial identities. Every nonempty intersection of
+faces is again a power of $Z$, indexed by the free blocks
+of the chain. Consequently the cancellation of degeneracies
+in the cited comparison works with the three summands.
+The Betti path columns correspond to the iterated integrals
+of the logarithmic forms, with the same path object on the
+\'etale side.
+
+To include the crossing boundary in the presentation, let
+$f_1,\ldots,f_b$ in this paragraph be the $b=j+1$ adjacent
+differences. Use the affine suspension
+\[
+   \mathcal Z=\{(t,u,v)\in Z^j\times\mathbb A^{2b}:
+                         u_i v_i=f_i(t),\ 1\le i\le b\}.
+\]
+On any nonempty intersection the equations of the faces
+identify consecutive coordinates, with at most one fixed
+endpoint in each connected block since $o\ne r$. Their
+differentials are independent. In the Jacobian of the
+suspension, a row with $u_i$ or $v_i$ nonzero has a pivot in
+its own pair. The remaining rows are independent by this
+face calculation. Hence $\mathcal Z$ is smooth. The suspension
+comparison of \cite[Sec.~3]{Odd}, projecting in each pair
+to the first cohomology of the torus, realizes
+$H^j(Z^j,D)(-b)$ as a direct summand of
+$H^{j+b}(\mathcal Z)$. The equations and projectors are
+rational and the comparisons agree in the three realizations.
+Length zero is the unit object.
+
+For completeness, ordinary loops are obtained by composing
+an ordinary path with the inverse of another path between
+the same two distinct endpoints. For a tangential endpoint
+use the path construction of \cite[Thm.~4.4 and
+Secs.~4.5--4.11]{DG} and the realization argument of
+\cite[Sec.~3]{Odd}. Transport a local inertia generator to
+an ordinary base point. Its conjugate records the path modulo
+the centralizer of the generator. In the completed free Lie
+algebra that centralizer is the line of the generator. Keeping
+just this puncture and a second one gives a projection to
+$\G_m$, where the Kummer path records the missing inertia
+coordinate. The two records recover the path since the
+projection is an isomorphism on the local inertia group.
+With two tangential endpoints compose through an ordinary
+point. The centralizer computation is made before truncating.
+Indeed the top degree of a fixed nilpotent truncation is
+central. A finite set of functions in the recovered path
+requires only finitely many coordinates of these constructions,
+allowing a higher truncation in the input.
+
+This gives the finite subquotients, tensor operations and
+Tate twists required by \cite[Sec.~8.1]{Period}, over a
+common number field. The collision of $1$ and $-1$ at $2$
+accounts for the use of $\Z[1/2]$. The application at a
+number field point uses the $2$-adic realization and its
+comparisons, with no good reduction assumption at $2$.
+
+\subsection{Density in the finite Betti group}\label{density}
+Work first over $K=\Q(\ii)$. Via the Betti--\'etale
+comparison the $2$-adic image lies in $H_N(\Q_2)$.
+For every $a>0$ the map of extensions
+\begin{equation}\label{extensions}
+ \Ext^1_{\mathcal C_N}(\Q(0),\Q(a))\otimes\Q_2
+                    \longrightarrow H^1(K,\Q_2(a))
+\end{equation}
+is injective. Here the right side is Galois cohomology.
+Indeed the subcategory is full, so any splitting in the
+ambient category is already a splitting in the subcategory.
+For $a\ge2$ use the extension comparison in
+\cite[Sec.~4]{Odd}. In detail, restriction followed by
+corestriction multiplies by the extension degree. One may
+thus restrict independent rational classes to $K$ and clear
+denominators in $H^1_{\mot}(K,\Z(a))$. The finite generation,
+finite-coefficient comparisons for every $2^v$ and compatibility
+with rational realization in that argument send a putative
+$2$-adic relation, after clearing denominators and any torsion,
+to a relation modulo every $2^v$. This gives a relation in
+the $2$-adic completion of the integral group. On its free
+part rationally independent classes remain independent over
+$\Q_2$. The argument takes place over the field $K$ and
+applies to the classes originating over $\Z[1/2]$.
+
+For $a=1$ the rational unit space is generated by $2$.
+The valuation at a place over $2$ gives a coordinate on
+the $2$-adic completion of $K^\times$ in which the Kummer
+class of $2$ has positive integral valuation. It remains
+nonzero after tensoring with $\Q_2$. This proves
+\eqref{extensions} also for the weight-one subspace.
+
+Let $D$ be the Zariski closure of the image and $U_N$ the
+unipotent radical of $H_N$, with scalar extension understood.
+The cyclotomic character is dense in the Tate torus. The
+image of $\Lie(D\cap U_N)$ in $\Lie(U_N)^{\rm ab}$ is
+therefore torus-stable. If it were proper, some nonzero
+functional of a single weight would annihilate it. Under
+the mixed Tate description of extensions this is a
+$\Q_2$-linear Tate extension class. Its restriction to
+$D$ is trivial on $D\cap U_N$, since a subgroup of a
+unipotent group in characteristic zero is connected.
+The extension would factor through the torus and split,
+contradicting \eqref{extensions}. A subalgebra of a nilpotent
+Lie algebra surjecting onto its abelianization is the full
+Lie algebra, by successive brackets in the lower central
+series. Thus $D=H_{N,\Q_2}$. This group is connected, so
+passing to any further finite field extension for the
+presentation preserves the closure.
+
+\begin{proof}[Proof of Proposition~\ref{injective}]
+Use the direct sum of the two generating objects for a
+closed embedding of $P_N$ in the space of matrix isomorphisms.
+Suppose $f(c_N)=0$. Lift $f$ to a regular function on that
+space over $\overline\Q$. Multiplying its value at $A^{-1}$
+by a sufficient power of $\det A$ gives a polynomial in $A$.
+By Sections~\ref{compatible} and~\ref{density}, we may take
+$G=H_N$ in \eqref{orbit}. Dividing by the determinant power
+now gives
+\[
+                  f(c_N h^{-1})=0\qquad(h\in H_N(\C)).
+\]
+They fill the smooth torsor $P_N(\C)$, so $f$ vanishes identically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{numbers}]
+The filter $2^{-d}\prod_j(1-(-1)^{n_j})$ expresses
+\eqref{series} in alternating Euler sums. Their motivic
+versions are matrix coefficients of the level-two paths.
+Every finite relation uses a common length bound $N$.
+The group map to the group of the generated tensor
+subcategory is faithfully flat, so the corresponding
+coordinate rings inject in the reverse direction.
+Proposition~\ref{injective} thus preserves the linear
+independence of the motivic bases even across weights
+and with algebraic coefficients. This proves the direct
+sum and the numerical basis assertions. The derivation of
+Proposition~\ref{derivation} descends through the resulting
+algebra isomorphism and satisfies \eqref{delete}. In
+Hoffman's notation this is $\partial\theta=\theta A_-$.
+\end{proof}
+
+Thus Theorem~\ref{presentation} holds numerically with
+$b_m$ rescaled to $t(2)(\log 2)^m$. For $w\ge3$ the map
+$\partial:T_w\to T_{w-1}$ is onto with kernel of dimension
+$F_{w-2}$.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Charlton} S. Charlton,
+\emph{On motivic multiple $t$ values, Saha's basis conjecture,
+and generators of alternating MZV's},
+Math. Ann. 392 (2025), 1995--2079,
+\doi{10.1007/s00208-024-02928-3}. Preprint \arxiv{2112.14613}.
+
+\bibitem{Deligne} P. Deligne,
+\href{https://www.numdam.org/article/PMIHES_2010__112__101_0.pdf}{\emph{Le groupe fondamental unipotent motivique de
+$\G_m-\mu_N$, pour $N=2,3,4,6$ ou $8$}},
+Publ. Math. Inst. Hautes \'Etudes Sci. 112 (2010), 101--141.
+
+\bibitem{DG} P. Deligne and A. B. Goncharov,
+\emph{Groupes fondamentaux motiviques de Tate mixte},
+Ann. Sci. \'Ecole Norm. Sup. (4) 38 (2005), 1--56,
+\arxiv{math/0302267v2}.
+
+\bibitem{Hao} L. Hao,
+\href{https://hexagonmath.org/pdf/2612.04519v1}{\emph{Three Fibonacci generating families for Euler sums}},
+Hexagon 2612.04519v1 (2026).
+
+\bibitem{Hoffman} M. E. Hoffman,
+\emph{An odd variant of multiple zeta values},
+\arxiv{1612.05232}.
+
+\bibitem{Odd} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex#L442-L1163}{\emph{Algebraic independence of odd zeta values}},
+December 2026, Secs.~3--4.
+
+\bibitem{Period} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L3211-L3396}{\emph{Monodromy and algebraic relations among periods}},
+December 2026, Thm.~7.3 and Sec.~8.1.
+
+\bibitem{Saha} B. Saha,
+\emph{A conjecture about multiple $t$-values}, \arxiv{1712.06325}.
+\end{thebibliography}
+\end{document}

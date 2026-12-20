@@ -1,0 +1,791 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\CH}{\operatorname{CH}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\HC}{\operatorname{HC}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+
+\title[A formal equalizer in $K$-theory]{Rigidity and Low-Dimensional Algebraization for an Equalizer in the $K$-Theory of Abelian Schemes}
+\author{Kenan Jiang}
+\date{December 20, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Rigidity and Low-Dimensional Algebraization for an Equalizer in the K-Theory of Abelian Schemes}}
+\begin{document}
+\begin{abstract}
+For a projective abelian scheme over a formal power series
+ring in characteristic zero, we consider compatible $K_0$
+classes on which the Adams operation of index $\ell^2$ agrees
+with pullback by multiplication by $\ell$. A uniform integer
+annihilates the kernel of restriction to the special fibre at
+every rectangular thickening. Consequently a formal class
+in this equalizer, rationalized after taking the inverse
+limit, is determined by its special fibre. We algebraize the
+prescribed class in relative dimension at most three, answering
+Question 1.5 of Bloch, Esnault and Kerz in that range. In
+arbitrary relative dimension $g$ the construction realizes
+the components of codimensions $0,1,g-1,g$. For products we
+give an exterior product criterion in the Chow group of the
+special fibre, valid for any finite number of parameters.
+\end{abstract}
+\maketitle
+
+\section{The prescribed sequence}
+Let $k$ be a field of characteristic zero. Put
+\[
+ R=k[[t_1,\ldots,t_b]],\qquad
+ R_n=R/(t_1^n,\ldots,t_b^n),\qquad S=\Spec R
+\]
+with $1\le b<\infty$. Let $A/S$ be a projective abelian
+scheme of relative dimension $g$, write $A_n=A_{R_n}$
+and put $B=A_1$. The rectangular ideals are cofinal with the
+powers of the maximal ideal. We use $K_0$ of perfect complexes,
+equivalently of vector bundles here. Fix a single integer
+$\ell>1$. On any of the abelian schemes in question put
+\[
+ D=\psi^{\ell^2}-[\ell]^*,\qquad
+ E(X)=\ker\bigl(D:K_0(X)\longrightarrow K_0(X)\bigr).
+\]
+Here $\psi$ denotes the Adams operation and $[\ell]$ the
+group endomorphism given by multiplication. Write
+$\widehat E(A)=\varprojlim_n E(A_n)$. A subscript
+$\Q$ on an abelian group denotes tensor product with $\Q$.
+
+For $b=1$ the algebraization question of Bloch, Esnault and
+Kerz \cite[Question~1.5]{BEK} concerns the surjectivity of
+\begin{equation}\label{comparison}
+           E(A)_\Q\longrightarrow
+           \bigl(\varprojlim_n E(A_n)\bigr)_\Q .
+\end{equation}
+See also Kerz, Saito and Tamme \cite[Sec.~1.1]{KST}.
+An element of the target is an integral compatible sequence
+divided by one integer. Throughout, rationalization is taken
+after the inverse limit. A solution must realize the specified
+sequence and satisfy the equalizer condition on $A$ itself.
+
+\begin{theorem}\label{rigid}
+There exists a positive integer $B(g,\ell)$, independent of
+$k,b,A$ and $n$, such that
+\begin{equation}\label{bound}
+         B(g,\ell)\ker\bigl(E(A_n)\longrightarrow E(B)\bigr)=0 .
+\end{equation}
+In particular restriction
+$\widehat E(A)_\Q\longrightarrow E(B)_\Q$ is injective.
+\end{theorem}
+
+For $\xi\in\widehat E(A)_\Q$ let
+\[
+          \alpha=\ch(\xi_1)=\sum_{p=0}^g\alpha_p,\qquad
+          \alpha_p\in\CH^p(B)_\Q
+\]
+be its Chow Chern character. Each $\alpha_p$ belongs to
+Beauville degree zero, since $[\ell]^*\alpha_p=\ell^{2p}\alpha_p$.
+Indeed the eigenvalues of this one multiplication separate
+the Beauville degrees \cite[Ch.~XIII, (13.22)--(13.23)]{Fourier}.
+Write $I_g=\{0,1,g-1,g\}\cap[0,g]$, with repetitions removed.
+
+\begin{theorem}\label{edges}
+There is an $x\in E(A)_\Q$ whose restriction to $B$ has
+Chow Chern character $\sum_{p\in I_g}\alpha_p$. If
+$\alpha_p=0$ for $2\le p\le g-2$, then $x$ maps to $\xi$
+in \eqref{comparison}. In particular \eqref{comparison} is
+surjective for $g\le3$.
+\end{theorem}
+
+\begin{theorem}\label{products}
+Suppose $A=\prod_{i=1}^m A^{(i)}$ over $S$, with relative
+dimensions $g_i$ and special fibres $B_i$. Put
+$V_i^p=\CH^p_{(0)}(B_i)_\Q$, the group of Beauville degree
+zero. If
+\begin{equation}\label{external}
+ \alpha\in
+ \sum_{p_i\in I_{g_i}}
+ \im\left(\bigotimes_{i=1}^m V_i^{p_i}
+    \xrightarrow{\ \boxtimes\ }\CH^*(\textstyle\prod_i B_i)_\Q
+    \right),
+\end{equation}
+then $\xi$ is in the image of \eqref{comparison}.
+\end{theorem}
+
+Condition \eqref{external} is an equality requirement modulo
+rational equivalence on the special fibre. The individual
+factors in a presentation of $\alpha$ need no chosen lifts.
+We isolate the combinations that have to lift by contracting
+a tensor in filtered cohomology. For several variables we
+remove the denominators of the resulting homomorphisms along
+each formal line before passing to the full base.
+
+Theorem~\ref{rigid} lets us work with the special Chow
+class. The deformation criterion of \cite[Thm.~1.2]{BEK}
+produces a sequence with prescribed special cohomological
+Chern character. In the product argument symmetric divisors
+let us recover the Chow information from this criterion.
+
+\section{The relative group and a uniform weight gap}
+Fix $n$ and abbreviate $X=A_n$ and $Y=B$. On the common
+Zariski space let $\mathcal J$ be the fibre of the restriction
+of nonconnective $K$-theory spectra. Set
+\begin{align*}
+ J&=\pi_0 R\Gamma(X,\mathcal J)
+    =\pi_0\operatorname{fib}\bigl(K(X)\longrightarrow K(Y)\bigr),\\
+ I&=\ker\bigl(K_0(X)\longrightarrow K_0(Y)\bigr).
+\end{align*}
+The relevant part of the exact sequence is
+\begin{equation}\label{quotient}
+               K_1(Y)\longrightarrow J\xrightarrow{q} I
+                          \longrightarrow0 .
+\end{equation}
+We first obtain a polynomial identity on $J$ and then
+transfer it through the integral quotient $q$.
+
+\subsection{Comparison with relative cyclic homology}
+On each affine open the quotient of rings by the nilpotent
+ideal has a $k$-algebra section since the quotient is smooth
+over $k$. No compatibility among the sections is needed.
+Affine $K_0$ is nilpotent invariant, as are the negative
+groups by the Bass construction. The section gives
+surjectivity on $K_1$. Thus locally $\mathcal J$ has zero
+homotopy in degrees at most zero. Moreover a nilpotent pair
+is henselian, and every positive integer $m$ is invertible.
+Gabber rigidity in the form of
+\cite[Thm.~1.4]{CMM} gives $\mathcal J/m=0$. It follows
+that $\mathcal J$ is rational and $J$ is uniquely divisible.
+The quotient in \eqref{quotient} can still have torsion.
+
+Use the relative Chern character with cyclic homology taken
+over $\Q$. Goodwillie's comparison and the weight shift in
+\cite[Thm.~6.1, Cor.~6.2 and Appendix~B]{CHW}, followed by
+Zariski descent, give
+\begin{equation}\label{cyclic}
+       J\simeq\HC_{-1}(X,Y;\Q)
+           =\bigoplus_{p\ge1}\HC_{-1}^{(p-1)}(X,Y;\Q).
+\end{equation}
+Here relative means the fibre of restriction, with cyclic
+homology computed by hypercohomology. The affine comparisons
+are natural. One can first work weight by weight on a finite
+affine cover and its intersections. The bound below also
+shows that only finitely many weights occur in \eqref{cyclic}.
+
+On the relative rational spectrum define $\Psi$ through this
+comparison by multiplication by $\ell^{2p}$ in Hodge weight
+$p-1$. Write $L=\Psi-[\ell]^*$. For the moment this is an
+operator defined through the cyclic decomposition. Its relation
+to the integral operation $D$ on $I$ will be established in
+Section~\ref{descent}.
+
+\subsection{Absolute differentials on the thickening}
+We give the degree calculation for a fixed $p$. In cohomological
+notation $\HC_a^{(p-1)}(Z/\Q)$ is computed in hypercohomological
+degree $2p-2-a$ of the derived de Rham complex truncated at
+form degree $p-1$. Its finite form filtration has graded terms
+\begin{equation}\label{derived}
+        \mathrm{L}\!\bigwedge^r L_{Z/\Q}[-r],
+                  \qquad 0\le r\le p-1 .
+\end{equation}
+Here $L_{Z/\Q}$ denotes the cotangent complex. For the Hodge
+filtration on cyclic homology see \cite[Secs.~2--3]{Weibel}.
+To obtain \eqref{derived} on a possibly singular thickening,
+take a functorial simplicial polynomial resolution on affines.
+On polynomial terms the characteristic-zero
+Hochschild--Kostant--Rosenberg map identifies the mixed
+complex with forms, with zero Hochschild differential and
+exterior derivative for the Connes operator. The Hodge
+summand of ordinary cyclic homology keeps form degrees
+zero through $p-1$, with shift $2p-2$. Rational projectors
+commute with realization and ordinary cyclic chains use
+direct sums. Realizing each form degree gives the derived
+exterior powers, and Zariski descent gives the stated
+filtration.
+
+For $\pi:X\to\Spec R_n$, transitivity of cotangent complexes
+further filters the exterior power in \eqref{derived}, before
+the shift, with terms
+\begin{equation}\label{base}
+       \Omega^i_{X/R_n}\otimes^{\mathrm{L}}\pi^*
+                \mathrm{L}\!\bigwedge^h L_{R_n/\Q},\qquad i+h=r.
+\end{equation}
+The ring $R_n$ is a complete intersection over $k$. In the
+polynomial presentation the relation module on the $t_j^n$
+maps by differentiation to the absolute differentials of the
+polynomial ring tensored down to $R_n$. This gives a free
+two-term model for $L_{R_n/\Q}$ in degrees $-1,0$, since
+$k/\Q$ is a characteristic-zero field extension. The
+summand from $\Omega^1_{k/\Q}$ may have infinite rank.
+The $h$th derived exterior power has amplitude $[-h,0]$.
+
+On $R^j\pi_*\Omega^i_{X/R_n}$ the operator $[\ell]^*$ acts
+by $\ell^{i+j}$. Indeed on the full base the relative forms
+are obtained from invariant forms, with eigenvalue $\ell$
+in degree one. On geometric fibres the cohomology of the
+structure sheaf is the exterior algebra of its degree-one
+part, which is the tangent space of the dual abelian variety.
+The dimensions are constant. Cohomology and base change over
+the reduced full base give locally free modules compatible
+with arbitrary base change. The scalar identity on the
+generic fibre thus holds over $R$ and restricts to $R_n$.
+The projection formula in \eqref{base} now gives terms
+with these free modules tensored with the degree $-u$
+cohomology of the base complex, $0\le u\le h$. This
+calculation of the spectral sequence requires no equivariant
+splitting of the derived pushforward.
+
+\begin{lemma}\label{polynomial}
+For
+\begin{equation}\label{poly}
+ M=10(g+2)^5,\qquad
+ P(T)=\prod_{p=1}^{g+1}\prod_{s=0}^{2p-1}
+       \bigl(T-(\ell^{2p}-\ell^s)\bigr)^M ,
+\end{equation}
+one has $P(L)J=0$ and $P(0)\ne0$.
+\end{lemma}
+\begin{proof}
+In the long exact sequence for the weight-$p-1$ relative
+term of \eqref{cyclic}, the two adjacent terms are
+$\HC_0^{(p-1)}(Y)$ and $\HC_{-1}^{(p-1)}(X)$. For the
+latter, the total degree in \eqref{derived} gives
+\[
+        j+r-u=2p-1,\qquad
+        s=i+j=2p-1-h+u\le2p-1 .
+\]
+Here $\ell^s$ is the scalar for $[\ell]^*$ on the graded
+term, and $g\ge j\ge p$ since $r\le p-1$.
+For the former term the base is a field, so $u=0$ and
+\[
+             j+r=2p-2,\qquad s=i+j\le2p-2,\qquad
+                              g\ge j\ge p-1 .
+\]
+In both cases $s\ge0$. Thus only $1\le p\le g+1$ can occur,
+and the exponent for multiplication is strictly less than
+the exponent $2p$ for $\Psi$.
+
+The graded terms at the target total degree are subquotients
+of the indicated terms of the spectral sequences. For each
+$p$ there are at most $(g+2)^4$ choices of $(r,i,j,u)$ on
+each side. Refining the two filtrations and using the extension
+in the long exact sequence therefore gives a filtration
+with at most $2(g+2)^4$ pieces on which $L$ acts by the
+scalars in \eqref{poly}. A product of annihilators of the
+pieces annihilates the filtered object. The displayed $M$
+suffices uniformly. All these scalars are nonzero.
+\end{proof}
+
+\section{The integral image of the relative group}\label{descent}
+The quotient $I$ in \eqref{quotient} is a group of integral
+classes. To carry the polynomial identity to it we compare the
+two operations on a finite filtration.
+
+\subsection{A pointed operation}
+On the presheaf of vector bundle $K$-theory spaces take the
+ordinary exterior power operations and their Newton
+polynomial for $\psi^{\ell^2}$. We use the space-level
+construction of K\"ock and Zanchetta \cite[Sec.~4,
+especially Cor.~4.2]{KZ}. The opens here are of finite
+type over $k$ and admit ample line bundles. The usual
+equivalent models for $K$-theory give a natural operation
+in the homotopy category of presheaves. Take the zero bundle
+as base point, subtracting the value at zero if necessary.
+Applying the pointed transformation to the arrow for
+restriction to $Y$ and taking the homotopy fibre gives a
+pointed operation on $\Omega^\infty\mathcal J$. This uses
+Zariski descent of $K$-theory spaces, obtained by applying
+$\Omega^\infty$ to nonconnective $K$-theory.
+
+Subtract the pullback $[\ell]^*$ using the group structure
+on the target space, and call the resulting map $\delta$.
+By naturality its action on components of global sections
+satisfies
+\begin{equation}\label{natural}
+                         q\delta=Dq .
+\end{equation}
+On each affine the section of the nilpotent surjection gives
+a surjection on $K_{s+1}$, so the relative homotopy group
+in degree $s\ge1$ injects into the absolute group. Thus the
+induced operation on that relative group is determined by
+the ordinary Adams operation on the absolute one. By the
+relative Adams comparison \cite[Sec.~6 and Appendix~B]{CHW},
+weight $p$ on $K_s$ corresponds to weight $p-1$ on
+$\HC_{s-1}$. It follows that $\delta$ and $L$ induce the same
+map on every homotopy sheaf $\pi_s\mathcal J$ for $s\ge1$.
+This local comparison is all that is needed of the Adams
+operation on higher groups.
+
+\subsection{Passing through the filtration}
+Define
+\[
+ F^sJ=\im\bigl(\pi_0 R\Gamma(X,\tau_{\ge s}\mathcal J)
+                       \longrightarrow J\bigr),\qquad
+ F^s I=q(F^sJ).
+\]
+The local vanishing in degrees at most zero gives $F^1J=J$.
+The Zariski cohomological dimension is at most $g$, so
+$F^{g+1}J=0$ by descent.
+
+\begin{lemma}\label{filtered}
+For $s\ge1$ and $x\in F^sJ$ we have
+\[
+                        \delta x-Lx\in F^{s+1}J .
+\]
+In particular $D$ preserves $F^sI$ and the maps
+$\gr^s q$ intertwine $L$ and $D$.
+\end{lemma}
+\begin{proof}
+The pointed cover retaining homotopy in degrees $\ge s$ is
+functorial for pointed maps of spaces. For our spectrum its
+space is $\Omega^\infty\tau_{\ge s}\mathcal J$. Choose a lift
+of $x$ to a component of sections of this cover. Compose each
+of the two maps on the cover with the projection to its first
+Postnikov layer $K(\pi_s\mathcal J,s)$. Maps to this layer
+factor through the $s$-truncation, and the resulting pointed
+maps of the layer are determined by their actions on $\pi_s$.
+The two compositions therefore agree up to homotopy.
+The difference of the images of the chosen lift has zero
+component in the sections of this layer. It lifts to the next
+cover by the fibre sequence of sections. Projecting back to
+$J$ gives the assertion. Now apply \eqref{natural} and the
+definition of $F^s I$. The difference uses space addition,
+while $D$ acting on $I$ is an additive group homomorphism.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rigid}]
+Every $\gr^s q$ is surjective. Lemmas~\ref{polynomial}
+and~\ref{filtered} imply
+\[
+        P(D)F^s I\subset F^{s+1}I,\qquad P(D)^{g+1}I=0 .
+\]
+If $x\in I$ and $Dx=0$, evaluation on $x$ gives
+\eqref{bound} with
+\[
+                        B(g,\ell)=|P(0)|^{g+1}.
+\]
+For a rationalized compatible sequence with zero rational
+specialization, first clear its common denominator. Multiply
+once more by an integer killing its torsion specialization.
+Every component is now in $I$ at its level and satisfies
+$Dx=0$. The same $B(g,\ell)$ kills them all. This proves
+injectivity after rationalizing the inverse limit.
+\end{proof}
+
+\section{Lifts at the ends of the Chow grading}\label{ends}
+We construct the lifts on $A$ itself. By exactness of
+rationalization, $E(A)_\Q$ is the kernel of $D$ on
+$K_0(A)_\Q$. It is a subring since the two maps defining
+the equalizer are ring homomorphisms. Multiply the given
+$\xi$ by a common denominator to obtain an integral sequence
+$(\xi_n)$, and divide the final result by the same integer.
+
+\subsection{Two operations in the source}
+For a line bundle $L$ on $A$ or its dual define
+\begin{equation}\label{sym}
+ U(L)=\tfrac12\left(\log[L]+\log\bigl[[-1]^*L\bigr]\right).
+\end{equation}
+The logarithm is a finite sum in the rational ring. Indeed
+choose a finite open cover trivializing $L$. The difference
+$[L]-1$ lifts to $K$-theory with support on the complement
+of each of the chosen opens. The product of one such lift
+per open has empty common support. Thus $[L]-1$ is nilpotent.
+The line bundle $L\otimes[-1]^*L$ is symmetric and can be
+rigidified along the zero section since the base is local.
+The theorem of the cube and the Adams formula for line
+bundles imply
+\begin{equation}\label{line}
+             [\ell]^*U(L)=\ell^2 U(L)=\psi^{\ell^2}U(L).
+\end{equation}
+Its special Chow Chern character is concentrated in
+codimension one and equals the symmetric part of $c_1(L_1)$.
+
+For any given $z\in K_0(A)_\Q$ we may project onto
+Adams eigenvalue $\ell^{2p}$ on the span of its Adams
+iterates. To see this, pull a finite list of bundles
+representing $z$ to a common flag bundle. Pullback is
+injective by the projective bundle formula. Each line-bundle
+quotient has class the finite exponential of its logarithm,
+whose $j$th power has eigenvalue $\ell^{2j}$. Thus some
+$\prod_{j=0}^m(\psi^{\ell^2}-\ell^{2j})$ annihilates $z$.
+Increasing $m$ to include $p$ and $g$, take
+\begin{equation}\label{project}
+          \Pi_p(T)=\prod_{\substack{0\le j\le m\\j\ne p}}
+                     \frac{T-\ell^{2j}}{\ell^{2p}-\ell^{2j}}.
+\end{equation}
+The operator $\Pi_p(\psi^{\ell^2})$ commutes with multiplication
+pullback and restriction. Here $m$ is chosen for one class
+on the full base.
+
+\subsection{Rank, divisors and the top component}
+The rank times the unit gives $\alpha_0$. For $g=0$ this
+suffices. For $g\ge1$ let $L_n=\det(\xi_n)$. Determinants
+of perfect complexes commute with derived pullback and give
+line bundles on virtual classes. Choose isomorphisms on
+successive restrictions to make a formal line bundle.
+Grothendieck existence gives a line bundle $L$ on $A$,
+as in the Picard comparison after \cite[(1.3)]{BEK}.
+The special class of $U(L)$ is $\alpha_1$, since a
+Beauville degree-zero divisor is fixed by $[-1]^*$.
+
+Let $\widehat A$ be the dual scheme and
+$\mathcal P$ the normalized Poincar\'e line bundle on
+$A\times_S\widehat A$. On the special fibre write
+$\mathcal F$ for the Chow Fourier transform with kernel
+$\exp(c_1(\mathcal P_1))$. We use
+\cite[Ch.~XIII, (13.33)--(13.35)]{Fourier} in the form
+\begin{equation}\label{fourier}
+ \mathcal F:\CH^p_{(0)}(B)_\Q
+       \xrightarrow{\sim}\CH^{g-p}_{(0)}(\widehat B)_\Q,\qquad
+ \widehat{\mathcal F}\mathcal F=(-1)^g[-1]^* .
+\end{equation}
+In particular the top group has dimension one. For a
+relatively ample $H$ on $A$ the special character of
+$U(H)^g$ has nonzero degree, so a rational multiple gives
+$\alpha_g$.
+
+\subsection{The component of codimension \texorpdfstring{$g-1$}{g-1}}
+Suppose $g\ge3$. Write $a$ and $b'$ for the projections
+of $A\times_S\widehat A$ onto $A$ and $\widehat A$.
+On the thickenings form
+\begin{equation}\label{transform}
+ y_n=b'_{n*}\bigl([\mathcal P_n]\cdot a_n^*\xi_n\bigr),
+                      \qquad M_n=\det(y_n).
+\end{equation}
+The projection is smooth and proper, hence its derived
+pushforward takes perfect complexes to perfect complexes.
+The base change squares for this projection are
+Tor-independent by flatness. Derived base change therefore
+makes the $y_n$ compatible. As above the $M_n$ algebraize
+to a line bundle $M$ on $\widehat A$. We have used the
+entire input at every level of \eqref{transform}.
+
+On the smooth special fibre the relative tangent bundle of
+the projection is trivial. Grothendieck--Riemann--Roch gives
+\[
+        \ch(y_1)=b'_{1*}\bigl(e^{c_1(\mathcal P_1)}
+                                a_1^*\alpha\bigr)
+                 =\mathcal F(\alpha).
+\]
+By \eqref{fourier} only $\alpha_{g-1}$ contributes to the
+divisor component. Thus
+$c_1(M_1)=\mathcal F(\alpha_{g-1})$ is a symmetric divisor
+class.
+
+For any line bundle $M$ on $\widehat A$ put
+\begin{equation}\label{back}
+ z(M)=(-1)^g a_*\left(
+       \frac{(\log[\mathcal P])^{2g-2}}{(2g-2)!}
+                                    \cdot b'^* U(M)\right).
+\end{equation}
+The exponent is determined by $1+(2g-2)-g=g-1$.
+Flat base change along multiplication and
+$([\ell]\times1)^*\mathcal P\simeq\mathcal P^{\otimes\ell}$
+give
+\[
+                   [\ell]^*z(M)=\ell^{2g-2}z(M).
+\]
+For the $M$ just constructed, restriction of \eqref{back}
+to the special fibre and the same Riemann--Roch calculation
+give
+\[
+  \ch(z(M)_1)=(-1)^g\widehat{\mathcal F}
+                       \mathcal F(\alpha_{g-1})=\alpha_{g-1}.
+\]
+Only the displayed homogeneous term of the inverse Fourier
+kernel contributes by \eqref{fourier}. The last equality uses
+invariance of the degree-zero piece under $[-1]^*$.
+Now replace $z(M)$ by $\Pi_{g-1}(\psi^{\ell^2})z(M)$ using
+\eqref{project}. Its special character and its multiplication
+eigenvalue are unchanged, and its Adams eigenvalue is
+$\ell^{2g-2}$. This final projection imposes the Adams
+condition on the source after pushforward.
+
+\begin{proof}[Proof of Theorem~\ref{edges}]
+Add the constructions in the distinct degrees of $I_g$,
+using \eqref{line} for the divisor and top classes. This
+gives $x\in E(A)_\Q$ with the asserted special character.
+When the middle components vanish we have
+$\ch(x_1)=\ch(\xi_1)$. The rational Chow Chern character is
+an isomorphism on the smooth special fibre, so
+$x_1=\xi_1$ in $K_0(B)_\Q$. Theorem~\ref{rigid} now
+identifies the image of $x$ with the prescribed element of
+$\widehat E(A)_\Q$. For $g\le3$ the set $I_g$ includes every
+codimension.
+\end{proof}
+
+In dimension four this leaves codimension two in Beauville
+degree zero. Any additional component expressed in the Chow
+group as a rational polynomial in symmetric divisors extending
+over $R$ is realized by substituting \eqref{sym} for each
+divisor. For a constant family every component can be pulled
+back directly from the special fibre.
+
+\section{Products over a one-parameter base}\label{tensor}
+We first treat Theorem~\ref{products} over $R=k[[t]]$.
+The point is to separate a tensor of cycle classes without
+assuming the existence of formal lifts of its individual
+entries.
+
+\begin{lemma}\label{support}
+For each $i$ let $M_i$ be a finite free $R$-module with a
+split finite decreasing filtration $F$, let $V_i$ be a
+finite-dimensional rational vector space, and let
+$s_i:V_i\to M_i$ be rational linear. Suppose its reduction
+modulo $t$ lands in $F^{p_i}$ and induces an injection
+\begin{equation}\label{graded}
+          V_i\otimes_\Q k\longrightarrow
+                     \gr_F^{p_i}(M_i/tM_i).
+\end{equation}
+For $x\in\bigotimes_\Q V_i$ define the subspace at position
+$i$ by contraction
+\[
+ W_i=\im\left(
+   \left(\bigotimes_{j\ne i}V_j\right)^\vee
+         \longrightarrow V_i,\quad
+   \lambda\longmapsto(1\otimes\lambda)x\right),
+\]
+placing the $i$th factor first. If
+$(\bigotimes_i s_i)(x)\in F^{\sum_i p_i}\bigotimes_R M_i$,
+then $s_i(W_i)\subset F^{p_i}M_i$ for every $i$ and
+$x\in\bigotimes_\Q W_i$.
+\end{lemma}
+\begin{proof}
+Choose splittings. Fix $i$ and project each position $j\ne i$
+to the summand of degree exactly $p_j$, and position $i$ to
+the sum of the degrees strictly below $p_i$. The resulting
+tensor is zero by total filtration. In each other position
+the projected map from $V_j\otimes_\Q R$ has a maximal
+minor which is a unit by \eqref{graded}. Apply left inverses
+to all these maps and contract the remaining positions by
+arbitrary rational linear forms. The projection of $s_i(W_i)$
+to the degrees below $p_i$ vanishes. The tensor containment
+follows by extending bases of $W_i$ to bases of $V_i$ and
+testing the coefficients by contraction.
+\end{proof}
+
+For example, if $x=a\otimes c+b\otimes d$ with $c,d$
+independent, the first position requires both $a$ and $b$.
+When $c=d\ne0$ it requires only $a+b$. This dependence on
+$x$ itself will let us use any exterior product presentation.
+
+\subsection{The special graded pieces}
+For every allowed $p\in I_{g_i}$ the cycle map induces an
+injection
+\begin{equation}\label{grcycle}
+ V_i^p\otimes_\Q k\longrightarrow
+          \gr_F^p H^{2p}_{\dR}(B_i/k).
+\end{equation}
+For $p=0,g_i$ the source has dimension one over $k$.
+For $p=1$ the symmetric rational divisor space identifies
+with the N\'eron--Severi group with rational coefficients.
+Indeed inversion acts by $-1$ on the connected Picard group,
+so its symmetric classes there are torsion. The divisor class
+map is injective on the rational N\'eron--Severi group.
+For $p=g_i-1$ use the Fourier isomorphism \eqref{fourier}
+to reduce to a divisor on the dual. To see the injectivity
+after scalar extension, descend any finite set of data to
+a finitely generated subfield of $k$ and embed this field in
+$\C$. Independent rational classes stay independent in Betti
+cohomology by the preceding divisor argument and Fourier
+duality. They have pure type $(p,p)$, so passing to the
+indicated graded piece preserves their independence over
+$\C$. Comparison and base change give \eqref{grcycle}.
+
+\subsection{Separating the horizontal sections}
+For an abelian scheme over $k[[t]]$ we use both implications
+of \cite[Thm.~1.2]{BEK}. The Chow--K\"unneth hypothesis in
+that theorem holds for abelian varieties. From the existence
+of a compatible sequence of $K$-classes, the unique horizontal
+extension of the special de Rham Chern character belongs in
+degree $2p$ to $F^p$ for each $p$. Conversely the horizontal
+filtration condition gives a compatible rationalized tower with
+the required special cohomological Chern character.
+
+Apply the first implication to $A$ and $\xi$. The
+Gauss--Manin connection respects the K\"unneth decomposition,
+and the filtration on each summand is the tensor filtration.
+For a multidegree $(2p_i)_i$ in \eqref{external}, let
+$x\in\bigotimes_i V_i^{p_i}$ be its representing tensor.
+It is determined by the class since \eqref{grcycle} is
+injective in each position. Use
+\[
+       M_i=H^{2p_i}_{\dR}(A^{(i)}/R),\qquad
+       s_i(v)=\text{horizontal extension of the class of }v .
+\]
+The Hodge filtration has locally free graded modules and
+splits over this local base. The image of $x$ lies in
+$F^{\sum_i p_i}$ by the first implication just used.
+Lemma~\ref{support} shows that every class in each required
+$W_i$ satisfies its own horizontal filtration condition.
+
+For a class of codimension $g_i-1$ with $g_i\ge3$ take the
+Chow Fourier transform on the special fibre. Its image is a
+divisor. The relative Poincar\'e class is horizontal, and
+pushforward shifts the filtration down by the relative
+dimension. The transform of the horizontal extension thus
+lies in $F^1$ on the dual. Explicitly the kernel term has
+degree $2$ in the Poincar\'e class, and
+$(g_i-1)+2-g_i=1$.
+
+\subsection{Lifting a divisor class}
+Take any symmetric rational divisor class $v$ just obtained,
+on a factor or its dual. Choose a rational $K_0$ class on
+its special fibre whose Chow character is $v$ alone, for
+instance a rational linear combination of logarithms of
+line-bundle classes. The converse implication of
+\cite[Thm.~1.2]{BEK} gives a compatible sequence with the
+specified special cohomological Chern character. Clear a
+common denominator and take determinants. Grothendieck
+existence algebraizes the resulting formal line bundle.
+Apply \eqref{sym} and divide back by the denominator. The
+result has symmetric special divisor class agreeing with
+$v$ in cohomology, hence agreeing in the Chow group by
+\eqref{grcycle}. For the original codimension $g_i-1$ class
+use the reverse operation \eqref{back} and projection
+\eqref{project} on this lift, extended rationally.
+
+\begin{proof}[Proof of Theorem~\ref{products} for one parameter]
+Choose a basis of each $W_i$. The preceding constructions
+and the rank and top classes of Section~\ref{ends} lift every
+basis element in the corresponding equalizer. By
+Lemma~\ref{support} expand $x$ in these bases, take the same
+linear combination of exterior products of lifts, and sum
+over the multidegrees. Both operations defining the equalizer
+respect products and commute with pullbacks by the projections.
+The resulting class on $A$ lies in $E(A)_\Q$ and has special
+Chow character $\alpha$. Theorem~\ref{rigid} identifies its
+image with $\xi$.
+\end{proof}
+
+\section{Formal lines and several parameters}
+Return to $R=k[[t_1,\ldots,t_b]]$. A formal line means
+the map to $\Spec R$ given by $t_j\mapsto c_j t$ for a
+tuple $(c_1,\ldots,c_b)\in k^b$. In particular $R_n$
+maps to $k[t]/(t^n)$.
+
+\begin{lemma}\label{lines}
+Let $V/R$ be a projective abelian scheme and $L_0$ a
+symmetric line bundle on its special fibre $V_1$. Suppose
+that on each formal line a positive tensor power of $L_0$
+lifts to a line bundle. The power may depend on the line.
+Then $c_1(L_0)$ has a rational symmetric divisor lift over
+$R$, realized by a class of $E(V)_\Q$.
+\end{lemma}
+\begin{proof}
+Let $\phi_0=\phi_{L_0}:V_1\to\widehat V_1$ be the
+homomorphism associated with $L_0$. On a chosen line a
+lift of $L_0^{\otimes m}$ gives a homomorphism $f$ from
+the abelian scheme to its dual specializing to $m\phi_0$.
+It carries $V[m]$ into $\widehat V[m]$ on this line. Both
+are finite \'etale and the restriction is zero on the special
+fibre, hence zero on the line. Descending along the quotient
+by $V[m]$ gives $f=f'\circ[m]$. By surjectivity of $[m]$
+on the special fibre, $f'_1=\phi_0$. The same homomorphism
+$\phi_0$ now lifts on every line irrespective of $m$.
+
+The relative Hom scheme for $V,\widehat V$ is representable
+and unramified \cite[Cor.~4.2.4 and Lemma~4.2.5]{Dobben}.
+Its completed local ring at $\phi_0$ is $R/\mathcal I$ for
+some ideal $\mathcal I$. Indeed the residue field is $k$
+and the relative cotangent space is zero, so the maximal
+ideal is generated by the image of the maximal ideal of $R$.
+Completeness and equality of residue fields give surjectivity
+from $R$. Lifts of $\phi_0$ on the lines make every element
+of $\mathcal I$ vanish on every line. If a series were
+nonzero, its lowest nonzero homogeneous term could not vanish
+on all of $k^b$ because $k$ is infinite. Thus $\mathcal I=0$.
+Composing the coordinate ring map of an affine neighbourhood
+of $\phi_0$ with localization and completion now gives an
+$R$-valued point, hence a homomorphism $\phi:V\to\widehat V$.
+
+Pull back the normalized Poincar\'e line bundle along
+$(1,\phi)$ to obtain $L$. On the special fibre this is
+$[2]^*L_0\otimes L_0^{-2}\simeq L_0^2$ up to a constant
+line, by symmetry. Thus $U(L)/2$ gives the required class
+by \eqref{line}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{products} in general]
+Restrict the sequence to each formal line. The contraction
+spaces $W_i$ of Section~\ref{tensor} depend only on $\alpha$,
+so one choice of bases serves for every line. The
+one-parameter argument lifts the required symmetric divisors
+rationally on each line, also on the duals.
+
+For each such divisor clear denominators and use
+$L\otimes[-1]^*L$ to represent a fixed positive multiple
+by a symmetric line bundle on the special fibre. On each
+line separately clear the denominators of the Picard equality
+and take a tensor power killing the torsion difference.
+Lemma~\ref{lines} now lifts the class over $R$ after division
+by the fixed multiple. Apply \eqref{back} and \eqref{project}
+in codimension $g_i-1$ where needed. Exterior products give
+the required special character, so Theorem~\ref{rigid}
+concludes the proof. We used \cite[Thm.~1.2]{BEK} only on
+the lines.
+\end{proof}
+
+\subsection{Two choices of factors}
+For two varying abelian surfaces, \eqref{external} allows in
+codimension two the top class of either surface times the
+unit on the other and sums of products of symmetric divisors.
+Only the contractions in Lemma~\ref{support} need lifts.
+
+On the fourth power of a varying elliptic curve the
+product of diagonals $\Delta_{12}\Delta_{34}$ has a nonzero
+K\"unneth component of multidegree $(1,1,1,1)$ from the two
+diagonal pairings. Hence \eqref{external} fails for four
+elliptic factors. Grouping them into the pairs $(1,2)$
+and $(3,4)$ gives an exterior product of symmetric divisors
+on two abelian surfaces. The criterion now applies, and one
+can also lift the diagonals directly.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BEK} S. Bloch, H. Esnault and M. Kerz,
+\emph{Deformation of algebraic cycle classes in characteristic zero},
+\arxiv{1310.1773}.
+
+\bibitem{CMM} D. Clausen, A. Mathew and M. Morrow,
+\emph{$K$-theory and topological cyclic homology of henselian pairs},
+\arxiv{1803.10897}.
+
+\bibitem{CHW} G. Corti\~nas, C. Haesemeyer and C. A. Weibel,
+\emph{Infinitesimal cohomology and the Chern character to negative
+cyclic homology}, \arxiv{math/0703133}.
+
+\bibitem{Dobben} R. van Dobben de Bruyn,
+\href{https://web.math.princeton.edu/~rdobben/doc/Dominating\%20varieties\%20by\%20liftable\%20ones.pdf}{\emph{Dominating varieties by liftable ones}},
+Ph.D. thesis, Columbia University, 2018.
+
+\bibitem{KST} M. Kerz, S. Saito and G. Tamme,
+\href{https://ems.press/content/serial-article-files/26487?nt=1}{\emph{$K$-theory of non-Archimedean rings. I}},
+Doc. Math. 24 (2019), 1365--1411.
+
+\bibitem{KZ} B. K\"ock and F. Zanchetta,
+\emph{Comparison of exterior power operations on higher
+$K$-theory of schemes}, Math. Z. 309 (2025), article 63,
+\doi{10.1007/s00209-025-03681-2}.
+
+\bibitem{Fourier} B. Moonen,
+\href{https://www.math.ru.nl/~bmoonen/BookAV/FourChow.pdf}{\emph{The Fourier transform and the Chow ring}},
+Chapter XIII of the notes on abelian varieties.
+
+\bibitem{Weibel} C. Weibel,
+\href{https://sites.math.rutgers.edu/~weibel/archive/papers-dir/hodge\%2Bhc.pdf}{\emph{The Hodge filtration and cyclic homology}},
+manuscript dated December 12, 1994.
+\end{thebibliography}
+\end{document}
