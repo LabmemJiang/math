@@ -19,6 +19,15 @@
 | [XI. Integral Supports and Multisections of Quadric Surface Bundles](atgs-xi-quadric-multisections/) | Kenan Jiang | [Read](atgs-xi-quadric-multisections/main.pdf) | [Source](atgs-xi-quadric-multisections/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/XI-Quadric-Multisections) |
 | [XII. Degree Distributions of Algebraic Cycles on Self-Products](atgs-xii-degree-distributions/) | Kenan Jiang | [Read](atgs-xii-degree-distributions/main.pdf) | [Source](atgs-xii-degree-distributions/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/XII-Degree-Distributions) |
 
+## Arithmetic and Geometric Realization Theory
+
+[AGRT collection](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory) · Torsion images in powers of elliptic curves, minimum degrees of curves and bounded-degree realizations from partial tensor observations.
+
+| Paper | Author | PDF | LaTeX | Repository |
+| --- | --- | --- | --- | --- |
+| [Minimum Degrees of Curves with Prescribed Torsion Image in a Cube of an Elliptic Curve](prescribed-torsion-curves/) | Kenan Jiang | [Read](prescribed-torsion-curves/main.pdf) | [Source](prescribed-torsion-curves/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/prescribed-torsion-curves) |
+| [Gluing Local Torsion Images from Partial Tensor Observations](partial-tensor-observations/) | Kenan Jiang | [Read](partial-tensor-observations/main.pdf) | [Source](partial-tensor-observations/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/partial-tensor-observations) |
+
 ## Algebraic geometry and Hodge theory
 
 | Paper | Authors | PDF | LaTeX | Repository |
