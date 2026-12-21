@@ -1,0 +1,964 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cO}{\mathcal O}
+
+\title[Six powers of K3 surfaces]{The Generalized Hodge Conjecture for the First Six Powers of Certain K3 Surfaces of Transcendental Rank Sixteen}
+\author{Kenan Jiang}
+\date{December 21, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={The Generalized Hodge Conjecture for the First Six Powers of Certain K3 Surfaces of Transcendental Rank Sixteen}}
+\begin{document}
+\begin{abstract}
+We construct K3 surfaces of Picard number six with transcendental
+endomorphism field $\Q(\zeta_{24})$ for which the generalized
+rational Hodge conjecture holds on each of the first six powers.
+Their periods are obtained from a dense set of algebraic parameters
+on a four-point cyclic-cover family. A transversal intersection in
+a unitary domain of dimension four supplies an auxiliary eightfold
+cover of the line. An automorphism fixing a curve then gives a
+correspondence with a curve for products of three distinct
+eigenspaces. The resulting degree-one realizations attain the Hodge
+level through the sixth power.
+\end{abstract}
+\maketitle
+
+\section{Periods and supports}
+
+For a smooth projective complex variety $X$ let $N^cH^m(X)$
+be the subspace of rational cohomology vanishing off some closed
+subset of codimension at least $c$. The Hodge coniveau filtration
+$M^cH^m(X)$ is the largest rational Hodge substructure of types
+$(p,q)$ with $p,q\ge c$. We use rational algebraic correspondences
+throughout. Let
+\[
+ D=\Q(\zeta_{24}),\qquad K=\Q(\zeta_8),\qquad
+ I=\{1,5,13,17\}\subset(\Z/24)^\times .
+\]
+The four indices form a multiplicative group and fix the Gaussian
+field. Take compatible roots of unity and the smooth model of
+\begin{equation}\label{disk}
+ C_\lambda:\quad v^{24}=t^5(t-1)^2(t-\lambda)^2,\qquad
+                 \lambda\notin\{0,1,\infty\}.
+\end{equation}
+For a cyclic cover of degree $m$ the index $j$ on $H^1$ denotes
+pullback eigenvalue $\zeta_m^{-j}$ for multiplication of the root
+by $\zeta_m$. Write $\ell$ for the holomorphic line of a Gaussian
+elliptic curve. Inside the product with that curve take the summand
+$V$ specified by
+\begin{equation}\label{V}
+ V_j=H^1(C_\lambda)_{17j}\otimes\ell\quad(j\in I),\qquad
+ V_{-j}=\overline{V_j},\qquad V_\C=\bigoplus_{j\in\pm I}V_j .
+\end{equation}
+The full orbit of projectors is rational by character averaging.
+For branch exponents $a_\nu$ the holomorphic multiplicity at a
+primitive character is $\sum_\nu\{ja_\nu/m\}-1$, by taking out
+the integral vanishing orders of a differential at the branch
+points. Here the exponents are $(5,2,2,15)$. The primitive
+multiplicities on $I$ in the original curve order are $0,0,0,1$.
+Consequently $V$ has $D$-rank two, with its holomorphic two-form
+in $V_1$ and the other three positive positions of type $(1,1)$.
+
+\begin{theorem}\label{main}
+There is a set of algebraic $\lambda$ dense in the complex topology
+of the parameter line in \eqref{disk} with the following properties.
+For each such parameter there is a monic squarefree quintic $f$
+such that the resolved double plane
+\begin{equation}\label{k3}
+ J_f:\qquad Y^2=f_{\rm hom}(X,u)-u
+\end{equation}
+has transcendental Hodge structure isomorphic to $V$ by algebraic
+correspondences in both directions. Its Picard number is six and
+its transcendental endomorphism field is $D$. For every $1\le n\le6$
+and all $c,m$ one has
+\[
+                 N^cH^m(J_f^n)=M^cH^m(J_f^n).
+\]
+On every power all rational Hodge classes are algebraic.
+\end{theorem}
+
+The proof constructs correspondences simultaneously at the chosen
+periods. We refer to a \emph{curve realization} of a specified
+weight-one summand when it is the image of a summand of the
+$H^1$ of a smooth projective curve by an algebraic correspondence
+with an algebraic inverse on the image. We allow a finite direct
+sum of curves, equivalently a summand of $H^1$ of an abelian
+variety. When writing eigenspaces we take all coefficient
+conjugates and descend their sum. Products between Hodge structures
+denote tensor products, division by a line denotes tensoring by
+its dual, and a comparison written up to Tate twist is made in
+equal weights. In particular the weight-one expressions used
+below are
+\begin{equation}\label{blocks}
+ R(J,B)=\left(\prod_{j\in J}V_j\prod_{b\in B}\delta_b\,/\,\ell\right)
+ (|J|+2|B|-1),\qquad
+ \delta_j=\det V_j,\quad B\subset I\setminus J .
+\end{equation}
+Here $J$ denotes a subset of $I$. Each $V_j$ can occur at most once
+in the first product. The central point is to realize every choice
+with $|J|\le3$ on the same surfaces.
+
+\section{Correspondences from cyclic covers}
+
+\subsection{Splittings and specialization}
+We will repeatedly use two operations. First, the third cohomology
+of a smooth projective uniruled threefold is generated by
+$H^1(-1)$ of curves via correspondences. Resolve a generically
+finite dominant rational map from a surface times a line. The
+blowup formula adds only curve contributions in degree three,
+and the surface's third cohomology comes from a smooth ample
+curve by Gysin. Pushforward after pullback is multiplication
+by the degree. In using quotient maps we take a resolution
+preserving the indicated smooth quotient open. The graph and
+transpose on this open compose to the group sum. If the open
+in the source is obtained by deleting finitely many fibers in
+curve factors, the complete $H^1$ in each such factor restricts
+injectively. Künneth projection therefore recovers the group
+sum on the desired summand on the projective product as well.
+
+More generally if a summand in degree $2c+1$ is supported in
+codimension $c$, resolution of the support and the lowest weight
+part of localization give a surjection from a sum of $H^1(-c)$.
+Use the algebraic projector onto the summand. A surjection from
+first cohomology splits on the orthogonal complement of its
+kernel by rational homomorphisms of abelian varieties. For the
+inverse correspondence take the polarization adjoint and invert
+the resulting automorphism on the first cohomology source.
+We use tensor products of curve polarizations or the form on a
+transcendental surface summand. In the latter case point and
+divisor projectors, with the inverse divisor intersection matrix,
+give the required diagonal component.
+
+Second, consider smooth open curves over a pointed smooth base
+curve, with smooth projective completions over the punctured base,
+and a product of $n$ such curves. Suppose the fiber projectors
+factor through the tensor of the first cohomologies and on the
+open products are given by one relative correspondence. If a
+very general projector has a homologous cycle supported in
+codimension $c$ on the target, so does the projector on the
+completed central product. Indeed parameterize both the support
+and the components of the cycle by relative Hilbert schemes.
+There are countably many choices of polynomials and rational
+coefficients. Equality of the classes persists on connected
+smooth strata by local constancy, so a stratum dominates the
+base. Pass to a multisection and normalize. In the open family
+close the horizontal components and the support. The central
+support has dimension at most $n-c$, by the dimension of a
+Cartier fiber on each horizontal closure. The restricted cycle
+class agrees with the projector on the central open product.
+To see this, transport a compact singular cycle in the central
+open self-product on a short path using local horizontal lifts
+near its compact image. Intersection with the total cycle class
+is unchanged, and restriction gives the fiber cycle classes.
+
+Close the central cycle on the projective product and compose on
+both sides with the individual degree-one projectors. A difference
+invisible on the open product has zero such component by injectivity
+in degree one. On the target the two fiber terms of a curve
+projector either fix a coordinate or first intersect with a
+general point in that coordinate and then release it. Neither
+increases the support dimension. This proves the assertion even
+when the genus of the smooth completion drops.
+
+\subsection{Exterior powers for two six-point types}
+We give the input underlying the later comparisons. For $m=2r$
+equal to $8$ or $12$ let $f_4,g_4$ have four distinct roots each,
+all eight distinct. Write
+\[
+ \begin{aligned}
+ G_m:\quad w^m&=f_4(x)g_4(x)^{r-1},\\
+ D_m:\quad z^m&=s^{r+1}(s-1)^{m-1},\\
+ E_m:\quad y^m&=t^{m-1}(1+t)^r .
+ \end{aligned}
+\]
+Use primitive first cohomology $H,L$ of $G_m,D_m$ over
+$F_m=\Q(\zeta_m)$, with the root acting by inverse pullback.
+The last two curves are isomorphic by $s=1/(1+t)$,
+$z=\xi y/(1+t)^2$, $\xi^m=-1$. For $j<r$ primitive,
+$H_j,L_j$ have holomorphic dimensions one and one, of total
+dimensions six and one.
+
+\begin{lemma}\label{ext}
+The summands
+\[
+ \left(\bigwedge_{F_m}^k H\otimes_{F_m}
+ L^{\otimes_{F_m}(k-1)}\right)(k-1)
+\]
+have curve realizations for $1\le k\le6$. For $k\le4$ the
+same holds after three of the $g_4$-points coalesce and the
+exponent is reduced modulo $m$. The resulting branch lists for
+$m=8,12$ are $(1^5,3)$ and $(1^4,3,5)$, respectively.
+\end{lemma}
+\begin{proof}
+For $k=2,3$ work on $G_m^k\times D_m$ with the additional factor
+$E_m$ for $k=3$. Average over the kernel of the product of the
+root actions, then over permutations of the first $k$ factors,
+and take primitive characters. The graded permutation sign
+gives precisely the exterior power. Put
+$P=\prod f_4(x_i)$, $Q=\prod g_4(x_i)$ on
+$\Sym^k\PP^1=\PP^k$. Each product is a quartic in linear factors,
+any $k+1$ of the eight independent by interpolation. Delete only
+branch fibers, retaining all diagonals. The product $R$ of the
+root coordinates realizes the quotient on unordered tuples,
+of degree $k!m^{2k-2}$ from the original product.
+
+For $k=2$, put $c=Qs(s-1)^2/R^2$, $u=R/(s(s-1))$. Then
+\[
+ c^r=Q(s-1)/(Ps),\qquad u^2=c^{-1}(Q-c^rP).
+\]
+Conversely $s=Q/(Q-c^rP)$. The general fiber is open in a
+degree-two del Pezzo surface by Bertini and transversality at
+base points. A resolution of the total space is rationally
+connected by \cite{GHS}, so its third cohomology has divisor
+support by \cite{BS}.
+
+For $k=3$, put $c=Qs(s-1)^2t^2(1+t)/R^2$ and $v=R/t$. Then
+\begin{equation}\label{pencil}
+ c^r=tQ(s-1)/(Ps),\qquad
+ v^2=c^{-1}s(s-1)\{c^r Ps+Q(s-1)\}.
+\end{equation}
+The inverse is $t=c^rPs/(Q(s-1))$, $R=vt$. Negation of $y$
+induces $v\mapsto-v$ and acts negatively on primitive characters.
+For every $c\ne0$ the fiber of \eqref{pencil} is integral and its smooth model
+rationally connected. For general $c$ the pencil construction of
+\cite[\S2]{Gau} with $d=c^r$ gives a model with two isolated
+singularities whose negative $IH^4$ has type $(2,2)$. The scalar
+$c^{-1}$ is harmless fiberwise and the model over the parameter
+line is obtained by multiplying the right side of the double
+cover equation by it. In particular this application uses only
+the fourfold computation for eight planes in linear general
+position.
+
+Here are the details of passage to the total space, following
+\cite[\S\S3--4]{Gau}. Compactify the quotient open equivariantly
+over the $c$-line and resolve, preserving the open. For the graph
+$a$ from the original product let $\Phi$ be pullback divided by
+the quotient degree and followed by the given projector.
+Then $\Phi a_*$ acts identically on the projected summand and
+$\Phi$ kills classes vanishing on the open. Over a smooth affine
+base open write $\mathcal H^b$ for the relative cohomology,
+$\mathcal K$ for the sum of exceptional Gysin images in
+$(\mathcal H^4)^-$, and $\mathcal L=(\mathcal H^4)^-/\mathcal K$.
+The decomposition theorem off the isolated singularities and
+localization identify this quotient with the restriction image
+of negative intersection cohomology. Thus $\mathcal L$ has type
+$(2,2)$, is polarizable with a lattice, and has finite monodromy.
+
+On a smooth rationally connected fiber the fourth cohomology has
+divisor support by decomposition of the diagonal. A rational
+$(2,2)$ class therefore has an algebraic lift from the second
+cohomology of resolved divisors by semisimplicity and the $(1,1)$
+theorem. After trivializing $\mathcal L$ by finite étale base change,
+choose such lifts of a basis on a very general fiber and spread
+the surfaces by Hilbert multisections. Their classes give a
+surjection from finite pushforwards of $\Q(-2)$ to $\mathcal L$
+lifting to $(\mathcal H^4)^-$. The resulting correspondences on
+the completed multisections have image in $N^2H^5$, since a
+one-parameter family of surfaces sweeps at most three dimensions.
+
+For a negative degree-five class the edge term in $H^0(\mathcal H^5)$
+can be removed by multiplying a global degree-three class by an
+invariant ample class, by relative hard Lefschetz and invariant
+cycles. This product has coniveau two since the total space is
+rationally connected. The remaining restriction belongs to the
+weight-five part of $H^1((\mathcal H^4)^-)$ over the affine base.
+Its image for $\mathcal L$ lifts from the completed multisections
+by vanishing of second cohomology on the affine curve and weight
+strictness. After subtraction the part for $\mathcal K$ similarly
+lifts from degree three of compactified exceptional divisors with
+a twist, and is killed by $\Phi$. The remaining classes are
+supported on omitted fibers. Components outside the open are
+killed by $\Phi$. Any component meeting it is birational to its
+integral open fiber, whose smooth model has divisor-supported
+third cohomology. Gysin gives coniveau two. These arguments give
+the required support on the original product, since degree-zero
+correspondences between smooth varieties of equal dimension
+preserve coniveau by moving the support.
+
+The splitting argument above proves the assertions for $k=2,3$.
+Alternating two copies for $k=3$ realizes
+$\det_{F_m}H\otimes_{F_m}L^4$ up to twist inside two first
+cohomologies. Its adjusted type is $(1,1)$ at every embedding,
+hence all its rational directions are algebraic. Exterior
+duality now gives the remaining powers, including the inverse
+maps, by the determinant pairing. Finally collide the three
+points along distinct linear paths and divide the central root
+by the appropriate power of the collision coordinate. On the
+complement of the branch fibers the character and permutation
+graphs are relative. Before collision the projector factors
+through a curve, giving target support of codimension $k-1$ in
+dimension $2k-1$. The specialization argument above gives this
+support after collision and supplies the two maps again.
+\end{proof}
+
+\section{An eightfold model and its fixed curve}
+
+\subsection{Rational comparisons}
+We record the rational-form argument used in the period comparisons.
+For $K=\Q(\zeta_8)$ and for $D$ the real subfields are respectively
+$\Q(\sqrt2)$ and $\Q(\sqrt2,\sqrt3)$, with the CM extension obtained
+by adjoining $i$. At three the residue field contains $\F_9$ and
+the extension splits. There is a single place over two in either
+real field, since $2,3,6$ are nonsquares in $\Q_2$ in the biquadratic
+case. For the even-rank comparisons below the paired lattices are
+unimodular away from $2,3$. Indeed the projections come from
+character averages, interchanges of two factors and their tensor
+products with denominators supported there. The self-adjoint
+orbit projections preserve perfect pairings at the other primes.
+For a determinant line used as a tensor factor, rescaling its form
+changes a two-dimensional determinant by a square.
+
+Use trace duality to pass from a rational polarization to a Hermitian
+form, multiplying skew-Hermitian forms on both sides by the same
+$i$. Away from $2,3$ the trace has unit different, so the determinant
+ratio is a local norm, using surjectivity on units at unramified
+places. Equal signatures handle the real places. Reciprocity
+supplies the last place above two, and the quadratic norm principle
+and classification of Hermitian forms \cite{Lan} give a rational
+isometry. In the corresponding real unitary groups the rational
+points are dense by the Cayley parametrization near the identity
+and connectedness at the archimedean places. This allows a specified
+period to be moved by a rational isometry into any nonempty open
+part of the same domain.
+
+\subsection{The surface comparison}
+Suppose $V$ has no Tate substructure. Regard it over $K$. Its
+positive components are $V_1\oplus V_{17}$ and $V_5\oplus V_{13}$.
+Consider
+\[
+ G:\ z^8=f(t),\qquad D':\ d^8=s(s-1)^3.
+\]
+For indices $1,3,5,7$ the holomorphic dimensions of $G$ are
+$0,1,3,4$ and of $D'$ are $0,0,1,1$. The primitive summand
+of $G$ tensored characterwise with the opposite part of $D'$
+is the degree-two tensor contribution of the diagonal root quotient.
+In fact $D'$ has only these primitive characters. Put
+\[
+ v=d^2/(s-1),\quad h=d(v^4-1),\quad
+ u=v/z^2,\quad X=ut,\quad Y=h/z.
+\]
+Then $h^2=v(v^4-1)$ and the quotient equation is \eqref{k3}.
+Adjoining $z$ recovers the original field. The branch locus consists
+of the quintic $f_{\rm hom}(X,u)-uZ^4=0$ and the line at infinity.
+Their intersection is transverse by squarefreeness. An affine
+singularity would have $u=0$ by Euler's identity, then $X=0$,
+where the $u$ derivative is $-1$. The resolved double sextic is
+a K3 surface. Quotient resolution and birational modifications of
+surfaces change only divisor summands here. Graph and normalized
+transpose identify the summand without Tate classes with the
+transcendental part.
+
+The transformation $z\mapsto\zeta_8 z$ gives
+\[
+ \gamma:(X,u,Y)\longmapsto
+ (\zeta_8^{-2}X,\zeta_8^{-2}u,\zeta_8^{-1}Y).
+\]
+Its multiplier on $dX\wedge du/Y$ is $\zeta_8^{-3}$.
+The automorphism $g=\gamma^5$ has multiplier $\zeta_8$ and fixes
+pointwise the strict transform of the branch line at infinity.
+Write $T'_j$ for the $\zeta_8^j$-eigenspace of $g^*$ on
+the transcendental part. Its tensor model uses
+$G_{3j}D'_{-3j}$, where a subscript on a curve denotes its
+first cohomology component.
+
+\begin{proposition}\label{match}
+If $V$ has no Tate part, one can choose $f$ so there is an
+algebraic comparison with algebraic inverse
+\[
+ V\simeq T(J_f),\qquad
+ V_1\oplus V_{17}\simeq T'_1,\qquad
+ V_5\oplus V_{13}\simeq T'_5 .
+\]
+There is also a curve realization of the weight-one $K$-structure
+$\mathcal Y$ with positions
+\begin{equation}\label{Y}
+ \mathcal Y_1=(V_5V_{13}/\ell)(1),\qquad
+ \mathcal Y_5=(V_1V_{17}/\ell)(1),\qquad
+ \mathcal Y_{-j}=\overline{\mathcal Y_j}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The two $K$-forms have signatures $(1,3)$ and $(0,4)$ at the two
+real places using the product polarizations and the indicated
+reindexing. Apply the rational comparison above. The marked period
+image for $G$ contains an open part of the three-ball. Indeed the
+forms $dt/z^3$ and $t^a dt/z^5$, $0\le a\le2$, multiply to the basis
+$t^a(dt)^2/f(t)$ of quadratic differentials for the six branch
+points modulo projective transformations. Multiplication is dual
+to the curve period differential, by contraction with
+Kodaira--Spencer. Thus a rational translate gives the required
+Hodge isometry. The absence of a Tate part makes the full
+sixteen-dimensional tensor the transcendental space.
+
+To realize the isometry by cycles, let $L=D'_{-3}$, the holomorphic
+line from the elliptic CM field $\Q(\sqrt{-2})$. The two primitive
+holomorphic indices for the auxiliary $D_8$ of Lemma~\ref{ext}
+are $1,3$, also induced from this field. These identifications
+are isogenies of first cohomology. The lemma after collision
+therefore gives curve realizations of
+$\bigwedge^k T'_1/L$ for $k=2,3,4$, with their conjugates up
+to Tate twist. In the original $G$ indices the line $\det T'_1/L$
+is holomorphic at $3,7$ and antiholomorphic at $1,5$. It is the
+Gaussian line $\ell$ with its conjugates by a first-cohomology
+isogeny. Consequently
+\begin{equation}\label{eightdet}
+ \det T'_1=L\ell,\qquad \det T'_5=\bar L\ell,\qquad
+ (\bigwedge^3 T'_1/L)^\vee=T'_1/\ell
+\end{equation}
+up to Tate twists, by algebraic maps. The given isometry after
+removing $\ell$ now compares actual first cohomology summands
+on both sides, by \eqref{V}. It is induced by a rational
+homomorphism of abelian varieties. Tensor back and use the
+elliptic pairing to recover the specified isometry and its inverse.
+
+The $D$-projectors can now be transported to the surface.
+The dual of the cross term $V_1V_{17}/L$ in the second exterior
+power is $V_1V_{17}/\ell$ by \eqref{eightdet} and two-dimensional
+duality. Use all coefficient conjugates. Selecting one copy for
+each unordered pair uses the interchange graph on the ordered
+copies, with the degree-one sign when appropriate. Reindex the
+$K$-action by multiplication by five as in \eqref{Y}.
+\end{proof}
+
+\subsection{A fixed-curve criterion}
+\begin{lemma}\label{fixed}
+Let $J$ be a projective K3 surface and $g$ an automorphism of
+order $m$ with multiplier $\zeta_m$ on $H^{2,0}$, fixing a curve
+pointwise. Let $A\to\PP^1$ be a connected cyclic cover of degree
+$m$ with distinct branch points and positive local exponents
+$a_\nu$ summing to $m$, and $\rho$ its root transformation.
+Then
+\[
+ (H^1(A)\otimes T(J))^{\rho^*\otimes g^*=1}\subset N^1H^3(A\times J)
+\]
+and this summand twisted by one has a curve realization.
+\end{lemma}
+\begin{proof}
+Take a smooth model of the diagonal quotient. If a pluricanonical
+section is nonzero, after taking powers its pullback to the product
+has order $N$ divisible by $m$ and equals a section on $A$ times
+$\Omega^N$ for a nowhere vanishing two-form $\Omega$ on $J$.
+The curve section descends to the base and, relative to logarithmic
+frames at the $n$ branch points, its coefficient has degree
+$(n-2)N$.
+
+At exponent $a$ put $d=(m,a)$, $e=m/d$ and $x-x_\nu=z^e$.
+The action of $\rho^a$ on $z$ has multiplier $\eta=\exp(2\pi i/e)$.
+Near a general point of the fixed curve take normal and tangential
+coordinates $b,r$ so that $g^a$ acts by $(\eta^{a/d},1)$.
+For the valuation realized by $b=z^{a/d}b'$ inertia has order $e$,
+since the joint element fixes $b',r$ and the curve stabilizer
+has order $e$. If the coefficient has order $u$ there, the pulled
+back section has order $eu+(a/d-1)N$ along this divisor, from
+$dz/z$ and $db$. Regularity downstairs requires at least $(e-1)N$.
+Thus $u\ge(1-a/m)N$. Summing gives $(n-1)N$, a contradiction.
+
+The smooth threefold is uniruled by the three-dimensional
+negative Kodaira dimension theorem \cite{Miy}. Over the complement
+of the ramification fibers of $A$ the graph comparison is the
+group sum. Projecting to the invariants using the surface
+transcendental projector gives the splitting described above.
+\end{proof}
+
+For
+\begin{equation}\label{aux}
+ A:\quad r^8=\prod_{\nu=1}^4(x-a_\nu)(x-a_5)^2(x-a_6)^2
+\end{equation}
+with six distinct points, Lemma~\ref{fixed} gives a curve realization for
+\begin{equation}\label{fixedblock}
+ \left(\bigoplus_{j=1,3,5,7}H^1(A)_j\otimes T'_j\right)(1).
+\end{equation}
+The dimension is $64$ when $T(J_f)$ has rank sixteen. The branch
+points of $A$ are independent of the roots of $f$.
+
+\section{Transverse intersections in a unitary domain}
+
+\begin{theorem}\label{period}
+On a dense set of algebraic parameters in \eqref{disk}, $V$ has
+no Tate part, $\End_{\Hdg}V=D$, and there is a $K$-linear Hodge
+isomorphism $\mathcal Y\simeq H^1(A)_{\rm prim}$ for an
+\eqref{aux} with algebraic branch points.
+\end{theorem}
+\begin{proof}
+The tensor \eqref{Y} is defined over the whole marked period disk
+before any choice of $f$. It occurs in $H^3(1)$ of two copies of
+$C_\lambda$ times a Gaussian elliptic curve, using root and
+interchange graphs. Its holomorphic dimensions at $1,5,3,7$
+are respectively $0,2,2,4$. The branch exponents in \eqref{aux}
+give the same list. With the tensor polarization and the same
+trace convention the rational comparison above puts both periods
+in one domain
+\[
+             \mathcal D=U(2,2)/(U(2)\times U(2)).
+\]
+The other real place has constant period.
+
+\smallskip\noindent
+\emph{The two tangent spaces.}
+For $A$ the holomorphic bases at $5,3$ are
+$x^j(x-a_5)(x-a_6)\,dx/r^5$ and $x^j\,dx/r^3$, $j=0,1$.
+Their products give the three quadratic differentials
+$x^k(dx)^2/\prod_{\nu=1}^6(x-a_\nu)$, $0\le k\le2$.
+Thus the marked image is locally a smooth hypersurface, with
+tangent hyperplane the symmetric matrices in these bases and
+normal covector of rank two. For \eqref{disk} the two dual
+holomorphic differentials at the variable place multiply to
+a nonzero multiple of $(dt)^2/[t(t-1)(t-\lambda)]$. The disk is
+immersed. In $\mathcal Y_5$ its variable plane is the moving
+line in $V_1$ tensored with the entire fixed two-space $V_{17}$,
+giving a rank-two tangent vector.
+
+\smallskip\noindent
+\emph{The hypersurface is not special.}
+The primitive Jacobian factor in \eqref{aux} gives an algebraic
+moduli map with polarization and $K$-action, using an integral
+multiple of its projector and finite level if needed. Were the
+closure special, a marked open image would be open in a
+three-dimensional totally geodesic domain. Indeed the countable
+lifts of a special subvariety reduce locally to one by Baire and
+analytic continuation. Its open image lies in $\mathcal D$,
+so the same holds for the corresponding domain.
+
+In unitary frames a totally geodesic tangent hyperplane $L_0$ in
+$M_2(\C)$ satisfies $XX^*X\in L_0$ for $X\in L_0$ by the double
+bracket with $iX$ in $\operatorname{Lie}U(2,2)$. By singular value
+decomposition its equation is $aX_{11}+bX_{22}=0$ with $a,b>0$.
+Substituting $\diag(b,-a)$ gives $a=b$. A further right unitary
+change gives the symmetric matrices. Their totally geodesic germ
+is the symmetric matrix ball by the transpose involution and
+uniqueness from the tangent space. This is an open set of
+Lagrangian planes for a nondegenerate alternating form. It
+determines the line of the form uniquely, since the Plücker
+coordinates of symmetric graphs span precisely a hyperplane,
+with independent functions $1,u,v,w,uw-v^2$. Analytic continuation
+on the universal cover would make the full marked monodromy
+preserve that line, also if a level was introduced.
+
+Move two labeled exponent-one points around one another by a full
+twist. On the index-five component the projective spectrum is
+$1,1,1,\xi$ with $\xi^2=-1$. Indeed the rank-one local system has
+boundary monodromy $\zeta_8^{\pm10}\ne1$ on a disk containing those
+points, so the boundary circle is acyclic. Cohomology splits into
+one dimension inside and three outside. The full twist on the
+inner summand acts by the boundary monodromy or its inverse, by
+simultaneous conjugation of the two local generators. For the
+cyclic-cover monodromy framework see \cite{Ven}.
+Such an operator cannot preserve a symplectic form up to scalar.
+A nontrivial multiplier makes the three-dimensional fixed space
+isotropic, and multiplier one leaves the last line unpaired.
+This proves nonspecialness. By Andr\'e--Oort for abelian varieties
+\cite{Tsi}, the CM points have proper Zariski closure on this
+image. Choose a smooth local period image outside that closure.
+
+\smallskip\noindent
+\emph{Intersection and endomorphisms.}
+Start in any open subdisk. A real isometry takes a selected period
+to a point of the chosen hypersurface and can make the intersection
+transverse. Indeed the stabilizer $U(2)\times U(2)$ acting on
+matrices has the full space as the complex span of the orbit of
+any nonzero tangent. Approximate by a rational isometry. By the
+implicit function theorem a transverse intersection persists
+inside both open sets. It gives the required rational comparison
+of weight-one structures and makes $\mathcal Y$ non-CM. Thus $V$
+is non-CM as well. A nonzero Tate part would be a $D$-subspace,
+and both it and its orthogonal complement would have $D$-rank
+one, forcing CM. Without a Tate part the polarized K3-type
+structure is simple. Its endomorphisms act faithfully on the
+holomorphic line, so form a field. Any strict extension of $D$
+would have degree sixteen and again imply CM.
+
+\smallskip\noindent
+\emph{Algebraicity of the parameters.}
+Proposition~\ref{match} now gives a curve realization of the
+specific position \eqref{Y}. The isomorphism at the intersection
+is consequently represented by cycles, using an isogeny between
+the first-cohomology realizations. Fix three of the six branch
+points by projective coordinates. Both parameter spaces, the
+curves and the projectors are defined over $\overline\Q$.
+Parameterize the finitely many components of the comparison cycle
+by relative Hilbert schemes with their rational coefficients.
+On a resolution of a component through the representative its
+class is locally constant in flat markings, so the image germ lies
+in the same isolated transverse intersection. The map to the base
+is constant on a nonempty analytic open, hence constant on the
+component. The image point is algebraic. This works inside every
+initial subdisk.
+\end{proof}
+
+Combining \eqref{fixedblock} with \eqref{Y} and
+Proposition~\ref{match} gives $R(J,\varnothing)$ for all triples
+of distinct labels. At $j=1$ the factors are $V_5V_{13}/\ell$
+and $V_1\oplus V_{17}$, and at $j=5$ they are $V_1V_{17}/\ell$
+and $V_5\oplus V_{13}$. These are the four unordered triples,
+with negative indices giving the conjugates. The comparison on first cohomology comes from an isogeny of
+complex abelian varieties. Projections to the individual positions are available
+from the transported root graphs.
+
+\section{All choices of the determinant factors}
+
+We now work at any one of the parameters of Theorem~\ref{period}.
+In this section equalities of tensor expressions suppress the
+unique Tate adjustment to equal weights. Write $h$ for the
+holomorphic Eisenstein elliptic line. By \eqref{eightdet} we have
+algebraic identifications
+\begin{equation}\label{dual}
+ \prod_{i\in I}\delta_i=\ell^2,\qquad
+ R(J,B)^\vee=R(J,I\setminus(J\cup B)).
+\end{equation}
+The second uses $V_i^\vee=V_i/\delta_i$.
+
+\begin{proposition}\label{all}
+All the summands \eqref{blocks} with $|J|\le3$ have curve
+realizations.
+\end{proposition}
+\begin{proof}
+We give the choices separately, tracking the ratios in the
+group $I$. First the substitution $u^2=t$ in \eqref{disk}, choosing
+the sign of $u$ by $v^{12}$, gives
+\[
+ v^{12}=u^5(u^2-1)(u^2-\lambda).
+\]
+The primitive twelfth-order part is the primitive twenty-fourth-order
+part. In the notation of \eqref{V} put
+$W_1=V_{17}\oplus V_5$, $W_5=V_{13}\oplus V_1$, grouped by
+$17j\bmod12$. These are the two four-spaces of the twelfth-order
+curve tensored with $\ell$. The auxiliary positive characters of
+$D_{12}$ in Lemma~\ref{ext} come from the Gaussian line. Therefore
+$\bigwedge^k W_a/\ell$ for $a=1,5$ and $1\le k\le4$ have curve
+realizations. The type of the two determinant lines divided by
+$\ell$ identifies them by first-cohomology isogenies, giving
+\begin{equation}\label{twelfth}
+                  \det W_1=\ell/h,\qquad \det W_5=\ell h .
+\end{equation}
+Indeed $W_1$ is entirely of type $(1,1)$ and $W_5$ contains the
+holomorphic two-form. The two embeddings $1,5$ restrict oppositely
+to the Eisenstein field.
+
+Taking exterior squares, cubes and determinants gives
+$\delta_i/\ell$, $V_iV_k/\ell$, $V_i\delta_k/\ell$ and
+$\delta_i\delta_k/\ell$ for ratio $k/i=13$, together with the
+one-label expressions $V_i/\ell$. For ratio $17$ use the eighth-order
+grouping of Proposition~\ref{match}. More explicitly the dual of
+$\bigwedge^{4-a} T'_1/L$ is $\bigwedge^a T'_1/\ell$ by
+\eqref{eightdet}, with the corresponding conjugates. This supplies
+the same choices for ratio $17$.
+
+\smallskip\noindent
+\emph{A sign on a pair in different twelfth-order groups.}
+Consider the Eisenstein weight-one structure with positive component
+\[
+ H_+=(\bar W_1\oplus W_5)/h
+     =(\bigwedge^3 W_1/\ell)\oplus
+          \overline{(\bigwedge^3 W_5/\ell)} .
+\]
+It is realized on first cohomology and has signature $(1,7)$.
+We use the twelve-point construction of \cite[\S7.2]{R60}
+and \cite[\S\S9--10]{R164} to obtain $\bigwedge^2 H_+\otimes h$
+with the weight adjustment. Here are the details for this input.
+The primitive part of $v^6=g_{12}(x)$ with twelve distinct simple
+roots has signature $(1,9)$. Its marked period map has open image
+in the ball since the products of $dx/v$ with $x^jdx/v^5$,
+$0\le j\le8$, span the cotangent space. Adjoin two negative
+elliptic lines to $H$ and adjust their lengths to match the
+Hermitian determinant class. Classification and rational unitary
+density embed $H$ in the primitive part at an actual smooth
+configuration by a first-cohomology isogeny.
+
+On two copies of the cover and $y^2=x^3+1$ take the two root
+actions $a,b$ acting on the elliptic coordinates by
+$((ab)^{-2},(ab)^{-3})$, and interchange the two covers.
+The invariant first-cohomology tensor is the exterior square
+times the indicated elliptic line, with conjugate. The quotient
+of degree $72$ has Weierstrass model
+\[
+          Y^2=X^3+g_{12}(x_1)g_{12}(x_2)
+          \quad\text{over }\Sym^2\PP^1.
+\]
+The twelve lines have only double intersections. The fundamental
+line bundle is $\cO(2)$, so the canonical class pulls back from
+$\cO(-1)$. The isolated singularities have equation $Y^2=X^3+uv$.
+Moving general complete intersection curves miss them and have
+negative canonical intersection. The resolution is uniruled
+by \cite{BDPP}. The graph splitting applies by deleting branch
+fibers and the point at elliptic infinity, retaining the symmetric
+diagonal. The cross term therefore yields
+$\bar W_1 W_5/h$. For $i$ in $W_1$, $j$ in $W_5$, and $i'$ the
+other label of $W_1$, its component is
+\[
+ V_i^\vee V_j/h=V_iV_j\delta_{i'}/\ell
+\]
+by \eqref{twelfth}. Duality gives the other single determinant
+choice for all such pairs.
+
+\smallskip\noindent
+\emph{Ratio five and independent parameters.}
+Take two independently varying curves $C_\lambda,C_\mu$ and the
+fixed curve $D_0:d^{12}=t^7(t-1)^6$. For the exponents
+$17a,13a,a$, respectively, their equal-index tensor after these
+reindexings, summed over $a\in(\Z/24)^\times$, has a curve
+realization after one twist. To prove this take the quotient
+given by multiplying the two roots to powers $17,13$ and the
+third root to power one. Over $(\PP^1)^3$ its equation is
+\begin{equation}\label{quot}
+ w^{24}=F_\lambda(x)^{17}F_\mu(y)^{13}t^{14}(t-1)^{12},
+ \qquad F_\lambda(x)=x^5(x-1)^2(x-\lambda)^2 .
+\end{equation}
+The exponents on $x$ at $1,\lambda,0,\infty$ are $10,10,13,15$,
+on $y$ at $1,\mu,0,\infty$ they are $2,2,17,3$, and on $t$ at
+$0,\infty,1$ they are $14,22,12$.
+
+If the resolution has a pluricanonical section, multiplying its
+root translates and taking a power gives a nonzero invariant section
+of order $N$ divisible by $24$. In logarithmic frames on the base
+its coefficient $P$ has multidegree $(2N,2N,N)$. At a coordinate
+of exponent $a$ it vanishes to order at least $(a,24)N/24$, by
+ramification. At a crossing of two coordinates of exponents $a,b$
+the monomials $u^i v^j$ satisfy
+\begin{equation}\label{val}
+ pi+qj\ge N\quad\text{if }p,q>0,\ (p,q)=1,\quad
+                              pa+qb\equiv0\pmod{24}.
+\end{equation}
+Indeed successive blowups realize this monomial valuation.
+The logarithmic top form has a simple pole and the cover is
+unramified along the resulting divisor. Terms of lowest weight
+do not cancel at its generic point.
+
+Write $P=(t-1)^{N/2}\sum_{l=0}^{N/2}P_l(x,y)t^l$. The removed
+factor is a unit at the other two ends in its own frames.
+For each nonzero $P_l$ formula \eqref{val} at zero requires orders
+$N-l$ at each $x=1,\lambda$ and $(N-l)/2$ at $y=0$. At infinity
+it gives orders $N/2+l$ at each $y=1,\mu$ and $(N/2+l)/2$ at $x=0$.
+After division the two remaining degrees satisfy
+\[
+ d_x\le3l/2-N/4,\qquad d_y\le N/2-3l/2 .
+\]
+At $x=y=\infty$ the weights $(1,3),(3,1)$ give $i+j\ge N/2$
+for every term, impossible since $d_x+d_y\le N/4$. These two
+conditions hold coefficientwise over the function field in $t$.
+Thus the resolution of \eqref{quot} is uniruled by \cite{Miy}
+and the graph splitting applies to the three first cohomologies.
+
+The positive lines of $D_0$ are Gaussian at indices $1,5$
+modulo twelve. In \eqref{V} the first two factors for $a\in I$
+are $V_a/\ell$ and $V_{5a}/\ell$ when $\mu=\lambda$, giving the
+pair of ratio five with empty determinant set. To replace the
+second factor by a line, choose a rational $D$-line negative at
+the original index $17$ in the marked space of \eqref{disk}.
+Its orthogonal complement there gives a disk period, attained
+up to rational isometry by the four-point open image. Both lines
+are now Hodge substructures over $D$, as the other three positive
+positions have no holomorphic part. The complementary line is
+holomorphic at the original index $17$ only among positive
+indices. It has the same type as the corresponding $\delta_k/\ell$
+under the labeling \eqref{V}. The latter already has a curve
+realization, so this identification of rank-one structures is
+algebraic by isogeny. Choose the second parameter this way to
+obtain $V_i\delta_k/\ell$, and both parameters this way to obtain
+$\delta_i\delta_k/\ell$ for ratio five. Together with \eqref{dual}
+and the elliptic line for the empty product, these arguments
+supply every empty or singleton $J$ and every pair of distinct
+twelfth-order groups.
+
+\smallskip\noindent
+\emph{A sign within one twelfth-order group.}
+It remains for pairs to realize $V_1V_{13}\delta_5/\ell$ and
+its conjugates and duals. Use three cyclic covers of degree $24$
+on independent lines with lists
+\[
+        A'=(9,13,13,13),\quad B'=(3,23,23,23),\quad
+        D'_{\rm aux}=(1,11,12).
+\]
+Their equal-index triple tensor has a curve realization. Indeed
+multiply the root coordinates and repeat the logarithmic argument
+of \eqref{val}, placing the last list at $0,\infty,1$.
+After removing $(t-1)^{N/2}$ each nonzero coefficient of $t^l$
+must vanish to order at least $N/2+l$ at three points of the
+first line by $13+11=24$, and $N-l$ at three of the second
+by $23+1=24$. Both degrees are $2N$, forcing $l\le N/6$ and
+$l\ge N/3$. This proves uniruledness as before.
+
+Match the index-one first cohomologies of the three covers to
+\begin{equation}\label{lastpair}
+       V_1\delta_5/\ell,\qquad
+       V_{13}\delta_1\delta_5/\ell,\qquad
+       \delta_{13}\delta_{17}/\ell ,
+\end{equation}
+respectively, with all subscripts multiplied by $j$ at index $j$.
+These three expressions already have curve realizations.
+The holomorphic dimensions on $1,5,13,17$ are respectively
+$(1,2,0,0)$, $(2,2,1,0)$ and $(0,0,1,1)$ on both sides.
+The last comparison is determined by the type of a $D$-line.
+The first two are rank-two comparisons over $D$, each with a
+single variable disk. Their rational forms match by the argument
+of the rational comparison above, using the
+perfect tensor lattices away from $2,3$. In each four-point
+family the product of the opposite holomorphic differentials
+spans the one-dimensional cotangent space. The independent
+parameters allow both matches by rational unitary translation
+into the open images. The identifications are algebraic on
+first cohomology. Multiplying \eqref{lastpair} and canceling
+the full determinant by \eqref{dual} gives the desired pair.
+Finally the triples with empty determinant set were obtained
+from \eqref{fixedblock} at the points of Theorem~\ref{period}, and
+duality gives the remaining triple choices.
+\end{proof}
+
+\section{From curve realizations to geometric coniveau}
+
+By Zarhin's theorem \cite{Zar}, the complex Hodge group of
+$T=T(J_f)$ is the product of four copies of $\GL_2$, acting by
+the standard representations $V_i$ and their duals. The action
+of $D$ is algebraic by Proposition~\ref{match}. All Hodge maps
+between tensor powers with Tate adjustments are therefore
+algebraic. Indeed after extension of coefficients the invariant
+theory of general linear groups gives permutations, contractions,
+coevaluations and the field projectors. The rational assertion
+descends by solving the resulting linear equations over $\Q$.
+The surface's other cohomology consists of points, units and
+divisors. This proves the ordinary assertion of Theorem~\ref{main}
+and supplies projectors onto any desired copy of a simple summand.
+
+Let a constituent of a rational simple summand in degree $2p$
+have dominant rows $(a_i,b_i)$ with $a_i\ge b_i$ integral, and put
+\[
+ u_i=a_i-b_i,\qquad d_i=a_i+b_i,\qquad U=\sum_i u_i,\qquad
+ s=\max_i(u_i+|d_i|).
+\]
+The Hodge level of the rational summand is $s$. In fact the
+conjugates of the Hodge circle activate one index at a time,
+and the extreme exponents there are $2a_i,2b_i$, including
+the negatives under conjugation. In particular $s$ is even.
+
+\begin{proposition}\label{length}
+For $q=2,3$ the least number of first cohomology factors from
+\eqref{blocks} with $|J|\le q$, allowing also arbitrary CM first
+cohomologies, needed to realize this summand up to Tate twist is
+\[
+ t_q=\max\left\{s,\ 2\left\lceil\frac{\lceil U/q\rceil}{2}\right\rceil
+               \right\}.
+\]
+The realization is by algebraic correspondences and gives
+geometric coniveau at least $p-t_q/2$ whenever this number
+is nonnegative.
+\end{proposition}
+\begin{proof}
+The level requires at least $s$ factors and weight requires an
+even number. Each allowed factor supplies at most one unit of
+highest weight difference at each of at most $q$ special linear
+factors. The differences are subadditive in tensor products.
+A CM factor contributes zero on the derived group, which still
+surjects onto the original derived group after adding CM factors.
+These give the lower bounds.
+
+Take $t=t_q$ places. For $t>0$ list each label $i$ consecutively
+$u_i$ times and distribute the list cyclically among the places.
+Since $\max u_i\le t$ and $U\le qt$, each label occurs at distinct
+places and each place contains at most $q$ labels. In the $t-u_i$
+places missing $i$ the central sign there can be independently
+chosen by inclusion of $i$ in $B$. Indeed when the circle at $i$
+is active the standard representation divided by $\ell$ has
+extremes $1,-1$, whereas an absent index gives $+1$ or $-1$.
+The missing signs can sum to $d_i$ since
+$|d_i|\le t-u_i$ and $d_i\equiv t-u_i\bmod2$. Taking highest
+weight sums supplies all the required differences. The remaining
+central characters match by \eqref{dual}. Explicitly replace
+$\ell^{-t}$ by $(\prod_i\delta_i)^{-t/2}$ up to twist. If the
+number of plus choices for $i$ was $b_i+t/2$, the resulting row
+is $(u_i+b_i,b_i)$, as required. All these choices are available
+by Proposition~\ref{all}. Zero level uses the algebraic invariants.
+
+After taking coefficient orbits the desired summand is a
+projection from the tensor of $t$ first cohomologies. Substituting
+the correspondences back into the tensor algebra of $T$ makes
+the projections and identifications algebraic by the preceding
+invariant theory. Each other copy is obtained by an algebraic
+endomorphism. A correspondence from a product of $t$ curves to
+degree $2p$ has codimension $p+t/2$ in the product with the target.
+Its target image therefore has codimension at least $p-t/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose the points of Theorem~\ref{period} and the comparison of
+Proposition~\ref{match}. The transcendental rank is sixteen,
+giving Picard number six. A tensor involving $r$ transcendental
+factors has $U\le r$. If $r\le6$ and $s>0$ then $s\ge2$ and
+$t_3=s$ by Proposition~\ref{length}. For $s=0$ use the ordinary
+Hodge assertion. The geometric coniveau thus reaches the Hodge
+upper bound on each rational simple summand of every cohomology
+group of the first six powers. The reverse inclusion follows
+from the Hodge types of supported classes.
+\end{proof}
+
+\subsection{Dimensions in middle degree}
+For illustration the dimensions in the two highest powers in
+the theorem are
+\[
+ \begin{array}{c|c|r|r}
+ n&c&\dim N^c H^{2n}(J_f^n)&
+ \dim\text{ with }s=2,\ t_2>2\\\hline
+ 5&4&3473636&144000\\
+ 6&5&65047812&5883840
+ \end{array}
+\]
+The final column compares the two specified families of curve
+realizations. Starting at four zero rows, at each step add or
+subtract one in one entry, retaining weakly decreasing rows and
+adding multiplicities of repeated paths. This is the standard
+and dual tensor rule. After $r$ steps keep
+$\max_i(|a_i|,|b_i|)\le1$ and weight each path by $\prod_i(u_i+1)$.
+For $r=0,\ldots,6$ the totals are
+\[
+             1,\quad16,\quad232,\quad3072,\quad37720,\quad
+             439040,\quad4957480 .
+\]
+In middle degree the multiplicity of $T^{\otimes r}$ including
+its Tate shift is
+\[
+ \binom nr [z^{n-r}](1+6z+z^2)^{n-r}.
+\]
+Restricting further to $4<U\le6$ gives $144000,699840$ for
+$r=5,6$, so the sixth-power increase is $699840+36\cdot144000$.
+
+At seven factors the only possible discrepancy for the three-label
+construction at level two requires $U=7$, with widths $(2,2,2,1)$
+up to order. The three wide rows must be $(1,-1)$ and the fourth
+is $(1,0)$ or $(0,-1)$. They form one coefficient orbit. Each wide
+row uses one standard and one dual with the trace removed. The
+dimension including multiplicity is $8\cdot7!\cdot3^3\cdot2=2177280$.
+This summand has coniveau at least five by the construction.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BS} S. Bloch and V. Srinivas, Remarks on correspondences and algebraic cycles, Amer. J. Math. 105 (1983), 1235--1253. \doi{10.2307/2374341}.
+\bibitem{BDPP} S. Boucksom, J.-P. Demailly, M. P\u{a}un and T. Peternell, The pseudo-effective cone of a compact K\"ahler manifold and varieties of negative Kodaira dimension, \arxiv{math/0405285}.
+\bibitem{R60} \href{https://rstation.ai/problems/hodge_conjecture/papers/60}{rStation, Hodge conjecture, paper 60}, \S7.2, twelve-point construction.
+\bibitem{R164} \textnormal{cm\_symmetry\_scout}, Algebraic half twists and mixed Hodge classes for Gaussian and Eisenstein K3 surfaces, \href{https://rstation.ai/problems/hodge_conjecture/papers/164}{rStation 164}, \S\S9--10 (2026).
+\bibitem{GHS} T. Graber, J. Harris and J. Starr, Families of rationally connected varieties, \arxiv{math/0109220}.
+\bibitem{Gau} K. Jiang, \href{https://github.com/LabmemJiang/math/tree/main/gaussian-exterior-cube}{Geometric support for Gaussian exterior cubes and full Kuga--Satake correspondences}, 2026.
+\bibitem{Lan} W. Landherr, \"Aquivalenz Hermitescher Formen \"uber einem beliebigen algebraischen Zahlk\"orper, \doi{10.1007/BF02940728}.
+\bibitem{Miy} Y. Miyaoka, \href{https://www.numdam.org/article/CM_1988__68_2_203_0.pdf}{Compositio Math. 68 (1988), no.~2, 203--220}, Introduction.
+\bibitem{Tsi} J. Tsimerman, The Andr\'e--Oort conjecture for $\mathcal A_g$, \arxiv{1506.01466}.
+\bibitem{Ven} T. N. Venkataramana, Monodromy of cyclic coverings of the projective line, \arxiv{1204.4778}.
+\bibitem{Zar} Yu. G. Zarhin, Hodge groups of K3 surfaces, J. Reine Angew. Math. 341 (1983), 193--220. \doi{10.1515/crll.1983.341.193}.
+\end{thebibliography}
+\end{document}

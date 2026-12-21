@@ -1,0 +1,416 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\F}{\mathbb F}
+
+\title[Recovering torsion images]{The Cost of Recovering Torsion Images by Integral Homomorphisms}
+\author{Kenan Jiang}
+\date{December 21, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={The Cost of Recovering Torsion Images by Integral Homomorphisms}}
+\begin{document}
+\begin{abstract}
+An integral homomorphism from a power of an elliptic curve to one
+factor sends a marked torsion subgroup to a subgroup of the elliptic
+curve. We ask for the least total degree of a sequence of such
+homomorphisms that identifies the marking. We give sharp orders for
+the adaptive total cost and largest individual cost at arbitrary
+levels, and for the cost of a predetermined batch at prime powers.
+For rank one at a fixed prime, predetermining the rows costs an
+additional logarithmic factor. We also give sharp error radii and
+a consistency count for finite lists of observations.
+\end{abstract}
+\maketitle
+
+\section{The observation model}
+
+Fix a complex elliptic curve $E$ with $\End(E)=\Z$, an integer
+$M\ge2$, and $1\le r<n$. Write $R=\Z/M\Z$. The unknown is a free
+rank-$r$ direct summand $U\subset R^n$, with marked subgroup
+$C=U\otimes_R E[M]$ of $E^n[M]$. A query is a nonzero integral
+row $z$, acting by summation on $E^n$. Its answer is the indicator
+on $E[M]$ of the image $z(C)$, counting each point once. Since
+$zU$ is an ideal of $R$ and $E[M]$ has two period directions,
+\[
+ q_z=|zU|,\qquad z(C)=E[q_z].
+\]
+Thus an exact answer is equivalent to the divisor $q_z$ of $M$.
+The table has $M^2$ entries of which $q_z^2$ are one.
+
+Write $\Theta$ for a degree-one polarization of $E$ and $\Theta_n$
+for the product polarization. The cost of a query is
+\[
+ \frac{1}{(n-1)!}\int_{E^n}c_1(z^*\Theta)c_1(\Theta_n)^{n-1}
+ =\sum_i z_i^2.
+\]
+Indeed the expansion restricts $z$ in turn to each coordinate
+axis, where multiplication by $z_i$ has degree $z_i^2$.
+The normalized product degree of its graph is $1+\|z\|^2$.
+We charge the displayed intersection number. Reading a table,
+computing its answer and realizing a recovered marking by a
+subvariety are separate operations.
+
+A deterministic strategy must identify every $U$. Let $C_{\max}$
+and $C_{\rm tot}$ minimize, separately, the worst largest query
+cost and the worst sum of query costs for adaptive strategies.
+Set $d=r+1$ and
+\[
+ h_{p,1}=p^{r/d},\quad h_{p,a}=p^{a-1/r}\ (a\ge2),\qquad
+ P=\max(\{p:p\parallel M\}\cup\{0\}).
+\]
+
+\begin{theorem}\label{adaptive}
+Uniformly in $M$,
+\begin{align*}
+ C_{\max}&\asymp_{n,r}\max_{p^a\parallel M}h_{p,a}^2,\\
+ C_{\rm tot}&\asymp_{n,r}
+ P^{r+2r/d}+\sum_{\substack{p^a\parallel M\\a\ge2}}p^{r+2a-2/r}.
+\end{align*}
+A single strategy attains both upper bounds using rows supported
+on at most $d$ coordinates.
+\end{theorem}
+
+\begin{theorem}\label{batch}
+Let $M=m=p^a$. If the entire batch of queries is fixed in advance,
+the optimal total cost is of order
+\[
+ m^{r+2r/d}\left(1+\mathbf1_{\{r=1\}}\frac{\log m}{p}\right)
+\]
+with constants depending only on $n,r$. The least number of rows
+is of order $m^r$. Both upper bounds and the individual cost bound
+of Theorem~\ref{adaptive} are attained together.
+\end{theorem}
+
+For $r=1$ and fixed $p$, as $a\to\infty$ the two total costs have
+orders $m^2/p$ and $m^2\log(m)/p$, respectively.
+The finite-field search problem of H\'eger, Patk\'os and
+Tak\'ats \cite{HPT} uses containment queries. Here a query on a
+hyperplane over a field can single out just one projective normal.
+Over a prime power it also measures the depth of agreement with
+that normal. The geometric cost depends on the shortest integral
+representative of the query.
+
+\section{Short representatives and adaptive recovery}
+
+We use the following consequence of Minkowski's second theorem
+\cite{Cassels}. A rank-$b$ Euclidean lattice of covolume $V$
+has a basis whose product of lengths is $O_b(V)$. Indeed, take
+independent vectors of lengths the successive minima $\lambda_i$.
+Intersect their successive real spans with the lattice. At step $i$
+the quotient by the preceding intersection is infinite cyclic.
+Choose a lift of its generator, with orthogonal component no
+longer than that of the $i$th vector. Reducing its other coefficients
+modulo the preceding independent vectors bounds its length by
+$(i+1)\lambda_i/2$. Multiplication gives the assertion.
+
+A projective row over $\Z/p^j\Z$ is a unimodular row up to unit
+multiple. Let $H(y)$ be the shortest length of an integral generator
+of the corresponding line.
+
+\begin{lemma}\label{short}
+For a projective row in $d$ coordinates, $H(y)\ll_r h_{p,j}$.
+\end{lemma}
+\begin{proof}
+Order a short basis of the inverse image lattice of the line by
+length. The product is $O_r(p^{jr})$ by the index. If the first
+vector is nonzero modulo $p$, its length is $O_r(p^{jr/d})$.
+Otherwise let $b$ initial vectors be divisible by $p$ before the
+first one nonzero modulo $p$. Here $1\le b<d$. After division by
+$p$, those vectors lie on the reduced line modulo $p^{j-1}$, so
+all their $b$-minors are divisible by $p^{(j-1)(b-1)}$, as is
+seen by taking the line to a coordinate axis locally.
+Before division their product of lengths is therefore at least
+$p^{j(b-1)+1}$. The next length is
+$O_r(p^{j-1/(d-b)})$. These bounds give the assertion both at
+$j=1$ and at $j\ge2$. A vector nonzero modulo $p$ generates the
+line, and its content is a unit at $p$.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{adaptive}]
+For $p^a\parallel M$ and $1\le j\le a$ the answer tests
+\begin{equation}\label{valuation}
+ zU=0\bmod p^j\quad\Longleftrightarrow\quad v_p(q_z)\le a-j.
+\end{equation}
+This reads a shallower congruence directly from the chosen row.
+
+In every $d$-coordinate window query all projective rows modulo
+$p$ using Lemma~\ref{short}. This identifies the annihilator of
+each projection. Choose an $r$-set $I$ on which the projection is
+onto, detected by the absence of a nonzero annihilator supported
+in $I$ in a window containing it. The corresponding minor is a unit
+at every depth. For each $i\notin I$, the annihilator on
+$I\cup\{i\}$ is generated by one row with coefficient one at $i$.
+From depth $j-1$ to $j$ there are $p^r$ normalized lifts to test
+by \eqref{valuation}. The unique successful lift gives the next
+graph coefficient row. These rows recover the local summand.
+
+All primes occurring just once can share the same queries.
+Take all nonzero rows of length at most $C_rP^{r/d}$ in each
+window, with $C_r$ from the lemma. There are $O_{n,r}(P^r)$
+such rows when $P>0$. For every deeper prime the costs from depth
+two onward grow geometrically with ratio $p^2$ in the upper bound.
+Thus the row count is at most a constant times
+\[
+ P^r+\sum_{\substack{p^a\parallel M\\a\ge2}}a p^r,
+\]
+and summing the squared length bounds gives the stated estimates.
+The Chinese remainder theorem combines the recovered summands,
+allowing the sets $I$ to differ from prime to prime.
+\end{proof}
+
+\section{Lower bounds and simultaneous queries}
+
+It suffices to take hyperplanes on the first $d$ coordinates and
+zeros elsewhere. At depth one there are $(p^d-1)/(p-1)$ possible
+projective normals. Each informative query singles out one.
+Answering negatively as long as possible forces all but one to
+be tested. A ball of radius $\gamma_r p^{r/d}$ contains fewer
+than half as many nonzero integer vectors for sufficiently small
+$\gamma_r>0$. Thus $\gg_r p^r$ queries of length $\gg_r p^{r/d}$
+are necessary, decreasing the constant for the bounded small cases.
+
+At $a\ge2$, first suppose $p^r>2$. Use normals
+\[
+ y=(1,p^{a-1}w),\qquad w\in\F_p^r.
+\]
+The ideal returned by a row $(z_0,z')$ is generated locally by the
+entries of $z'-z_0p^{a-1}w$. Its order varies only if $p\nmid z_0$
+and $p^{a-1}\mid z'$. Then a special answer occurs only at
+$w=z_0^{-1}(z'/p^{a-1})\bmod p$.
+Restrict to nonzero $w$ whose direction has no nonzero integral
+representative of length less than $\gamma_r p^{1-1/r}$.
+Each short vector excludes at most $p-1$ values. By taking
+$\gamma_r$ small, at most $p^r/8$ are excluded, leaving at least
+two and $\gg_r p^r$ choices. Eliminating one at a time forces
+$\gg_r p^r$ queries with
+\begin{equation}\label{forced}
+ \|z'\|\ge\gamma_r p^{a-1/r}.
+\end{equation}
+
+For $p=2,r=1$ use the two normals
+$(1,2^{a-2})$ and $(1,3\cdot2^{a-2})$. The two restriction
+coefficients differ by $2^{a-1}z_0$. Distinct truncated valuations
+require odd $z_0$ and $z_1\equiv2^{a-2}\pmod{2^{a-1}}$.
+Hence a separating row costs at least $2^{2a-4}$, a fixed
+fraction of $2h_{2,a}^2$, also for $a=2$.
+
+\begin{proof}[Completion of Theorem~\ref{adaptive}]
+For all primes with $a\ge2$ and $p^r>2$ use the preceding
+restricted sets of candidates independently. At each prime retain
+the ordinary answer and eliminate a singled-out candidate whenever
+at least two remain. Once just one remains, answer truthfully.
+The surviving product is always nonempty.
+
+Suppose a query makes an elimination at each prime in $I$.
+Put $b=|I|$ and $t_p=p^{a_p-1}$, where $a_p=v_p(M)$.
+The nonzero tail is divisible by each $t_p$, so
+$\|z'\|^2\ge\prod_{p\in I}t_p^2$. Choose $l$ with $t_l$ largest.
+Its contribution $h_{l,a_l}^2$ is controlled by \eqref{forced}.
+For each other prime, when $b\ge2$,
+\[
+ h_{p,a_p}^2=t_p^2p^{2-2/r}\le t_p^2t_l^2
+       \le4^{-(b-2)}\prod_{u\in I}t_u^2 .
+\]
+Since $(b-1)4^{-(b-2)}$ is bounded, the query cost controls the
+sum of contributions of all its eliminations. Summing yields the
+required sum over deep primes. The largest prime of exponent one
+and the binary exceptional case give two further lower bounds by
+fixing all other components. The maximum of the three bounds
+controls their sum. The individual bounds follow already from the
+single-prime arguments.
+\end{proof}
+
+\section{The optimal predetermined batch}
+
+Let $m=p^a$. Organize projective normals by reduction, with a
+single root at depth zero. Write $y\to b$ when $y$ is a leaf
+with parent $b$ at depth $a-1$.
+
+\begin{proposition}\label{parent}
+For hyperplanes in $d$ coordinates the minimum batch cost equals
+\[
+ \sum_b\left(\sum_{y\to b}H(y)^2-\max_{y\to b}H(y)^2\right).
+\]
+\end{proposition}
+\begin{proof}
+For a primitive query its common projective prefix length with
+the normal is $a-v_p(q_z)$ by \eqref{valuation}. A query divisible
+by $p$ sees at most depth $a-1$ after removing its content.
+Therefore two siblings can be separated only by testing one of
+them. At most one leaf per parent may be omitted. Conversely omit
+a most expensive leaf in every group and test the others with
+shortest representatives. For two distinct parents any retained
+query below the first has agreement at least $a-1$ with the first
+candidate and at most $a-2$ with the other.
+\end{proof}
+
+There are $p^{(a-1)(d-1)}(p^d-1)/(p-1)\asymp_d m^{d-1}$
+leaves. At least half must be tested, even if extra coordinates
+are allowed, by restriction to these hyperplanes. Counting lattice
+points in a ball gives the lower bound $m^{r+2r/d}$ up to a
+constant. For an upper bound use all leaves in every window.
+Their first-level reductions find a basis, and on the resulting
+windows their full-depth answers recover the graph.
+It remains to estimate the second moment of $H$.
+
+\begin{lemma}\label{tail}
+For a uniform projective row $y$,
+\[
+ \Pr(H(y)>T)\ll_d m^{d-1}/T^d .
+\]
+For $d=2$ and $T\ge C\sqrt m$ the bound improves to $O(m/(pT^2))$.
+\end{lemma}
+\begin{proof}
+Take a short ordered basis of the inverse image lattice of $y$.
+If $H(y)>T$, the last length exceeds $T$. The exterior product
+of the first $d-1$ vectors has norm $O_d(m^{d-1}/T)$ and all its
+entries are divisible by $m^{d-2}$, by the line condition.
+Dualizing and dividing by this factor gives a nonzero integral row
+$w$ of length $O_d(m/T)$ annihilating $y$ modulo $m$.
+Indeed adjoining any lattice vector gives determinant divisible
+by $m^{d-1}$.
+
+Represent $y$ by a uniformly chosen primitive residue vector.
+For a fixed $w$ of common $p$-valuation $j<a$ the probability of
+annihilation is at most $p^j/(m(1-p^{-d}))$, by conditioning
+an arbitrary vector on primitivity. For $T$ larger than a fixed
+constant we have $\|w\|<m$. A union bound gives
+\[
+ \Pr(H>T)\ll_d\sum_{j\ge0}
+       \left(\frac{m}{Tp^j}\right)^d\frac{p^j}{m}
+       \ll_d \frac{m^{d-1}}{T^d}.
+\]
+In dimension two the first basis vector has length $O(m/T)<T$
+for $T\ge C\sqrt m$. It is divisible by $p$, and $w$ is its
+quarter turn. Starting the sum at $j=1$ gives the improvement.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{batch}]
+Integrating $2T\Pr(H>T)$ above a constant multiple of
+$m^{(d-1)/d}$ gives $\mathbb E H^2\ll_d m^{2(d-1)/d}$ for $d\ge3$.
+For $d=2$ use Lemma~\ref{tail} up to $H\ll m$ to obtain
+$\mathbb E H^2\ll m(1+(\log m)/p)$. Lemma~\ref{short} controls
+the largest row.
+
+For the remaining lower bound take $d=2$, $p\ge3$, $a\ge2$ and
+$t=m/p$. Primitive positive vectors $u$ of length less than
+$\sqrt t/2$ determine distinct parents, since a determinant
+divisible by $t$ of absolute value less than $t$ vanishes.
+By Proposition~\ref{parent} at least $p-2$ queried children per
+parent differ from the child represented by $u$. Each representative
+$x$ of such a child satisfies
+\[
+ 0\ne\det(u,x)\equiv0\pmod t,\qquad \|x\|\ge t/\|u\|.
+\]
+A zero determinant would make $x$ an integer multiple of $u$ by
+a unit modulo $p$.
+
+The sum of $\|u\|^{-2}$ over these vectors is $\gg\log t$ for
+large $t$. In a positive square of side $L=2^j$, at most
+$L^2\sum_{h\ge2}h^{-2}$ pairs have a common factor.
+After removing the square of half the side there are still
+$\gg L^2$ primitive points since $2-\pi^2/6>1/4$.
+Each such annulus contributes a positive constant. The total
+cost is $\gg pt^2\log t\gg m^2(\log m)/p$.
+
+For $p=2$, $a\ge3$, take $t=m/4$ and use the same vectors as
+grandparents. Of the two lifts modulo $2t$ take the one different
+from the lift given by $u$. At least one of its two children is
+queried and satisfies the same determinant bound. This gives
+$\gg t^2\log t$. The basic counting bound covers bounded $t$
+and $a=1$.
+\end{proof}
+
+For example, the formula of Proposition~\ref{parent} gives the
+following costs in two coordinates. One can list the vectors in
+$[-m/2,m/2]^2$, group by the projective row normalized at its
+first unit entry, and retain a shortest representative of each.
+\[
+\begin{array}{c|rrrrrr}
+ m&4&8&16&64&9&27\\ \hline
+ \text{minimum row count}&3&6&12&48&8&24\\
+ \text{minimum cost}&4&16&80&1888&36&432\\
+ \text{cost of all leaves}&16&80&384&8864&66&882
+\end{array}
+\]
+
+\section{Errors and consistency}
+
+Write $f_q=1_{E[q]}$. A report has the form $f_q+L+G$ with
+$\|L\|_2\le\epsilon q$ and $G$ entrywise in $J\Z$ for some fixed
+integer $J\ge2$. The errors may vary with the query.
+
+\begin{proposition}
+The sharp open radius for reading any single answer is
+\[
+ \rho_{\rm loc}(M)=
+ \min_{\substack{q,q'\mid M\\q\ne q'}}
+ \frac{\sqrt{q^2+q'^2-2\gcd(q,q')^2}}{q+q'}\ge1/\sqrt3.
+\]
+Below it both cost theorems hold. With unrestricted costs, recovery
+of the whole marking is possible precisely for
+$\epsilon<\sqrt{(p_0-1)/(p_0+1)}$, with $p_0$ the least prime of $M$.
+\end{proposition}
+\begin{proof}
+In the Euclidean quotient by $J\Z$ the differing entries have
+distance one. The intersection is $E[\gcd(q,q')]$, giving the
+formula by comparing the radii $\epsilon q,\epsilon q'$.
+At equality the weighted point on the segment of the two indicators
+is a common report. Every $q$ occurs on the first coordinate by
+using the column $(M/q,1,0,\ldots)^t$ and $r-1$ further coordinate
+axes. After cancellation of the gcd, if one divisor is one the
+squared ratio is $(l-1)/(l+1)$ for the other divisor $l\ge2$.
+Otherwise the sum is at least five and the squared ratio is at
+least $1/2-2/25$. At prime powers the exact squared radius is
+$(p-1)/(p+1)$.
+
+To recover globally, isolate each $p^a\parallel M$ by multiplying
+its local queries by $M/p^a$. Only powers of $p$ occur as answers.
+For necessity change one coordinate generator $e_1$ of a coordinate
+summand to $e_1+p_0^{a-1}e_{r+1}$ at the $p_0^a$ component alone.
+Every pair of answers is equal or differs by a factor $p_0$,
+since the restrictions agree modulo $p_0^{a-1}$ there.
+At the stated radius every row admits a common report.
+\end{proof}
+
+For a fixed list of reports, enumerate the allowable divisors for
+each row by the quotient distance. For one assignment of divisors
+and $p^a\parallel M$ set $b_z=v_p(q_z)$ and work modulo $p^a$.
+Put
+\[
+ K=\bigcap_z\ker(p^{b_z}z),\quad I=\{z:b_z>0\},\quad
+ K_B=K\cap\bigcap_{z\in B}\ker(p^{b_z-1}z)\quad(B\subset I).
+\]
+For a submodule $V$ let $d_V$ be the dimension of its reduction
+in $\F_p^n$. The number of ambient free rank-$r$ summands it contains is
+\[
+ N(V)=\frac{(|V|/p^{d_V})^r\prod_{j=0}^{r-1}(p^{d_V}-p^j)}
+ {p^{(a-1)r^2}\prod_{j=0}^{r-1}(p^r-p^j)} .
+\]
+Indeed one chooses independent reductions, lifts each in an
+equal-sized fiber and divides by the number of ordered bases.
+Containment in $K$ bounds the orders from above. Excluding
+containment in each of the smaller kernels makes them exact.
+The count is consequently
+$\prod_{p^a\parallel M}\sum_{B\subset I}(-1)^{|B|}N(K_B)$,
+using the local definitions in each factor. Different assignments
+are disjoint, so summing their counts decides existence and uniqueness.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Cassels} J. W. S. Cassels, \emph{An Introduction to the Geometry of Numbers}, Springer, Berlin, 1959.
+\bibitem{HPT} T. H\'eger, B. Patk\'os and M. Tak\'ats,
+\emph{Search problems in vector spaces}, \arxiv{1309.6731}.
+\end{thebibliography}
+\end{document}

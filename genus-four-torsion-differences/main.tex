@@ -1,0 +1,680 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\F}{\mathbb F}
+
+\title[Torsion differences on genus four curves]{Torsion Differences on Two Genus Four Curves in Elliptic Cubes}
+\author{Kenan Jiang}
+\date{December 21, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Torsion Differences on Two Genus Four Curves in Elliptic Cubes}}
+\begin{document}
+\begin{abstract}
+We determine the torsion points on the difference surfaces of two
+canonically embedded genus four curves mapped to an elliptic cube.
+For one curve the only nonzero differences come from six points at
+infinity and have order five. For the other curve every isogeny of
+the cube restricts to an embedding. The component map at eleven
+forces a short integral relation on the last layer of any large
+primary component. Intersection numbers then bound the Galois orbits.
+For the remaining primes we give depth bounds and two finite rank
+tables with their enumeration rules.
+\end{abstract}
+\maketitle
+
+\section{The two curves}
+
+Put $K=\Q(\sqrt{33})$ and let $E$ be the elliptic curve
+\[
+ y^2=P(x)=x^3+4x^2-16.
+\]
+Use coordinates $[z_1:z_2:z_3:z_4:h]$ on $\PP^4$ and write $e_j$
+for the elementary symmetric functions of the four $z$'s. The pairs
+\[
+ (r,v)=(0,-4),\quad (-8/3,4\sqrt{33}/9)
+\]
+give, respectively, the curves $C_0,C_K$ defined by
+\[
+ e_1=0,\qquad e_2=ah^2,\qquad e_3=bh^3,\qquad
+ a=-\frac{3r+4}{2v^2},\quad b=\frac1{2v^2}.
+\]
+Thus $P'(r)=0$ and $P(r)=-v^2$. For cyclic $(i,j,k)$ in $(1,2,3)$
+put $s_i=z_j+z_k$ and define
+\[
+ f_i=\left(r+\frac h{s_i}, v\frac{z_j-z_k}{s_i}\right),
+ \qquad f=(f_1,f_2,f_3),\qquad D=f(C)-f(C).
+\]
+We use the extensions of these maps to the projective curve.
+
+\begin{theorem}\label{thm}
+For distinct geometric points $A,B$ of $C$ the difference
+$f(B)-f(A)$ is torsion if and only if $C=C_0$ and
+$A,B\in\Sigma=C_0\cap\{h=0\}$. The thirty ordered pairs give
+eighteen nonzero differences, all of exact order five.
+\end{theorem}
+
+In particular an isogeny out of $E^3$ restricts to an embedding on
+$f(C_K)$. On $f(C_0)$ the criterion is that its kernel avoid the
+eighteen differences. Indeed an isogeny is étale and it remains to
+test injectivity. Bounds for maximal torsion cosets in general
+abelian varieties are developed in \cite{GM}. Here we use the two
+critical points of $P$ to determine the individual differences.
+
+The six points at infinity have $z$-coordinates obtained by permuting
+$(1,-1,i,-i)$ up to common scaling. Put $T=(0,4i)$, a point of order
+five by the addition law. Substitution on $C_0$ gives
+\begin{equation}\label{six}
+ f(\Sigma)=T\cdot\{\pm(1,1,0),\ \pm(1,0,1),\ \pm(0,1,1)\}.
+\end{equation}
+We prove that these points account for all the pairs.
+
+\section{Intersections in the cube}
+
+We give the geometry used to count conjugates. The $j$-invariant of
+$E$ is nonintegral at eleven, so $\End(E)=\Z$. Write
+$Q=I+\mathbf1\mathbf1^t$, where $\mathbf1=(1,1,1)^t$.
+
+\begin{lemma}\label{geom}
+Both curves are smooth of genus four. The degree of $w^tf$ is
+$w^tQw$, the map on integral first homology is onto, and any two
+coordinates together embed $C$. With the extra label $f_0=O$
+corresponding to $z_4$, a permutation of the four coordinates
+acts on the labels by reordering, subtracting the new zeroth
+label and multiplying by the sign.
+\end{lemma}
+\begin{proof}
+At $h=1$ the Jacobian rows in the $z$'s have entries $1,-z_i,a+z_i^2$.
+A rank drop requires at most two distinct entries among the $z_i$,
+giving $b=0$ or $8a^3+27b^2=0$ by the multiplicities. Both are
+excluded. At $h=0$ the four roots are distinct. Adjunction on the
+connected $(2,3)$ complete intersection in $\PP^3$ gives the genus
+and canonical embedding. Eliminating $z_i,z_4$ yields
+\[
+ s_i((z_j-z_k)^2+s_i^2+2ah^2)=2bh^3 .
+\]
+The three linear forms $h,z_j-z_k,s_i$ have no common zero on
+$C$. This is the plane cubic quotient by $(i\,4)$, with coordinates
+as in $f_i$. In particular each quotient has degree two.
+
+The opposite edges satisfy
+\begin{equation}\label{opp}
+ x(f_i)+x(f_j-f_k)=2r
+\end{equation}
+as an identity of maps related by $x\mapsto2r-x$. Indeed
+$\sum s_i^2=(3r+4)h^2/v^2$, $s_1s_2s_3=-h^3/(2v^2)$ and
+$2z_i=s_j+s_k-s_i$. The slope through $f_j,-f_k$ is $-2vz_i/h$,
+whose square is $3r+4-h/s_i+h/s_j+h/s_k$. The addition law gives
+\eqref{opp}. All six edge maps consequently have degree two.
+The degree pairing on maps to $E$ is the pullback inner product
+of a unit differential, equivalently the pairing by Jacobian
+duality. Polarization gives $Q$. The permutation rule is immediate
+on the first three symbols. Swapping $0,3$ fixes $f_3$ and takes
+$f_1,f_2$ to $f_3-f_1,f_3-f_2$ by \eqref{opp}, since pairing with
+$f_3$ fixes both signs. These permutations generate the whole group.
+
+The first two maps give a birational image, since a common factor
+of degree two would identify the two quotient involutions. On $E^2$
+the cycle matrix of the image is the adjugate of the two-row degree
+matrix. Indeed intersection with a row fiber gives the corresponding
+quadratic value, and a symmetric divisor matrix $H$ has self-intersection
+$2\det H$ by the product polarization \cite{BL}. The self-intersection
+is six, so the arithmetic genus is four and the image smooth. The
+other pairs follow by symmetry.
+
+For the integral assertion let $\pi:C\to C/V_4$ be the quotient by
+the Klein four group of double transpositions. On canonical forms
+the coordinate representation is twisted by the sign, since each
+transposition has one invariant differential. The $V_4$-invariant
+line gives an elliptic quotient. Each double transposition has
+fixed points at infinity, so inertia generates $V_4$. The map $\pi_*$
+on integral homology is surjective, since a proper image would give
+a nontrivial intermediate unramified cover. Thus the pullback elliptic
+factor in $\Jac(C)$ has polarization degree four. Its orthogonal
+complement has the same degree, as the two primitive orthogonal
+lattices in a unimodular lattice have equal discriminant. The dual
+of $f_*:\Jac(C)\to E^3$ maps onto this complement and pulls back
+its polarization to $Q$ of degree four. It is therefore an
+isomorphism onto the complement. Dualizing gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{inter}
+For $0\ne w\in\Z^3$ and $c\in E^3$ one has
+\[
+ \#\{u\in E:c+wu\in D\}\le G[w],\qquad
+ G=2\operatorname{adj}(Q)=8I-2\mathbf1\mathbf1^t .
+\]
+\end{lemma}
+\begin{proof}
+Project away from $wE$ by two rows $L$ of a unimodular matrix and
+put $h'=Lf$. This map generates $E^2$ and is onto on periods.
+If it has degree greater than one onto its image, Hurwitz forces the
+normalization to have genus two. Its Jacobian then maps isomorphically
+onto $E^2$ by the period assertion. Every principal polarization on
+this square is decomposable by binary reduction of a unimodular
+positive integral form, contrary to irreducibility of a genus two
+theta divisor. Thus $h'$ is birational and only finitely many pairs
+coincide. This excludes $wE\subset D$.
+
+A different coset in $D$ would induce a nonzero translation stabilizing
+$h'(C)$, by infinite intersection. It lifts to a free cyclic action
+on $C$, necessarily of order three with genus two quotient $B$.
+Writing $q:E^2\to A$ for the quotient by this translation, the
+induced map $B\to A$ is onto on periods. Its image on homology
+contains the index three lattice of $E^2$, and a path between a
+point and its translate supplies a generator modulo this lattice.
+Hence $\Jac(B)\simeq A$ and $h'(C)$ is the full inverse image of a
+theta translate. It has self-intersection six, so $\det(LQL^t)=3$.
+Binary reduction gives two roots of norm squared two with pairing
+one. In the root lattice $\sum x_i=0$ in $\Z^4$ these can be written
+$e_1-e_3,e_2-e_3$ after relabeling and choice of signs, with $e_i$
+here denoting coordinate vectors.
+
+Take the degree two map $u$ given by $e_4-e_3$. Its projection onto
+the invariant plane has squared norm $2/3$. The average of the
+three translates of $u$ on differentials equals this projection,
+so their common off-diagonal pairing $k$ satisfies $6+6k=9(2/3)$.
+The three quotient involutions therefore have mutually orthogonal
+fixed lines and act by minus one on the respective complements.
+Their product is an involution with three invariant differentials
+(the canonical representation is faithful). A double cover of a
+genus three curve contradicts Hurwitz.
+
+Finally for primitive $w$ the intersection with the pushforward
+difference cycle is the self-intersection of the projected cycle,
+$2\det(LQL^t)=G[w]$, by minors. This bounds the intersection with
+the reduced surface for every translate, since none of the cosets
+is contained in it. Multiplication by a common divisor of the
+entries of $w$ multiplies this degree by its square.
+\end{proof}
+
+\section{Component restrictions and large primes}
+
+Choose a place above eleven, normalize $\nu(11)=1$ and use the
+Tate parameter $q$ after an unramified extension of degree at most
+two. Here $\Delta=-2^{12}\cdot11$, $c_4=256$, the node is $(1,0)$
+and $\nu(q)=1$. Tate uniformization \cite[Chap.~V]{Sil} gives
+\[
+ \mu:E(\overline{\Q}_{11})\to\Q/\Z,\qquad [u]\mapsto\nu(u)\pmod{\Z}.
+\]
+Its kernel consists of points with smooth reduction and its image
+on $E[m]$ has order $m$. We also write $\mu$ for its coordinatewise
+use. For a row $R$ put $H_R=\ker R$ on $(\Q/\Z)^3$. Use the standard
+rows $\epsilon_i$, with $\epsilon_0=0$.
+
+\begin{lemma}\label{planes}
+The following inclusions hold.
+\[
+ \begin{aligned}
+ C_0:\quad &\mu(D)\subset\bigcup_{i<j} H_{\epsilon_i-\epsilon_j},\\
+ C_K:\quad &2\mu(D)\subset
+ H_{(1,1,-1)}\cup H_{(1,-1,1)}\cup H_{(-1,1,1)} .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+On $C_0$ opposite edges cannot both have nonzero component, since
+their two abscissae would reduce to one, contrary to \eqref{opp}.
+Thus three labels have equal components. Two such triples of indices
+share at least two indices.
+
+On $C_K$ put $h=vH$ and take primitive integral coordinates
+$(z_1,\ldots,z_4,H)$. Then $e_2=2H^2$, $e_3=vH^3/2$. Some $s_i$
+is a unit, since otherwise all coordinates vanish on reduction.
+The corresponding opposite pair has abscissae $r\pm d$ with
+$\nu(d)\ge1/2$. For $x(B)=r+d$ and $A=4+3r=-4$ one has
+\begin{equation}\label{dup}
+ x(2B)-r=\frac{d^4-4(A+2d)P(r)}{4P(r+d)}.
+\end{equation}
+The numerator has valuation one and the denominator valuation at
+least one, with a zero denominator giving $2B=O$. Since $r$ reduces
+to one, both doubles have smooth reduction. The doubled components
+are therefore paired. With label zero removed they lie on one of
+the lines generated by
+\[
+ \mathcal L_K=\{(0,1,1),(1,0,1),(1,1,0)\}.
+\]
+A difference uses at most two such lines, giving the three planes.
+\end{proof}
+
+\begin{lemma}\label{galois}
+On $E[M]$ over $\Q$ or $K$, the Galois image contains a separate
+$\SL_2(\Z/\ell^b)$ for each $\ell^b\Vert M$, $\ell\ge7$, fixing the
+remaining factors. At seven one may use $\GL_2$.
+\end{lemma}
+\begin{proof}
+The substitution $x=-4X$, $y=4i(2Y+1)$ exhibits $E$ as the
+quadratic twist by $-1$ of $E':Y^2+Y=X^3-X^2$, semistable of
+discriminant $-11$. A reducible mod $\ell$ representation for $E'$
+has semisimplification $1\oplus\chi_\ell$ by semistable inertia
+\cite[p.~4]{Rib}. Indeed the diagonal characters are unramified
+away from $\ell$ and at $\ell$ their inertia characters are trivial
+and cyclotomic in the reducible case. Removing these characters
+leaves everywhere unramified characters of $\Q$. Frobenius at two
+would force $\ell\mid\#E'(\F_2)=5$. Twisting preserves irreducibility.
+
+Inertia at eleven gives a transvection when $\ell\ne11$ by $\nu(q)=1$.
+At $\ell=11$ the Frobenius polynomial at three has discriminant
+$1-12=-11$. A scalar reduction would force divisibility by $11^2$.
+A power of the resulting Jordan block gives a transvection.
+Irreducibility supplies a conjugate with a different fixed line,
+so the mod $\ell$ image contains $\SL_2$.
+
+Adjoin the character of $K$ to the simultaneous image and take a
+sufficiently deep derived subgroup. The factors at two, three and
+five disappear by solvability, using the stable line $\langle T\rangle$
+at five. The large mod $\ell$ projections remain the perfect special
+linear groups. Starting with the largest prime, raise a lift of a
+transvection to the product of the orders of the smaller factors.
+This preserves a nontrivial transvection modulo $\ell$ since the
+smaller primes $l$ have $\ell\nmid l(l-1)(l+1)$. Conjugation now
+gives the full separate mod $\ell$ factor. For a lift $g$ of an
+upper unit transvection, binomial expansion gives
+$g^\ell\equiv1+\ell(g-1)\pmod{\ell^2}$. The conjugates span the
+trace-zero layer, and taking powers gives all higher layers.
+Remove this factor and descend. At seven good reduction and the
+absence of ramification in $K$ allow inertia to supply all
+determinants by the Weil pairing while fixing the other factors.
+\end{proof}
+
+\begin{proposition}\label{large}
+Any torsion point $t\in D$ has order supported on $2,3,5$.
+\end{proposition}
+\begin{proof}
+Suppose $\ell^b\Vert\ord(t)$ with $\ell\ge7$. Write
+$T'=\ell^{b-1}t_{(\ell)}=xP_1+yP_2$ in an $\ell$-torsion basis.
+The point $T'$ is an integer multiple of $t$. Apply Lemma~\ref{planes}
+to the conjugates of $t$ and then take this multiple. By
+Lemma~\ref{galois} the component rows see every nonzero vector of
+$\langle x,y\rangle$. A plane over $\F_\ell$ has $\ell+1$ lines,
+so a union of at most six proper subspaces cannot cover it. One
+listed row thus kills $T'$ itself.
+
+Use a basis $w_1,w_2$ for the integral kernel of this row and write
+$T'=w_1P+w_2Q'$. Up to relabeling, the restrictions of $G$ to the
+two types of kernels are
+\[
+ \begin{pmatrix}6&-2\\-2&6\end{pmatrix},\qquad 8I_2,
+\]
+the second in coordinates $(u,w,u+w)$. If $P,Q'$ are independent,
+vary $Q'$ by multiples of $P$ with $P$ fixed. For $b>1$ use
+$I+\ell^{b-1}A$ with $AP=0$, $AQ'=kP$, hence $\Tr A=0$.
+This gives $\ell$ conjugates of $t$ on one $w_2$-coset, exceeding
+Lemma~\ref{inter} except possibly for the second form at seven.
+There $\GL_2$ gives $42$ choices for $Q'$ if $b=1$, or $49$
+increments if $b>1$.
+
+In the dependent case the inverse image of the coefficient line
+has index $\ell$ in the binary lattice. Gauss reduction bounds
+the shortest squared length by $8\sqrt{2/3}\,\ell$ or
+$16\ell/\sqrt3$, respectively, below $\ell^2-1$ except possibly
+in the second case at seven. For slopes $\infty,0,\pm1,\pm2,\pm3$
+modulo seven take $(0,1),(1,0),(1,\pm1),(1,\pm2),(2,\mp1)$,
+of squared length at most forty. The resulting column $w$ is
+nonzero modulo $\ell$, so $T'=wP'$ with $P'\ne0$. Along this column
+one gets $\ell^2-1$ conjugates at depth one and $\ell^2$ at greater
+depth, since $AP'$ for trace-zero $A$ runs over $E[\ell]$.
+This again contradicts Lemma~\ref{inter}.
+\end{proof}
+
+\section{The small primary components}
+
+Both difference surfaces are defined over $\Q$, since changing the
+sign of $v$ negates $f$. By Proposition~\ref{large}, reduction on
+smoothly reducing torsion under consideration is injective at
+eleven. We use the following independent actions on $2^a3^b5^c$
+torsion over $\Q$.
+\[
+ \SL_2(\Z/2^a),\qquad \GL_2(\Z/3^b),\qquad
+ \begin{pmatrix}1&*\\0&1\end{pmatrix}\pmod {5^c}.
+\]
+Indeed in the Tate bases $(\zeta_m,q^{1/m})$ inertia at eleven gives
+all upper shears separately by Eisenstein and the Chinese remainder
+theorem. At two and three the residual representations are irreducible
+by irreducibility of $P$ over $\Q$ and the Frobenius discriminant
+$-19$ at five modulo three, respectively. Conjugate shears along
+independent primitive directions generate $\SL_2$ by elimination.
+Inertia at three supplies all determinants there.
+
+For $t=f(B)-f(A)\ne0$, three of the four point labels cannot coincide
+by Lemma~\ref{geom}. We strengthen the component assertion separately
+for the two curves. For a set of columns $\mathcal L$ write
+$\mathcal L(U)=\bigcup_{L\in\mathcal L} LU$ for any group $U$.
+
+\begin{lemma}\label{lines}
+Put $\mathcal L_0=\{(1,0,0),(0,1,0),(0,0,1),(1,1,1)\}$.
+For a torsion difference $t$ one has
+\[
+ C_0:\quad\mu(t-t_{(3)})\in\mathcal L_0(\Q/\Z),\qquad
+ C_K:\quad 2\mu(t)\in\mathcal L_K(\Q/\Z).
+\]
+\end{lemma}
+\begin{proof}
+On $C_0$, if $\mu(t)$ has no triple of equal labels, the endpoint
+configurations have different exceptional indices. For the two
+remaining indices $i,j$ put $R=\epsilon_i-\epsilon_j$. The opposite
+edge has nonzero component at both endpoints. Hence $x(Rf)$
+reduces to $-1$ at both, and the two possibilities $(-1,\pm3)$
+are inverse points of order three over $\F_{11}$. Thus
+\begin{equation}\label{triple}
+ Rt\in E[3]\setminus\{O\},\qquad\mu(Rt)=0.
+\end{equation}
+Indeed equality $Rt=O$ would relate the endpoints by the deck
+transposition $(ij)$, which preserves their exceptional index.
+If the configuration with the three-part removed still has no
+triple, at most two index pairs could be equal after restoring
+that part. Move just the three-part to give every nonzero
+order-three candidate $Rt$ nonzero component. This excludes at
+most two of four projective functional directions. The resulting
+conjugate contradicts \eqref{triple}.
+
+On $C_K$, suppose the two doubled endpoint configurations are
+nonzero on distinct pairing lines and their difference lies on
+none of the three lines. Take the lines $(0,1,1),(1,0,1)$ and
+$R=(1,1,-1)$. At each endpoint exactly one $s_i$ is a unit, since
+each unit specifies a pairing. Thus $H$ is a unit and
+$s_i^2/H^2\equiv-4$ in the residue field. For $d=vH/s_i$ this gives
+$\nu(d)=1/2$ and $\nu(P(r\pm d))>1$ by
+$P(r\pm d)=-v^2-4d^2\pm d^3$. The slopes for either sum or difference
+of the two opposite points have positive valuation. Hence $Rf$
+reduces at both endpoints to the smooth point of order two with
+abscissa $-4-2r\equiv5$. Injectivity gives $Rf(A)=Rf(B)$.
+
+The four-cycle acting by
+$(f_1,f_2,f_3)\mapsto(f_1-f_3,f_1,f_1-f_2)$ fixes $Rf$.
+The latter has degree four, so each fiber is one orbit. The square
+preserves the pairing lines. Interchanging endpoints if needed,
+we conclude from \eqref{opp} that
+\[
+ t=(u,w,u+w),\qquad x(u)+x(w)=2r,\qquad
+ 2\mu(u),2\mu(w)\ne0 .
+\]
+Write the abscissae as $r\pm d$. Both reduce to the node and
+\eqref{dup} forces $0<\nu(d)<1/2$. Now $y(u)/d,y(w)/d$ have
+squares reducing to $-4$, so one choice of sign yields a secant of
+positive slope valuation. The corresponding sum $u\pm w$ reduces
+to $(5,0)$, hence is exactly a point $\tau$ of order two. With
+$e=x(\tau)$, translation by $\tau$ gives
+\[
+ x(w)=e+\frac{P'(e)}{x(u)-e},\qquad
+ d^2=(r-e)^2-P'(e)=\frac{2P(r)}{e-r}.
+\]
+The right side has valuation one, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{depth}
+The primary orders divide the following entries.
+\[
+ \begin{array}{c|ccc}
+      &2&3&5\\\hline
+ C_0&2&3&25\\
+ C_K&4&3&25
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+For $p=2,3$, write a component of order $p^b$ in a basis with
+coefficient columns $x,y$. All primitive linear combinations occur
+as component readings under the separate special linear group,
+in units of $1/p^b$. The columns in $\mathcal L_0,\mathcal L_K$
+have $G$-length squared six and eight, respectively.
+
+\smallskip\noindent
+\emph{Two.} On $C_0$ no two distinct columns of $\mathcal L_0$
+sum modulo two to another listed column. Thus after a basis change
+$x$ is primitive and $y$ even. Both $x,x+y$ must use the same line,
+determined modulo two. Hence $t_{(2)}=LB$ on this line, giving
+$3\cdot4^{b-1}>6$ conjugates if $b\ge2$.
+On $C_K$ suppose $b\ge3$ and apply the argument to $2t_{(2)}$.
+If its columns are independent modulo two, then modulo four the
+sum $(0,u,u)+(v,0,v)$ with $u,v$ odd must be a multiple of
+$(1,1,0)$. This requires $u=v$ and $u+v=0$ modulo four.
+Thus again one gets a single line, with $t_{(2)}-LB$ killed by
+two and $B$ of order $2^b$. Special linear matrices equal to the
+identity modulo two move $B$ to all $4^{b-1}$ primitive vectors
+with its reduction, by completion of the first column. This exceeds
+eight.
+
+\smallskip\noindent
+\emph{Three.} For $b\ge2$ let $W$ be the coefficient span of
+$3^{b-1}t_{(3)}$ over $\F_3$. The elements $I+3^{b-1}A$ with
+arbitrary $A$ give nine conjugates on a single coset along every
+direction of $W$. Thus $W$ contains no listed column. This excludes
+$C_K$ by Lemma~\ref{lines}. Every plane over $\F_3$ contains a listed
+column, by considering a normal row with a zero, two opposite entries,
+or three equal nonzero entries. On a remaining single line, four
+labels have exactly one equal pair, since a triple or two pairs give
+listed directions. Whenever the last layer has nonzero reading,
+that pair is the only possible equal pair in the full reading.
+By \eqref{triple} its difference is a nonzero three-torsion point.
+One may arrange nonzero readings of both it and the last layer,
+again avoiding at most two directions. This is impossible.
+
+\smallskip\noindent
+\emph{Five.} The line $\langle T\rangle$ is the smooth order-five
+line. The kernel of $\mu$ on $E[25]$ is not Galois stable. Otherwise
+twist to $E'$ as in Lemma~\ref{galois}. At eleven inertia fixes this
+cyclic subgroup, and at five its order-five subgroup generated by
+$(0,0)$ still has order five on reduction. Thus the whole subgroup
+reduces injectively at five, and inertia fixes it there too. Its
+character is everywhere unramified and therefore trivial by Minkowski's
+bound. Rational torsion of order twenty-five contradicts reduction
+at two.
+
+For order $5^c$, $c\ge2$, use the Tate basis with coefficient
+columns $x,y$. The conjugate component rows up to units are $(5k,1)$.
+At least four residues $k\bmod5$ occur. Indeed the matrices
+$\left(\begin{smallmatrix}a&b\\5d&e\end{smallmatrix}\right)$
+act on these rows modulo twenty-five by $k\mapsto(a/e)k+d/e$ modulo
+five. Since $a\equiv\pm1\bmod5$, the multipliers $a/e$ range over
+all units by the Weil pairing. If a translation occurs the orbit
+has five points. Otherwise a generator of the multipliers acts
+with one fixed point and a four-element orbit. Zero is not fixed
+by the preceding paragraph.
+
+The columns $y+5kx$ for three distinct residues lie in the union
+of lines of Lemma~\ref{lines}. Any two nonzero ones on different
+lines would give a third by a linear combination with both coefficients
+units. This is impossible since any two or three of the listed
+columns for the given curve are independent modulo five. Two zero
+values would force $y=5x=0$. Thus $y,5x$ lie on one line $L$.
+For $c\ge3$ some reading has order at least twenty-five, since
+otherwise $y,5x$ are both killed by five. Pure upper shears at this
+conjugate give at least twenty-five points along $L$, contradicting
+Lemma~\ref{inter}. For $c=2$ choose a conjugate with nonzero reading.
+We have proved also that
+\begin{equation}\label{order25}
+ t_{(5)}=LV+Tz,\qquad 0\ne5V\in\langle T\rangle,\quad z\in\F_5^3,
+\end{equation}
+where $V$ can be changed by any multiple of $T$ by pure shears.
+\end{proof}
+
+When the five-reading is nonzero it uniquely determines the line.
+On $C_0$ the two-part lies on that line. On $C_K$ both $2t_{(2)}$
+and $t_{(3)}$ lie on it. This follows by keeping the reading fixed
+and varying the other functional rows in Lemma~\ref{lines}. On
+$C_K$ with zero five-reading and nonzero three-part the latter
+still determines one line, since the three pairing columns are
+independent modulo three. The same argument then puts $2t_{(2)}$
+on that line.
+
+\section{A rank test and the finite lists}
+
+We give the input, the loops and the rank counts. Work modulo
+$p=8695501$ with $\sqrt{33}=3893095$ (primality by trial division
+through $2948$). The triples $(r,v,a)$ are $(0,-4,5434688)$ and
+$(5796998,3662598,1679813)$. Use the bases
+\[
+ \begin{array}{c|rr}
+ m&P_m&Q_m\\\hline
+ 4&(380011,7672575)&(2816192,326390)\\
+ 3&(3547714,707028)&(5330957,7544468)\\
+ 5&(0,2464469)&(7208837,4274703)
+ \end{array}
+\]
+and double the first row for $m=2$. Put $T=P_5$, $W=Q_5$ and
+$U=(7582748,6843395)$. Encode a point as
+$[j]_m=(j\bmod m)P_m+\lfloor j/m\rfloor Q_m$ for $0\le j<m^2$.
+The group-law checks are that each basis is killed by $m$, that
+the $m^2$ points are distinct and that $5U=T$. Good reduction
+identifies these prime-to-$p$ groups with their lifts. All $V$
+in \eqref{order25} reduce into $\langle U,W\rangle$ by subtracting
+a suitable multiple of $U$.
+
+\subsection{Bounding a fiber}
+Write $b(X,Y)=(X-r,Y/v,1)^t$, $b(O)=(0,1,0)^t$ in this section.
+For each $t_i$ form the matrix whose nine rows are the flattened
+matrices $b(J)b(J+t_i)^t$, $J=[0]_3,\ldots,[8]_3$.
+The rank is six throughout. Reshape a right kernel basis into
+three matrices $H$ in the same entry order. Put $Z=(z_1,z_2,z_3,h)^t$
+and $L_iZ=(h,z_j-z_k,z_j+z_k)^t$. Multiply each form
+$Z^tL_i^tHL_i Z'$ by all sixteen $Z_\alpha Z'_\beta$. On each
+side eliminate
+\[
+ z_3^2=-z_1^2-z_2^2-z_1z_2-z_1z_3-z_2z_3-ah^2.
+\]
+In products of the remaining nine quadratic monomials per side
+the rows give a $48\times81$ matrix $M_i(t_i)$. Take a column basis
+$N$ of the common right kernel for $i=1,2$. Record
+\[
+ n=\#\text{columns of }N,\qquad k=n-\rk(M_3(t_3)N).
+\]
+
+The restriction of a bilinear form to the translation graph is a
+section of degree six on $E$. Vanishing at nine points implies
+identical vanishing. Over characteristic zero the lifted evaluation
+matrix likewise has rank at most six by Riemann--Roch, and a unit
+minor gives integral lifts of the three relations. Thus $k$ bounds
+the dimension of the span of the characteristic-zero evaluations
+of bidegree $(2,2)$ at pairs giving $t$. Any three distinct pairs
+give independent evaluations. To separate a chosen pair from the
+other two use a linear form on a distinguishing factor for each
+and complete the bidegree by forms nonzero at the chosen pair.
+Consequently for $k\le2$ at most $k$ pairs occur.
+
+\subsection{The level thirty list}
+For triples of indices modulo $m^2$ define $\operatorname{Rep}(m,G)$
+by retaining the lexicographically first triple in each simultaneous
+$G$-orbit of decoded vectors. Store the representative of every
+triple as its canonical form. Use successively
+\[
+ \GL_2(\F_2),\quad \GL_2(\F_3),\quad
+ B_5=\left\{\begin{pmatrix}\epsilon&b\\0&a\end{pmatrix}:
+ \epsilon=\pm1,\ b\in\F_5,\ a\in\F_5^\times\right\}.
+\]
+They act independently here. At five the sign on $T$ is the
+character of $\Q(i)$, independent of the cyclotomic determinant
+by coprime conductors. Upper shears supply the rest and the
+separate actions at two and three remove any accompanying changes.
+
+The lists have sizes $15,27,466$. For each element of their Cartesian
+product prepend zero to each triple. Apply each of the $24$ common
+permutations, subtract each new initial entry from the others, omit
+the first entry and take canonical forms separately. Keep the
+original element exactly when it is lexicographically minimal
+among these results. Overall sign is immaterial by reversal of the
+pair. Add the three decoded triples coordinatewise to get $t$.
+Discard configurations with three equal point labels among
+$(O,t_1,t_2,t_3)$ by Lemma~\ref{geom}. This leaves $9557$ triples
+per curve and $268$ distinct first pairs. The columns give counts
+by $(n,k)$.
+\[
+\begin{array}{cc|rrrrr}
+ C&t_{(3)}&(6,0)&(7,0)&(12,0)&(7,1)&(7,2)\\\hline
+ \text{each}&\ne0&8636&418&56&0&0\\
+ C_0&0&361&84&0&1&1\\
+ C_K&0&361&86&0&0&0
+\end{array}
+\]
+The two surviving representatives are $T(0,2,2)$ and $T(0,1,-1)$,
+respectively. Their orbits have six and twelve differences. Formula
+\eqref{six} supplies one and two ordered pairs per difference,
+respectively, exhausting the bounds.
+
+\subsection{Higher primary levels}
+Let $L=(0,1,1)^t$, $L_0=(0,0,1)^t$, $P_*=P_3$. Decode the
+representatives for $\SL_2(\Z/m)$ at $m=3,4$ to obtain sets
+$\mathcal R_3,\mathcal R_4$ of sizes $40,141$. Within $\mathcal R_4$
+put
+\[
+ \mathcal A=\{x:2x\ne0\},\quad
+ \mathcal B=\{x:2x_1=0,\ 2x_2=2x_3\},\quad
+ \mathcal J=\mathcal A\cap\mathcal B.
+\]
+Their sizes are $126,25,10$. With $i,j,k,l\in\F_5$ define
+\[
+ \begin{aligned}
+ F(S)&=\{(iT,jT,kT)+lWL:l\in S\},\\
+ F_{25}(w)&=\{(iT,jT,O)+(dU+lW)w:1\le d\le4\}.
+ \end{aligned}
+\]
+In each row take all sums of one triple per column, with no
+preliminary discard.
+\[
+\begin{array}{c|ccc|r}
+ &2&3&5&\#\\\hline
+ C_0(25)&\{0,L_0(2P_4)\}&\mathcal R_3&F_{25}(L_0)&40000\\
+ C_K(25)&\mathcal B&\{0,LP_*\}&F_{25}(L)&25000\\
+ C_K(4a)&\mathcal A&\{0\}&F(\{0\})&15750\\
+ C_K(4b)&\mathcal J&\{LP_*\}&F(\{0\})&1250\\
+ C_K(4c)&\mathcal J&\{0,LP_*\}&F(\F_5^\times)&10000
+\end{array}
+\]
+
+Proposition~\ref{depth} leaves only orders divisible by twenty-five
+or four. For the former choose the conjugate of \eqref{order25},
+permute the direction to $L_0$ or $L$, and absorb the last multiple
+of $T$ into $V$. The shear freedom removes the $T$-coefficient
+from $dU+lW+kT$. The common line constraint gives the first two
+rows. At order divisible by four alone among these two possibilities,
+only $C_K$ occurs. With zero five-reading the five-part lies in
+$\langle T\rangle^3$, and the three-part is either zero or can be
+put in the form $LP_*$. With nonzero five-reading the $W$-column
+is a nonzero multiple of $L$ after permutation. These are the
+last three rows. The special linear actions preserve all the
+doubled direction constraints.
+
+The first numeric column below counts distinct $(t_1,t_2)$.
+\[
+\begin{array}{c|r|rrrrr}
+ &\#&(6,0)&(7,0)&(12,0)&(7,1)&(27,1)\\\hline
+ C_0(25)&175&35040&3360&1520&0&80\\
+ C_K(25)&8000&23400&1600&0&0&0\\
+ C_K(4a)&400&14935&800&0&10&5\\
+ C_K(4b)&75&1175&75&0&0&0\\
+ C_K(4c)&600&9400&600&0&0&0
+\end{array}
+\]
+In the same loop count triples with $k>0$ and no three equal point
+labels. This count is zero in each row. All $95$ exceptions are
+thus excluded by Lemma~\ref{geom}. Both tables are unchanged using
+the ten samples $[1]_4,\ldots,[10]_4$ and eliminating $z_2^2$.
+This completes the proof of Theorem~\ref{thm}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BL} C. Birkenhake and H. Lange, \emph{Complex Abelian Varieties},
+2nd ed., Grundlehren Math. Wiss. 302, Springer, 2004.
+\bibitem{GM} A. Galateau and C. Mart\'inez, \emph{A bound for the number of maximal torsion cosets on subvarieties of abelian varieties}, \arxiv{1710.04577}.
+\bibitem{Rib} K. A. Ribet, \href{https://math.berkeley.edu/~ribet/sage22.pdf}{Lecture notes on semistable elliptic curves and residual representations}, p.~4.
+\bibitem{Sil} J. H. Silverman, \emph{Advanced Topics in the Arithmetic of Elliptic Curves}, Graduate Texts in Math. 151, Springer, 1994.
+\end{thebibliography}
+\end{document}

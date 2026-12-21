@@ -1,0 +1,677 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\G}{\mathbb G}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\mot}{\mathrm{mot}}
+
+\title[All-odd multiple t-values]{All-Odd Multiple t-Values and a Finite Test at Fixed Excess}
+\author{Kenan Jiang}
+\date{December 21, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={All-Odd Multiple t-Values and a Finite Test at Fixed Excess}}
+\begin{document}
+\begin{abstract}
+We study the all-odd multiple $t$-values in Kaneko and Tsumura's
+basis conjecture for ordinary multiple zeta values. For odd weight
+parameters of sum $N$ and depth $d$, put $e=(N-3d)/2$.
+At fixed excess $e$ we reduce invertibility on the indecomposables
+in every depth to finitely many matrix tests and evaluations of one
+integer polynomial. The key is a factorization on a free Lie
+subalgebra on which two parts of the transpose of the highest-length
+map preserve brackets. Finite certificates give invertibility of
+the highest-length blocks at all depths for $e\le11$ and the two
+motivic basis assertions through total weight $52$. A period
+comparison transfers the independence statements to numbers.
+\end{abstract}
+\maketitle
+
+\section{The all-odd family}
+
+For a word $k=(k_1,\ldots,k_d)$ with odd entries at least three set
+\[
+ t(k)=\sum_{\substack{0<n_1<\cdots<n_d\\ n_i\ {\rm odd}}}
+                 \prod_{i=1}^d n_i^{-k_i},\quad
+ k_i=2r_i+1,\qquad h=\sum_i r_i,\quad e=h-d .
+\]
+The empty word has value one. Write $N=2h+d=3d+2e$ and
+$w=2a+N$ for the total weight of $t(2)^a t(k)$.
+Kaneko and Tsumura \cite[Conjecture~5.5]{KT} propose these elements
+as a weight basis for ordinary multiple zeta values and the values
+on Lyndon words, together with $t(2)$, as polynomial generators.
+See also Hoffman \cite[Conjecture~2.4]{Hoffman}. Descent of
+maximal-height multiple $t$-values to ordinary multiple zeta
+values is treated by Charlton, Hoffman and Sato \cite{CHS}.
+We study independence via the associated graded for odd word length.
+
+Use the motivic convention $t^{\mot}$ and Brown's shuffle model
+\cite{Brown} for ordinary motivic multiple zeta values,
+\[
+ \Q\langle f_3,f_5,\ldots\rangle_{\rm sh}\otimes\Q[f_2].
+\]
+The length counts odd letters only. Let $P_{N,d}$ take the word
+$k$ to the length-$d$ part of $2^N t^{\mot}(k)$. Its target has
+the basis of words of weight $N$ in $d$ odd letters, with no
+$f_2$ factor, by the cut formula below.
+
+\begin{theorem}\label{basis}
+The map $P_{N,d}$ is invertible in each of the ranges
+\[
+ d\le3,\qquad e\le11,\qquad N\le52 .
+\]
+For every $w\le52$ the elements
+$t^{\mot}(2)^a t^{\mot}(k)$ of weight $w$ form a basis of the
+ordinary motivic space. The weight-$w$ monomials in $t^{\mot}(2)$
+and the all-odd Lyndon values also form a basis there.
+The Lyndon values in the union of the three ranges, together
+with $t^{\mot}(2)$, are algebraically independent.
+\end{theorem}
+
+\begin{theorem}\label{finite}
+For fixed $e\ge3$ the tests on shuffle indecomposables at all depths
+reduce to depths at most $2e-4$ and finitely many rational evaluations
+of an integer polynomial. Using the nine boundary certificates of
+Section~\ref{cert}, for $e\ge12$ the depth bound becomes $2e-13$.
+\end{theorem}
+
+Theorem~\ref{finite} applies separately at each excess.
+The remaining general question is nonvanishing as $e$ varies.
+Section~\ref{numbers} specifies the period input for the numerical
+versions of Theorem~\ref{basis}.
+
+\section{Highest length and the Lie matrices}
+
+\subsection{The first cut}
+Use the level-two word model compatible with the ordinary one,
+with the weight-one generator acting trivially on the ordinary
+quotient. For entries at least two, the right factors in Charlton's
+coaction formula \cite[Proposition~5.7, (27)--(29)]{Charlton}
+again have entries at least two. The weight-one cut vanishes
+and every cut decreases depth. Iteration excludes $f_1$ and bounds
+odd length by $d$. To reach length $d$ each cut must remove one
+depth. It either takes the initial entry $k_1$ with coefficient
+$2^{k_1}-1$, or merges two neighbors $u,v$ into $u+v-l\ge3$,
+extracting an odd letter $l\ge3$ with coefficient
+\[
+ c_l(u,v)=\binom{l-1}{v-1}-\binom{l-1}{u-1}.
+\]
+This uses the leading-zero shuffle coefficient
+$(-1)^{l-v}\binom{l-1}{v-1}$ in the depth-one integral.
+All remaining entries are odd, and a full sequence ends with the
+empty index. In particular there is no residual even weight.
+
+Define $M_{N,d}$ by putting these outputs in the column indexed by
+$k$, adding repeated entries, and indexing the rows by the extracted
+letter and the remaining word. Then
+\begin{equation}\label{recursive}
+ P_{N,d}=\left(\bigoplus_l 1_{f_l}\otimes P_{N-l,d-1}\right)M_{N,d},
+ \qquad P_{0,0}=1 .
+\end{equation}
+The order is $\binom{h-1}{d-1}$. On a row beginning with $l$,
+the absolute sum of the merging contributions at any one suffix
+position is at most
+$2\sum_{3\le b\le l,\ b\ {\rm odd}}\binom{l-1}{b-1}=2^{l-1}-2$,
+by splitting that position into the two possible orders.
+For $d\le3$ the total is less than $2^l-1$. The maximum-coordinate
+argument gives invertibility, then \eqref{recursive} gives the
+same for $P$.
+
+The sum of the $P_{N,d}$ preserves shuffle products. In a shuffle,
+a merge from different inputs cancels against the adjacent interchange
+since $c_l$ is alternating. A merge from one input is the shuffle
+of that merge with the other input. Initial cuts take the first
+letter from either input. Induction using \eqref{recursive} proves
+the claim.
+
+\subsection{The transpose}
+Identify $f_{2i+1}$ with a letter $x_i$ and use concatenation in
+the dual algebra. Write $L_b,R_b$ for left and right multiplication.
+Set $u_i=2\cdot4^i-2$ and
+\begin{equation}\label{operators}
+ D_i(x_s)=\sum_{1\le a<i}\binom{2i}{2a}[x_{s+i-a},x_a],
+ \qquad A_i=u_iL_{x_i}+R_{x_i}+D_i ,
+\end{equation}
+extending $D_i$ by the derivation rule. The terms with $a=i$
+in the row splitting telescope to right minus left multiplication.
+Thus extending $x_i\mapsto A_i$ multiplicatively gives
+$\Phi(U)=A_U(1)=P^tU$.
+
+Let $L$ be the free Lie algebra on the $x_i$ and $L(e,d)$ the
+part with half-weight $h=e+d$ and depth $d$. For $U\in L$ write
+\[
+ A_U=L_{\alpha U}-R_{\gamma U}+D_U,\qquad
+ \Phi U=\alpha U-\gamma U ,
+\]
+by extending $D$ through brackets. For instance $\alpha x_i=u_ix_i$
+and $\gamma x_i=-x_i$. For $\lambda=\alpha,\gamma$ the bracket
+rule is
+\begin{equation}\label{bracket}
+ \lambda[U,V]=[\lambda U,\lambda V]+D_U(\lambda V)-D_V(\lambda U),
+\end{equation}
+using $[R_b,R_c]=-R_{[b,c]}$. All three maps on words
+$\alpha,\gamma,\Phi$ preserve bidegree.
+
+Take the ordinary lexicographic order on positive indices. For a
+Lyndon word $u$ let $\ell_u$ be its standard bracket, splitting
+recursively at the longest proper Lyndon suffix. On the Lyndon
+words of a bidegree define
+\begin{equation}\label{matrix}
+ Q_{uv}=[v]\Phi(\ell_u)
+       =\sum_w([w]\ell_u)P_{wv}.
+\end{equation}
+The pairing $([v]\ell_u)$ is unit upper triangular.
+The brackets are primitive for the coproduct with primitive
+letters and therefore annihilate proper shuffle products.
+By the Lyndon description of the shuffle algebra
+\cite[\S2]{Deligne}, these coordinates are dual to the
+indecomposables. Thus $Q$ is their matrix up to an invertible
+coordinate change. In a collection of bidegrees closed under taking
+nonempty factors, invertibility of all $Q$ implies invertibility
+of all $P$ by induction on length, first treating products of shorter
+words and then the quotient. The reverse implication follows by
+invariance of the product subspace.
+
+\section{A subalgebra with two bracket homomorphisms}
+
+Put $x=x_1,y=x_2,z=x_3$ and give a homogeneous element the additional
+degree $c=d-e$. For $j\ge-1$ let $C_j$ be the sum of the $L(e,d)$
+with $d\ge2$ and $d-e=j$, adjoining also $\Q x$ to $C_1$.
+Set $\mathcal C=\operatorname{Lie}\langle C_j:j\ge-1\rangle$.
+
+\begin{lemma}\label{derivation}
+On $\mathcal C$ the derivation component is zero and both $\alpha$
+and $\gamma$ are Lie endomorphisms.
+\end{lemma}
+\begin{proof}
+Since $D_1=0$, every bracket containing $x$ has zero derivation
+component. A nonzero bracket of degree at least $-1$ without $x$
+can only use one $z$ and a positive number of $y$'s. The formulas
+\[
+ D_2(x_s)=6[x_{s+1},x],\quad
+ D_3(x_s)=15([x_{s+2},x]+[x_{s+1},y])
+\]
+give $[D_2,D_3]=0$ by expanding both compositions on each letter and applying Jacobi to the three remaining nested brackets. The assertion follows by \eqref{bracket} and preservation of the
+generating bidegrees.
+\end{proof}
+
+\begin{proposition}\label{generators}
+A bigraded basis of the abelianization of $\mathcal C$ consists of
+\[
+ Y_a=(\operatorname{ad}y)^a x\ (a\ge0),\qquad
+ Z_b=(\operatorname{ad}y)^b[x,z]\ (b\ge0)
+\]
+and bases of
+\[
+ V_e=L(e,e-1)/[C_{-1},C_0]_{(e,e-1)}\qquad(e\ge3).
+\]
+Any homogeneous lifts form free generators. The pairs of induced
+scalars on the first two families are
+\[
+\begin{array}{c|c|rr}
+ & (e,d)&\alpha&\gamma\\ \hline
+ x&(0,1)&6&-1\\
+ Y_a,\ a\ge1&(a,a+1)&216\cdot36^{a-1}&-5\cdot5^{a-1}\\
+ Z_b&(b+2,b+2)&846\cdot36^b&-14\cdot5^b
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+The degree identities are
+\begin{align*}
+ C_j&=\sum_{i=1}^{j-1}[C_i,C_{j-i}]\quad(j\ge2),\\
+ C_1&=[C_0,C_1]\oplus\bigoplus_{a\ge0}\Q Y_a,\\
+ C_0&=([C_0,C_0]+[C_{-1},C_1])\oplus\bigoplus_{b\ge0}\Q Z_b .
+\end{align*}
+For the first, write a bracket as $[U,V]$ with the smaller
+degree on the left. If this degree is nonpositive, the right
+degree is at least two. By induction on depth split $V$ into
+brackets of positive-degree factors. Jacobi moves one of them
+across the root, strictly increasing the smaller degree whenever
+it is still nonpositive. For degree one the same argument gets
+the smaller degree to zero. An isolated $y$ on that side acts by
+$\operatorname{ad}y$, preserving the bracket space and producing
+the iterates $Y_a$. For degree zero reduce to the splits $(0,0)$
+and $(-1,1)$. Besides the action of $y$, the exceptional letter
+is $z$. Jacobi gives $[z,[C_0,C_1]]$ in the displayed bracket
+sum and $[z,Y_a]\equiv-Z_a$ modulo that sum, by commuting
+$\operatorname{ad}z$ past $\operatorname{ad}y$.
+
+For directness represent a word by $\prod_\nu t_\nu^{i_\nu}$
+and for depth $d\ge2$ use
+\[
+ \eta F=\sum_{j=1}^{d-1}T^{1-j}F(T,\ldots,T,1,\ldots,1)
+\]
+with $j$ copies of $T$. This kills $[L',L']$ and $[x,L']$,
+where $L'=[L,L]$, since a Lie bracket vanishes on a constant
+tuple and $\eta[x_i,F]=(T^{i-1}-1)\eta F$ for $F\in L'$.
+On $[x_i,x_k]$ the value is $T^i-T^k$.
+Thus the exceptional vectors give nonzero values in their separate
+bidegrees, treating $x$ directly.
+
+For $F\in L'$ the only split contributing to the evaluation of a
+derivation crosses the change of variables. With
+$K_i=\sum_{1\le a<i}\binom{2i}{2a}T^a$ this gives
+\[
+ \eta D_i F=(1-T^{-1})K_i\eta F .
+\]
+For a letter $g$ we have $\eta D_i g=K_i(g(T)-g(1))$.
+The two formulas imply $\eta D_U g=0$ for $U\in L'$ by taking
+commutators and inducting. Hence \eqref{bracket} shows that
+$\eta\alpha$ and $\eta\gamma$ acquire factors $36(T-1)$ and
+$5(T-1)$ under $\operatorname{ad}y$ on $L'$.
+On $[y,x]$ and $[x,z]$ direct substitution into
+\eqref{operators} gives respectively $(216,-5)$ and $(846,-14)$
+relative to their $\eta$ values. This gives the table.
+
+Finally put $C_+=\bigoplus_{j\ge0}C_j$ and
+$C_-=\operatorname{Lie}\langle C_{-1}\rangle$. Their sum is closed
+under brackets, by Jacobi and induction on the number of negative
+generators, starting with $[C_i,C_{-1}]$ for $i\ge0$.
+Their degrees are disjoint. A negative degree $-b$ uses exactly
+$b$ boundary factors. In a commutator of total degree at least
+$-1$, split any side of degree below $-1$ and use Jacobi to
+increase the smaller degree. This leaves $[C_{-1},C_0]$ at
+degree $-1$ and the bracket spaces displayed above at degrees
+zero and one, since $[C_{-1},C_2]\subset[C_0,C_1]$.
+This proves the description of the abelianization.
+
+For freeness let $R=U(\mathcal C)$ be the enveloping algebra
+with augmentation ideal $R_+$. By PBW, placing the subalgebra
+first, $U(L)$ is free as a left $R$-module and $R_+$ is a direct
+summand of its augmentation ideal. That ideal is free over
+$U(L)$ by grouping words by last letter. Thus $R_+$ is projective.
+For a space $S$ of the indicated lifts, induction on depth gives
+a surjection $R\otimes S\to R_+$ by multiplication. It splits,
+and modulo $R_+$ it is an isomorphism because
+$R_+/R_+^2=\mathcal C/[\mathcal C,\mathcal C]$. Its graded kernel
+$K$ satisfies $K=R_+K$, so a least-depth argument gives $K=0$.
+Consequently $R$ is the tensor algebra of $S$.
+\end{proof}
+
+\section{The determinant shift}
+
+Call a bidegree regular on the disk if $\alpha-t\gamma$ is invertible
+there for every complex $|t|\le1$. On each $V_e$ choose a common
+source basis and a common target basis for the two maps so that
+both are upper triangular over $\C$. Indeed a homogeneous matrix
+pencil has a singular projective member in positive dimension,
+including when its determinant vanishes identically. Choose a
+nonzero kernel vector. Its two images span at most a line.
+Choose a target line containing them and induct on the quotients.
+Write $(a_i,b_i)$ for the paired diagonal entries on all generators,
+including the scalar pairs in Proposition~\ref{generators}.
+
+\begin{lemma}\label{factor}
+On each bidegree of $\mathcal C$, up to a nonzero constant independent
+of $t$,
+\[
+ \det(\alpha-t\gamma)=
+ \prod_{w}\left(\prod_{i\in w}a_i-t\prod_{i\in w}b_i\right),
+\]
+where $w$ runs through Lyndon words in the free generators of
+Proposition~\ref{generators} of that bidegree, with multiplicities
+of letters retained in the inner products.
+\end{lemma}
+\begin{proof}
+Filter by the number of free generators in a bracket. By
+Lemma~\ref{derivation} the induced maps on the graded pieces are
+the Lie maps of the two linear parts. Number the source and target
+bases in the same order. Under triangular substitution, every term
+other than the original multiset has strictly smaller sum of indices.
+Expansion in standard brackets preserves multisets. The diagonal
+entries therefore multiply for each bracket. Taking the difference
+of the two resulting matrices gives the formula.
+\end{proof}
+
+Suppose all boundary spaces $L(i,i-1)$ for $3\le i\le E$ are
+regular on the disk. This implies regularity on their invariant
+quotients $V_i$. The generator table and Lemma~\ref{factor}
+give regularity on all of $\mathcal C$ of excess at most $E$,
+in particular on $L(e,d)$ for $e\le E$, $d\ge\max(2,e-1)$.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Allow $E=2$ with no boundary hypothesis. For $e>E$ take
+$d_0=2e-E-2\ge e-1$ and form
+\[
+ H_e(T)=\det((\alpha-T\gamma)|_{L(e,d_0)})\in\Z[T].
+\]
+Integrality follows from \eqref{operators}, \eqref{bracket} and
+the unit triangular pairing. For $j\ge0$, $|t|\le1$ we have
+\begin{equation}\label{shift}
+ \det((\alpha-t\gamma)|_{L(e,d_0+j)})\ne0
+ \quad\Longleftrightarrow\quad H_e((-1/6)^j t)\ne0 .
+\end{equation}
+Indeed the only factors needing consideration involve some $V_i$
+with $i>E$. Remove all copies of the sole zero-excess letter $x$.
+The remaining multiset has a letter of degree $-1$ and excess at
+least $E+1$. The other letters have degree at most one and excess
+at least one. Thus its degree is at most $e-E-2$ and depth at
+most $d_0$. Fill to depth $d_0$ with copies of $x$.
+A multiset containing two different letters has a Lyndon arrangement
+in increasing order. If no filling is required, equality forces
+one $V_{E+1}$ letter and otherwise only $Y_1$'s, also allowing a
+singleton. The same multisets can be filled to every larger depth.
+Adding $j$ copies changes a factor $a-tb$ to $6^ja-(-1)^jtb$,
+proving \eqref{shift} even if a diagonal entry vanishes.
+
+Check $\Phi$ below $d_0$ directly. If $H_e$ vanishes identically,
+every depth from $d_0$ onward is singular. Otherwise remove its
+lowest power of $T$ and its content. For leading coefficient $a$
+of the resulting primitive polynomial, a root $(-1/6)^j$ requires
+$6^j\mid a$. Test just $0\le j\le\min(v_2(a),v_3(a))$ in
+\eqref{shift} at $t=1$. Taking $E=2$, or $E=11$ by the next
+section, gives both bounds.
+\end{proof}
+
+\section{Finite certificates}\label{cert}
+
+\subsection{The boundary pencils}
+On $d=e-1$ we have $N=5d+2$. Form the two integer matrices
+\[
+ (Q_A)_{uv}=[v]\alpha(\ell_u),\qquad
+ (Q_B)_{uv}=[v]\gamma(\ell_u)
+\]
+in lexicographic order. Their pencil has the required determinant
+by the triangular pairing. Here are construction details to fix
+all signs. Use as full word list the positive compositions of
+$h=2d+1$ into $d$ parts. Let $J$ consist of the Lyndon columns of
+the identity and $B$ of the rows of coefficients of $\ell_u$.
+For a row indexed by $(i,T)$, let $F_A$ give the coefficients of
+$u_ix_iT+D_iT$ and $F_R$ those of $Tx_i+D_iT$. At step $k$ leave
+the first $k$ entries fixed and apply that rule on the suffix,
+giving $F_{A,k},F_{R,k}$. Then
+\[
+ Q_A=B F_{A,d-1}\cdots F_{A,0}J,\qquad
+ Q_B=-B F_{R,d-1}\cdots F_{R,0}J .
+\]
+Indeed the left and right multiplication operators commute with
+each other. In a Lie bracket each pure component is obtained by
+omitting the other multiplication throughout, retaining the
+derivations, and evaluating on the empty word.
+
+Set $A=2^{-N}Q_A$, $G=2^{-N}Q_B$. For the maximum absolute row
+sum norm, the certificate is
+\begin{equation}\label{inverse}
+ \|I-RA\|_\infty+\|RG\|_\infty<1 .
+\end{equation}
+It makes $R(A-tG)$ invertible throughout $|t|\le1$ by a Neumann
+series. To reproduce the test, invert $A$ by pivoted LU and
+round the inverse to $2^{-42}\Z$, giving $R$. Equivalently, with
+$S=2^{42}R$ test the integer inequality
+\[
+ \|2^{N+42}I-SQ_A\|_\infty+\|SQ_B\|_\infty<2^{N+42}.
+\]
+Only the resulting residuals enter the argument.
+
+For the numerical bounds in the table use binary64 rounding to
+nearest. Let $r_0,a_A,a_G$ bound the computed norms of $R,A,G$
+respectively, and $s_A,s_G$ those of the computed $I-RA,RG$.
+For either $M=A,G$ a bound on the corresponding exact residual is
+\[
+ (1+2^{-35})s_M+2^{-39}(r_0a_M+1).
+\]
+In fact, group inner products in blocks of at most 2048 terms
+and add the at most nine blocks successively. With input conversion
+and multiplication the per-term absolute perturbation factor is
+bounded by $(1+2^{-53})^{2060}-1<2^{-41}$.
+Summing absolute products gives the row bound with
+$\|R\|_\infty\|M\|_\infty$. The nonnegative norm sums have at
+most 16796 terms and $(1-2^{-53})^{-17000}<1+2^{-38}$.
+Including the identity subtraction gives the stated allowances.
+Integer word operations can use arbitrary precision. The inverse
+used for the table was generated by LAPACK DGETRF and DGETRI
+with workspace $128n$ for the latter.
+\[
+\setlength{\arraycolsep}{3pt}\begin{array}{r|r|rrrrr|r}
+ e&n&r_0&a_A&a_G&s_A&s_G&\text{sum below}\\ \hline
+3&2&1.34&1.11&.017&10^{-12}&.02084&.021\\
+4&5&2.35&1.73&.007&10^{-12}&.00905&.010\\
+5&14&5.22&4.04&.007&10^{-11}&.00508&.006\\
+6&42&19&10.14&.008&10^{-11}&.00421&.005\\
+7&132&86&29&.012&10^{-10}&.00435&.005\\
+8&429&506&88&.020&10^{-10}&.00631&.007\\
+9&1430&4341&289&.037&10^{-9}&.01888&.019\\
+10&4862&49583&1030&.077&2\cdot10^{-9}&.08954&.090\\
+11&16796&715198&3894&.183&4\cdot10^{-8}&.48596&.492
+\end{array}
+\]
+The last column bounds the left side of \eqref{inverse}.
+This establishes regularity on the nine boundary spaces, and
+hence the application of \eqref{shift} with $E=11$.
+
+\subsection{Weight certificates}
+Use the prime $q=1000003$. All word lists use increasing lexicographic
+order. For $3\le N\le40$, the following are the products over
+nonempty depths of $\det M_{N,d}\bmod q$, in increasing $N$,
+with empty product one.
+\[
+\begin{array}{c|rrrrr}
+N&\multicolumn{5}{c}{\text{Products in order of weight}}\\\hline
+3\text{--}5&7&1&31&&\\
+6\text{--}10&7&127&221&3577&26660\\
+11\text{--}15&642671&310475&660092&191814&291304\\
+16\text{--}20&280338&140453&317719&643099&872263\\
+21\text{--}25&335313&915236&244509&155929&150545\\
+26\text{--}30&650027&863130&254920&144059&432021\\
+31\text{--}35&941223&94426&970786&267434&510387\\
+36\text{--}40&665006&891350&754138&418445&725660
+\end{array}
+\]
+For each $1\le d\le N/3$ of the parity of $N$, generate the positive
+compositions of $(N-d)/2$, form the cut columns and eliminate
+modulo $q$, taking the first available nonzero pivot and including
+the sign of each swap.
+
+For $41\le N\le45$ use $M=M_{N,d}$ of order $n$ and
+$S=M\diag(1,\ldots,n)M^t$. Starting at $v_{-1}=0,v_0=M\mathbf1$,
+iterate in $\F_q$ up to $h_{n-1}$ by
+\[
+ h_j=v_j^tv_j,\qquad
+ v_{j+1}=Sv_j-\frac{v_j^tSv_j}{h_j}v_j-
+                \frac{h_j}{h_{j-1}}v_{j-1},
+\]
+omitting the last term at $j=0$. Symmetry gives orthogonality by
+induction. Pairing with $v_{j-1}$ cancels $h_j$, pairing with $v_j$
+vanishes by construction and earlier pairings vanish by the
+three-term recurrence. All vectors lie in the image of $M$, so a
+nonzero product of their self-pairings proves full rank.
+\[
+\begin{array}{rrr|rr}
+ N&d&n&\prod_{j<n}h_j&h_{n-1}\\ \hline
+41&5&2380&610074&561979\\
+41&7&8008&491385&916531\\
+42&4&816&130005&588570\\
+42&6&6188&296337&647736\\
+42&8&11440&596624&125928\\
+43&5&3060&87161&692439\\
+43&7&12376&899031&671411\\
+44&4&969&722024&265341\\
+44&6&8568&873581&97700\\
+44&8&19448&390965&812103\\
+45&5&3876&464296&803334\\
+45&7&18564&496619&439514\\
+45&9&24310&142948&764554\\
+\end{array}
+\]
+
+For $46\le N\le52$ we instead give $\det Q\bmod q$ from
+\eqref{matrix}. Generate only the Lyndon columns of $P$ by
+\eqref{recursive}, contracting each step on the remaining suffix.
+Multiply on the left by the integer rows of standard brackets,
+then apply the same pivot rule. Equivalently, split the Lyndon
+indices into $I$ with equal ternary digit sums of $2r_i$ across
+the letters, and the complement $J$. The product of $\det Q_{II}$
+and the determinant of
+$Q_{JJ}-Q_{JI}Q_{II}^{-1}Q_{IJ}$ gives the full determinant when
+the pivot block is invertible.
+\[
+\begin{array}{rr|r@{\qquad}rr|r}
+ N&d&\det Q&N&d&\det Q\\ \hline
+46&4&962106&49&7&198239\\
+46&6&295589&49&9&289232\\
+46&8&174548&50&4&166927\\
+47&5&921918&50&6&301266\\
+47&7&388677&50&8&37042\\
+47&9&428359&51&5&624079\\
+48&4&577057&51&7&723179\\
+48&6&528370&51&9&16342\\
+48&8&936458&52&4&95206\\
+48&10&169884&52&6&974983\\
+49&5&340093&52&8&372775\\
+\end{array}
+\]
+
+\begin{proof}[Proof of Theorem~\ref{basis}]
+For $N\le40$ use the cut determinants and \eqref{recursive}.
+Increase $N$ successively. For weights $41$ through $45$ the
+listed cut tests cover $d\ge4$ and $e>8$. At $46$ through $48$
+the listed Lie determinants cover the same range. At $49$ through
+$52$ the listed depths are respectively $(5,7,9)$, $(4,6,8)$,
+$(5,7,9)$ and $(4,6,8)$. In each case all other blocks of depth
+at least four have $e\le11$ and $d\ge e-1$, hence lie in the
+regular part of $\mathcal C$. In particular $(N,d)=(52,10)$
+is the last boundary certificate. For $e\le11$ and $d<e-1$
+we have $N\le49$, already covered. Thus every required
+indecomposable block is invertible. Recover the products by
+induction, since weight and depth decrease and excess cannot
+increase in a factor.
+
+Now $t^{\mot}(2)=3f_2/4$ in the chosen normalization.
+Ordering by odd length gives a block triangular matrix with
+diagonal blocks nonzero scalar multiples of the $P_{N,d}$.
+On Lyndon generators the associated graded map has invertible
+linear part in each bidegree, with the other terms products of
+shorter words. This proves both basis assertions. A polynomial
+relation among the indicated generators would give a relation
+of highest odd length in the free shuffle algebra with $f_2$
+adjoined, proving algebraic independence.
+\end{proof}
+
+\section{Numerical periods}\label{numbers}
+
+For numerical independence we use the orbit theorem
+\cite[Theorem~7.3]{Period} and the realization and extension
+comparisons of \cite[\S\S3--4]{Odd}. We describe the application
+to level two. A related comparison for Euler sums is given in
+\cite[\S6]{Hao}.
+
+Take $Y=\PP^1\setminus\{0,1,-1,\infty\}$ and the real tangential
+path from zero to one. At each finite truncation let $\mathcal C_m$
+be the full tensor category generated in mixed Tate motives over
+$\Z[1/2]$ by the dual of its path functions through length $m$
+and the Tate object, with subquotients and duals. Write $H_m$
+for its Betti group, $\mathcal P_m$ for the comparison torsor
+and $c_m$ for the Betti to de Rham comparison.
+
+For distinct ordinary endpoints use the degree-$j$ relative
+cohomology of $Y^j$ with boundary given by successive equalities
+along the chain of endpoints and coordinates. The normalized bar
+comparison in \cite{Odd} applies with three reduced generators
+$\Q(-1)[-1]$. Each nonempty intersection is a power of $Y$,
+and the face and degeneracy identities are unchanged.
+For the boundary differences $f_i$ introduce $u_iv_i=f_i$.
+On a nonempty intersection the chains contain at most one fixed
+endpoint each, so the corresponding differentials are independent.
+The resulting affine variety is smooth. The suspension projectors
+of \cite{Odd} retaining torus degree one on each pair give the
+relative group twisted by $-(j+1)$ as a summand in degree $2j+1$.
+All these operations are compatible with the three realizations.
+
+For tangential endpoints use \cite[Theorem~4.4 and \S4]{DG}
+and the path construction of \cite{Odd}. Transport local monodromy
+to an ordinary point, obtaining the path modulo the local
+one-parameter subgroup by the centralizer of a free generator
+in the completed free Lie algebra. The projection retaining this
+puncture and one other gives a Kummer torsor recovering the missing
+parameter. Compose through an ordinary point for two tangential
+ends. For finitely many functions take sufficiently high truncations
+after the completed centralizer calculation. These presentations
+give the compatible systems required in \cite{Period}.
+
+Over $F=\Q(i)$ the comparison on extensions gives injections
+\[
+ \operatorname{Ext}^1_{\mathcal C_m}(\Q(0),\Q(n))\otimes\Q_2
+ \longrightarrow H^1(F,\Q_2(n))\qquad(n>0).
+\]
+For $n\ge2$ use the finite-coefficient comparison and finite
+generation argument of \cite[\S4]{Odd} after clearing denominators.
+Restriction followed by norm is multiplication by the extension
+degree. In weight one the only rational unit direction is $2$,
+whose Kummer class has nonzero valuation above two.
+The cyclotomic character is dense in the Tate torus. A proper
+image of the unipotent Lie algebra in its abelianization would
+leave a nonzero homogeneous functional vanishing on the image.
+The corresponding extension would split on the Galois closure,
+contradicting injectivity. Surjectivity on the abelianization gives
+surjectivity on the nilpotent algebra by the lower central series.
+Thus the connected closure is $H_m$ over $\Q_2$.
+
+For an algebraic-coefficient function vanishing at $c_m$, express
+it in matrix coordinates of the generating object, substitute the
+inverse matrix and clear determinants. The orbit theorem gives
+vanishing at every $c_m h^{-1}$ for $h\in H_m(\C)$, hence on the
+whole torsor. Evaluation is therefore injective. The odd-denominator
+filter $2^{-d}\prod_j(1-(-1)^{n_j})$ expresses the convergent
+values by these level-two path coefficients. Every finite relation
+occurs at some truncation, giving the numerical independence
+statements of Theorem~\ref{basis}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Brown} F. Brown, \emph{Mixed Tate motives over $\Z$},
+Ann. of Math. (2) \textbf{175} (2012), 949--976. \arxiv{1102.1312}.
+\bibitem{KT} M. Kaneko and H. Tsumura,
+\href{https://www2.math.kyushu-u.ac.jp/~mkaneko/papers/KT_Tvalues.pdf#page=12}{\emph{On multiple zeta values of level two}},
+Conjecture 5.5.
+\bibitem{CHS} Charlton, Hoffman and Sato,
+work on maximal-height multiple $t$-values, \arxiv{2605.10262}.
+
+\bibitem{Charlton} S. Charlton,
+\emph{On motivic multiple $t$ values, Saha's basis conjecture,
+and generators of alternating MZV's},
+Math. Ann. 392 (2025), 1995--2079,
+\doi{10.1007/s00208-024-02928-3}. Preprint \arxiv{2112.14613}.
+
+\bibitem{Deligne} P. Deligne,
+\href{https://www.numdam.org/article/PMIHES_2010__112__101_0.pdf}{\emph{Le groupe fondamental unipotent motivique de
+$\G_m-\mu_N$, pour $N=2,3,4,6$ ou $8$}},
+Publ. Math. Inst. Hautes \'Etudes Sci. 112 (2010), 101--141.
+
+\bibitem{DG} P. Deligne and A. B. Goncharov,
+\emph{Groupes fondamentaux motiviques de Tate mixte},
+Ann. Sci. \'Ecole Norm. Sup. (4) 38 (2005), 1--56,
+\arxiv{math/0302267v2}.
+
+\bibitem{Hao} L. Hao,
+\href{https://hexagonmath.org/pdf/2612.04519v1}{\emph{Three Fibonacci generating families for Euler sums}},
+Hexagon 2612.04519v1 (2026).
+
+\bibitem{Hoffman} M. E. Hoffman,
+\emph{An odd variant of multiple zeta values},
+\arxiv{1612.05232}.
+
+\bibitem{Odd} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/build/main.tex#L442-L1163}{\emph{Algebraic independence of odd zeta values}},
+December 2026, Secs.~3--4.
+
+\bibitem{Period} OpenAI,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L3211-L3396}{\emph{Monodromy and algebraic relations among periods}},
+December 2026, Thm.~7.3 and Sec.~8.1.
+\end{thebibliography}
+\end{document}

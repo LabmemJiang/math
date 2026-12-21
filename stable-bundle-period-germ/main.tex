@@ -1,0 +1,1208 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hdg}{\operatorname{Hdg}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cE}{\mathcal E}
+
+\title[A common period germ for a stable bundle]{A Common Period Germ for Lifting a Stable Bundle on a Product of K3 Surfaces}
+\author{Kenan Jiang}
+\date{December 21, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={A Common Period Germ for Lifting a Stable Bundle on a Product of K3 Surfaces}}
+\begin{document}
+\begin{abstract}
+We construct a slope-stable bundle on a product of seventeen copies
+of an explicit K3 surface. The common period locus allowed by all
+its Chern characters has dimension fourteen. The image of the
+lifting problem for the bundle, or for its projectivization, is a
+three-dimensional ball germ. Both descriptions hold over local
+Artin algebras. A single relative algebraic bundle supplies the
+lifts throughout the ball. The proof recovers moving finite covers
+from deformations of their direct image and uses two cup products
+on each cover to select a fourth-root eigenspace.
+\end{abstract}
+\maketitle
+
+\section{The lifting problem}
+
+Let $2\beta^2+\beta+1=0$ and put
+\[
+ \begin{aligned}
+ A(X)&=(\beta-3/2)X_0-(\beta+1)X_1-3X_2/2,\\
+ F_*(X)&=A(X)^2+2(\beta-1)(X_0-X_1)(X_0-X_2).
+ \end{aligned}
+\]
+For a ternary quadratic form $F$ near $F_*$ let $S_F$ be the
+smooth model of
+\begin{equation}\label{model}
+ \rho^2=F(s^4,Y^4,U^2)
+\end{equation}
+on the ruled surface $\mathbb F_2$ resolving $\PP(1,1,2)$.
+Write $S=S_{F_*}$, $g:Y\mapsto iY$, $j:U\mapsto-U$, fixing $\rho$,
+and $\epsilon=g^2$. We use rational cohomology unless a coefficient
+ring is specified. Set
+\[
+ e=(1-\epsilon^*)(1-j^*)/4,\qquad W=eH^2(S),\qquad
+ W_{\pm i}=\ker(g^*\mp i\mid W_{\C}).
+\]
+Let $F_b$ denote a fiber of $[s:Y]$, and $O,P$ the two sections
+over the negative section, with $O$ on the sheet of the cover
+agreeing with $A$ at infinity. Use the section $Q$ over
+$U=s^2$ and the fiber components $E_1,E_2$ at $Y=\pm s$, all
+three with $\rho=A(s^4,Y^4,U^2)$. Put
+\[
+ \begin{aligned}
+ M&=\langle F_b,O,P,Q,E_1,E_2\rangle,\quad h=O+P+3F_b,\\
+ N&=M\cap h^\perp,\quad V=N^\perp,\quad T=M^\perp=V\cap h^\perp .
+ \end{aligned}
+\]
+Write $\mathcal D(T)$ for the domain of isotropic lines $\ell$ in
+$T_{\C}$ with $(\ell,\bar\ell)>0$, locally at $H^{2,0}(S)$.
+All products of deformations below have a fixed identification of
+the special fiber, so we compare period lines in a single space.
+
+\begin{theorem}\label{main}
+Fix $0\ne\tau\in\det V$ and $\lambda\in\Q^\times$. On $X=S^{17}$
+there exists a bundle $B$ slope-stable for $\sum h_i$, with
+$c_1(B)=0$, such that, writing $k(B)=\ch(B)/\rk B$ and $o_i$ for
+point classes,
+\begin{equation}\label{shape}
+ \begin{aligned}
+ k(B)&=F_0+\lambda\tau,\qquad
+ F_0\in\bigotimes_i\langle1,h_i,o_i\rangle,\quad
+ [h_1\cdots h_{17}]F_0=0,\\
+ k_2(B)_{ij}&=-b h_i h_j\qquad(i\ne j,\ b>0).
+ \end{aligned}
+\end{equation}
+Here $\det V$ is embedded by alternation and the subscript $ij$
+denotes the two degree-two factors. On any product of seventeen
+deformations over a complex local Artin algebra the following are
+equivalent.
+\begin{enumerate}
+\item The chosen $B$ lifts as a vector bundle.
+\item Its projectivization lifts as a projective bundle.
+\item All seventeen periods coincide in the germ
+$\mathcal B=\PP(W_i)\cap\mathcal D(T)$.
+\end{enumerate}
+The image in the product of deformation bases is thus a diagonal
+three-dimensional ball germ. One relative stable bundle on a pointed
+étale neighborhood in an algebraic three-parameter family induces
+compatible lifts on this image. The filtration conditions on all
+Chern characters alone give the diagonal $\mathcal D(T)$ of
+dimension fourteen.
+\end{theorem}
+
+We first describe the surface and a relative correspondence with
+two curves. We then construct $B$ as a finite direct image. The
+ramification of the covers controls its deformations, allowing us
+to read more of the period from the object than from its
+characteristic classes. Proposition~\ref{detfam} computes the inverse
+image of the ball in a larger determinantal family.
+
+\section{The period ball and its center}
+
+All nonempty principal minors of $F_*$ are nonzero. We stay in this
+open set, so the branch divisor is smooth by differentiating on each
+coordinate stratum and avoids the vertex. Its class is four times
+the negative section plus eight fibers, hence $-2K_{\mathbb F_2}$.
+The double cover formula gives a K3 surface. On $S$ the six indicated
+classes have Gram matrix
+\[
+ \begin{pmatrix}
+ 0&1&1&1&0&0\\1&-2&0&0&1&1\\1&0&-2&0&0&0\\
+ 1&0&0&-2&1&1\\0&1&0&1&-2&0\\0&1&0&1&0&-2
+ \end{pmatrix}.
+\]
+Indeed the sections are disjoint, and each selected component meets
+$O,Q$ once and misses $P$. The determinant is $-32$, and $h$ of
+square eight is the pullback of the negative section plus three
+fibers, an ample class. In particular $V=\Q h\perp T$ has rank
+seventeen.
+
+\begin{proposition}\label{ball}
+The space $W\subset T$ has signature $(2,6)$ and $W_i,W_{-i}$
+are dual totally isotropic four-spaces. Fixing the three pure
+square coefficients of $F$ in \eqref{model} at their central values gives an
+algebraic family whose period map is an isomorphism of analytic
+germs onto $\mathcal B$, and of the corresponding completions.
+\end{proposition}
+\begin{proof}
+The form $dY\wedge dU/\rho$ on $s=1$ has eigenvalues $i,-1$ for
+$g,j$. The fixed loci of $\epsilon,j,\epsilon j$ have Euler numbers
+$0,0,8$. They consist respectively of the two elliptic fibers at
+$Y=0,s=0$, the two sections at infinity together with a genus three
+double cover at $U=0$, and four points on each special fiber.
+The second chart uses $U/Y^2,\rho/Y^4$. Lefschetz gives traces
+$-2,-2,6$ on $H^2$, so $\Tr(e)=8$. The other summands are divisor
+classes by the $(1,1)$ theorem. The first four generators of $M$
+are fixed by $\epsilon$ and the last two by $j$, whence $eM=0$.
+The signature follows from the Hodge index theorem. On $W$ the
+square of $g^*$ is $-1$, giving the eigenspace assertion.
+
+By equivariant local Torelli \cite[Chaps.~6--7]{Huy}, extension
+of the two automorphisms to a marked deformation is equivalent to
+preservation of the period line. Over a local Artin algebra their
+finite-order eigenvalues on that line equal the residual values.
+The resulting positive lines of Hermitian signature $(1,3)$ give
+the ball. For background on order four actions see \cite{AS}.
+
+Let $f=F_*(s^4,Y^4,U^2)$. The kernel of the infinitesimal branch
+variation is
+\begin{equation}\label{jac}
+ J_f=\langle sf_s,Yf_s,sf_Y,Yf_Y,s^2f_U,sYf_U,Y^2f_U,Uf_U\rangle.
+\end{equation}
+Indeed a marked isomorphism identifies the deck involutions since
+$H^0(T_S)=0$. It descends to the ruling, whose negative section
+is rigid and whose fiber system is preserved. The coordinate
+changes are linear on $(s,Y)$ and affine on $U$ with a quadratic
+translation. Euler's formula includes rescaling the equation.
+Conversely all these changes give isomorphisms. Keeping only
+monomials even in $U$ with $Y$-exponent divisible by four leaves
+$sf_s,Yf_Y,Uf_U$. Their coefficients in $s^8,Y^8,U^4$ give an
+invertible diagonal matrix. Thus the three mixed coefficients are
+independent directions and the inverse function theorem applies.
+\end{proof}
+
+\subsection{The transcendental space}
+
+\begin{proposition}\label{rank}
+At the center $\rho(S)=14$, $T(S)_{\Q}=W$ and
+$\End_{\Hdg}(W)=\Q[g^*]\simeq\Q(i)$.
+\end{proposition}
+\begin{proof}
+We give the finite data for the two Frobenius calculations. Choose
+places of $\Q(\beta,i)$ by the first three columns below. The last
+column lists the principal minors in sizes one, two, three, scaling
+the three of size one by $4,2,4$, respectively.
+\[
+ \begin{array}{c|rr|l}
+ p&\beta&i_p&\text{minors}\\\hline
+ 109&69&33&21,99,9,-8,6,62,27\\
+ 113&21&98&99,64,9,-8,102,88,41
+ \end{array}
+\]
+This gives good reduction. Work on the $5$-adic summand indexed
+by $i\equiv2\bmod5$ and denote the pullback of the $p$-power map
+by $\Phi$. For $q=p^n$, let $\eta$ be the quadratic character
+extended by zero, and $\chi(x)=i^k$ if $x^{(q-1)/4}=i_p^k$. Then
+\[
+ t_n=\Tr(\Phi^n\mid W_i)=
+ \sum_{x,y\in\F_q^\times}\chi(x)\eta(y)\eta(F_*(1,x,y)).
+\]
+Indeed weight the fixed point counts of $g^a j^c\Phi^n$ by
+$i^{-a}(-1)^c/8$. The boundary cancels by its stabilizers. In
+$s=1$ the coordinates $x=Y^4,y=U^2$ have respective characters
+$i^{-a},(-1)^c$, giving eight roots and $1+\eta(F_*(1,x,y))$
+choices of $\rho$. The constant term sums to zero. Here are the
+four integer sums before weighting by $i^k$. For $n=2$ use
+$\F_p[z]/(z^2-d)$ with $d=2,5$ respectively.
+\[
+ \begin{array}{cc|rrrr|r}
+ p&n&0&1&2&3&t_n\\\hline
+ 109&1&107&-14&101&6&6-20i\\
+ 109&2&16032&1268&7676&-1108&8356+2376i\\
+ 113&1&108&60&116&-60&-8+120i\\
+ 113&2&16564&11696&8752&-11696&7812+23392i
+ \end{array}
+\]
+Put $m=(t_1^2-t_2)/2$, respectively $-4360-1308i$ and
+$-11074-12656i$. The pairing identifies the opposite roots with
+$p^2/\alpha$ and the opposite traces with the conjugates. Thus
+\[
+ P_p(z)=\det(z-\Phi\mid W_i)
+ =z^4-t_1z^3+mz^2-p^2(m/\bar m)\bar t_1z+p^4m/\bar m.
+\]
+The following reductions give the factorization types.
+\[
+ \begin{array}{c|c|l}
+ p&(\ell,i\bmod\ell)&P_p\bmod\ell\\\hline
+ 109&(5,2)&(z-2)(z^3+z^2+z-2)\\
+ 109&(13,5)&z^4+3z^3-6z^2+3z-5\\
+ 113&(5,2)&z^4-2z^3-z^2+z-2\\
+ 113&(17,4)&(z+2)(z^3+2z^2+8z+3)
+ \end{array}
+\]
+The cubics have no roots. In the two quartic rows the remainders
+of $z^{\ell^2}$ are $8+10z+4z^2+2z^3$ and $2+4z+4z^2+2z^3$,
+respectively, each coprime to the quartic after subtraction of $z$.
+Both polynomials are irreducible over $\Q(i)$. No root is $p$
+times a root of unity, since that would make $t_1/p$ a Gaussian
+integer. Divisors are fixed after a finite extension upon Tate
+twisting \cite[Prop.~2.2 and Cor.~2.3]{vL}. One can represent
+complex divisor classes over $\overline\Q$ in the same Hilbert
+scheme components. Thus already at $109$ there are no divisors
+in $W$, proving the first two assertions.
+
+The squarefree reductions supply a three-cycle and a four-cycle,
+so each splitting group over $\Q(i)$ is $S_4$. Equality of two
+$r$th powers of distinct roots would force all such powers to
+coincide by primitivity. All root ratios would be roots of unity,
+hence fixed by the commutator subgroup. A three-cycle fixes one
+root and cannot then fix all ratios. Thus every positive power of
+$\Phi$ has the same centralizer on $W_i$.
+
+The transcendental Hodge structure is simple by the $(1,1)$ theorem
+and orthogonal complementation. Its endomorphism algebra $L$ acts
+faithfully on the holomorphic line, hence is a field containing
+$\Q(i)$. It is spanned over $\Q$ by Hodge isometries. Indeed for a
+skew-adjoint $u$ the Cayley transforms $(1+tu)(1-tu)^{-1}$ span
+$u$ by differentiation against rational linear functionals. For a
+self-adjoint element first multiply by $g^*$ and then undo that
+isometry. Extend each isometry by the identity on divisors and
+use Buskin's theorem \cite[Thm.~1.1]{Bus}. The resulting algebraic
+correspondences can again be taken over $\overline\Q$ by the
+Hilbert scheme argument. Their realizations commute with powers
+of Frobenius at both places. Accordingly $L\otimes_{\Q(i)}\Q_5$
+embeds unitally into both centralizers $\Q_5[z]/P_p$, since $W$
+is free over $L$. At $113$ this is an unramified quartic field,
+and at $109$ it has a $\Q_5$ factor. Hence the algebra is a field
+embedding into $\Q_5$ over $\Q_5$. This proves the claim.
+\end{proof}
+
+\section{Divisors and a genus five correspondence}
+
+Work on a connected pointed étale neighborhood in the family of
+Proposition~\ref{ball}, shrinking it when necessary. All
+correspondences act on rational cohomology. Put $U_9=V\cap W^\perp$
+at the center, so $V=W\perp U_9$. We need a relative divisor basis
+of $U_9$ and a relative realization of the entire summand $W$.
+
+The spaces fixed by $\epsilon,j$ each have rank ten and together
+span $W^\perp$. The map $(s,Y,U,\rho)\mapsto(s^2,Y^2,U,\rho)$
+has degree two onto the del Pezzo double plane
+$\rho^2=F(x_0^2,x_1^2,x_2^2)$. The pullbacks of seven disjoint
+exceptional curves and the anticanonical class, together with
+$O,P$ contracted by the map, span the first space. Indeed the
+first eight have twice the intersection form on the plane cover
+and the last two form an orthogonal pair of square $-2$.
+The exceptional curves extend étale locally by their normal bundles
+$\cO(-1)$. Write $F=aX_2^2+bX_2+c$ with binary coefficients.
+The discriminant $b^2-4ac$ has eight distinct zeros after substitution
+$(s^4,Y^4)$ by the principal minors. The components avoiding $O$
+in the eight fibers $\rho=\pm\sqrt a(U^2+b/(2a))$ are disjoint
+$(-2)$-curves orthogonal to $O,F_b$. With these last two classes
+they span the second fixed space. They extend on choosing the roots.
+Take integral combinations giving a rational basis $D_1,\ldots,D_9$
+of $U_9$. The class $h$ extends as well.
+
+\begin{proposition}\label{corr}
+There is a relative genus five curve $C$ with an order four
+automorphism $\sigma$ and a fixed elliptic curve
+\[
+ E:\ w^2=-(1+t^4),\qquad \iota(t,w)=(it,w),
+\]
+with a relative algebraic correspondence
+$\phi=\phi e:H^2(S_F)\to H^1(C)\otimes H^1(E)$ satisfying
+\[
+ \begin{aligned}
+ \phi g^*&=(1\otimes\iota^*)\phi,\qquad
+ (\phi x,\phi y)=4(x,y)\quad(x,y\in W),\\
+ \phi W&=\left(H^1(C)^{(\sigma^*)^2=-1}\otimes H^1(E)\right)
+                         ^{\sigma^*\otimes\iota^*=1}.
+ \end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Choose a ruling of the smooth quadric $\rho^2=F(X)$, after
+étale localization. The projected lines have equations
+$\sum a_i X_i=0$ with $a_i$ quadratic in the ruling parameter,
+by taking minors in Segre coordinates. The projection center is
+off the quadric. Each $a_i$ has two distinct zeros, one for each
+lift of the corresponding coordinate vertex. A shared root would
+give a line over a coordinate edge, contrary to a nonzero principal
+minor. Adjoin
+$b_1^4=a_1/a_0,\ b_2^2=a_2/a_0$ on the parameter line and take the
+smooth completion $C'$. The simple roots of $a_1,a_2$ give
+independent inertia of orders four and two. The remaining two
+indices at $a_0$ are four. This degree eight cover has genus nine
+by Hurwitz. The construction is relatively smooth since the branch
+sections are disjoint and locally the covering parameters are
+roots of orders two or four.
+
+The rational map $C'\times E\dashrightarrow S_F$ given in $s=1$
+by $Y=t/b_1,\ U=w/b_2$ uses the unique $\rho$ on the chosen line.
+The line equation is $1+t^4+w^2=0$. The inverse at a general point
+uses its unique ruling line and eight choices of radicals. Write
+$u:b_1\mapsto ib_1$ and $v:b_2\mapsto-b_2$. The map intertwines
+$1\times\iota$ with $g$, and is invariant under $u\times\iota$
+and $v$ times the hyperelliptic involution of $E$.
+
+At the center resolve the map by point blowups. Pullback of $W$
+pairs trivially with exceptional classes and the single-factor
+divisors, by Proposition~\ref{rank} and pushforward. Thus graph
+pullback composed with $e$ and projected to the two first
+cohomologies gives $\phi'$ multiplying the pairing by eight.
+It is invariant under $u^2v$ on the first factor. Put
+$\pi:C'\to C=C'/\langle u^2v\rangle$ and let $\sigma$ be induced
+by $u$. The model $z^4=a_0a_1a_2^2$, $z=a_0b_1b_2$, gives genus
+five, with $C/\sigma^2$ of genus one. Thus the negative part for
+$\sigma^2$ has dimension eight, with equal fourth-root multiplicities.
+Set $\phi=(\pi_*\otimes1)\phi'/2$. Its pullback is $\phi'$, so the
+multiplier is four. The indicated invariant target has dimension
+eight, proving equality.
+
+Use the relative graph closure, graphs of the finite group and
+the degree-one projectors of the curves, obtained by subtracting
+the coordinate fibers from the diagonal. On the open set away from
+the six branch parameters and infinity on $E$ the graph is a
+morphism graph. Any difference upon fiber restriction is supported
+over finitely many points in a curve factor and vanishes under the
+two projectors. Flatness of the cohomology classes transports the
+identities throughout the family.
+\end{proof}
+
+At the center the connected Prym of $C\to C/\sigma^2$ has dimension
+four and rational endomorphism field $\Q(i)$. Indeed put
+$A_C=H^1(C)^{(\sigma^*)^2=-1}$, and let $e_+,e_-$ span the
+holomorphic and antiholomorphic lines of $E$, normalized by
+$\psi_E(e_+,e_-)=1$ for the cup pairing. Then
+$W_i\simeq (A_C)_{-i}\otimes e_+$ and
+$W_{-i}\simeq (A_C)_i\otimes e_-$. The holomorphic multiplicities
+on $A_C$ are one and three. Cancellation of the two conjugate
+one-dimensional factors identifies the commuting Hodge endomorphisms
+with $\End_{\Q(i),\Hdg}(W)=\Q(i)$. For a nonzero anticommuting
+part $b$, the polarized adjoint product $b^\dagger b$ is a
+nonzero commuting endomorphism, hence invertible. This would
+interchange the unequal holomorphic multiplicities. The assertion
+follows by the Hodge description of homomorphisms of abelian
+varieties.
+
+\section{Realizing the pairings by finite covers}
+
+Let $S_L$ be the relative K3 surface over a smooth affine neighborhood
+$L$ as above, and $C_a$ smooth relative curves with sections. On
+$X'=S_L\times_L\prod_{a=1}^d C_a$ use $H=h+\sum o_a$, where $o_a$
+are relative point divisors. Given relative cycles with fiber classes
+\begin{equation}\label{mixed}
+ \xi=\sum_{a<b}\xi_{ab}\prod_{c\ne a,b}o_c,\qquad
+ \xi_{ab}\in H^2(S_F)\otimes H^1(C_a)\otimes H^1(C_b),
+\end{equation}
+clear denominators by a single positive integer.
+
+\begin{lemma}\label{cover}
+For $d\ge2$, all sufficiently large ranks $r$, and then all
+sufficiently large $m$, there is a relative smooth surface
+$Y\subset X'$ finite flat over $S_L$. Its class and degree are
+\[
+ [Y]=\binom rd m^d H^d+(-1)^{d-1}(d-1)!\xi,\qquad
+ D=\binom rd m^d d!.
+\]
+On the central fiber the map $p:Y\to S$ may be chosen with
+symmetric monodromy, smooth ramification curve $R$, and smooth
+residual surface $Z=\overline{(Y\times_S Y)\setminus\Delta}$.
+Restriction identifies $\Pic^0(X'_o)$ with $\Pic^0(Y_o)$.
+Any prescribed finite list of projections to five curve factors
+may be required to be embeddings. For odd $d$ and even $m$ the
+relative canonical bundle of $Y$ has a square root after pointed
+étale localization.
+\end{lemma}
+\begin{proof}
+Use the signed sum of structure sheaves of the cycle to define
+$\alpha\in K_0(X')$. By the leading term formula for a supported
+class \cite[Chap.~18]{Ful}, $\ch_j(\alpha)=0$ for $j<d$ and
+$\ch_d(\alpha)=\xi$. Its determinant is trivial off codimension
+two and hence everywhere. Write $\alpha=[P]-[Q]$ using vector
+bundles of the same rank on the regular total space. With $n=d+2$,
+choose $n+1$ sections of $H^u$ for large $u$ without common zero
+on the central fiber and extend them, shrinking by properness.
+With $z=[H^{-u}]$, Koszul gives $(1-z)^{n+1}=0$, so
+\[
+ \alpha=[P]+\sum_{a=1}^{n+1}(-1)^a\binom{n+1}a[Q\otimes H^{-ua}].
+\]
+The direct sum of the negative terms has globally generated dual.
+Embed it as a subbundle of $\cO^r$ and add the quotient to the
+positive terms. This gives a relative bundle $\cE$ of class
+$r+\alpha$ for every sufficiently large $r$.
+
+Take the rank drop of a general map on the central fiber
+$\cO^{r-d+1}\to\cE(mH)$. Sections surject on all subschemes of
+any fixed bounded length for $m$ large by relative Serre vanishing
+on the respective Hilbert schemes. We use independent second jets
+at two points and values at up to four points. Rank drop one has
+codimension $d$, and rank drop two has codimension $2(d+1)>d+2$.
+After eliminating a nonsingular minor we have $d$ equations with
+freely variable jets. Thus the surface is smooth, and the kernel
+line identifies it with a regular zero scheme of
+$\cE(mH)\boxtimes\cO(1)$ on $X'_o\times\PP^{r-d}$. Integrating
+the top Chern class gives $c_d(\cE(mH))$, as displayed.
+Three distinct points in a fiber of the ambient projection to $S$
+vary in dimension $2+3d$ and impose $3d$ conditions. A curve in a
+fiber would give at least three dimensions of triples. Thus $p$
+is finite and flat by smoothness and equality of dimensions.
+
+Twist the Koszul resolution of the kernel-line model by any
+degree-zero line bundle from the ambient product. Its term in
+degree $-a<0$ contains
+$\bigwedge^a\cE^\vee(-amH)\boxtimes\cO(-a)$, where the twist on
+the left is applied after taking the exterior power. By uniform
+Serre duality over the Picard variety its cohomology can occur
+only in degree $r+2$, hence in total degree at least two.
+Restriction is an isomorphism in degrees zero and one. This proves
+connectedness and the Picard assertion by tangent spaces and
+triviality of the kernel.
+
+The vertical Jacobian has corank at most one since larger corank
+costs four more conditions. In corank one write the map locally
+as $(x,u)\mapsto(x,f(x,u))$. The equations
+$f_u=f_{xu}=f_{uu}=0$ cost three conditions, so $R$ is smooth,
+and failure of simple ramification occurs only at finitely many
+points. Two distinct ramification points with equal image impose
+$2d+2$ conditions in dimension $2d+2$. General branch meridians
+are therefore transpositions. Since $S$ is simply connected,
+these normally generate monodromy, which is transitive and hence
+symmetric. Off the diagonal independence at two points gives
+smoothness of $Z$. At the diagonal its equation is
+$(f(x,v)-f(x,u))/(v-u)=0$ with restriction $f_u$, giving
+transversality along $R$. The group is transitive on ordered
+distinct sheets, so $Z$ is irreducible.
+Coincidence in five prescribed coordinates leaves $2d-1$
+parameters and imposes $2d$ conditions. A tangent direction in
+the projection kernel has $2d-2$ parameters including the point
+and likewise imposes $2d$ conditions. This gives the embeddings.
+
+Now extend the selected sections by base change and shrink for
+smoothness and finiteness. The same kernel-line construction and
+adjunction give
+\[
+ K_{Y/L}=\left((K_{X'/L}\otimes H^{rm})\boxtimes
+                     \cO_{\PP^{r-d}}(d-1)\right)|_Y .
+\]
+The relative K3 canonical line is locally trivial from the base.
+Choose relative theta characteristics on the curves by étale
+local division by two in their Jacobians. The parity assumptions
+give the required square root.
+\end{proof}
+
+Write $q_a:Y\to C_a$ for the projections on a fiber. For
+$x\in H^2(S)$ and two first cohomology classes the formula reads
+\begin{equation}\label{cup}
+ \int_Y p^*x\,q_a^*u\,q_b^*v=
+ \begin{cases}
+ D(x,h)\psi_a(u,v)&a=b,\\
+ (-1)^{d-1}(d-1)!\int \xi_{ab}\,x\,u\,v&a<b .
+ \end{cases}
+\end{equation}
+Here $\psi_a$ is the curve cup pairing and the integral in the
+second line is over the indicated three factors. Four first
+cohomology classes on $Y$ pair only via the $H^d$ term, which
+requires two distinct curve factors each used twice.
+
+\section{An alternating component in one stable bundle}
+
+\subsection{The cyclic contraction}
+Write $\phi(x)=u_+(x_+)\otimes e_++u_-(x_-)\otimes e_-$ on
+$W_{\C}$. By Proposition~\ref{corr} both maps are injective and
+\begin{equation}\label{symp}
+ \psi_C(u_+(x_+),u_-(y_-))=-4(x_+,y_-).
+\end{equation}
+The minus sign comes from interchanging degree-one factors.
+On a cycle of seventeen positions $s$ choose four consecutive
+pairs of positions with curve factors $(E,C),(C,E)$ and
+correspondence $\phi$ in the indicated order. Join the two $C$
+factors in each pair with the mixed part of the diagonal. At the
+other nine positions use $(E,E)$ and $D_b\otimes\delta_E$ for the
+nine divisors in turn, with $\delta_E$ the mixed diagonal.
+Join each outgoing factor to the next incoming one. For the
+remaining joins on $E$ temporarily use $e_+\otimes e_-$.
+The alternating contraction is a nonzero multiple of the fourth
+exterior power of the antisymmetrization of \eqref{symp} times
+$D_1\wedge\cdots\wedge D_9$. Each temporary join is in the complex
+span of the mixed diagonal and the mixed graph of $\iota$. By
+multilinearity we may choose one of these actual divisors at
+each join with nonzero alternation. Denote the position cycles by
+$\xi_s$, the joins by $\gamma_s$, the resulting contraction by
+$F_{\rm cyc}$. Make these choices once in the relative family.
+
+\subsection{The matrices}
+Use the following signed permutations $L_a$ on eight letters, one
+row per matrix, where entry $-j$ denotes the column $-e_j$.
+\[
+ \begin{pmatrix}
+ 1&2&3&4&5&6&7&8\\2&-1&5&8&-3&7&-6&-4\\
+ 3&-5&-1&6&2&-4&8&-7\\4&-8&-6&-1&7&3&-5&2\\
+ 5&3&-2&-7&-1&8&4&-6\\6&-7&4&-3&-8&-1&2&5\\
+ 7&6&-8&5&-4&-2&-1&3\\8&4&7&-2&6&-5&-3&-1
+ \end{pmatrix}.
+\]
+Multiplication column by column gives
+$L_aL_b^t+L_bL_a^t=2\delta_{ab}I$, also for the transposed list.
+Set
+\[
+ A_a=\begin{pmatrix}0&L_a\\ L_a^t&0\end{pmatrix},\quad
+ J=A_1\cdots A_8,
+\]
+\[
+ G_a=A_a\otimes I,\quad G_{8+a}=J\otimes A_a,\quad G_{17}=J\otimes J.
+\]
+The $G_i$ are pairwise anticommuting symmetric signed permutation
+involutions of size $256$ with ordered product $I$. A product
+indexed by a nonempty proper subset has zero trace by conjugating
+by an included generator in even length and an omitted one in odd
+length. The full trace in order $\pi$ is $256\sgn(\pi)$.
+
+\subsection{Curves on each covering surface}
+For each actual K3 factor $i$ take $256$ copies of the incoming
+and outgoing curve at each position $s$. In \eqref{mixed} put
+$(G_i)_{ab}\xi_s$ between incoming copy $a$ and outgoing copy $b$,
+multiplying by point classes on unused factors. Use the same order
+for degree-one factors throughout, including their graded signs.
+Select a matched pair $C_1,E_1$ carrying $\phi$. Add an extra curve
+$C_2=C$ without joins and put $\phi g^*$ on $C_2,E_1$, with sign
+chosen so that in the order $C_j,E_1$ the two pairings in
+\eqref{cup} have the same coefficient. Finally add $256$ pairs of
+auxiliary elliptic factors, one incoming and one outgoing per pair,
+with no new terms in \eqref{mixed}. Thus $d=8704+1+512$ is odd.
+Clear all denominators together. Use Lemma~\ref{cover} with common
+$r,m$, $r-d\ge3$, $m$ even, taking the maps independently with
+the additional open conditions proved below. Denote them by
+$p_i:Y_i\to S_i$, where each $S_i$ is a copy of $S$, and let
+$J_i^2=K_{Y_i}$. Put $p=\prod p_i$, $Y=\prod Y_i$.
+
+For each ordered pair $i\ne j$ and each $s$ join outgoing copy $a$
+at $(i,s)$ to incoming copy $a$ at $(j,s+1)$ by $\gamma_s$, with
+integer multiplicity $t_s$. Denote the resulting tensor product of
+line bundles by $P(\mathbf t)$. On auxiliary factors make the
+same joins from outgoing to incoming with equal copy number by
+mixed elliptic diagonals between all ordered pairs, giving $P_a$.
+For an integer $T'>0$ put
+\[
+ P'=P(\mathbf t)\otimes P_a^{T'},\qquad
+ M'=(\boxtimes_i J_i)\otimes P',\qquad B=p_*M'.
+\]
+
+\begin{proposition}\label{chern}
+The bundle has \eqref{shape} with coefficient
+$\Lambda m^{-17d}\prod_s t_s$ for a fixed $\Lambda\in\Q^\times$
+independent of $m,T'$ and the evaluations. It is slope-stable for
+all sufficiently large $T'$ once the other choices are fixed.
+\end{proposition}
+\begin{proof}
+In Grothendieck--Riemann--Roch the degree-two part of
+$\ch(J_i)\operatorname{td}(Y_i)$ vanishes, as does that of the
+inverse Todd class of $S_i$. Each join contributes one first
+cohomology class at each end. Odd counts push to zero on a K3.
+Zero gives a scalar or point class, two give \eqref{cup}, and four
+give the two distinct pairings following that formula. In particular
+$c_1(B)=0$. The extra $C_2$ has no joins.
+
+For a fixed term, sum over all copy indices. At a two-class
+position the same-factor pairing uses the identity on copy indices,
+while a mixed pairing uses $G_i$ or $G_i^t$. Let $I$ be the set of
+positions using matrices. Make the same signed permutation $G_b$
+on every nonauxiliary copy space. The joins and same-factor
+pairings are unchanged. The four-class terms are unchanged too,
+since equality and inequality of the two indices are preserved
+and each sign occurs evenly. Conjugation changes the sign of
+$G_i$ precisely for $i\ne b$. For a nonempty proper $I$ choose
+$b\in I$ when $|I|$ is even and $b\notin I$ when it is odd. The
+sum vanishes.
+
+For empty $I$ this leaves only $1,h_i,o_i$. A term using only
+$h_i$ at all seventeen factors would require each vertex of a
+two-regular graph to have both edges incoming or both outgoing.
+All cycles would then be even. For two vertices, each contribution to the coefficient
+is a positive multiple of $\int\gamma_s^2<0$ or of the analogous
+auxiliary square. It is strictly negative and independent of the
+pair.
+
+For full $I$ each vertex has one incoming and one outgoing join.
+The role advances by one modulo seventeen, hence the graph is a
+single cycle. Its placements are bijections $\pi$ from the roles
+to the actual factors. The index sum gives
+$256\sgn(\pi)$, with no other permutation sign since whole surface
+factors and joins have even degree. The exponential factorial
+cancels the number of orders of the distinct edges. Thus we obtain
+the nonzero alternation of $F_{\rm cyc}$ times $256$, the common
+product of mixed coefficients and $\prod_s t_s/D^{17}$. This gives
+the stated dependence.
+
+For stability pass to the product $q:Z'\to X$ of normalized Galois
+closures with sheets $u_l:Z'\to Y$. Put $A'=q^*\sum h_i$.
+Two different sheets on one factor have disjoint pullback images
+of $H^1$. Indeed on the residual surface with projections $a,b$
+one has $a_*b^*=p_i^*p_{i*}-1=-1$ on $H^1$, and
+$a_*a^*=b_*b^*=D-1$. Equality of two pullbacks forces both classes
+to vanish as $D>2$. The Galois closure dominates this surface.
+Thus $D_l=u_l^*c_1(P_a)$ are pairwise distinct, using an auxiliary
+join incident to a changed factor.
+
+For a saturated destabilizing subsheaf $F'$ of proper positive
+rank, every nonzero maximal minor of its evaluation on sheets
+gives an effective divisor of class
+\[
+ B_I-q^*c_1(F')+T'D_I,\qquad D_I=\sum_{l\in I}D_l,
+\]
+where $B_I$ is the fixed sum of the remaining line classes.
+The determinant extends across codimension two by normality.
+The intersection of the fixed part minus $q^*c_1(F')$ with
+$(A')^{33}$ is bounded above by the slope inequality. The mixed
+class $D_I$ pairs trivially with $(A')^{33}$ and with a single-factor
+class times $(A')^{32}$. If nonzero, $D_I^2(A')^{32}<0$. Indeed
+on resolutions of the individual factors the forms
+$\int i\alpha\bar\alpha A'_j$ on holomorphic one-forms are positive
+by positivity on a dense open set. In orthonormal bases the mixed
+square on each pair is a negative multiple of the sum of squared
+coefficients, and different pairs are orthogonal.
+Intersect the divisor with $A'+\varepsilon D_I$ ample and
+$(A')^{32}$. The bounded fixed mixed terms and the negative
+linear term force $D_I=0$ for large $T'$, uniformly over the
+finitely many minors. Two nonzero minors differing by one sheet
+are now impossible. Row reduction shows that if several minors
+survive, two differ by one column. A unique surviving subset
+would be invariant under a transitive Galois action. This proves
+stability.
+\end{proof}
+
+Choose $m$ large and even so $(\lambda/\Lambda)m^d$ is integral,
+then $t_1=(\lambda/\Lambda)m^d$ and $t_s=m^d$ otherwise. Only $T'$
+will subsequently increase.
+
+\section{Low cohomology of the endomorphism bundle}
+
+Write $Z_i$ for the residual surface of $p_i$, $a_i,b_i$ for its
+projections, $R_i=Z_i\cap\Delta_i$ for the ramification curve and
+$N_i=\operatorname{coker}(dp_i)$ for the line bundle on $R_i$.
+Put
+\[
+ W_I'=\prod_{i\in I}Z_i\times\prod_{j\notin I}Y_j,\quad
+ a,b:W_I'\to Y,\quad q=pa=pb .
+\]
+Use identical projections outside $I$. Finite duality gives
+$\End B$ by pushing $a^*((M')^\vee K_Y)\otimes b^*M'$ from
+$Y\times_X Y$. On each factor the difference quotient in
+Lemma~\ref{cover} yields
+\[
+ 0\longrightarrow\cO_{\Delta_i}(-R_i)\longrightarrow
+ \cO_{Y_i\times_{S_i}Y_i}\longrightarrow\cO_{Z_i}\longrightarrow0.
+\]
+The left term is the annihilator of the diagonal ideal.
+Taking products, using $K_{Y_i}=\cO(R_i)$ and pushing forward gives
+a filtration $\mathcal F_k$ with $\mathcal F_0=p_*\cO_Y$ and
+\begin{equation}\label{gr}
+ \mathcal F_k/\mathcal F_{k-1}=\bigoplus_{|I|=k}q_*Q_I,\qquad
+ Q_I=\frac{b^*P'}{a^*P'}\otimes
+              \bigotimes_{i\in I}(a_i^*J_i\otimes b_i^*J_i).
+\end{equation}
+Quotients of line bundles denote tensor products with the dual.
+In particular $\mathcal F_1$ is the sum of the subbundles preserving
+multiplication on all but one factor. Set $\mathcal G_i=q_*Q_{\{i\}}$.
+
+\begin{lemma}\label{vanish}
+The central evaluations in Lemma~\ref{cover} can be chosen so that
+for sufficiently large $T'$ the following hold.
+\begin{enumerate}
+\item If $|I|\ge2$, $H^0(Q_I)=H^1(Q_I)=0$.
+\item For $\pi_i:X\to S_i$,
+$R^0\pi_{i*}\mathcal G_i=0$ and
+$R^1\pi_{i*}\mathcal G_i=(p_i|_{R_i})_*N_i$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+First suppose a factor $Y_j$ remains unchanged and project it out.
+On it the quotient of joins comes from a family of degree-zero
+line bundles on the product of the curves, up to a line from the
+remaining base. In five auxiliary incoming coordinates its
+Picard parameter is
+\begin{equation}\label{pic}
+ T'\sum_{i\in I}\delta_i,\qquad
+ \delta_i=z_i b_i-z_i a_i:Z_i\to E^5 ,
+\end{equation}
+where $z_i$ projects to the five matching outgoing coordinates.
+These are embeddings by Lemma~\ref{cover}. Moreover each $\delta_i$
+has finite fibers away from zero. Indeed two disjoint ordered
+pairs, each over one base point, have $4+4d$ parameters. Equal
+differences impose five conditions, and the four evaluations
+impose $4d$ more independently. A positive dimensional nonzero
+fiber would contain two disjoint pairs since both projections
+are finite. The zero fiber is $R_i$ with reduced ideal, because
+$db_i-da_i$ identifies $N_{R_i/Z_i}$ with the kernel of $dp_i$
+on $R_i$, and $dz_i$ is injective there.
+
+For one changed factor the only divisorial zero of \eqref{pic}
+is $R_i$, with first order vanishing. For two or more, the zero
+locus has codimension at least two. Fix all but the last changed
+point. Each required nonzero difference has finite fiber, and
+a zero difference costs one condition there and at least one
+on the preceding sum. Multiplication by $T'$ has finite kernel.
+
+Use the relative Koszul resolution from Lemma~\ref{cover} along
+$Y_j$. Uniformly in the Picard parameter all negative terms
+have total direct-image degree at least two. Thus the zeroth and
+first direct images are given by the zero term. Its complex is
+generically acyclic by a nontrivial elliptic factor. It has a local
+nonnegative free representative $A^0\to A^1\to\cdots$ with
+injective first arrow as sheaves. The first cohomology is torsion
+in its cokernel, which has projective dimension at most one.
+By depth on the smooth base there are no associated primes of
+codimension two or more in this torsion. Where the degree-zero
+line is nontrivial the first arrow is fiberwise injective, so
+the torsion vanishes. On the generic point of $R_i$ a single
+elliptic factor has complex $\cO\xrightarrow{f}\cO$ with $f$ a
+local equation of the divisor. Indeed the first variation of the
+constant section is the Picard tangent class. Multiplication by
+$f$ is null-homotopic on this complex. It follows by the same
+depth argument that the whole first direct image is killed by
+the divisor ideal.
+
+For a single change write $H$ for the pullback of $R_i$ on $W_{\{i\}}'$.
+The boundary for $Q\to Q(H)$, $Q=Q_{\{i\}}$, now identifies the
+first direct image with the zeroth direct image of $Q(H)|_H$.
+The two join pullbacks coincide there, leaving
+\[
+ K_{Y_i}|_{R_i}\otimes N_{R_i/Z_i}\simeq N_i
+\]
+by the simple pole of the inverse differential. Projecting out
+the remaining connected factors gives the second assertion.
+The case of at least two changes with an unchanged factor follows
+as well.
+
+It remains to handle all factors changed. We give the jet argument
+because in this case there is no common curve product to project
+out. Fix six of the surfaces $Z_i$. On their product consider
+$\Theta=b^*\Theta_a-a^*\Theta_a$ for the curvature of $P_a$ obtained
+from invariant mixed forms on elliptic products. Its diagonal
+blocks are zero. We can arrange that at every point some two by
+two off-diagonal block is invertible, giving at least two positive
+and two negative eigenvalues.
+
+Indeed for each of the at most twelve distinct points on the
+covering surfaces let $U_\xi,V_\xi:T_\xi Y_i\to\C^{256}$ be the
+outgoing and incoming auxiliary differentials. With abstract
+tangent frames, base differentials and ramification tangents fixed,
+these arrays vary independently on open sets in the jet incidence
+space. To see this, describe the tangent plane by a full column
+rank matrix with fixed base rows. The remaining rows vary subject
+to the open rank condition. Choose a surjective equation differential
+with this kernel and prescribe the second derivative along the
+vertical kernel independently. This keeps the projected second
+jet fixed, hence also $da_i,db_i$ in the chosen frames.
+At distinct points use the simultaneous jet surjections. At a
+diagonal point the tangent of $Z_i$ splits into the tangent of
+$R_i$ and the anti-invariant vertical direction. Both projections
+are nonzero on each line by the difference quotient equation.
+Everywhere their joint differential is injective and each
+projection has rank at least one.
+
+The juxtaposed $U_\xi$ have at most $24$ columns. Rank failure has
+complex codimension at least $256-24+1$. Once they have full column
+rank, all $U_\xi^*V_\eta$ can be independently specified, with
+$*$ denoting conjugate transpose. For each unordered pair vary
+only the block from the smaller to the larger index. When at
+least one point is off the diagonal the variation is
+\[
+ (db_i)^*B\,db_j-(da_i)^*A\,da_j
+\]
+with $A,B$ independent. A sum of two rank-one terms can be
+invertible since on each side the two nonzero cotangent images
+span. When both points are diagonal the same matrix occurs in
+both terms. In invariant and anti-invariant frames the two
+cross entries are nonzero linear functionals of that matrix and
+can be simultaneously nonzero. Thus each determinant, even after
+a fixed translation, is a nonzero polynomial in its own complex
+variables. Fifteen failures cost at least thirty real conditions,
+whereas the six surfaces have real dimension twenty-four together.
+In real analytic jet charts stratified by ranks and diagonal
+incidences the parameters map submersively to these free data.
+The bad strata therefore have measure-zero projection to the
+evaluation parameters. Compactness of the product gives openness
+in the usual topology. This argument uses conjugate transposes only
+on the fixed arrays. The open choice can also be made over
+$\overline\Q$ by density.
+
+For clarity, on a sixfold product of surfaces of dimension twelve
+in total, the second largest eigenvalue of $-\Theta$ has a
+uniform positive lower bound. Change the background Hermitian
+metric by the matrix exponential multiplying each eigendirection
+of eigenvalue $x$ by $e^{-Ax}$. The new eigenvalues are $xe^{Ax}$,
+bounded below by $-1/(Ae)$, so for large fixed $A$ every sum of
+eleven of them is uniformly positive. By Serre duality and the
+Hermitian Bochner--Kodaira--Nakano inequality
+\cite[Chap.~VII, \S1]{Dem} in bidegrees $(12,11),(12,12)$, the
+term of size $T'$ dominates the bounded fixed curvature and torsion
+terms. This gives vanishing in degrees zero and one. In projecting
+away these six surfaces the joins to fixed outside points have
+flat curvature on each fiber, and the remaining bounds are uniform
+by compactness. Base change and Leray finish the proof.
+\end{proof}
+
+\section{Recovering the moving covers}
+
+We spell out the passage from the cohomology computation to a
+necessary condition on a lifted bundle. The first part of
+Lemma~\ref{vanish} and \eqref{gr} give
+\begin{equation}\label{low}
+ H^1(\mathcal F_1)\simeq H^1(\End B),\qquad
+ H^2(\mathcal F_1)\hookrightarrow H^2(\End B).
+\end{equation}
+The second part gives $H^1(\mathcal G_i)\simeq H^0(R_i,N_i)$
+and $H^1(R_i,N_i)\hookrightarrow H^2(\mathcal G_i)$ since row
+zero of Leray vanishes. Let $\kappa_i$ be the boundary for
+$0\to T_{Y_i}\to p_i^*T_{S_i}\to N_i\to0$.
+The exact sequence for the first two levels of \eqref{gr} gives
+\begin{equation}\label{bdry}
+ \begin{aligned}
+ 0\longrightarrow H^1(Y,\cO_Y)&\longrightarrow H^1(\mathcal F_1)
+ \longrightarrow\bigoplus_i H^0(R_i,N_i)
+ \xrightarrow{\partial} H^2(Y,\cO_Y),\\
+ \partial v&=\left(\sum_i\kappa_i(v_i)\right)
+                              \mathbin{\lrcorner} c_1(M').
+ \end{aligned}
+\end{equation}
+To obtain the formula use the two components of the fiber product.
+Take the boundary of a polar part $v_i$ by $Q\to Q(H)$ as above,
+restrict to the intersection and then take the boundary by
+$\cO_Y\to\cO_Y(R_i)$. The contribution of
+$a_i^*J_i\otimes b_i^*J_i$ to the first step is zero by interchange
+of the two points, which negates the normal line and fixes the
+restricted coefficient. For a transition $s$ of $P'$ the quotient
+$b^*s/a^*s$ is $1+f(d_i\log s)((db_i-da_i)\partial_f)$ modulo $f^2$.
+Multiplication by the polar part and the second boundary give
+precisely the contraction displayed, with the residue sign chosen
+accordingly. The square roots of canonical bundles extend across
+infinitesimal source deformations by unique division by two on
+the infinitesimal kernel, so their obstruction contribution is zero.
+
+\begin{proposition}\label{recover}
+On a product of marked deformations of the $S_i$ over a local
+Artin algebra, a lift of $B$ can be realized as a direct image of
+a lift of $M'$ on a product of finite flat deformations of the
+maps $p_i$. A given realization on a preceding small quotient
+can be retained.
+\end{proposition}
+\begin{proof}
+Proceed by a small extension with kernel $K$ killed by the maximal
+ideal. All errors below take values in central-fiber sheaves
+tensored with $K$. On Stein coordinate opens on the targets the
+inverse images are Stein. Smooth sources lift locally, and one can
+lift the target coordinate functions. Finiteness and flatness follow
+by the unchanged topology and lifting local module bases through
+the nilpotent thickening. After identifying target coordinates on
+overlaps, differences of map lifts lie in $p_i^*T_{S_i}$ modulo
+$dp_i(T_{Y_i})$, hence define $w_i\in H^1(R_i,N_i)\otimes K$.
+When a difference vanishes the identifying isomorphism is unique
+since $dp_i$ is injective as a sheaf map.
+
+On products of sufficiently small opens use free rank-one modules
+over the lifted product algebras. Lift the previous algebra
+identifications to unital module isomorphisms $g_i$ and the line
+transitions to units $s$. For transitions $m_s\bigotimes_i g_i$,
+where $m_s$ denotes multiplication, the triple-overlap error gives
+a class $c\in H^2(\mathcal F_1)\otimes K$. Indeed
+$g_i m_x g_i^{-1}-m_{g_ix}$ already has coefficients in $K$, so
+each product contains at most one such error, and changes of the
+units give multiplication operators. The same expansion gives
+independence modulo coboundaries. A true vector bundle lift kills
+the image in $H^2(\End B)$, hence $c=0$ by \eqref{low}.
+
+We identify its projection to $H^2(\mathcal G_i)$ with the Leray
+image of $w_i$. Use horizontal opens on $S_i$ and vertical opens on
+the other factors. Purely vertical errors preserve multiplication
+on $i$. On an overlap square only commuting the horizontal $g_i$
+past a vertical unit survives in $\mathcal G_i$. This is the
+bidegree $(1,1)$ term, which reads the Leray class since the
+vertical zeroth direct image vanishes. At a general ramification
+point take $u^2=z$ and compare two lifts differing by
+$u^2=z+\varepsilon a$, with $\varepsilon$ a kernel direction.
+For $s=s_0+us_1$ the entry from $u$ to $1$ of the multiplication
+matrix changes by $\varepsilon a s_1$ at $z=0$. After multiplying
+by the inverse transition it becomes $\varepsilon a s_1/s_0$.
+In finite duality the coefficient-of-$u$ functional is
+$\theta=1/(2u)$ in the trace pairing. The surviving class is
+therefore
+\[
+ a\theta[\partial_u\log s].
+\]
+This is the same polar part as in \eqref{bdry}, since the inverse
+differential sends $a\partial_z$ to $a\theta\partial_u$. The
+derivative is detected by the five immersed auxiliary coordinates
+in \eqref{pic}. Both readings are sections of a line on the
+smooth ramification curve, so equality on the simple locus suffices.
+The target changes were incorporated before comparing the two
+relations and contribute to $a$. Thus the argument applies to
+moving targets. Injectivity gives $w_i=0$ for every $i$.
+
+Glue the adjusted covers. The line-lifting obstruction in
+$H^2(Y,\cO_Y)\otimes K$ maps to zero for the total bundle.
+By \eqref{low} and \eqref{bdry} it lies in the image of $\partial$.
+Translating the map lifts by $v_i$ changes it by $\partial v$,
+since changing local source identifications differentiates the
+logarithms of the line transitions. Choose the opposite change
+to lift the line. Finally the difference from the prescribed bundle
+lift lies in $H^1(\End B)\otimes K$. Its residues belong to
+$\ker\partial$. Moving the covers by these residues preserves
+line liftability and produces exactly that change of residues
+by the same multiplication matrix calculation. The remaining
+difference comes from $H^1(Y,\cO_Y)\otimes K$ and is removed by
+varying the line transitions. This proves the induction.
+\end{proof}
+
+\section{The image on marked deformation bases}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the flat marking over a complex local Artin algebra $A$, writing
+$\ell_i$ for each period line, so $F^1H_i^2=\ell_i^\perp$. Lifted
+Chern characters lie in the corresponding Hodge filtration by
+the compatibility of the de Rham Chern classes with the filtration
+and the flat marking. Equivalently one may use the relative Atiyah
+classes and the topological classes under the analytic de Rham
+comparison. For the filtered deformation formalism see \cite{FM}.
+
+First impose just these equations. The two-position part in
+\eqref{shape}, viewed as an operator, takes $\ell_i$ into $\ell_j$
+and has image in $Ah_j$, disjoint from $\ell_j$. Hence
+$(h,\ell_i)=0$. The full degree-two projection requires
+$\tau\in F^{17}$. Contract two copies in sixteen matching positions
+using the intersection form. By the cofactor identity the result
+is a nonzero scalar times the inverse form on $V$. It lies in
+$F^2$, so orthogonal projection to $V$ preserves the remaining
+period line. Its idempotent action reduces to one and is therefore
+one. Thus each $\ell_i$ lies in $V_A$. Contracting in fifteen
+positions gives, up to scalar, the kernel
+\[
+ (x,x')(y,y')-(x,y')(y,x')
+\]
+on the remaining $V_i\otimes V_j$. It is in $F^4$, so after
+subtracting the identity the interchange of factors preserves
+$\ell_i\otimes\ell_j$. Normalize both generators by a functional
+nonzero at the center and apply it to one factor. This proves
+$\ell_i=\ell_j$ over $A$. Conversely a common line in $T_A$ gives
+a basis of $V_A$ with one generator in $F^2$ and fifteen further
+vectors in $F^1$. Thus the determinant is in $F^{17}$, and all
+the other filtration conditions hold. The rank sixteen quadric
+gives the asserted dimension fourteen.
+
+A projective bundle lift suffices for this argument. Indeed the
+integral cohomology in degree two is torsion free and $H^1(\cO_X)=0$,
+so the central determinant is trivial. Lift projective transitions
+locally to matrices across each small extension and correct the
+determinant by the unique near-identity scalar. The triple errors
+are roots of unity reducing to one and hence trivial. This gives
+a vector bundle lift.
+
+Now recover the moving covers by Proposition~\ref{recover}. On
+each one the pairing
+\[
+ Q_x(u,v)=\int_{Y_i}p_i^*x\,u\,v
+\]
+is constant under marking. For a generator $\omega$ of the common
+period, the filtration on a surface gives
+\begin{equation}\label{test}
+ Q_\omega(F^1H^1(\mathcal Y_i/A),H^1(Y_i)\otimes A)=0 .
+\end{equation}
+The analytic Poincaré lemma applies coefficientwise in smooth
+relative coordinates and preserves cup products. Any central
+holomorphic one-form class lifts to the first filtration step.
+Indeed this step is the kernel of the map from constant degree-one
+cohomology to $H^1(\cO)$. Across a small extension an arbitrary
+lift has image coming from $H^1(Y_i,\cO)\otimes K$. Subtract a
+lift from $H^1(Y_i,\C)\otimes K$ by the central Hodge decomposition.
+
+In a matched pair for $D_b$ lift a nonzero holomorphic class of
+the first elliptic factor and test against a flat class in the
+second with nonzero central pairing. By \eqref{cup} the same-factor
+terms vanish since $(\omega,h)=0$. The only remaining term is
+$(\omega,D_b)$ times a unit. Thus all nine pairings vanish and
+$\omega\in W_A$. Next lift $e_+$ from the chosen $E_1$ and test
+against a flat class with components $v,iv$ on $C_1,C_2$ and zero
+elsewhere. Only the $E_1$ component of the lift can contribute
+after removing the same-factor terms, since the matrices are
+signed permutations. The combined correspondence is
+\[
+ \phi(\omega)+i\phi(g^*\omega)=2u_-(\omega_-)\otimes e_- .
+\]
+The pairing of the lifted component with $e_-$ is a unit. Varying
+$v$ in \eqref{test} and using \eqref{symp} gives $\omega_-=0$.
+This proves necessity with no choice of deformed curve projections.
+
+Conversely take the relative cycles of Proposition~\ref{corr} and
+the divisor basis used in the construction. Choose the relative
+$K$-class representatives first, then the fixed rank and twist
+in Lemma~\ref{cover}. Select central evaluations satisfying
+Lemma~\ref{vanish} and extend those evaluations. The line bundles
+of all joins are relative mixed diagonals or graphs using sections
+to remove the two pure components. Take the relative canonical
+square roots already constructed. Extend $M'$ by these choices
+with the fixed exponents of Proposition~\ref{chern}. The finite
+flat direct image commutes with base change. Openness of slope
+stability gives a relative stable bundle after shrinking. All
+choices can be made over $\overline\Q$ since the additional usual
+open conditions occur only in the central evaluation spaces.
+
+By Proposition~\ref{ball} the common period uniquely determines
+the map to the completed three-dimensional parameter slice.
+Pointed étale localization preserves this completion. Local Torelli
+identifies each given surface deformation with the corresponding
+pullback, compatibly with the marking. Isomorphisms restricting to
+the identity are unique since $H^0(T_S)=0$. Pulling back the one
+relative bundle gives the required lifts. Projective infinitesimal
+families admit the same construction algebraically by GAGA.
+\end{proof}
+
+The tangent dimension of the product base is $340$. The first
+obstruction map for the chosen bundle has rank $337$, of which
+eleven remain on the characteristic-class locus. Here we use
+the usual linear obstruction given by the Atiyah class paired
+with Kodaira--Spencer \cite[Cor.~3.4]{HT}.
+
+\section{An inverse image in thirteen parameters}
+
+We record an explicit pullback of the lifting locus. Use parameters
+$(a,b,h',c,d,k,u,w,l,g_0,g_1,g_2,g_3)$, $s=x+z$, $v=x-z$,
+$Y=5y$, $U=v^2$, and $J_0=\diag(1,-1)$. Define
+\[
+ \begin{aligned}
+ B_1&=\begin{pmatrix}as+by&us+wy+lv\\us+wy+lv&cs+dy\end{pmatrix},
+ \quad B_2=J_0 B_1(s,y,-v)J_0,\\
+ B_3&=\begin{pmatrix}h's+(5a+b-5h')y&(u+l+w/5)v\\
+ (u+l+w/5)v&ks+(5c+d-5k)y\end{pmatrix},\\
+ A&=xB_1,\quad D=zB_2,\quad C=(s+5y)B_3,\\
+ j_0&=g_0s^2+g_1sy+g_2y^2+g_3v^2,\\
+ M_0&=(C-A-D)/2+j_0\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ Q_0=\begin{pmatrix}A&M_0\\ M_0^t&D\end{pmatrix}.
+ \end{aligned}
+\]
+Take the common surface on all factors with branch equation
+$f=\det(2Q_0)$, even in $v$. The six classes persist. In fact
+$4\det M_0-2\Tr(\operatorname{adj}(A)D)$ gives the square root
+on $U=s^2$ and $Y=\pm s$ by the determinantal identity, with
+the same marking at infinity. Thus all thirteen parameters pass
+the characteristic-class test.
+
+Scaling the fiber coordinates simultaneously by
+$\diag(\lambda,\mu,\lambda,\mu)$ gives two trivial directions.
+Normalize $a=c=1$ by near-identity square roots. Impose
+\begin{equation}\label{normal}
+ \begin{gathered}
+ b=-d=5B,\quad h'=1+H,\quad k=1-H,\quad w=g_1=0,\\
+ (2g_0,2g_2,2g_3)=(p,25q,r).
+ \end{gathered}
+\end{equation}
+The center has $B=0$, $H^2=1/2$, $u^2=\beta$, $l=-u-u^{-1}$,
+$p=-2Hu$, $q=H/u$, $r=(l+u)^2/(2q)$. Introduce
+\[
+ \begin{aligned}
+ e_1&=B^2-2BH+2H^2+2pq+1,& e_2&=-B^2-(l+u)^2+2qr,\\
+ C_0&=-H^2(1+u^2)-2Hpu-u^2,& C_1&=(B-H)^2u^2+H^2-2Hqu,\\
+ D_0&=H^2l^2-2Hru+u^2,& D_1&=-(Bu+Hl)^2 .
+ \end{aligned}
+\]
+Put $D'=r^2-l^2$, $R=l^2+2pr+u^2+1$ and $L=D'(D_0-C_0)+D_0R$.
+
+\begin{proposition}\label{detfam}
+In normalized coordinates the lifting locus is cut out by
+\eqref{normal} and
+\[
+ e_1=e_2=C_1-C_0=D_1-D_0=L=0 .
+\]
+In the thirteen-dimensional base it is smooth of dimension four,
+with period rank two and first obstruction rank nine.
+\end{proposition}
+\begin{proof}
+First omit $L$ and call the resulting locus $Z$. Expanding the
+determinant on \eqref{normal} gives
+\[
+ \begin{aligned}
+ a_*={}&(p^2-H^2-u^2-1)s^4+e_1s^2Y^2+Rs^2U\\
+       &+(q^2-(B-H)^2)Y^4+e_2Y^2U+D'U^2,\\
+ f={}&a_*^2+4(s^2-U)(s^2-Y^2)
+ (C_0s^4+C_1s^2Y^2+D_0s^2U+D_1Y^2U).
+ \end{aligned}
+\]
+Thus $g$ extends on $Z$. The Jacobian of the first four equations
+in $(B,H,u,p)$ has determinant $-16H(1+2\beta)$, giving dimension
+five before normalization.
+
+We show that $Z$ is the extension locus of $g$. Index the rows by
+$s^{8-2k-j}Y^jU^k$ in lexicographic order on $(k,j)$. Use the eight
+columns \eqref{jac} followed by the thirteen original parameter
+derivatives of $\det(2Q_0)$ computed by cofactors. At the center
+modulo $127$ use the parameter tuple
+\[
+ (1,0,9,1,0,120,30,0,25,14,0,88,34).
+\]
+With zero-based indices the following minors have residues
+$32$ and $106$, respectively.
+\[
+ \begin{aligned}
+ R_1&=(0,1,3,4,9,10,11,16,8,2,5,6,12,13,14,15,18,17,20),\\
+ I_1&=(0,1,2,3,4,5,6,7,8,9,10,12,14,15,16,17,18,19),\\
+ R_2&=(1,3,10,11,6,7,2,5,15,14,18,17),\\
+ I_2&=(1,2,5,6,9,10,12,13,14,15,17,18).
+ \end{aligned}
+\]
+The reductions use $H=8,u=30$. The choices are conjugate since
+$\beta,\beta/2$ have nonsquare norms $1/2,1/8$ in $\Q(\sqrt{-7})$.
+The first minor gives period rank at least eleven, hence exactly
+eleven by scaling. The second uses only rows with $4\nmid j$ and
+four noninvariant coordinate columns. It gives at least eight
+conditions for the period to be fixed by $g$. The fixed germ
+contains smooth $Z$ with that codimension. Equality of tangent
+spaces gives equality of ideals by Nakayama in coordinates
+straightening $Z$.
+
+On $Z$ complete the square by $U'=U+Rs^2/(2D')$. The odd part
+of $(s^2-U)(C_0s^2+D_0U)$ is $(L/D')s^2U'$. Thus $L=0$ suffices
+for $j$ to extend. Conversely the extending involution commutes
+with $g$ and the deck involution by uniqueness and descends to
+the ruling. Its base action reduces to the identity and squares
+to one, hence is trivial. It fixes the negative section, so acts
+by $U\mapsto-U+q_2(s,Y)$, with $q_2$ a multiple of $s^2$ by
+commutation. The leading coefficient forces the equation multiplier
+to be one. In $U'$ the cubic coefficient vanishes and the quartic
+one is a unit, forcing reflection about zero. The linear coefficient
+therefore gives $L=0$ over every Artin base.
+
+At the same residue point $(B,H,u,l,p,q,r)=(0,8,30,25,28,68,68)$
+the five equations in the stated order have Jacobian in
+$(B,H,u,l,p)$
+\[
+ \begin{pmatrix}
+ 111&32&0&0&9\\0&0&17&17&0\\78&16&115&0&99\\
+ 65&82&12&77&0\\0&123&19&22&87
+ \end{pmatrix},\qquad \det\equiv102\pmod {127}.
+\]
+This gives two parameters after normalization. The period kernel
+in the ambient family consists precisely of the two scaling
+directions. Restoring them and applying Theorem~\ref{main}
+proves the assertion.
+\end{proof}
+
+The translation to $U'$ followed by near-identity coordinate
+scalings fixing the pure coefficients gives an algebraic pullback
+after pointed étale localization. Along a formal arc of finite
+contact order $e$ with this locus, $B$ lifts modulo $t^e$ and
+first fails to lift modulo $t^{e+1}$.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AS} M. Artebani and A. Sarti, \emph{Symmetries of order four on K3 surfaces}, \arxiv{1102.4436}.
+\bibitem{Bus} N. Buskin, \emph{Every rational Hodge isometry between two K3 surfaces is algebraic}, \arxiv{1510.02852}.
+\bibitem{Dem} J.-P. Demailly, \href{https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf}{\emph{Complex Analytic and Differential Geometry}}, Chap.~VII.
+\bibitem{FM} D. Fiorenza and M. Manetti, \arxiv{math/0605297}, \S12.
+\bibitem{Ful} W. Fulton, \emph{Intersection Theory}, 2nd ed., Springer, 1998.
+\bibitem{Huy} D. Huybrechts, \emph{Lectures on K3 Surfaces}, Cambridge Studies in Advanced Mathematics 158, Cambridge University Press, 2016.
+\bibitem{HT} D. Huybrechts and R. P. Thomas, \emph{Deformation-obstruction theory for complexes via Atiyah and Kodaira--Spencer classes}, \arxiv{0805.3527}.
+\bibitem{vL} R. van Luijk, \emph{K3 surfaces with Picard number one and infinitely many rational points}, \arxiv{math/0506416}.
+\end{thebibliography}
+\end{document}

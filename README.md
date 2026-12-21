@@ -21,12 +21,17 @@
 
 ## Arithmetic and Geometric Realization Theory
 
-[AGRT collection](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory) · Torsion images in powers of elliptic curves, minimum degrees of curves and bounded-degree realizations from partial tensor observations.
+[AGRT collection](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory) · Torsion images, recovery costs and degree bounds in powers of elliptic curves, and the lifting of stable bundles on products of K3 surfaces.
 
 | Paper | Author | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
 | [Minimum Degrees of Curves with Prescribed Torsion Image in a Cube of an Elliptic Curve](prescribed-torsion-curves/) | Kenan Jiang | [Read](prescribed-torsion-curves/main.pdf) | [Source](prescribed-torsion-curves/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/prescribed-torsion-curves) |
 | [Gluing Local Torsion Images from Partial Tensor Observations](partial-tensor-observations/) | Kenan Jiang | [Read](partial-tensor-observations/main.pdf) | [Source](partial-tensor-observations/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/partial-tensor-observations) |
+| [The Cost of Recovering Torsion Images by Integral Homomorphisms](torsion-image-queries/) | Kenan Jiang | [Read](torsion-image-queries/main.pdf) | [Source](torsion-image-queries/main.tex) | [AGRT](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/torsion-image-queries) · [ATGS](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/torsion-image-queries) |
+| [Common Realizations of Sparse Projections along Divisibility Towers](sparse-projection-towers/) | Kenan Jiang | [Read](sparse-projection-towers/main.pdf) | [Source](sparse-projection-towers/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/sparse-projection-towers) |
+| [Worst-Case Degrees of Abelian Subvarieties with Prescribed Torsion](torsion-realization-height/) | Kenan Jiang | [Read](torsion-realization-height/main.pdf) | [Source](torsion-realization-height/main.tex) | [AGRT](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/torsion-realization-height) · [ATGS](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/torsion-realization-height) |
+| [Torsion Differences on Two Genus Four Curves in Elliptic Cubes](genus-four-torsion-differences/) | Kenan Jiang | [Read](genus-four-torsion-differences/main.pdf) | [Source](genus-four-torsion-differences/main.tex) | [AGRT](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/genus-four-torsion-differences) · [ATGS](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/genus-four-torsion-differences) |
+| [A Common Period Germ for Lifting a Stable Bundle on a Product of K3 Surfaces](stable-bundle-period-germ/) | Kenan Jiang | [Read](stable-bundle-period-germ/main.pdf) | [Source](stable-bundle-period-germ/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-and-Geometric-Realization-Theory/tree/main/stable-bundle-period-germ) |
 
 ## Algebraic geometry and Hodge theory
 
@@ -39,6 +44,7 @@
 | [Geometric Support for Cyclic Covers and Effective Tate Twists](cyclic-covers-tate-twists/) | Kenan Jiang | [Read](cyclic-covers-tate-twists/main.pdf) | [Source](cyclic-covers-tate-twists/main.tex) | [GitHub](https://github.com/LabmemJiang/cyclic-covers-tate-twists) |
 | [Torsion in Abel–Jacobi Kernels of Fourfolds over the Rationals](abel-jacobi-torsion-fourfolds/) | Kenan Jiang | [Read](abel-jacobi-torsion-fourfolds/main.pdf) | [Source](abel-jacobi-torsion-fourfolds/main.tex) | [GitHub](https://github.com/LabmemJiang/abel-jacobi-torsion-fourfolds) |
 | [Geometric Support for Gaussian Exterior Cubes and Full Kuga–Satake Correspondences](gaussian-exterior-cube/) | Kenan Jiang | [Read](gaussian-exterior-cube/main.pdf) | [Source](gaussian-exterior-cube/main.tex) | [GitHub](https://github.com/LabmemJiang/gaussian-hodge-tate/tree/main/gaussian-exterior-cube) |
+| [The Generalized Hodge Conjecture for the First Six Powers of Certain K3 Surfaces of Transcendental Rank Sixteen](k3-six-powers/) | Kenan Jiang | [Read](k3-six-powers/main.pdf) | [Source](k3-six-powers/main.tex) | [GitHub](https://github.com/LabmemJiang/Arithmetic-Theory-of-Geometric-Support/tree/main/k3-six-powers) |
 | [Tate Classes at Good Reduction of Matched Gaussian Abelian Varieties](matched-tate-classes/) | Kenan Jiang | [Read](matched-tate-classes/main.pdf) | [Source](matched-tate-classes/main.tex) | [GitHub](https://github.com/LabmemJiang/gaussian-hodge-tate/tree/main/matched-tate-classes) |
 | [Explicit Fano Fivefolds over the Rationals Violating the Integral Hodge Conjecture](integral-hodge-fano-fivefolds/) | Kenan Jiang | [Read](integral-hodge-fano-fivefolds/main.pdf) | [Source](integral-hodge-fano-fivefolds/main.tex) | [GitHub](https://github.com/LabmemJiang/integral-hodge-fano-fivefolds) |
 | [Integral Hodge Classes on Flat Quadric Bundles over Surfaces](integral-hodge-quadric-bundles/) | Kenan Jiang | [Read](integral-hodge-quadric-bundles/main.pdf) | [Source](integral-hodge-quadric-bundles/main.tex) | [GitHub](https://github.com/LabmemJiang/integral-hodge-quadric-bundles) |
@@ -54,6 +60,7 @@
 | Paper | Authors | PDF | LaTeX | Repository |
 | --- | --- | --- | --- | --- |
 | [The Saha Basis and the Algebra of Convergent Multiple t-Values](convergent-multiple-t-values/) | Kenan Jiang | [Read](convergent-multiple-t-values/main.pdf) | [Source](convergent-multiple-t-values/main.tex) | math |
+| [All-Odd Multiple t-Values and a Finite Test at Fixed Excess](odd-t-value-blocks/) | Kenan Jiang | [Read](odd-t-value-blocks/main.pdf) | [Source](odd-t-value-blocks/main.tex) | math |
 | [Smooth affine cubics and tests for motivic periods](affine-cubic-periods/) | Kenan Jiang | [Read](affine-cubic-periods/main.pdf) | [Source](affine-cubic-periods/main.tex) | [GitHub](https://github.com/LabmemJiang/period-conjecture-cubics) |
 | [Rational functions and a stable Stokes criterion for periods](rational-stokes/) | Kenan Jiang | [Read](rational-stokes/main.pdf) | [Source](rational-stokes/main.tex) | math |
 | [Frobenius certificates and joint periods of Dwork quintic threefolds](dwork-quintic-periods/) | Kenan Jiang | [Read](dwork-quintic-periods/main.pdf) | [Source](dwork-quintic-periods/main.tex) | [GitHub](https://github.com/LabmemJiang/dwork-quintic-periods) |

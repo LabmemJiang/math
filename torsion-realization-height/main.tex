@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\F}{\mathbb F}
+
+\title[Degrees with prescribed torsion]{Worst-Case Degrees of Abelian Subvarieties with Prescribed Torsion}
+\author{Kenan Jiang}
+\date{December 21, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Worst-Case Degrees of Abelian Subvarieties with Prescribed Torsion}}
+\begin{document}
+\begin{abstract}
+For a prescribed rank-$r$ direct summand modulo a prime power,
+we minimize the product degree of a connected abelian subvariety
+of a power of a non-CM elliptic curve having that torsion image.
+We determine the order of the largest minimum uniformly in the
+prime and the depth. At depth two the exponent involves a discrete
+quadratic maximum. At composite levels an exact example with two
+coprime components attains the exponent of the general upper bound,
+although each component separately has degree one.
+\end{abstract}
+\maketitle
+
+\section{The extremal degree}
+
+Let $E$ be a complex elliptic curve with $\End(E)=\Z$. For
+$1\le r<n$ and $M\ge2$ let $U$ range over the free rank-$r$
+summands of $(\Z/M\Z)^n$. Define
+\[
+ D_{\min}(U)=\min_{A[M]=U\otimes E[M]}
+            \frac{\deg_{\rm prod} A}{r!},
+\]
+using connected abelian subvarieties $A\subset E^n$ of dimension
+$r$, tensoring over $\Z/M\Z$ and taking the product principal
+polarization. Put
+\[
+ k=\min(r,n-r),\qquad s=n-k,\qquad c=\frac1k+\frac1s .
+\]
+
+\begin{theorem}\label{main}
+For $M=p^a$,
+\[
+ \max_U D_{\min}(U)\asymp_{n,r}p^{2\eta},\qquad
+ \eta=\begin{cases}
+ ks/n,&a=1,\\
+ \displaystyle\max_{0\le m\le k,\ m\in\Z}
+               \big((a+1)m-cm^2\big),&a\ge2 .
+ \end{cases}
+\]
+For $a\ge3$, and also for $a=2$ with $s\ge2k$, one has
+$\eta=ak-k^2/s$. In the remaining cases at depth two a maximizing
+integer is one nearest to $3/(2c)$ in $[0,k]$.
+\end{theorem}
+
+For instance at $a=2$ and $k=s=2$ the maximum is two, whereas
+the real quadratic has maximum $9/4$. The distinction persists
+as the prime varies. For $k=1$ the orders of the square roots
+are $p^{s/(s+1)}$ at depth one and $p^{a-1/s}$ at greater depth.
+
+The height used here is the Euclidean length of a primitive
+Pl\"ucker vector, squared. For counting and distribution of
+sublattices by height see Kim \cite{Kim} and Horesh and Karasik
+\cite{HK}. We ask how large a height suffices to meet every
+residue class of the specified rank. Our upper bound uses the
+ranks of successive initial segments of one short lattice basis.
+The lower bound constructs graphs for which every lift has many
+long basis vectors.
+
+\subsection{Lattices and duality}
+A rational projector onto an abelian subvariety exists by complete
+reducibility. Since $\End(E^n)\otimes\Q=M_n(\Q)$, its rational
+column space gives a primitive lattice by intersection with $\Z^n$.
+Conversely a basis matrix $X$ of a primitive lattice extends to
+a unimodular matrix, hence embeds the corresponding power of $E$.
+The two descriptions are inverse by applying $\Hom(E,-)\otimes\Q$.
+On the two period directions the map is given twice by $X$,
+so the marking is the reduction of the lattice. The alternating
+form of the induced polarization has off-diagonal blocks
+$X^tX$ and $-X^tX$. Its normalized degree is therefore
+\begin{equation}\label{height}
+ \det(X^tX)=\sum_{|I|=r}\det(X_I)^2 .
+\end{equation}
+The integral orthogonal complement is primitive and has the
+complementary Pl\"ucker coordinates up to signs. Its reduction
+is the modular orthogonal complement, by primitivity and the
+ranks. It has the same height. We may work with rank $k$ throughout,
+writing $U$ also for the marking on this side.
+
+\section{A basis with prescribed reduction}
+
+Set $\Lambda=\{v\in\Z^n:v\bmod p^a\in U\}$ of index $p^{as}$.
+There is an integral basis $b_1,\ldots,b_n$ ordered by length with
+\begin{equation}\label{basis}
+ \prod_i\|b_i\|\le C_n p^{as},\qquad \|b_n\|\le C_n p^a .
+\end{equation}
+Indeed take independent vectors realizing the successive minima.
+Intersect their successive spans with $\Lambda$ and choose a lift
+of a generator of each cyclic quotient. Reduce its coefficients
+along the preceding independent vectors to absolute value at most
+$1/2$. The $j$th length is then at most $(j+1)/2$ times the
+$j$th minimum. Apply Minkowski's second theorem \cite{Cassels},
+using $p^a\Z^n\subset\Lambda$ for the last minimum, and sort
+afterwards. The product bound also holds for any lattice in its
+span with its covolume in place of $p^{as}$.
+
+Read the basis modulo $p$ and set $e_i=1$ if $b_i$ increases
+the rank, zero otherwise. The $k$ selected vectors generate $U$
+over $\Z/p^a\Z$ by reduction modulo $p$. Their saturation index
+is prime to $p$, so saturating gives a lift of the required image.
+Write
+\[
+ x_i=\log_p\|b_i\|,\quad S_j=\sum_{i\le j}x_i,\quad
+ T_j=\sum_{i\le j}e_i,\quad B_j=j-T_j,\quad
+ \epsilon=\log_p C_n .
+\]
+Thus $x_i$ increase weakly from nonnegative values to at most
+$a+\epsilon$ and $S_n=as+\delta$ with $0\le\delta\le\epsilon$.
+The logarithm of the constructed covolume is at most
+$F=\sum_i e_ix_i$.
+
+\begin{lemma}\label{prefix}
+For each $j$ one has
+$d_j=S_j-B_j-(a-1)(j-k)_+\ge0$.
+\end{lemma}
+\begin{proof}
+Over $\Z_p$ change ambient basis so that the bottom $s$ rows
+of the basis matrix are divisible by $p^a$. In a $j$-minor of
+the first $j$ columns using $h$ bottom rows, extract $p^{ah}$.
+The remaining matrix has rank at most $T_j+h$ modulo $p$,
+giving further divisibility by $p^{(B_j-h)_+}$. As
+$h\ge(j-k)_+$ the total valuation is at least
+$B_j+(a-1)(j-k)_+$. The ideal of all these minors is invariant
+under the local basis change. Apply Hadamard's inequality to a
+nonzero minor in the original integer coordinates.
+\end{proof}
+
+\section{The uniform upper bound}
+
+By differencing Lemma~\ref{prefix} and summing by parts,
+\begin{equation}\label{abel}
+ F=\sum_{i\le k}(1-x_i)x_i+\sum_{i>k}(a-x_i)x_i
+      +\delta x_n-\sum_{j<n}d_j(x_{j+1}-x_j).
+\end{equation}
+At $a=1$ use $\sum x_i^2\ge S_n^2/n$ to obtain
+$F\le ks/n+O_n(\epsilon)$. Terms $O_n(\epsilon)$ exponentiate
+to constants independent of $p,a$.
+
+For $a\ge2$ put $X=S_k$, $f(X)=(a+1)X-cX^2$ and
+\[
+ V=\sum_{i\le k}(x_i-X/k)^2+
+        \sum_{i>k}\left(x_i-a-\frac{\delta-X}{s}\right)^2.
+\]
+When $X\le k$, expansion of \eqref{abel} gives
+\begin{equation}\label{continuous}
+ F\le f(X)-V-d_k(x_{k+1}-x_k)+O_n(\epsilon).
+\end{equation}
+The error before bounding above is
+$\delta(x_n-a+2X/s)-\delta^2/s$, which retains the cancellation
+of $a\delta$.
+
+For $X\ge k$ let $y_i=(a-x_i)_+$, a decreasing sequence.
+The last $s$ entries sum to at least $k-\delta$. Fill a mass
+$(k-\delta)_+$ from the right among these entries with
+$0\le\beta_i\le y_i$, putting $\beta_i=0$ for $i\le k$.
+For $j\ge k$ Lemma~\ref{prefix} gives
+$T_j\ge k-\delta-\sum_{i>j}y_i$, so
+$T_j\ge\sum_{i\le j}\beta_i$ for all $j$. Summation by parts gives
+\[
+ \sum_i e_i y_i\ge\sum_i\beta_i y_i\ge\sum_i\beta_i^2
+                      \ge(k-\delta)_+^2/s .
+\]
+Since $x_i\le a-y_i+\epsilon$, we get
+$F\le f(k)+O_n(\epsilon)$. If $a\ge3$ or if $a=2$ and $s\ge2k$,
+then $a+1\ge2ck$ and $f$ is increasing on $[0,k]$.
+This settles those cases.
+
+\subsection{The integer maximum at depth two}
+Assume $a=2$, $k\le s<2k$ and $X<k$. Write
+$X=j+\theta$, $j=\lfloor X\rfloor$. Because $B_k$ is integral,
+$d_k\ge\theta$. Put $d=2-cX\ge0$, $C=2-c\ge0$.
+The two block means differ by $d+\delta/s$. The difference of
+their adjacent endpoint deviations has absolute value at most
+$\sqrt{CV}$ by Cauchy--Schwarz. Indeed the two endpoint coordinate
+vectors after projection off the constants have squared norms
+summing to $(1-1/k)+(1-1/s)$. Consequently
+$x_{k+1}-x_k\ge d-\sqrt{CV}$.
+For $0\le t\le\theta$ use the ordered lengths in
+\eqref{continuous} and complete the square in $\sqrt V$ to get
+\begin{equation}\label{integer}
+ F\le f(X)-td+Ct^2/4+O_n(\epsilon).
+\end{equation}
+
+For $C>0$ take $t=\min(\theta,2d/C)$. On the branch $t=2d/C$,
+write $X_*=3/(2c)$ and $u=X-X_*$. The main term is
+\[
+ f(X_*)-cu^2-(1/2-cu)^2/C\le f(X_*)-1/8
+\]
+since the total deduction is minimized at $u=1/4$.
+On the branch $t=\theta$ it is
+$f(j)+(1-cj)\theta+C\theta^2/4$. This is convex in $\theta$.
+The left endpoint gives $f(j)$, and the right endpoint is either
+on the first branch or at $\theta=1$. In the latter case $d\ge C/2$
+there, so \eqref{integer} gives at most $f(j+1)$ up to the error.
+For $C=0$ use the affine expression at the two endpoints.
+
+The loss from passing to the best integer is
+$c\,\operatorname{dist}(X_*,\Z)^2$. For $k\ge4$ this is at most
+$1/8$. For $(k,s)=(1,1),(2,3),(3,3),(3,4),(3,5)$ the respective
+losses are $1/8,1/30,1/24,3/28,3/160$.
+It remains to treat $k=s=2$. Here $X<2$ implies the first
+vector is selected, since otherwise $x_1\ge1$.
+If the next selection occurs at two, then $F=X$. At three we
+have $F=x_1+x_3\le S_4/2$. At four we have $B_3=2$, so $S_3\ge3$
+and $x_4\le1+\delta$. All give $F\le2+2\delta$, and
+$f(1)=f(2)=2$. This proves the upper bound of Theorem~\ref{main}.
+
+\section{Markings for which all lifts are large}
+
+For $0\le l\le b$ there exists an $l$-plane $W\subset\F_p^b$
+such that every nonzero integer $z$ reducing into $W$ satisfies
+\begin{equation}\label{avoid}
+ \|z\|\gg_b p^{1-l/b}.
+\end{equation}
+The endpoints are immediate. In the other cases choose a uniform
+$l$-plane. Vectors of norm less than $\gamma p^{1-l/b}$ for
+$0<\gamma<1/3$ have nonzero reduction unless zero. Each nonzero
+reduction belongs to the plane with probability
+$(p^l-1)/(p^b-1)\le p^{l-b}$. There are at most
+$(3\gamma)^b p^{b-l}$ nonzero candidates by the enclosing box,
+or none when the radius is less than one. The union bound suffices.
+
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+At depth one use \eqref{avoid} with $(b,l)=(n,k)$.
+All nonzero vectors of any lift have length $\gg_n p^{s/n}$.
+A short basis of the lift itself, as in \eqref{basis}, gives
+covolume $\gg_n p^{ks/n}$.
+
+Now take $a\ge2$ and $0\le m\le k$. Use \eqref{avoid} for a
+$(k-m)$-plane $V\subset\F_p^k$ and an $m$-plane $W\subset\F_p^s$.
+Choose a linear map $B$ with kernel $V$ and image $W$, and take
+\[
+ U=\{(x,p^{a-1}B\bar x):x\in(\Z/p^a\Z)^k\},
+\]
+where bars denote reduction modulo $p$. For a nonzero vector
+$(x,y)$ in any lift, $y=0$ implies $\bar x\in V$, giving length
+$\gg_n p^{m/k}$. If $y\ne0$, write $y=p^{a-1}z$ with
+$\bar z\in W$. Its length is $\gg_n p^{a-m/s}$, an exponent at
+least $m/k$.
+
+Take a short integral basis of the lifting lattice. Its first
+blocks reduce to a basis modulo $p$, so at least $m$ second blocks
+are nonzero. The covolume is thus bounded below up to a constant by
+\[
+ p^{m(a-m/s)+(k-m)m/k}=p^{f(m)} .
+\]
+Maximizing over $m$ and squaring proves the theorem.
+\end{proof}
+
+\section{Coprime components}
+
+\begin{proposition}
+For arbitrary $M$ one has $D_{\min}(U)\le(nM^2/4)^k$.
+For every odd $N>1$ there is a marking modulo $2N$ whose
+components at $2$ and $N$ each have minimum one, and whose joint
+minimum is $(4+N^2)^k$.
+\end{proposition}
+\begin{proof}
+Lift a modular basis on the smaller side by coordinate representatives
+of absolute value at most $M/2$. Independence at each prime of $M$
+makes the saturation index coprime to $M$. Apply Hadamard's inequality.
+
+Modulo $N$ prescribe the first $k$ coordinate axes and modulo two
+the next $k$. The primitive columns
+\[
+ 2e_i+Ne_{k+i}\qquad(1\le i\le k)
+\]
+realize both prescriptions and have Gram matrix $(4+N^2)I_k$.
+For any other primitive lift the first two blocks of rows have
+the form $2B,NC$ with both square matrices of full rational rank,
+by invertibility at the opposite modulus. For each choice of $j$
+rows of the second block complete them to a basis by $k-j$ rows
+of the first. This gives distinct nonzero minors divisible by
+$2^{k-j}N^j$. By \eqref{height} the degree is at least
+\[
+ \sum_{j=0}^k\binom kj4^{k-j}N^{2j}=(4+N^2)^k .
+\]
+For the larger rank take the integral orthogonal complement.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Cassels} J. W. S. Cassels, \emph{An Introduction to the Geometry of Numbers}, Springer, Berlin, 1959.
+\bibitem{HK} T. Horesh and Y. Karasik, \emph{Equidistribution of primitive lattices in Euclidean spaces}, \arxiv{2012.04508}.
+\bibitem{Kim} S. Kim, \emph{Counting rational points of a Grassmannian}, \arxiv{1908.01245}.
+\end{thebibliography}
+\end{document}
