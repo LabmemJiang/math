@@ -1,0 +1,370 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sat}{\operatorname{sat}}
+\title[Common reports and torsion recovery]{Common Reports for Finite Families of Abelian Subvarieties and Optimal Recovery of Torsion}
+\author{Kenan Jiang}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Common Reports for Finite Families of Abelian Subvarieties and Optimal Recovery of Torsion}}
+\begin{document}
+\begin{abstract}
+We prescribe the same full congruence data for a finite family of abelian
+subvarieties of a power of an elliptic curve. A fixed homomorphism
+must recover each target from copies of one three-dimensional graph.
+We determine the least number of copies, the largest possible integral
+image lattice and the least enlargement of the torsion level. For $s$
+copies the leading coefficient of the logarithmic cost is
+$\lceil(r-d)/s\rceil$, where $r$ is the target dimension and $d$
+the common intersection dimension. Requiring equality of torsion
+images in place of containment raises the coefficient to
+$\lceil r/s\rceil$ for a nonconstant family. In the case of coefficient
+one we construct a system in which the direction of variation depends
+on the target.
+\end{abstract}
+\maketitle
+
+\section{One report for several targets}
+
+A homomorphism of abelian varieties can map onto a subvariety and
+still miss some of its torsion at a specified level. For example,
+multiplication by $n$ maps an elliptic curve onto itself and kills
+its $n$-torsion. We study the simultaneous loss of torsion when
+several different images have to arise from the same congruence
+data. We use coordinate projections of the kind considered in
+\cite{Tower}. Here the complete residue of the source graph, including
+all its auxiliary rows, must be independent of the desired image.
+
+Let $E/\C$ be an elliptic curve with $\End(E)=\Z$. A connected abelian
+subvariety of $E^m$ corresponds to a primitive sublattice of $\Z^m$.
+Indeed, complete reducibility \cite{BL} gives a rational projector,
+whose image intersects $\Z^m$ in such a lattice. A basis extends to
+a unimodular matrix, so it embeds the appropriate power of $E$.
+The rational column space determines the image and is recovered from
+the rational homomorphisms into it from $E$.
+
+Fix $e\ge1$ and put
+\[
+ L=42\cdot5^e,\qquad A=2^{12\cdot5^{e-1}},\qquad
+ R=LN,\quad O=R/2\qquad(N\ge1\ \text{odd}).
+\]
+A graph $\Gamma\subset E^n$ is given by an integral $n$-by-$3$
+matrix $\B$ with top block $I_3$. A system specifies a residue of
+$\B$ modulo $L$ and the full images of a fixed finite list of
+coordinate projections of $\Gamma[R]$ at every $R$. We call a graph
+satisfying these conditions admissible. Each projection specifies
+the column image of the corresponding rows modulo $R$, since
+$E[R]$ has two period coordinates. Throughout, these projection
+conditions are imposed at \emph{all} levels even when a complete
+report is requested at just one level. The normalized degree in
+the product principal polarization and the cost are
+\[
+ D(\Gamma)=\frac{\deg\Gamma}{3!}=\det(\B^t\B),
+ \qquad H(\Gamma)=\log_A\sqrt{D(\Gamma)}.
+\]
+The pullback polarization has alternating blocks $\B^t\B$ and
+$-\B^t\B$, which gives the formula.
+
+Let $B_1,\ldots,B_h$ have dimension $r\ge1$, with lattices
+$\Lambda_i$. For a fixed integral homomorphism
+$\Theta=(\theta_1,\ldots,\theta_s)\colon (E^n)^s\to E^m$ set
+\[
+ M(\B)=\sum_{j=1}^s\theta_j\B\Z^3.
+\]
+The image of $\Gamma^s$ is $B_i$ exactly when $\sat M(\B)=\Lambda_i$.
+We impose two requirements.
+\begin{enumerate}
+\item Every admissible graph gives an image in the family.
+\item There are full matrix reports $C_N\bmod R$, compatible
+under divisibility, such that for each $i,N$ some admissible graph
+with $\B\equiv C_N\bmod R$ gives $B_i$.
+\end{enumerate}
+The graph may vary with $i,N$. All $s$ factors use that same graph.
+The system, including $\Theta$, stays fixed.
+
+Write
+\[
+ \Delta=\bigcap_i\Lambda_i,\quad d=\rk\Delta,\quad t=r-d,\qquad
+ W=\bigcap_i(\Lambda_i\bmod2).
+\]
+Set $a=\dim_{\F_2} W-d$. In particular $0\le a\le t$. Define
+\begin{equation}\label{K}
+ K_{i,R}=(\Delta+O\Lambda_i)\cap\{x:x\bmod2\in W\}.
+\end{equation}
+
+\begin{theorem}\label{main}
+The least number of copies is $\lceil r/3\rceil$. For every
+$s\ge\lceil r/3\rceil$ and every realization of $B_i$ with the
+prescribed report,
+\begin{align}
+ M(\B)&\subseteq K_{i,R},&
+ \Lambda_i/K_{i,R}&\simeq(\Z/O\Z)^a\oplus(\Z/R\Z)^{t-a},
+ \label{quot}\\
+ H(\Gamma)&\ge\lceil t/s\rceil\log_A R-O(1).\label{cost}
+\end{align}
+One fixed system attains equality of lattices and the cost in
+\eqref{cost} up to a bounded additive term, simultaneously for
+all $i,N$. The constants may depend on the system.
+\end{theorem}
+
+For $t>0$ put $T_0=O$ if $a=t$, and $T_0=R$ otherwise.
+
+\begin{theorem}\label{torsion}
+Suppose $t>0$. The requirement
+\[
+ B_i[R]\subseteq\Theta(\Gamma[RT]^s)
+\]
+forces $T_0\mid T$. It is attainable with $T=T_0$ at the cost
+of Theorem~\ref{main}. If the inclusion must be equality, the same
+least multiplier works. The largest attainable lattice then becomes
+$T_0\Lambda_i$ and the optimal cost is
+$\lceil r/s\rceil\log_A R+O(1)$.
+\end{theorem}
+
+If $t=0$ the primitive lattices coincide. A constant graph with
+$r$ basis columns assigned among the $3s$ positions suffices, with
+$T=1$. We assume $t>0$ below.
+
+\section{The local intersection and a rank bound}
+
+For each odd prime $p$ the reports give a matrix over $\Z_p$.
+The columns after each $\theta_j$ belong to every
+$\Lambda_i\otimes\Z_p$ by reduction to arbitrary depth.
+Their intersection is $\Delta\otimes\Z_p$, by flatness.
+At two the only condition so obtained is membership in $W$.
+Combining the odd congruences puts each integral column in
+$\Delta+O\Z^m$. Intersecting with $\Lambda_i$ gives
+$\Delta+O\Lambda_i$ by primitivity. This proves the inclusion
+in \eqref{quot}. In particular no one admissible graph can furnish
+the reports to unbounded depth at even one odd prime, since its
+image would have rank at most $d$.
+
+Choose a basis $\delta_1,\ldots,\delta_d$ of $\Delta$ and
+extend its reduction to a basis of $W$ by
+$\bar b_1,\ldots,\bar b_a$. Extend the integral basis in each
+$\Lambda_i$ by $b_{i1},\ldots,b_{it}$ with $b_{il}\equiv\bar b_l$
+modulo two for $l\le a$. This is possible since $\Lambda_i/\Delta$
+is free and elementary operations lift a basis modulo two. Adding
+integral combinations of the $\delta_j$ adjusts the representatives.
+As $O$ is odd, a basis of $K_{i,R}$ is
+\begin{equation}\label{basis}
+ \delta_1,\ldots,\delta_d,\quad
+ O b_{il}\ (l\le a),\qquad R b_{il}\ (l>a).
+\end{equation}
+This proves the quotient formula.
+
+Take a fixed integral quotient map $Q$ with kernel $\Delta$.
+The horizontal concatenation of the blocks $Q\theta_j\B$ has
+rank $t$. Their vertical stack has rank at least
+$k=\lceil t/s\rceil$, since each block has rank at most that of
+the stack. Its entries are divisible by $O$, so some $k$-minor
+has absolute value at least $O^k$. Each $k$-minor of $\B$
+is bounded by $\sqrt D$ by adjoining the missing identity rows
+to a nonzero minor and applying Cauchy--Binet. Applying the same
+formula to the fixed left factor of the stack proves \eqref{cost}.
+Also $3s\ge r$. The rounding in the cost bound uses the equality
+of the source graphs in the $s$ factors.
+
+\section{Encoding a choice in two or three columns}
+
+We give details of the projection operations, since auxiliary rows
+contribute to $D$. Denote the three input rows by $u,w,z$. Three
+rows have full image at every level exactly when their determinant
+is $\pm1$. If two rows have full joint image, prescribing the full
+graph of their sum, or of any fixed linear combination, forces the
+corresponding row identity over $\Z$ by unboundedness of the levels.
+This also works over a specified joint image if it is the same for
+all intended choices.
+
+\begin{lemma}\label{rows}
+One can introduce arbitrary coefficients $X\in L\Z$ in the $u$
+column and $Y\in L\Z$ in the $w$ column. For integral affine
+forms $U$ in the first list and $V$ in the second one can form
+$z+Uu+Vw$, impose $U=V$, and impose $UV=0$. Every auxiliary entry
+is affine in the coefficients, with variable terms confined to
+the indicated columns.
+\end{lemma}
+
+\begin{proof}
+For $f=z+Xu$ force its $z$ coefficient by full image with $u,w$
+and the base report. Force its $w$ coefficient $c$ to vanish by
+forming $f\pm w$ and requiring $c\pm1$ to be units, using the
+other two inputs. The base report fixes $X\bmod L$. Interchange
+$u,w$ for the second list. Starting from $w$, successively add
+multiples of $f,z,u$ to obtain $w+(U-1)u$. At each step the
+current $w$ coefficient is one and the added generator has a unit
+coefficient outside $w$. Starting from $u$ similarly form
+$u+z+(V-1)w$. The two resulting rows have a unit minor on $w,z$.
+Add them. Finally test two such rows with $z$, using respectively
+the coefficient matrices
+\[
+ \begin{pmatrix}1&1\\4U&1+4V\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1&4V\\U&1\end{pmatrix}.
+\]
+Both determinants are one modulo four, so full image forces one.
+\end{proof}
+
+Suppose $k=2$ or $3$. Use coefficients $Lc_i,Lb$ and impose
+\[
+ c_i c_j=0\ (i\ne j),\qquad C=\sum_i c_i=2b+1.
+\]
+Indeed the linear relation is imposed after multiplying by $L$,
+and the products can use the scaled coefficients. Make equal copies
+in each of the $k$ columns by Lemma~\ref{rows} on pairs of columns,
+permuting the input rows. Thus exactly one $c_i=C$ is nonzero.
+
+Reserve $t$ distinct positions in the $k$ variable columns of the
+$s$ copies. Place the $d$ constant columns $\delta_j$ in remaining
+positions, and use zero elsewhere. In the position for $l$ use
+\begin{equation}\label{out}
+ \begin{cases}
+ (Lb+L/2)b_{1l}+\displaystyle\sum_i Lc_i(b_{il}-b_{1l})/2,& l\le a,\\
+ \displaystyle\sum_i Lc_i b_{il},&l>a .
+ \end{cases}
+\end{equation}
+The half differences are integral. Subtracting the unit row from
+each coefficient row isolates its designated column, so these are
+fixed integral homomorphisms. When $c_i=C$ the columns in
+\eqref{out} become $(L/2)C b_{il}$ and $LC b_{il}$, respectively.
+This gives the correct saturated lattice for every admissible graph.
+
+Choose $C=N$. All $Lc_j$ vanish modulo $R$ and $b$ has residue
+$-1/2$ modulo $N$. These data give the entire compatible report
+by affine substitution and yield precisely \eqref{basis}. All
+three-row determinants are $O(N^k)$, proving the upper bound.
+
+\section{A single varying direction}
+
+Suppose $t\le s$. A second large column would cost too much.
+We use the direction itself to distinguish the targets. Take
+$v_i=u+2^iw$ for $1\le i\le h$. For every nonempty interval $I$
+in this ordered set introduce
+\[
+ H_I=z+P_I,\qquad P_I\in L\Z u+L\Z w,\qquad H_\varnothing=z.
+\]
+Full image with $u,w$ and the base report give the stated form.
+For each endpoint $i$ of $I$ require full image on
+$(v_i,H_{I\setminus\{i\}},H_I+w)$. The last sum is allowed by
+the coefficient of $z$. Up to sign the determinant is
+$1+\det(v_i,P_I-P_{I\setminus\{i\}})$, where the small determinant
+uses $u,w$. It is one modulo $L$, hence equals one. For singletons
+this gives $P_{\{i\}}=Lc_i v_i$. For every longer interval the two
+endpoint conditions intersect in a unique point, since the two
+directions are distinct. Induction gives
+\begin{equation}\label{interval}
+ P_I=\sum_{i\in I}Lc_i v_i.
+\end{equation}
+
+Write $H_i=H_{\{i\}}$. For $i<j$ put $\delta=\det(v_i,v_j)$,
+$B=4\delta$. Form $v_j+BH_i$ and $v_i+BH_j$ using full pairs.
+Together with $z$ prescribe their joint image at $c_i=c_j=0$.
+Subtracting $Bz$ leaves the matrices
+\[
+ T=\begin{pmatrix}v_j+BLc_i v_i\\ v_i+BLc_j v_j\end{pmatrix},
+ \qquad T_0'=\begin{pmatrix}v_j\\v_i\end{pmatrix}
+\]
+on $u,w$. Equality of local column images at every odd prime implies
+that $\det T/\det T_0'=1-B^2L^2c_ic_j$ is a unit at all odd primes.
+This integer is one modulo four, hence is one. Conversely if $c_ic_j=0$,
+then $(T_0')^{-1}T$ is integral since $\delta\mid B$, and has
+determinant one. Thus the prescribed image holds also at two.
+
+Let $H_*=H_{[1,h]}$. Introduce $G=z+G_0$ with
+$G_0\in L\Z u+L\Z w$ and require
+\begin{equation}\label{odd}
+ 2G=H_*-Lu+z.
+\end{equation}
+To implement this identity first form $H_*+u$. It has full joint
+image with $z$ since $\gcd(1+LC,2^i LC)=1$ if $c_i=C$ is active,
+and the same holds when all are zero. Add $z$. The resulting row
+and $u$ have full joint image at odd primes by the coefficient two
+of $z$, and diagonal image modulo two. Over this specified image
+subtract $(L+1)u$. Finally prescribe the doubling graph with $G$,
+which is surjective. Thus \eqref{odd} is an integral identity.
+It forces exactly one active $c_i=C$, with $C$ odd. Conversely
+each such choice works since $2^i$ is even.
+
+Use the first column of a distinct copy for each $l$. The
+contribution of that copy to the homomorphism, in outer products,
+is
+\[
+ \begin{cases}
+ b_{1l}(G-z+(L/2)u)+
+ \displaystyle\sum_j\frac{b_{jl}-b_{1l}}2(H_j-z),&l\le a,\\
+ \displaystyle\sum_j b_{jl}(H_j-z),&l>a .
+ \end{cases}
+\]
+It equals $(L/2)C b_{il}v_i$ or $LC b_{il}v_i$. Add the common
+basis vectors in any remaining positions. Subtracting $2^i$ times
+the first column of each used copy from its second recovers the
+intended generators, even if the second position carries a common
+column. This operation only identifies the lattice.
+
+For $C=N$, all $P_I$ vanish modulo $R$ and $G_0/L$ reports
+$(-1/2,0)$ modulo $N$. All other rows follow by fixed operations.
+For a fixed active index every row is a bounded constant plus a
+fixed multiple of $Nv_i$. Terms involving two varying rows vanish
+in every three-row determinant. Thus $\sqrt D=O(N)$, completing
+the proof of Theorem~\ref{main}.
+
+\section{Enlarging the level}
+
+\begin{proof}[Proof of Theorem~\ref{torsion}]
+Let $n_1\mid\cdots\mid n_r$ be the Smith factors of $M(\B)$ in
+$\Lambda_i$. The torsion image in coordinate $j$ is
+$E[RT/\gcd(n_j,RT)]$. For containment it is necessary and
+sufficient that $v_p(T)\ge v_p(n_r)$ for $p\mid R$.
+The quotient in \eqref{quot} forces $T_0\mid n_r$. Its exponent
+is attained by \eqref{basis}, so $T=T_0$ suffices.
+
+Equality requires $v_p(n_j)=v_p(T)$ for every $j$ and $p\mid R$,
+and $v_p(T)\le v_p(n_1)$ at the other primes. Thus all $n_j$ are
+divisible by $T_0$, giving $M(\B)\subseteq T_0\Lambda_i$.
+Repeat the vertical stack argument without taking the quotient by
+$\Delta$. This gives the coefficient $\lceil r/s\rceil$.
+For attainment use the constructions with all $r$ columns variable.
+If $a=t$, the reductions of all target lattices coincide, so align
+their entire bases modulo two and use the half-difference formula
+on every column. Otherwise use only the full multiple formula.
+The resulting lattice is $T_0\Lambda_i$ and
+$[T_0]E[RT_0]=E[R]$.
+\end{proof}
+
+For the lines spanned by $(1,0)$ and $(1,2)$ one has $T_0=R/2$.
+Replacing the second generator by $(1,1)$ raises $T_0$ to $R$.
+The difference comes entirely from the single level at two.
+For a cost difference take the two triples $(e_1,e_2,e_3)$ and
+$(e_1,e_2,e_4)$ in $\Z^4$, with $s=1$. Both tasks have least
+multiplier $R$. The common plane contributes two unit columns for
+containment, giving coefficient one. Equality costs coefficient three.
+
+\begin{thebibliography}{9}
+\bibitem{BL} C. Birkenhake and H. Lange, \emph{Complex Abelian
+Varieties}, second ed., Grundlehren Math. Wiss. 302, Springer, 2004.
+\bibitem{Tower} K. Jiang, \emph{Common realizations of sparse projections
+along divisibility towers}, preprint,
+\href{https://github.com/LabmemJiang/math/tree/main/sparse-projection-towers}{source and PDF}.
+\end{thebibliography}
+\end{document}

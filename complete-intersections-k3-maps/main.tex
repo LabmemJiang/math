@@ -1,0 +1,434 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Hg}{\operatorname{Hg}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\NS}{\operatorname{NS}}
+\newcommand{\op}{\mathrm{op}}
+\title[Complete intersections and K3 surfaces]{Dominant Rational Maps from Complete Intersections to K3 Surfaces}
+\author{Kenan Jiang}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Dominant Rational Maps from Complete Intersections to K3 Surfaces}}
+\begin{document}
+\begin{abstract}
+We study dominant rational maps to a projective K3 surface from
+smooth ample complete intersections. In an abelian variety every
+such map factors through an abelian surface quotient if the source
+has dimension at least four, or dimension three with proportional
+cutting classes. In a product of curves with positive exterior
+cutting classes we prove factorization through a unique pair of
+curves when the transcendental lattice has rank sixteen and full
+special orthogonal Hodge group. For the same targets we exclude
+simultaneously diagonalizable cuts in abelian varieties. For general
+mixed cuts a smooth model of the Stein surface must have geometric
+genus at least $4096$.
+\end{abstract}
+\maketitle
+
+\section{The factorizations}
+
+All varieties are complex and projective. Write
+$T=T(S)=\NS(S)_\Q^\perp\subset H^2(S,\Q)$ for the transcendental
+Hodge structure of a K3 surface $S$. An ample complete intersection
+$Y\subset X$ of dimension $k$ will be cut along a smooth flag by
+ample divisors on $X$, allowing the empty flag $Y=X$.
+All the sources below have $k\ge3$.
+
+\begin{theorem}\label{abelian}
+Let $X=A$ be an abelian variety and $f\colon Y\dashrightarrow S$
+dominant. If $k\ge4$, or if all cutting classes are proportional
+to one ample class, there is an abelian surface quotient
+$\pi\colon A\to B$ with connected kernel and a dominant rational
+map $g\colon B\dashrightarrow S$ such that $f=g\circ\pi|_Y$.
+In particular $\rk T\le5$.
+\end{theorem}
+
+For the next two statements assume
+\begin{equation}\label{full}
+ \dim_\Q T=16,\qquad \Hg(T)=\SO(T).
+\end{equation}
+
+\begin{theorem}\label{curves}
+Let $X=\prod_{i=1}^n C_i$ be a product of smooth integral curves
+and $h_i$ the pullback of a point class. Suppose each cut has
+numerical class $\sum_i a_i h_i$ with every $a_i>0$, varying
+freely from cut to cut. Every dominant rational map
+$f\colon Y\dashrightarrow S$ factors through the projection
+to a unique unordered pair $\{i,j\}$. Thus
+\[
+ f=g\circ\mathrm{pr}_{ij}|_Y,\qquad
+ g\colon C_i\times C_j\dashrightarrow S
+\]
+with $g$ dominant.
+\end{theorem}
+
+\begin{theorem}\label{mixed}
+Let $Y\subset A$ be as in Theorem~\ref{abelian}, with $k=3$,
+and assume \eqref{full}. If the positive Hermitian forms of the
+cuts are simultaneously diagonalizable by congruence, there is
+no dominant rational map $Y\dashrightarrow S$. For arbitrary
+ample cuts, if such a map exists, any smooth projective model
+$S'$ of the intermediate surface in the Stein factorization of
+a resolution satisfies $p_g(S')\ge4096$.
+\end{theorem}
+
+The restrictions on weight-one sources of a Hodge structure of
+K3 type are closely related to the Kuga--Satake construction
+\cite{vG,Moonen,Charles}. Here we use the multiplicities of the
+compact spin representations in an intersection inequality.
+The geometric input is a relation between the moving divisor
+and the pulled-back two-form of the same rational map. In the
+symmetric power problem \cite{Sym} the Jacobian supplies the
+ambient abelian variety. Theorem~\ref{curves} instead recovers
+the two particular projections used by a given map on a section.
+
+\section{The moving divisor}
+
+Choose a very ample class $H_S$ and $0\ne\sigma\in H^{2,0}(S)$.
+Resolve the graph by $b\colon\widetilde Y\to Y$ and
+$p\colon\widetilde Y\to S$. Put
+$L=b_*p^*H_S$ and $\omega=f^*\sigma$. The form extends across
+the indeterminacy locus and $b^*\omega=p^*\sigma$ by agreement
+on a dense open set. The projection formula gives
+\begin{equation}\label{moving}
+ L\omega=0,\qquad
+ \int_Y L^2 N_1\cdots N_{k-2}\ge0
+\end{equation}
+for nef divisor classes or smooth semipositive $(1,1)$-forms
+$N_j$. Indeed two general moving pullbacks have no common
+divisorial component and their intersection is effective.
+For an ample $H$ one has $\int_Y L^2H^{k-2}>0$, since two
+general hyperplanes meet on the open set of the target covered
+by smooth fibres. Likewise $L$ has nonnegative pairing with
+products of $k-1$ such classes and positive pairing with $H^{k-1}$.
+These arguments use no multiplicativity of rational pullback.
+
+Weak Lefschetz identifies $H^2(X)$ with $H^2(Y)$ throughout.
+Lift $L$ and $\omega$ by this isomorphism. The graph map on $T$
+is injective, since it is a Hodge morphism nonzero on $\sigma$.
+Indeed $T$ is simple by polarizability, the one-dimensional
+$(2,0)$ part and the Lefschetz $(1,1)$ theorem.
+
+\begin{lemma}\label{descent}
+Suppose $\pi\colon X\to B$ is either an abelian surface quotient
+with connected kernel or a projection onto two curve factors.
+If $Y$ dominates $B$ and $L$ comes numerically from $B$, then
+$f$ factors rationally through $\pi|_Y$.
+\end{lemma}
+
+\begin{proof}
+Each stage of the flag dominates $B$. On a general fibre the flag
+is smooth by generic smoothness and cuts by ample divisors down
+to dimension $k-2\ge1$. Ample connectedness at each step gives
+a geometrically integral general fibre. The moving system has
+degree zero on it against the appropriate power of an ample class.
+A nonzero section there can have no nonempty zero divisor.
+Consequently the map is constant on the general fibre, and
+geometric integrality gives descent by function fields.
+\end{proof}
+
+\section{The abelian quotient for arbitrary targets}
+
+\begin{proof}[Proof of Theorem~\ref{abelian}]
+Write $g=\dim A$. Choose a polarization $H$, using the common
+class in the proportional case. In invariant holomorphic
+one-forms $u_i$, put $h_i=\ii u_i\wedge\bar u_i$ and diagonalize
+the ambient lift of $L$ with respect to $H$.
+\[
+ H=\sum_i h_i,\qquad L=\sum_i\ell_i h_i,\qquad
+ \omega=\sum_{i<j}c_{ij}u_i\wedge u_j .
+\]
+At this stage the $\ell_i$ are merely real. Fix $c_{ij}\ne0$.
+When $k\ge4$, $H^4(A)\to H^4(Y)$ is injective by weak Lefschetz.
+Thus $L\omega=0$ already on $A$. Comparing coefficients with
+antiholomorphic index $a\notin\{i,j\}$ gives $\ell_a=0$.
+
+If $[Y]$ is a positive multiple of $H^{g-k}$, pair $L\omega$
+with $\bar u_i\wedge\bar u_j H^{k-3}$ on $Y$. This gives
+$\sum_{a\ne i,j}\ell_a=0$. Up to a common positive factor,
+\eqref{moving} with $h_i H^{k-3}$ now says
+\[
+ 0\le 2e_2((\ell_a)_{a\ne i})
+ =2\ell_j\sum_{a\ne i,j}\ell_a+
+ \Big(\sum_{a\ne i,j}\ell_a\Big)^2-\sum_{a\ne i,j}\ell_a^2
+ =-\sum_{a\ne i,j}\ell_a^2 .
+\]
+Again only $i,j$ remain.
+
+The strict inequalities for $L^2$ and $L$ imply first
+$\ell_i\ell_j>0$ and then $\ell_i,\ell_j>0$, since the two
+rank-one forms have positive mixed intersections with the ample
+classes. A multiple of the rational lift of $L$ is a line bundle
+class on $A$. The identity component of the kernel of the associated
+homomorphism $A\to\widehat A$ is its null torus. The quotient
+$B$ has dimension two and $L$ descends numerically to an ample
+rational class there. Positivity of $L^2 H^{k-2}$ implies dominance
+of $Y\to B$. Apply Lemma~\ref{descent}. The graph pullback embeds
+$T$ into the transcendental part of $H^2(B)$, since its projection
+to a Tate summand vanishes. Thus $\rk T\le6-\rho(B)\le5$.
+\end{proof}
+
+\section{Weight-one multiplicities}
+
+We explain the representation estimate needed for \eqref{full}.
+Consider the joint Hodge group of $T$ and the weight-one spaces
+of the factors in question. Call the sum of the constituents
+on which the simple ideal mapping to $\operatorname{Lie}(\SO(T))$ acts
+nontrivially the active part. Use the polarizations for orthogonal
+complements.
+
+\begin{lemma}\label{spin}
+In a Hodge map from $T$ to a tensor product of two weight-one
+spaces only the active parts occur. Their holomorphic components
+are sums of the two half-spin modules $E_+,E_-$ of the compact
+$\Spin(14)$, each of dimension $64$. In particular a polarization
+matrix $B$ of a mixed divisor between two such spaces satisfies
+\begin{equation}\label{spinbound}
+ \|B^{\rm act}\|_{\op}\le \|B\|_F/8
+\end{equation}
+in unitary holomorphic bases, where $F$ denotes the Frobenius norm.
+\end{lemma}
+
+\begin{proof}
+The joint group is reductive and maps onto $\SO(T)$, whose Lie
+algebra is absolutely simple. Exactly one simple ideal maps
+isomorphically onto it. Use circle weights $p-q$. The component
+of the Hodge circle differential in this ideal has coordinates
+$(2,0,\ldots,0)$ in type $D_8$. For a highest weight $\lambda$,
+the extreme values are $\pm2\lambda_1$, by the Weyl group.
+After any shift from the commuting factors they must fit in
+$\{-1,1\}$ on a weight-one constituent. A nontrivial constituent
+therefore has $\lambda_1=1/2$ and shift zero. The dominant
+weights with this property are the two half-spin weights.
+A trivial factor tensored with a trivial or half-spin factor
+cannot contain the standard representation. This proves the
+first assertion, in the same weight-one setting as
+\cite[Theorem B and \S7]{Moonen} and \cite[Theorem 4.8]{Charles}.
+
+Fixing the first sign in a half-spin weight leaves seven signs
+of fixed parity. The holomorphic summand is thus a half-spin module
+of dimension $2^6$ for the compact group fixing the Hodge plane
+pointwise. A mixed divisor identifies via polarization with a
+Hodge homomorphism. Its matrix on one-forms agrees with the mixed
+coefficient matrix up to adjoint, conjugation or unit scalar,
+which preserve the singular values. Both this map and its adjoint
+intertwine the compact group. Every nonzero active eigenspace
+of $B^*B$ therefore has dimension at least $64$. Taking the trace
+gives \eqref{spinbound}.
+\end{proof}
+
+\section{An intersection estimate on a product}
+
+For Theorem~\ref{curves} put $H=\sum h_i$ and
+$Z=[Y]H^{k-3}$. Use bases $u_{i\alpha}$ orthonormal for
+$\int_{C_i}\ii u\wedge\bar v$. Suppressing wedge signs, write
+\begin{align*}
+ \omega&=\sum_{i<j}\omega_{ij},\qquad
+ \omega_{ij}\in H^{1,0}(C_i)\otimes H^{1,0}(C_j),\\
+ L&=\sum_i d_i h_i+
+ \sum_{i<j}\left(\ii\sum_{\alpha,\beta}B_{ij,\alpha\beta}
+ u_{i\alpha}\bar u_{j\beta}+\text{complex conjugate}\right).
+\end{align*}
+Use $B_{ji}=B_{ij}^*$. Each $\omega_{ij}$ is the holomorphic
+part of the corresponding K\"unneth projection of the map on $T$,
+so it uses active factors only. A mixed summand of $L$ squares to
+$-2\|B_{ij}\|_F^2 h_i h_j$. Put
+\[
+ w_{ijl}=\int_X Z h_i h_j h_l,\qquad
+ b_{ij}=\int_Y L h_i h_j H^{k-3}=\sum_l w_{ijl}d_l\ge0 .
+\]
+The weights vanish for repeated indices and are strictly positive
+otherwise by the cutting hypothesis.
+
+\begin{lemma}\label{lorentz}
+Fix $i$, put $W_i=(w_{ijl})_{j,l\ne i}$, $x=(d_j)_{j\ne i}$
+and $s=x^t W_i x$. Then $W_i$ has signature $(1,n-2)$ and
+\begin{equation}\label{quadratic}
+ s\ge2\sum_{\substack{j<l\\j,l\ne i}}w_{ijl}\|B_{jl}\|_F^2 .
+\end{equation}
+If $s>0$ all $b_{ij}$ for $j\ne i$ are positive, and
+\begin{equation}\label{ratio}
+ \sum_{\substack{j<l\\j,l\ne i}}
+ \frac{w_{ijl}^2\|B_{jl}\|_F^2}{b_{ij}b_{il}}\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Restrict to a point in the $i$th factor. The other $n-3$ ample
+classes in $Z$ give the mixed Hodge index form on the remaining
+product \cite{DN}. Its restriction to the span of the point classes
+contains an ample vector, giving the signature. Expand
+$\int_Y L^2h_iH^{k-3}\ge0$. Distinct mixed summands cannot
+contribute together, by parity of the degree on each curve. This
+gives \eqref{quadratic}. For $s>0$ the nonzero isotropic vectors
+$e_j$ have nonzero pairing $b_{ij}$ with $x$, hence positive.
+Project $e_j,e_l$ to the negative definite space $x^\perp$.
+Cauchy--Schwarz gives $w_{ijl}\le2b_{ij}b_{il}/s$.
+Substitution in \eqref{quadratic} proves \eqref{ratio}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{curves}]
+Expand $\int_Y L\omega\bar\omega H^{k-3}=0$. The diagonal part is
+$D=\sum_{i<j}b_{ij}\|\omega_{ij}\|_F^2$. A mixed contribution
+requires pairs $ij,il$ with a common index and the opposite
+coefficient $B_{jl}$. Contracting at $i$ first, its absolute
+value together with its conjugate is bounded by
+\[
+ 2w_{ijl}\|B_{jl}^{\rm act}\|_{\op}
+        \|\omega_{ij}\|_F\|\omega_{il}\|_F.
+\]
+For each $i$ form the symmetric matrix
+\[
+ M_{jl}=\frac{w_{ijl}\|B_{jl}^{\rm act}\|_{\op}}{\sqrt{b_{ij}b_{il}}}
+ \quad(j\ne l,\quad j,l\ne i),\qquad M_{jj}=0 .
+\]
+If $s=0$ take the zero matrix by \eqref{quadratic}. Otherwise
+\eqref{spinbound} and \eqref{ratio} bound its Frobenius norm by
+$\sqrt{2/64}$. Apply it to the vector with components
+$\sqrt{b_{ij}}\|\omega_{ij}\|_F$. Summing over $i$ counts each
+pair twice. Hence $0\ge(1-2\sqrt{2/64})D$, so $D=0$.
+
+Take $\omega_{ij}\ne0$. Then $b_{ij}=0$. The vector $x$ of
+Lemma~\ref{lorentz} has nonnegative square and is perpendicular
+to the nonzero isotropic vector $e_j$. It must be proportional
+to $e_j$ and $s=0$. Applying this at $i$ and $j$ and using
+\eqref{quadratic} gives $d_l=0$ off the pair and $B_{uv}=0$
+for every other pair. Strict positivity of $L^2H^{k-2}$ yields
+$d_i d_j>\|B_{ij}\|_F^2$, and nonnegativity of $b_{il},b_{jl}$
+for a third $l$ gives $d_i,d_j>0$. All other pair weights are
+therefore positive and $\omega$ uses exactly this pair.
+
+The projection to $C_i\times C_j$ is dominant by positivity of
+$\int_Y h_i h_j H^{k-2}$. The divisor class comes from that
+product. Lemma~\ref{descent} proves the factorization and the
+unique nonzero component proves uniqueness.
+\end{proof}
+
+In particular a quotient of the product by factorwise isomorphisms
+and permutations cannot dominate $S$ if the permutation group
+preserves no two-element subset. A dominant map would pull back
+to one with an invariant pair. This applies to $C^{(n)}$ for
+$n\ge3$ under \eqref{full}.
+
+\section{Mixed polarizations on an abelian variety}
+
+\subsection{Commuting cutting forms}
+Use a reference polarization $H$ among the cuts, treating the
+empty list by Theorem~\ref{abelian}. Simultaneous diagonalization
+by congruence means that the other forms give commuting self-adjoint
+operators relative to $H$. They commute with the compact spin
+action of Lemma~\ref{spin}. In the active holomorphic space write
+\[
+ (E_+\otimes M_+)\oplus(E_-\otimes M_-).
+\]
+Diagonalize the cutting operators on $M_\pm$ and on the trivial
+part. The operator of $L$ on each active summand is
+$1_{E_\pm}\otimes B_\pm$ for a Hermitian matrix $B_\pm$.
+
+In this basis each coordinate provides a semipositive form
+$h_i=\ii u_i\bar u_i$. The calculation of Lemma~\ref{lorentz}
+works with scalar entries $B_{jl}$, using the mixed index
+theorem on the remaining complex coordinate space. Equivalently
+one can take a complex torus of that dimension with the given
+positive diagonal forms and apply \cite{DN}. A common volume
+factor cancels. The expansion uses the exterior algebra of
+invariant forms, so only equal index sets can pair in a top product.
+
+Fix $i$ and restrict the normalized matrix in the preceding proof
+to active indices, with entries
+$w_{ijl}|B_{jl}|/\sqrt{b_{ij}b_{il}}$ off the diagonal.
+For either spin type there are $64$ identical copies of the
+multiplicity matrix before index deletion. The weights for
+corresponding entries agree because the cutting and diagonal
+coefficients are repeated. Deleting $i$ can shorten only one
+copy, to a principal submatrix. Thus each complete block occurs
+at least $63$ times, and \eqref{ratio} bounds the operator norm
+by $\sqrt{2/63}$. The zero-square case again contributes zero.
+Since $2\sqrt{2/63}<1$, the argument forcing $D=0$ applies.
+The divisor has only one positive definite two-by-two block
+and vanishes elsewhere. It gives an abelian surface quotient
+as in Theorem~\ref{abelian}, contradicting \eqref{full}.
+
+\subsection{The Stein surface without commutativity}
+Keep a reference polarization but drop simultaneous diagonalization.
+The group $G=U(E_+)\times U(E_-)$ acts on the holomorphic space
+through the spin indices, by conjugation on the antiholomorphic
+space and trivially on the other summands. Its exterior action
+preserves integration, all cutting classes, $H$ and $L$, since
+each acts through the multiplicity spaces. The Hodge plane is
+fixed pointwise by $\Spin(14)$. Its two half-spin modules are
+dual and inequivalent, so the invariant tensor supporting
+$\omega$ lies in
+$(E_+\otimes E_-)\otimes(M_+\otimes M_-)$ and is a nonzero
+multiplicity vector times the unique invariant pairing tensor.
+The $G$-span therefore has dimension $64^2$ by irreducibility
+of the external tensor product. Restriction to $Y$ preserves
+linear independence by weak Lefschetz.
+
+For each $\eta\in G\omega$ we obtain
+\[
+ \int_Y L\eta\bar\eta H^{k-3}
+ =\int_Y L\omega\bar\omega H^{k-3}=0 .
+\]
+On a general moving hyperplane pullback the integral is the
+squared norm of the restricted form up to a positive constant.
+Hence the restriction vanishes on every smooth branch. Over
+the open set of submersion, vary the hyperplane through the
+image of a general point. The incidence variety gives a dense
+set of such hyperplanes at the general point. Their tangent
+spaces upstairs contain the vertical space and project to
+varying lines in the two-dimensional base. Thus contraction
+of $\eta$ with any vertical vector vanishes.
+
+Resolve the map to the smooth Stein model $S'$. At the generic
+point $\eta$ is a multiple of a base area form. Closedness
+makes its coefficient constant on the connected general fibre,
+so the form descends rationally to $S'$. It has no pole there.
+Indeed a pole of order $m\ge1$ along a divisor has order
+$-em+e-1<0$ after pullback along a component dominating the
+divisor with ramification index $e$, by generic smoothness
+along the divisor in characteristic zero. This contradicts
+regularity upstairs. All $4096$ independent forms therefore
+descend, proving Theorem~\ref{mixed}. In particular a resolved
+map with geometrically connected general fibre is impossible,
+since then $S'$ is birational to $S$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Charles} F. Charles, \emph{Two results on the Hodge structure
+of complex tori}, \arxiv{2106.11069}.
+\bibitem{DN} T.-C. Dinh and V.-A. Nguy\^en,
+\emph{The mixed Hodge--Riemann bilinear relations for compact
+K\"ahler manifolds}, \arxiv{math/0501449}.
+\bibitem{vG} B. van Geemen, \emph{Kuga--Satake varieties and the
+Hodge conjecture}, \arxiv{math/9903146}.
+\bibitem{Sym} K. Jiang, \emph{Dominant rational maps from symmetric
+powers of curves to surfaces of positive geometric genus},
+\href{https://github.com/LabmemJiang/math/tree/main/symmetric-powers-surfaces}{preprint}.
+\bibitem{Moonen} B. Moonen, \emph{The Deligne--Mostow list and
+special families of surfaces}, \arxiv{1607.04296}.
+\end{thebibliography}
+\end{document}

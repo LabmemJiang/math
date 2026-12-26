@@ -1,0 +1,702 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\size}{\operatorname{ht}}
+\title[Integral equations and witness heights]{Integral Equations and Witness Heights for Fixed Coordinate Projections}
+\author{Kenan Jiang}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Integral Equations and Witness Heights for Fixed Coordinate Projections}}
+\begin{document}
+\begin{abstract}
+Given a system of integral polynomial equations in positive integers,
+we construct fixed projections on powers of an elliptic curve whose
+admissible three-dimensional graphs encode precisely the solutions.
+Each external variable occupies a single visible row. All other rows
+have one prescribed compatible sequence of residues, independent of
+the solution. We compare logarithmic degree with the least height
+of a simultaneous witness. A first construction costs the maximum
+of that height and the auxiliary modulus. A second uses reductions
+of ordinary integers for all auxiliary reports and has a cost
+linear in the precision for each fixed solution. Its estimates are
+uniform in the number of stages of an exponent computation.
+\end{abstract}
+\maketitle
+
+\section{A geometric representation of witnesses}
+
+Consider the relation $z=xy$ on positive integers. Suppose a graph
+in a power of an elliptic curve displays three coefficients
+$A^x,A^y,A^z$. Can fixed coordinate projections enforce multiplication
+of the exponents while the residues of every auxiliary coefficient
+are prescribed before the inputs arrive? For a relation with hidden
+variables, one also wants to read out the witnesses and to charge
+for their size. For example $x=1+\sum_{j=1}^4(y_j-1)^2$ and
+$y=x^D$ both project onto all positive $x$. The least possible
+maximum of input and witness is of order $x$ in the first case
+and $x^D$ in the second, for $D\ge1$.
+
+Diophantine representability \cite{Mat} concerns the choice of a
+polynomial description of a set. Incidence constructions such as
+\cite{LV} realize equations by geometric conditions. Here we start
+with a given description and compare the cost of realizing it with
+the height of the witnesses \emph{in that description}.
+
+\subsection{Graphs and reports}
+Fix a complex elliptic curve $E$ with $\End(E)=\Z$ and write
+\[
+ e\ge1,\quad \ell=12\cdot5^{e-1},\quad A=2^\ell,\quad
+ L=42\cdot5^e,\quad q=5^h\quad(h\ge0).
+\]
+An integral matrix $\B$ with three columns and top block $I_3$
+embeds $E^3$ as a graph in $E^n$. Its cost is
+\[
+ H=\tfrac12\log_A\det(\B^t\B).
+\]
+The determinant is its product polarization degree divided by $3!$,
+by pullback of the alternating form. The two period coordinates of
+$E[m]$ identify projection images on torsion with two copies of the
+column image of the selected rows modulo $m$.
+
+A fixed system specifies a full base matrix modulo $L$ and full
+images of finitely many coordinate projections at all levels
+$m=L N$ with $N$ odd. An admissible graph satisfies these tests
+at all levels. The three input rows are called $u,w,z$. Each
+external variable $x_i$ has precisely one visible row
+$A^{x_i}u+w$. An auxiliary report at depth $h$ prescribes every
+other row modulo $Lq$. Reports are compatible under reduction.
+We will use both computable compatible sequences and reductions
+of a fixed matrix of ordinary integers. These extra observations
+restrict the graphs available for delivery.
+
+Fix $F\in\Z[x,y]^a$ with external tuple $x$ and possibly empty
+hidden tuple $y$, all entries positive. Set
+\[
+ \size(x,y)=\max(2,\|x\|_\infty,\|y\|_\infty),\qquad
+ T=\min_{(x,y)\in\DD}\size(x,y).
+\]
+Here $\DD$ is the set of solutions allowed by the request. One may
+fix the entire solution, fix the external tuple or prescribe residues
+of any external coordinates modulo powers of five, in any combination.
+Let $H_{\min}(\DD,h)$ minimize the cost at depth $h$ with decoded
+solution in $\DD$. Empty minima are infinite.
+
+\begin{theorem}\label{main}
+There is a fixed system and a computable compatible auxiliary
+report for which every admissible graph decodes to a positive
+solution of $F=0$, and every solution occurs at every finite
+auxiliary depth. For this system
+\begin{equation}\label{first}
+ H_{\min}(\DD,h)\asymp_{e,F}\max(T,5^h).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{ordinary}
+For each $k\ge2$ there is a system of $O_{e,F}(k)$ rows and tests
+with the same decoding and realization properties and an auxiliary
+report given by ordinary integers. Its cost satisfies
+\begin{equation}\label{second}
+ H_{\min}(\DD,h)\asymp_{e,F}
+ T+(1+h)\min(T,1+h)^{1/k}+\log(1+k).
+\end{equation}
+The comparison constants are independent of $k$.
+\end{theorem}
+
+The lower bounds refer to the indicated systems. In particular
+\eqref{second} is linear in $h$ at fixed $T,k$. If a range
+$S\ge2$ is specified in advance, taking $k=\max(2,\lceil\log_2 S\rceil)$
+gives order $T+h+\log(2+\log S)$ whenever $T\le S$ or $1+h\le S$.
+A single fixed system with cost $O(T+h)$ over the entire range
+remains a separate question.
+
+\section{Projection operations}
+
+Full image of three rows at all levels is equivalent to determinant
+$\pm1$. When two rows have full joint image we can impose the
+complete graph of a fixed integral linear combination. Equality at
+unbounded levels gives the integral identity. All uses below take
+place in this three-column model.
+
+\begin{lemma}\label{arithmetic}
+Fixed integral arithmetic circuits and assertions of polynomial
+equality can be implemented by coordinate images, storing an
+ordinary integer $t$ as a coefficient $Lt$. Auxiliary residues are
+determined by the residues of the free ordinary integers modulo $q$.
+The constraint $I=C A^x$ with ordinary $I,C$ needs no auxiliary
+copy of the visible power.
+\end{lemma}
+
+\begin{proof}
+Introduce a row $z+Xu$, where $X\in L\Z$. Its $z$ coefficient
+is fixed by full image with $u,w$ and the base report. To kill a
+possible $w$ coefficient $c$, form the two sums with $\pm w$ and
+require their $w$ coefficients $c\pm1$ to be units by testing
+with $u,z$. This forces $c=0$. Use the same construction for the
+$w$ column. For affine integral forms $U,V$ in the respective
+lists of coefficients, construct
+$w+(U-1)u$ and $u+z+(V-1)w$ by adding multiples of individual
+rows and subtracting their constant parts. The current row has
+coefficient one in the unused column, so each pair is full.
+The two resulting rows have a unit minor on $w,z$. Adding them
+gives $z+Uu+Vw$. Two such rows tested with $z$ allow the matrices
+\[
+ \begin{pmatrix}1&1\\4U&1+4V\end{pmatrix},\qquad
+ \begin{pmatrix}1&4V\\U&1+4W\end{pmatrix},
+\]
+where $W$ is another form on the second list. Determinants are one
+modulo four, so full image enforces $U=V$ and $UV=W$, respectively.
+This permits copying between columns and accounting for the factor
+$L$ by taking $W=L(Lt)$ for a product $t$ of ordinary integers.
+All intermediate rows follow by fixed integral operations.
+
+For $v=Xu+Yw+Zz$ specify the base residue $(A,1,0)$.
+Full image with $u,z$ and with $u,z\pm w$ gives $Y=1,Z=0$.
+Require full image of $(w,z,v)$ at all odd primes and $v=w$
+with $w,z$ free at two. Then $X$ is a signed positive power of
+two. Modulo seven the negative sign is excluded. The order of two
+modulo $21\cdot5^e$ is $\ell$ by the orders at three and seven
+and $v_5(2^4-1)=1$. Hence $X=A^x$ with $x>0$. Finally impose full
+image of
+\[
+ z,\quad v,\quad z+(1+LI)u+LCw .
+\]
+Its determinant up to sign is $LCX-1-LI$, necessarily $-1$.
+Only the visible row contains $X$ directly in this test.
+\end{proof}
+
+For $j>0$, $v_5(A^j-1)=e+v_5(j)$. Hence prescribing the
+visible power modulo $L5^s$ is equivalent to prescribing its
+exponent modulo $5^s$. An internal power can also be used in
+ordinary computations by taking $C=1$ in Lemma~\ref{arithmetic}.
+If an integer $D\ne0$ has been secured, a nonnegative condition
+$P\ge0$ is implemented by
+\begin{equation}\label{squares}
+ D^2P=\sum_{\nu=1}^4 r_\nu^2 .
+\end{equation}
+For a true inequality the four-square theorem lets all the $r_\nu$
+be multiples of $D$. Congruences use explicit integral quotients.
+A conditional equation is imposed by multiplying its difference by
+a selector which vanishes on the other branch.
+
+Write $\lambda(t)=\log_2(2+|t|)$. If there are $n$ rows and all
+entries have $\lambda\le U$, then $H\ll_e U+\log n$ by
+Cauchy--Binet. Conversely every entry extends, up to sign, to a
+three-row minor using the identity rows, or is already bounded
+by one. Thus $H$ controls the largest logarithmic size up to
+constants. A visible power gives $H\ge x$.
+
+\section{An integral height comparison}
+
+We use the neighboring-point method of \cite[Proposition~4.2]{OAI}
+and \cite[Lemma~A.2]{Yu}. The explicit comparison below allows a
+controlled common factor in each coordinate pair. This permits
+fixed residues for the free variables.
+
+On $\mathcal E\colon Y^2+Y=X^3-X$ put $J=(0,0)$. We use
+$\mathcal E(\Q)=\Z J$ \cite{Cre,LM}. For the reduced $X$-coordinate
+$[a:b]$ let $h_X=\log_2\max(|a|,|b|)$. Then
+\begin{equation}\label{canonical}
+ |h_X(jJ)-\alpha j^2|<3,\qquad 1/20<\alpha<1/10 .
+\end{equation}
+Indeed the duplication polynomials in affine coordinates are
+$f=X^4+2X^2-2X+1$ and $d=4X^3-4X+1$. The identity
+\[
+ (64-48X^2)f+(12X^3+20X-27)d=37
+\]
+bounds the content after homogenization by $37$, since any prime
+dividing $b$ misses the leading numerator. For $M=\max(|a|,|b|)$
+the numerator is $a^4+2(ab-b^2/2)^2+b^4/2\ge M^4/2$ and both
+values are bounded by $9M^4$. Hence the duplication error is less
+than seven. The canonical height limit
+$\lim_n4^{-n}h_X(2^nP)$ is quadratic \cite[Chap.~VIII]{Sil}
+and differs from $h_X(P)$ by at most $7/3$.
+Using $X(16J)=480106/4225$ gives \eqref{canonical}.
+
+\begin{lemma}\label{height}
+For $U,V\ge2^{12}$ and $1\le c\le U$ there is a fixed integral
+test $\HH_c(U,V)$ with the implications
+\[
+ \log_2 V\le(\log_2 U)^2\ \Longrightarrow\
+ \HH_c(U,V)\ \Longrightarrow\
+ \log_2 V\le2048(\log_2 U)^2 .
+\]
+In the first implication all new free coordinates can be multiples
+of $c$, with logarithmic sizes $O(\log U+\log V)$. For inequalities
+one may instead prescribe the common factor $D$ in \eqref{squares},
+adding $O(\lambda(D))$ to that bound.
+\end{lemma}
+
+\begin{proof}
+Use integer pairs $(a,b),(t,u),(a',b')$ with $b,u,b',|a|\ge c$
+and impose
+\begin{align*}
+ t(t+u)b^3&=a(a^2-b^2)u^2,&
+ (a'b+ab')u^2a^2&=b'b^3t^2,\\
+ ad+bf&=c^2,&a'd'+b'f'&=c^2 .
+\end{align*}
+For $N=a^2+b^2$, $N'=a'^2+b'^2$ require
+$(cV)^2\le N$, $N'\le U^{16}N$ and $N\le U^{16}N'$.
+The point $(a/b,t/u)$ is $jJ$, and the chord through $J$ gives
+$a'/b'=X((j+1)J)$. Each content divides $c^2$, so the two
+half logarithms of $N,N'$ exceed their reduced heights by at most
+$2s+1$, where $s=\log_2 U$. Their difference is at most $8s$ in
+absolute value. Thus $\alpha|2j+1|\le10s+7\le11s$, so $|j|\le111s$.
+It follows that
+$\log_2 V\le(111s)^2/10+3+2s+1<2048s^2$.
+
+Conversely take $j=\lceil6\sqrt{\log_2 V}\rceil$. By
+\eqref{canonical} the first height is at least $\log_2 V$ and
+the neighboring heights differ by at most $2s$. Multiply the three
+reduced pairs and the two pairs of ordinary B\'ezout coefficients
+by $c$. This gives all conditions, with the same content for
+both horizontal coordinates. The bound for the vertical coordinate
+follows from $(2Y+1)^2=4X^3-4X+1$. The other size bounds follow
+from the Euclidean algorithm and \eqref{squares}.
+\end{proof}
+
+\section{Synchronized powers in two rings}
+
+Let $N\ge3$ be odd and put $M=A^N+1$, $M'=A^{2N}+1$.
+They are coprime and prime to five. The elements $g=A^2\bmod M$
+and $g'=A^4\bmod M'$ have order $N$. Indeed the orders of $A$
+are $2N$ and $4N$ by the half-power identity and the size of
+every smaller possible exponent. One can also square both generators.
+
+\begin{lemma}\label{sync}
+On pairs $(X,Y)\in\langle g\rangle\times\langle g'\rangle$ a fixed
+list of integral equations realizes exactly the simultaneous powers
+$(X^j,Y^j)$. Auxiliary integers can be chosen with logarithmic size
+$O_e(N(N+\log(2q)))$, with fixed residues for the Pell coordinates
+modulo $q$.
+\end{lemma}
+
+\begin{proof}
+Set $a=2(2t+1)$ and impose
+\begin{align*}
+ U^2-(a^2-1)V^2&=1,\\
+ 2Xa&\equiv X^2+1,\quad X_1\equiv(U+(X-a)V)^2\pmod M,\\
+ 2Ya&\equiv Y^2+1,\quad Y_1\equiv(U+(Y-a)V)^2\pmod {M'}.
+\end{align*}
+Since $|a|\ge2$, every Pell solution is
+$\pm(a+\sqrt{a^2-1})^i$ in coefficient notation, $i\in\Z$.
+For positive $a$ this follows by reduction into the interval
+$[1,a+\sqrt{a^2-1})$, where a positive norm-one unit with integral
+coefficients can only be one. Negative $a$ replaces the generator
+by the negative inverse. Evaluation at the square roots $X-a,Y-a$
+gives the common exponent $2i$ after squaring.
+Conversely solve the two linear congruences for $t$ and require
+$t\equiv-1/2\bmod q$. Take $0\le t<qMM'$ and $i=4b$ with
+$0\le b<N$, $8b\equiv j\bmod N$. Then $a\equiv0$ and
+$(U,V)\equiv(1,0)\bmod q$ by the fourth power identity at $a=0$.
+The size bound follows by raising a unit of logarithmic size
+$O_e(N+\log(2q))$ to this exponent.
+\end{proof}
+
+Represent $u\bmod N$ by $(g^u,(g')^u)$. Addition uses componentwise
+multiplication and subtraction uses multiplication on the opposite
+side of an equality. For $w=uv$ use two independent operations
+of Lemma~\ref{sync},
+\begin{equation}\label{multiply}
+ \begin{aligned}
+ (g^u,g')&\longmapsto (g^w,(g')^v),\\
+ (g,(g')^u)&\longmapsto (g^v,(g')^w).
+ \end{aligned}
+\end{equation}
+The known endpoint in each operation fixes its exponent modulo
+$N$, even for $u=0$. This implements any fixed polynomial computation.
+
+If the ring elements must have zero reports, take a common $R$
+prime to $MM'$ and divisible by $q$ on the intended completions.
+Represent $X$ by an ordinary integer $J_X$ interpreted as $J_X/R$.
+For each ring congruence $f=0\bmod M_*$ impose
+\begin{equation}\label{hom}
+ R^D f((J_X/R)_X,\ldots)=M_*K_f
+\end{equation}
+after expansion, with $D\ge1$ at least the degree in the replaced
+entries. This leaves the Pell equation over the integers.
+Use $R$ times short representatives on completion. Then $K_f$
+is $R^D$ times the original quotient and all these positions report
+zero. Representatives can be shortened independently at each step.
+
+We will repeatedly use the following elementary observation.
+If the tested differences have absolute values $\le C_0p^d$,
+choose $C>C_0$ divisible by $2(d+1)!$ and test them modulo
+\begin{equation}\label{moduli}
+ N_i=Ci p+1,\qquad 1\le i\le d+1 .
+\end{equation}
+The moduli are pairwise coprime since a common divisor divides
+the index difference and is prime to $C$. Their product exceeds
+the bound. The required $M_i,M_i'$ are fixed polynomials in $A^p$.
+
+\section{A compatible report with a linear witness bound}
+
+We prove Theorem~\ref{main}. Introduce internal powers
+$B=A^b$, $A^{b_0}$ with $B=A(A^{b_0})^2$, and put $R=B-1$.
+Report $b,b_0$ as $0,-1/2$ in $\Z_5$. Thus $b$ is odd and
+$q\mid b$ at depth $h$. For each external input require
+\[
+ I_i=RA^{x_i},\qquad I_i T_i=R^2 B
+\]
+by Lemma~\ref{arithmetic}. Since $R$ is odd, $x_i\le b$.
+Both $I_i$ and $T_i=RA^{b-x_i}$ can report zero.
+
+\subsection{Two small powers}
+Introduce two further positive powers $A^{p_j}$ with exponent
+reports
+\[
+ p_j^*=1+2\sum_{\substack{n\ge0\\n\equiv j\bmod2}}5^{2^n},
+ \qquad j=0,1 .
+\]
+Exactly one branch is selected by $E_j(E_j-R)=0$, $E_0+E_1=R$.
+Multiply the equations of branch $j$ by $E_j$, including the
+equations implementing inequalities with common factor $R$.
+Both selectors report zero. Write $p$ for the selected exponent.
+Use ordinary $c,d,v$ satisfying
+\begin{gather*}
+ c=1+2(A+1)d,\quad 1\le c\le A^p,\quad v\ge\max(c,2^{12}),\\
+ \HH_c(A^p,v),\qquad \HH_c(v,B).
+\end{gather*}
+Lemma~\ref{height} gives $b\le Kp^4$ with $K=(2048\ell)^3$.
+Here $c$ will be the small common factor for extracting digits,
+whereas $R$ is used for ring operations.
+
+For a prescribed solution let $T'=\max(q,\size(x,y))$. Take $b$
+the least odd multiple of $q$ at least $\max(3,T')$.
+Set $s=\max(2,\lceil\log_5 T'\rceil)$, truncate both series at
+$2^n\le s$, and select the parity of the largest $n$ with
+$2^n\le s/2$. On this branch the next position exceeds $s$ and
+\[
+ 2(T')^{1/4}<p\ll\sqrt{T'},\qquad p\ge11,\quad b\le3T'<p^4 .
+\]
+Both truncations meet the reports and are $O(T')$. Take $c$ the
+least positive multiple of $q$ congruent to one modulo $2(A+1)$
+and $v=q\lceil A^{\lceil\sqrt b\rceil}/q\rceil$. Then
+$c\le2(A+1)q\le\min(v,A^p)$ and
+$\ell\sqrt b\le\log_2 v\le\ell(\sqrt b+1)+1\le(\ell p)^2$.
+Thus both comparisons have witnesses. The positions $c,v$ and
+the new free coordinates report zero, and $d$ reports
+$-1/(2(A+1))$.
+
+\subsection{Recovering digits without wraparound}
+Use $N=10p+1$, $m=2N$. From the constant pair of generators
+produce a second component $J/R$ by Lemma~\ref{sync} and
+\eqref{hom}. This is legitimate since the order of $A$ at any
+prime dividing $R$ is odd, whereas it is even at primes dividing
+$MM'$. Impose
+\begin{equation}\label{digit}
+ RZ\equiv cJ\pmod{A^m+1},\qquad ZZ'=c^2A^{4p},\qquad
+ Z\equiv c\pmod{A+1}.
+\end{equation}
+We claim $Z=cA^{4u}$ with $0\le u\le p$. In fact
+$Z\equiv cA^{4j}\bmod A^m+1$ for some $0\le j<N$ and
+$0<|Z|\le A^{6p}$. Write $4j=lm+r$, $l=0,1$, $0\le r<m$.
+If $r+p<m$, then $cA^r\le A^{m-1}$, so $Z=(-1)^l cA^r$.
+Otherwise multiply the congruence by $A^{m-r}$. It becomes
+$A^{m-r}Z=(-1)^{l+1}c$ over the integers by the bound $A^{7p}$
+on the left, impossible since $c$ is odd. As $r$ is even, the last
+congruence in \eqref{digit} forces $l=0$ since $c\equiv1\bmod A+1$.
+Divisibility in $ZZ'$ now gives $j\le p$.
+
+Conversely each such $u$ works with $Z'=cA^{4(p-u)}$ and
+$J=R$ times a short representative of $A^{4u}$. The first
+quotient in \eqref{digit} is a multiple of $R$, and the last a
+multiple of $c$. Thus all report zero. Impose $cD=RZ$, so that
+$D=RA^{4u}$ over $\Z$. We can now use the same digit in different
+rings with generators $A^4,A^8$ by taking $D/R$ and its square.
+The external inputs use the fourth and eighth powers of $I_i/R$.
+The powers $B,A^p$ likewise give $b,p$.
+
+\subsection{A single simultaneous witness}
+Choose $a=4+\lceil\log_2(K+1)\rceil$. Then $(p+1)^a>b$.
+For each hidden variable use two lists of digits from \eqref{digit}
+and interpret
+\[
+ Y_j=1+\sum_{i=0}^{a-1}(p+1)^i u_{ji},\qquad
+ W_j=\sum_{i=0}^{a-1}(p+1)^i v_{ji}.
+\]
+Test $Y_j+W_j=b$ and $F(x,Y)=0$ by \eqref{multiply} and
+\eqref{moduli}, expanding these as fixed polynomials in the digits
+and $p,b,x$. All inputs are bounded by $(K+1)p^4$, so fixed
+$C_0,d$ suffice. The congruences give integer equalities and
+$1\le Y_j\le b$. The digits are recovered before reduction into
+the various rings. Thus all tests concern the same tuple. This
+decoding argument does not need the requested auxiliary precision.
+
+For a true solution expand $y_j-1,b-y_j$ in base $p+1$. Use
+the preceding completions, with short representatives of the
+fixed residues on the inactive branch and exact circuit values
+on both branches. The maximum logarithmic size is
+$O_{e,F}(b+p^2+p\log(2q))=O_{e,F}(T')$ on the active branch.
+The other power has exponent $O(T')$ and the inactive branch
+uses only fixed-degree operations on its free values. All row
+residues follow from the prescribed ones. Conversely $H\ge b$
+by the power row, and $b\ge\max(q,\|x\|_\infty,\|Y\|_\infty)$
+on delivery. Taking minima proves \eqref{first}.
+
+\section{Exact powers and indices with integer reports}
+
+We turn to Theorem~\ref{ordinary}. We give a rounding test which
+returns the exponent as well as a power. This will serve both to
+certify a common multiplier and to compute exponents directly.
+
+Take an ordinary integer $C$, require full joint image of
+$(z,z+LCu+11w)$, and impose $C\ge5$. The projection forces
+$\gcd(LC,11)=1$ and so excludes zero before \eqref{squares}
+is used with $D=C$. Put
+\[
+ Z=(AC)^2,\quad z_0=\log_2 Z,\quad D_0=2^{40}\ell,\quad
+ K_0=512D_0,\quad R=1+2Z^{D_0}.
+\]
+Take $B\ge AC$ with $\HH_C(Z,B)$ and write $\beta=\log_2 B$.
+For $C\le W,W'\le Z$ set
+$a=R^2W-(R-1)$, $b=R^2C-(R-1)$. Impose for $t=a,b$
+\begin{gather}
+ U_t^2-(t^2-1)V_t^2=1,\quad
+ 1\le U_t\le B^{K_0},\quad V_t\ge0,\notag\\
+ V_a\equiv V_b\pmod R,\qquad 4|W'U_b-WU_a|\le U_b,\label{round}\\
+ 0\le I<R,\qquad I\equiv C V_a\pmod R.\notag
+\end{gather}
+
+\begin{lemma}\label{root}
+If $W/C$ is integral, the test gives an integer $n\ge0$ with
+\[
+ W'=C(W/C)^{1+n},\qquad I=Cn,\qquad nD_0 z_0\le K_0\beta .
+\]
+Conversely the indicated outputs satisfy the test whenever they
+are in range and the two Pell powers of index $n$ satisfy the
+size bound on $U_t$.
+\end{lemma}
+
+\begin{proof}
+Write $\lambda_t=t+\sqrt{t^2-1}$. The Pell powers have nonnegative
+indices. Since $R^2/2\le b\le a\le R^2Z$ and $U_t\ge t^n$
+for index $n$, each index is at most
+$K_0\beta/(D_0z_0)\le2^{20}z_0$. For $t\equiv1\bmod R$ the
+coefficient $V_t$ is the index modulo $R$, by the binomial expansion.
+Thus the indices agree and $Cn<R$ proves the assertion about $I$.
+
+For $n>0$ use
+\[
+ 1-t^{-2}\le\lambda_t/(2t)\le1,\quad
+ 1\le\frac{a/b}{W/C}\le1+2/R,\quad
+ 2U_t=\lambda_t^n(1+\lambda_t^{-2n}).
+\]
+These bounds give
+$\left|(U_a/U_b)(C/W)^n-1\right|\le8(n+1)/R<1/(16Z)$
+by expanding $(1+3/R)^n$ and using $n\le2^{20}z_0$.
+For $n=0$ the error is zero. By \eqref{round},
+$WU_a/U_b\le Z+1/4$. Hence the two integers $W'$ and $W(W/C)^n$
+are less than $1/2$ apart. Conversely, if the latter integer is
+at most $Z$, the same estimate gives the required rounding inequality.
+\end{proof}
+
+\subsection{A fixed number of steps}
+For $g=5$ or $A$ start at $W_0=C,J_0=0$ and use a common
+$I\ge C$. At step $j$ apply Lemma~\ref{root} to the triples
+$(W_{j-1},P_j,I)$ and $(gC,Q_j,I_j)$, in the order $(W,W',I)$.
+Choose $(T_j,S_j)$ among $(Cl,Cg^l)$, $0\le l\le3$, by setting
+the product of the four sums of squared differences equal to zero.
+Require
+\begin{align*}
+ I_j+T_j&<I+C,\qquad C\le W_j\le Z,\\
+ gC^2W_j&=P_jQ_jS_j,&
+ CJ_j&=(C+I)J_{j-1}+C(I_j+T_j).
+\end{align*}
+By induction $m=1+I/C\ge2$ is integral and
+\begin{equation}\label{digits}
+ W_j=Cg^{v_j},\qquad J_j=Cv_j,\qquad
+ v_j=mv_{j-1}+I_j/C+l,\quad 0\le v_j<m^j .
+\end{equation}
+In particular the divisibility hypothesis of Lemma~\ref{root}
+holds each time. The cost controls $mz_0$ by the index $m-1$
+and the row for $B$. Keeping a separate $U_b$ row at every step
+gives $k$ distinct nonzero minors, so it also controls $\log(1+k)$.
+
+With $g=5$ require $W_k=C^2$. Then $C=5^v$, $J_k=Cv$, $v\ge1$.
+Give $C$ the zero report. For every $v\ge\max(1,h)$ this is
+attainable with cost
+\begin{equation}\label{five}
+ \asymp_e v^{1+1/k}+\log(1+k).
+\end{equation}
+Indeed $m>v^{1/k}$ gives the lower bound. For the upper bound
+take the least $m>v^{1/k}$ congruent to one modulo four, so
+$m\le5v^{1/k}$. Put $B=(AC)^m$, giving $\beta=m z_0/2\le z_0^2$.
+Write $v$ in $k$ base-$m$ digits, splitting each digit as a multiple
+of four plus $l\le3$. Thus all Pell indices are multiples of four
+and at most $m$. The intermediate $P_j,Q_j$ are at most $5C^2$
+and $\log_2 U_t\le m(2D_0+5)z_0\le K_0\beta$.
+Lemma~\ref{height} supplies the other witnesses.
+
+All free positions $C,B,W_j,J_j,I,I_j,P_j,Q_j,S_j,T_j$ report
+zero, and $R$ reports one. Both Pell parameters are zero modulo
+$q$, so $(U_t,V_t)$ report $(1,0)$. The quotients modulo $R$
+report zero, as do the scaled inequality witnesses. Each stage
+uses boundedly many positions, of logarithmic size $O_e(mz_0)$.
+These facts prove \eqref{five} with ordinary integer reports.
+
+\section{Transferring a polynomial certificate}
+
+First we isolate an integral calculation with no auxiliary residue
+requirements. It uses the rounding test to obtain the small powers
+needed in Section~4.
+
+\begin{lemma}\label{certificate}
+There is a fixed system of ordinary integral polynomial equations
+with inputs $X_i=A^{x_i}$ and outputs $y_j$. Every certificate
+gives positive $y$ and $F(x,y)=0$. For each solution the least
+maximum logarithmic size of all certificate entries, including
+inputs, is comparable to $\size(x,y)$.
+\end{lemma}
+
+\begin{proof}
+Use the parameters of Section~6 with $C\ge A^2$. Here impose
+inequalities directly by four squares, omitting the initial
+coprimality test. Apply Lemma~\ref{root} with $W=AC$, $W'=C^2$.
+Thus $C=A^p$ with $p=1+n\ge2$ and $I=C(p-1)$.
+Keep $p$ itself by this last equation. The position for $B$
+has logarithmic size $\gg_e p^2$. Require $\HH_C(Z,X_i)$,
+so $x_i\ll_e p^2$. For each hidden coordinate take two digits
+$0\le d\le p$, storing both $d$ and $A^d$. The zero digit is a
+separate choice. For positive digits apply the same test with
+$W=AC$, $W'=C A^d$ and $I=C(d-1)$, using a fresh index position
+and enforcing $W'=C$ times the stored value. All branches are
+finite polynomial alternatives. Require
+$y_j=1+d_{j0}+(p+1)d_{j1}$. Now $y_j\le(p+1)^2$.
+
+Use \eqref{moduli} and \eqref{multiply} with unscaled representatives
+and $q=1$. The powers of $A$ for $x_i,p,d_{jl}$ are available.
+Evaluate the expanded expressions for $F$ in the rings, taking
+$d$ in \eqref{moduli} at least twice the maximum total degree
+of $F$ and increasing $C_0$ accordingly. The integer bounds prove
+soundness. In particular the entries $X_i,B$ control the height
+of the decoded solution.
+
+Conversely take $p=\lceil\sqrt{\size(x,y)}\rceil$, $C=A^p$ and
+$B=(AC)^p$. Then $\log_2 B\le z_0^2$ and
+$\log_2 X_i\le z_0^2$. The digits exist by base-$p+1$ expansion.
+All rounding indices are at most $p$ and the same estimate as for
+\eqref{five} bounds the Pell powers. The ring operations and the
+height comparisons take $O_{e,F}(p^2)$ bits. This proves the
+assertion, with no need for an integral variable equal to the
+logarithm of an arbitrary input.
+\end{proof}
+
+Suppose now that $C=5^v$ is certified by \eqref{five}. To store
+an integer $t$ through a position $Z=Ct$ without reporting $t$,
+impose
+\begin{equation}\label{norm}
+ X^2-2Y^2=5Z^2+C^2(1+D).
+\end{equation}
+If $v_5(Z)<v$, the right hand side has odd valuation and the
+left hand side has even valuation since two is a nonsquare modulo
+five. Hence $C\mid Z$. Conversely if $q\mid C$ choose $0\le x_0<q$
+with $x_0^2\equiv1+5t^2\bmod q$ by lifting the simple root one
+modulo five, taking zero for $q=1$. Set
+\[
+ X=Cx_0,\qquad Y=0,\qquad D=x_0^2-1-5t^2 .
+\]
+All new positions report zero and have logarithmic size
+$O(\lambda(C)+\lambda(t))$.
+
+Apply \eqref{norm} to every variable of Lemma~\ref{certificate}
+with a single $C$. Replace every equation $G=0$ by
+$C^{\deg G}G((Z_i/C)_i)=0$ after expansion. For the visible
+inputs use the mixed test of Lemma~\ref{arithmetic}.
+Every graph decodes to a genuine certificate, and every certificate
+has a completion. The lower bound follows from $|Z_i|\ge|t_i|$
+and \eqref{five}. Taking $v=\max(1,h)$ gives this branch cost
+\begin{equation}\label{transfer}
+ \asymp_{e,F} T+(1+h)^{1+1/k}+\log(1+k).
+\end{equation}
+
+\section{Computing all exponents directly}
+
+For the other branch use Section~6 with $g=A$ and $C\ge5$.
+Run \eqref{digits} for each external and hidden exponent with
+one common base $m$, omitting the terminal condition $W_k=C^2$.
+For an external exponent require $W_k=C A^{x_i}$ by the mixed
+projection, and for a hidden one require $J_k\ge C$. Use the
+positions $J_k=Cv_k$ to test the homogenized equations $F=0$.
+Thus every graph gives the required integers. We may include a
+constant exponent one to ensure a nonempty list. Since
+$C A^{v_k}\le(AC)^2$, we have $v_k\le2+\log_A C$. The zero
+report for $C$ gives $q\mid C$. Therefore $z_0\gg_e T+h$ and
+$m\gg T^{1/k}$. The index and row bounds in Section~6 yield
+the lower estimate for this branch.
+
+For a solution of height $T$ take $C=5^{\ell T+h}$ and the least
+$m>T^{1/k}$ congruent to one modulo four. Put $B=(AC)^m$.
+Use the ordinary base-$m$ digits as before. Each prefix exponent is
+at most $T$ and the two rounding outputs are at most $CA^T$ and
+$CA^{T+1}$, respectively. They are bounded by $Z$, and the estimates
+and integer reports of \eqref{five} apply. This proves a cost
+\[
+ \asymp_{e,F}(T+h)T^{1/k}+\log(1+k).
+\]
+
+Finally use a common $C$ with the nonvanishing projection,
+the same external mixed tests and a selector $s$ satisfying
+$s(s-C)=0$. Multiply the two lists of ordinary equations by
+$s,C-s$, respectively. Give $s$ the zero report and fill the
+inactive free positions by their prescribed ordinary values.
+All intermediate computations are still exact. The active
+branch proves soundness, and the cost is comparable to the
+minimum of the two branch costs. Indeed a retained branch keeps
+all its rows, and the extra products and inactive entries use
+bounded additional logarithmic size per operation. Both formulas
+are increasing in the height of the same solution. Comparing with
+\eqref{transfer} according as $T\le1+h$ or $T>1+h$ proves
+Theorem~\ref{ordinary}.
+
+For the opening multiplication example take the least positive
+representatives $m,n$ of the two inputs at a common precision,
+with the corresponding product residue. Then $T=\max(2,mn)$
+when all three variables are visible. The two theorems give the
+costs by substitution. For hidden coordinates the analogous
+minimization must be made over simultaneous solutions, as the
+two presentations of the positive integers in Section~1 illustrate.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Cre} J. E. Cremona, \emph{Algorithms for Modular Elliptic
+Curves}, second ed., Cambridge University Press, 1997,
+\href{https://johncremona.github.io/book/amec.html}{tables for 37A1}.
+\bibitem{LM} The LMFDB Collaboration,
+\href{https://www.lmfdb.org/EllipticCurve/Q/37/a/1}{Elliptic curve 37.a1}.
+\bibitem{LV} S. H. Lee and R. Vakil, \emph{Mn\"ev--Sturmfels
+universality for schemes}, \arxiv{1202.3934}.
+\bibitem{Mat} Yu. V. Matiyasevich,
+\href{https://www.mathnet.ru/eng/im1910}{\emph{Enumerable sets are Diophantine}},
+Soviet Math. Dokl. \textbf{11} (1970), 354--358.
+\bibitem{OAI} OpenAI,
+\href{https://mathcommunity.github.io/oai-math-revised/papers/Single-fold-Diophantine-representations-September-24-2026/paper.pdf}{\emph{Single-fold Diophantine representations}},
+September 24, 2026, Proposition 4.2.
+\bibitem{Sil} J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second ed., Graduate Texts in Math. 106, Springer, 2009.
+\bibitem{Yu} J. Yu, \href{https://hexagonmath.org/pdf/2612.00279v1}{\emph{A fixed Diophantine verifier for native binary bitwise inclusion}},
+Appendix A.1, Lemma A.2.
+\end{thebibliography}
+\end{document}

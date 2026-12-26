@@ -1,0 +1,415 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{3.65\baselineskip}
+\addtolength{\topmargin}{-1.825\baselineskip}
+\newcommand{\M}{\mathcal M}
+\newcommand{\bq}{\mathcal Q}
+\title[The spectrum of minimum degrees]{The Growth Spectrum of Minimum Degrees along Compatible Projection Towers}
+\author{Kenan Jiang}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={The Growth Spectrum of Minimum Degrees along Compatible Projection Towers}}
+\begin{document}
+\begin{abstract}
+For a rectangular array of independent power coefficients we
+minimize the degree of a graph in a power of an elliptic curve
+subject to increasingly precise compatible projections. A single
+graph realizes the whole tower exactly when the upper limit of the
+logarithmic cost divided by the preceding effective order is less
+than one. For orders $q^s$ we determine the full spectrum with the
+current order as denominator. Below one it is a scalar shift
+spectrum. From one to the matching number of the rectangle every
+value occurs, even with an arbitrary prescribed finite prefix.
+We also give a weighted criterion for sampling levels and an
+assignment law for a Haar distributed marking.
+\end{abstract}
+\maketitle
+
+\section{Finite realizations and one infinite marking}
+
+Let $b,l\ge1$, $d=\min(b,l)$ and $e\ge1$. Write
+\[
+ A=2^{12\cdot5^{e-1}},\quad L=42\cdot5^e,\qquad
+ Z=\big((A^{k_{ij}})_{b\times l}\mid{\bf1}\big),\quad
+ \mathcal B=\begin{pmatrix}I_{l+1}\\Z\\2Z\end{pmatrix},
+\]
+where the $k_{ij}$ are positive integers. On a complex elliptic
+curve $E$ with $\End(E)=\Z$, the matrix embeds $E^{l+1}$
+as a graph. Pulling back the product principal polarization gives
+the degree divided by $(l+1)!$ as
+\begin{equation}\label{degree}
+ \begin{aligned}
+ D(k)&=\det(\mathcal B^t\mathcal B)=\det(I_b+5ZZ^t)\\
+ &=1+\sum_{a\ge1}5^a\sum_{|I|=|J|=a}\det(Z_{I,J})^2.
+ \end{aligned}
+\end{equation}
+The last column, called the constant column, is included throughout.
+
+\subsection{Forcing the power array}
+The model arises from full coordinate images of torsion at all
+levels $LN$ with $N$ odd. A connected abelian subvariety of
+dimension $l+1$ corresponds to a primitive rank-$(l+1)$ sublattice
+by rational complete reducibility and intersection with the
+integer lattice, as in \cite{Tower}. Requiring full image on
+the first $l+1$ coordinates makes this block unimodular, since
+every prime occurs. Normalize it to the identity. Name these
+inputs $u_1,\ldots,u_l,z$ and the two output lists $v_i,y_i$.
+A projection on torsion amounts to the column image of its rows
+modulo the level, repeated for both period coordinates.
+
+Require full image on $(u_1,\ldots,u_l,v_i)$, and the graph
+of doubling on $(v_i,y_i)$. Then the coefficient of $z$ is
+$\pm1$ and $y_i=2v_i$ integrally. On the inputs with $u_j$
+deleted, together with $y_i$, prescribe arbitrary inputs and
+an arbitrary even last coordinate. The coefficient of $u_j$
+in $v_i$ is a unit at every odd prime. At two there is just one
+level. Prescribe the complete graph modulo $L$ with constant
+column one and free entries congruent to $A$. Thus each free
+entry is a signed power of two with positive exponent. Modulo
+seven the sign must be positive, and two has order
+$12\cdot5^{e-1}$ modulo $21\cdot5^e$. This proves the asserted
+description in both directions.
+
+\subsection{The optimization}
+Additional complete congruences at increasing odd moduli specify
+the exponent array modulo the corresponding orders of $A$.
+After repetitions are removed these are a strictly increasing chain
+$1=Q_0\mid Q_1\mid\cdots$. Conversely any such chain can be used:
+take odd moduli $A^{Q_s}-1$, with order exactly $Q_s$, and adjoin
+the base modulus by least common multiple. Deepening only at
+five gives $Q_s=5^s$, since $v_5(A^j-1)=e+v_5(j)$ for $j>0$.
+
+Let $K$ be an array over $\varprojlim_s\Z/Q_s\Z$. Write $R_s$
+for its matrix of least positive residues, representing zero by
+$Q_s$. Every finite prefix is realized by all positive lifts
+$R_s+Q_s n$ with entrywise nonnegative integral $n$. Define
+\[
+ D_s=\min_n D(R_s+Q_sn),\qquad H_s=\tfrac12\log_A D_s,\quad h_s=H_s/Q_s.
+\]
+The same lift must be used for all minors. In particular, no
+entrywise minimization of the individual determinants is implicit.
+Write $M_s=\max_{ij}(R_s)_{ij}$. The first-order minors and
+evaluation at $R_s$ give
+\begin{equation}\label{basic}
+ M_s\le H_s\le dM_s+O_{A,b,l}(1).
+\end{equation}
+Every determinant term uses at most $d$ free entries. This also
+bounds the box of lifts to be searched, since every single
+exponent contributes to the lower bound for its lift.
+
+\begin{theorem}\label{threshold}
+A single graph realizes $K$ at every level if and only if
+\[
+ \limsup_s H_s/Q_{s-1}<1 .
+\]
+Among markings with no such realization the minima of the two
+upper limits are
+\[
+ \min\limsup_s H_s/Q_{s-1}=1,\qquad
+ \min\limsup_s h_s=(\limsup_s Q_s/Q_{s-1})^{-1},
+\]
+with $1/\infty=0$. The minima are attained simultaneously inside
+any prescribed finite prefix.
+\end{theorem}
+
+\begin{theorem}\label{spectrum}
+Let $Q_s=q^s$ for an integer $q\ge2$. Within every finite prefix
+the set of values of $\Theta(K)=\limsup_s h_s$ is
+\begin{equation}\label{answer}
+ \M_q\ \cup\ [1,d],\qquad
+ \M_q=\{x\in[0,1):\{q^j x\}\le x\text{ for every }j\ge1\},
+\end{equation}
+where the inner braces denote fractional part.
+\end{theorem}
+
+The scalar condition is related to the spectrum of one-sided
+shifts \cite[Theorem~1]{KS} and, after reflection, to the
+bifurcation set for multiplication by an integer with a hole
+\cite[Proposition~4]{CT}. We give a direct argument for the
+reversed digit order here. The matrix questions are whether
+cancellation can create additional values below one and whether a
+different integral lift can destroy the values constructed above it.
+
+\section{Jump sizes and weighted sampling}
+
+\begin{proof}[Proof of Theorem~\ref{threshold}]
+Compatibility gives
+\[
+ R_s=R_{s-1}+Q_{s-1}J_s,\qquad
+ 0\le(J_s)_{ij}<Q_s/Q_{s-1}.
+\]
+Every nonzero $J_s$ implies $H_s\ge Q_{s-1}+1$. Hence the strict
+bound forces eventual constancy and gives the required positive
+integer matrix. Conversely a single realization bounds $H_s$,
+so $H_s/Q_{s-1}\to0$. The realizing matrix is unique by
+unbounded divisibility. Infinitely many jumps give both stated
+lower bounds.
+
+Extend the prescribed prefix by a fixed positive array until
+all its entries are short representatives. On levels $s_\nu$
+whose ratios tend to the upper limit of the ratios, with
+$s_{\nu+1}-s_\nu\to\infty$, add $Q_{s_\nu-1}$ in one fixed
+position. Strict divisibility gives $Q_s\ge2Q_{s-1}$, so all
+earlier increments sum to $o(Q_{s_\nu-1})$. Every determinant
+term uses the varying position at most once. Thus
+$H_s=M_s+O(1)$, and between successive jumps the same upper
+bound is divided by increasing denominators. This gives both
+equalities.
+\end{proof}
+
+For example, on the subsequence of five-adic depths $s^2$,
+one can have $h_s\to0$ with no common graph. On the full
+five-adic sequence the sharp threshold for $h_s$ is $1/5$.
+
+\begin{proposition}\label{weighted}
+For $\rho>0$ and finite weights $w_s\ge0$, let
+\[
+ \mathcal E=\sum_{s\ge1} w_s h_s^\rho,\qquad
+ T_j=Q_{j-1}^\rho\sum_{s\ge j}w_s Q_s^{-\rho}.
+\]
+Finiteness of $\mathcal E$ is equivalent to a common realization
+for all $K$ exactly when $T_1<\infty$ and $\liminf_j T_j>0$.
+\end{proposition}
+
+\begin{proof}
+Put $a_j=\max_{i,l'}(J_j)_{il'}$. A nonzero increment
+$a_j Q_{j-1}$ lies in $[Q_{j-1},Q_j)$. If $k$ is the last
+jump up to $s$, the sum of the $\rho$th powers of earlier
+increments is at most $Q_{k-1}^{\rho}/(1-2^{-\rho})$.
+Using also this estimate for exponent one gives
+\[
+ M_s^\rho\asymp_\rho1+\sum_{j\le s}(a_jQ_{j-1})^\rho .
+\]
+By \eqref{basic} and summation of nonnegative terms,
+$\mathcal E\asymp T_1+\sum_j a_j^\rho T_j$, omitting zero digits.
+If $T_1$ is infinite a constant graph fails. If $T_1$ is finite
+but $\liminf T_j=0$, use single unit jumps where
+$T_{j_\nu}<2^{-\nu}$. This gives finite energy without a common
+graph. The converse follows from the same comparison.
+\end{proof}
+
+With $Q_s=q^s$ and $w_s$ an indicator, $T_j$ is comparable
+to $q^{-\rho(1+g_j)}$, where $g_j$ is the distance to the next
+observed level including $j$. Thus precisely the sets with
+bounded gaps detect common realization in this test.
+
+\section{Exact cancellation below one}
+
+Write $\bq=\varprojlim_s\Z/q^s\Z$ and let $r_s(\xi)$ denote
+the residue in $[0,q^s)$, in contrast with the positive convention
+for $R_s$. If $\xi\notin\Z$ then both $r_s(\xi)$ and
+$q^s-r_s(\xi)$ tend to infinity. A bounded subsequence on either
+side would represent $\xi$ by an ordinary integer.
+
+\begin{lemma}\label{scalar}
+If $\Theta(K)<1$, then some finite $\Xi\subset\bq$ satisfies
+\[
+ H_s=\max_{\xi\in\Xi}r_s(\xi)+O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Eventually $H_s<Q_s$, so a nonzero shift in any position is
+excluded by a first-order minor. Work at the unique optimal lift
+$R_s$. Expand a minor as $\sum_\pi\operatorname{sgn}(\pi)
+A^{e_\pi(s)}$, counting the constant column with exponent zero.
+Each exponent is congruent modulo $Q_s$ to a fixed element
+$\xi_\pi\in\bq$. Group the permutations in this minor by
+$\xi_\pi$ modulo $\Z$, taking representative zero for the integer
+class. Within a class with representative $\xi$, put
+$c_\pi=\xi_\pi-\xi\in\Z$ and write
+\[
+ e_\pi(s)=r_s(\xi)+c_\pi+m_{\pi,s}Q_s.
+\]
+The bounded integers $m_{\pi,s}$ are eventually nonnegative by
+the two-sided divergence just noted, or directly by nonnegativity
+in the integer class.
+
+Combine terms sharing $(\xi,m)$ to get
+\[
+ A^{r_s(\xi)+mQ_s}
+ \sum_{\pi:\,(\xi,m)}\operatorname{sgn}(\pi) A^{c_\pi}.
+\]
+The coefficients take finitely many rational values. Distinct
+blocks have baseline exponents whose absolute differences tend
+uniformly to infinity. For different classes, a bounded difference
+on a subsequence would put $\xi-\xi'$ in $\Z$. Thus the largest
+nonzero block determines the logarithm of the absolute value of
+the minor up to $O(1)$ whenever the minor is nonzero. This accounts
+also for exact carries within a block, independently of the
+number of permutations.
+
+Any surviving block with $m\ge1$ infinitely often gives
+$H_s\ge Q_s-O(1)$ along those levels, a contradiction. The
+coefficient for $m=0$ is therefore eventually the fixed sum
+over its entire class. Take all representatives with nonzero
+such sum in any minor, adjoining zero for the constant term of
+\eqref{degree}. This proves the lemma.
+\end{proof}
+
+For digits $a_i\in\{0,\ldots,q-1\}$ of $\xi$, the quantity
+$r_s(\xi)/Q_s$ is $0.a_{s-1}\cdots a_0$ in base $q$. If its
+upper limit $x$ is less than one, choose a subsequence attaining
+$x$ with each initial digit stabilizing. Deleting $j$ leading
+digits gives a limit along levels $j$ earlier, hence a number at
+most $x$. No suffix can be all $q-1$, since it would have value
+one. Thus these are the canonical digits of $x$ and
+$\{q^j x\}\le x$. Upper limits commute with a finite maximum,
+so Lemma~\ref{scalar} proves necessity below one. The general
+upper bound $d$ follows from \eqref{basic}.
+
+\section{Realizing the spectrum}
+
+For a bounded word of nonnegative integers $w_1w_2\cdots$ write
+$V(w)=\sum_{j\ge1}w_j q^{-j}$, allowing digits larger than $q-1$.
+Suppose $x=V(w)>0$ and every suffix has value at most $x$.
+Starting after an arbitrary finite prefix, write in order from
+low to high positions the blocks
+\[
+ w_1,\quad w_2w_1,\quad w_3w_2w_1,\quad\ldots
+\]
+separated by strings of zeros of lengths tending to infinity.
+At the end of each block the reversed value tends to $x$.
+Inside a block one sees a truncated suffix, plus an error bounded
+by $\sup w_j/(q-1)$ times $q$ to the negative length of the
+preceding gap. A zero can only decrease the value. The upper
+limit is therefore $x$. When $x\ge1/q$ one can also insert
+isolated ones, with gaps to all neighboring blocks and to one
+another tending to infinity.
+
+For $x\in\M_q$ positive, use its canonical digits in just one
+free position and keep the other exponents fixed positive integers
+matching the prefix. Every minor is affine in the varying power,
+so \eqref{basic} and that evaluation give upper limit $x$.
+For zero use a constant lift.
+
+\begin{lemma}\label{isolate}
+Suppose only $d$ positions in distinct rows and columns vary, with
+exponents $\kappa_i\in\bq$. If every nonempty subset sum of these
+exponents lies outside $\Z$, then
+\[
+ H_s=\sum_{i=1}^d r_s(\kappa_i)+O(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Permute the chosen positions onto the diagonal of a $d$-minor.
+Its diagonal exponent $E_s$ in any positive lift is at least the
+displayed sum. For any other permutation the difference from
+$E_s$ modulo $Q_s$ is a nonempty subset sum minus a fixed integer.
+Its distance from $Q_s\Z$ tends to infinity uniformly over these
+permutations and over all lifts. Denote the minimum distance by
+$L_s$. For $d=1$ the entry alone suffices.
+
+The sum of terms of exponent greater than $E_s$ is an integral
+multiple of $A^{E_s+L_s}$. Adding the diagonal term leaves absolute
+value at least $A^{E_s}$. The lower terms together have absolute
+value at most $d!A^{E_s-L_s}$. Thus even the optimal lift has
+logarithmic cost at least
+$\sum_i r_s(\kappa_i)+\log_A(1-d! A^{-L_s})$ for large $s$.
+For the short lift each term uses at most the selected positions
+and bounded other exponents, which proves the upper bound.
+\end{proof}
+
+Given $1\le x\le d$, put $D=d(q-1)$ and start at $t_0=x$.
+Iterate
+\[
+ w_j=\min(\lfloor q t_{j-1}\rfloor,D),\qquad t_j=q t_{j-1}-w_j .
+\]
+If the cap is inactive $t_j<1$, and otherwise $qt-D\le t$
+for $t\le d$. Hence $0\le t_j\le x$, $V(w)=x$ and the suffix
+values are $t_j$. Use the reversed blocks for the sum of the
+$d$ diagonal digits, splitting each digit among the $d$ positions
+in the range $0,\ldots,q-1$. In each gap insert one isolated
+one for each position as described above. Their contribution
+preserves the desired upper limit for the sum of normalized
+residues.
+
+Any nonempty subset sum has ordinary base-$q$ carries at most
+$d-1$. A sufficiently long run of zeros extinguishes them.
+The isolated ones in the subset therefore leave arbitrarily high
+ones and arbitrarily high zeros in the sum. It is neither eventually
+zero nor eventually $q-1$, so cannot be an integer. Apply
+Lemma~\ref{isolate} to finish Theorem~\ref{spectrum}. For instance
+at $q=5$ a leading digit $a$ forces all later digits to be at
+most $a$. The first gaps include $(0,1/5)$ and $(1/4,2/5)$.
+
+\section{The typical marking}
+
+Take $Q_s=5^s$ and choose $K$ once with independent Haar entries
+in $\Z_5$. Let $W(y)$ be the maximum sum of entries on a matching
+of size $d$ in the free rectangle. This is the usual maximum
+assignment functional, here with fixed dimensions.
+
+\begin{proposition}
+Almost surely, also conditional on any finite prefix,
+\[
+ H_s=W(R_s)+\tfrac12\log_A\big(5^d(1+5(b-d))\big)+o(1).
+\]
+The empirical distribution of $h_s$ converges to the law of
+$W(U)$ for a matrix $U$ of independent uniform $[0,1]$ entries.
+The subsequential limits of $h_s$ fill $[0,d]$.
+\end{proposition}
+
+\begin{proof}
+For distinct partial matchings, including the empty one, the
+difference of their sums in $K$ almost surely avoids all ordinary
+integers. Condition on all entries except one in the symmetric
+difference. The excluded set is countable. Consequently the
+exponents of distinct partial matchings separate by a distance
+tending to infinity, uniformly over integral lifts. Every short
+entry tends to infinity. The unique largest partial matching of
+any lift is therefore full. In the minor expansion it occurs
+once without the constant column and once with that column for
+each unused row. The sum of the corresponding squared weights
+is $5^d+5^{d+1}(b-d)$. All other terms are negligible uniformly.
+The maximum matching weight cannot decrease under nonnegative
+shifts, and the short lift realizes the minimum weight. This gives
+the formula.
+
+Fix a block length $m$. Along each residue class of $s$ modulo
+$m$, the highest $m$ digits of the residues come from disjoint
+independent blocks. By the strong law every $m$-digit box has
+its uniform frequency. Letting $m$ increase gives empirical
+uniformity of $R_s/5^s$, since zero residues eventually disappear
+almost surely. Apply continuity of $W$. Each level set lies in
+a finite union of hyperplanes, and the constant matrix $t/d$
+shows that every neighborhood of $t\in[0,d]$ has positive
+probability. A countable interval basis proves the last assertion.
+\end{proof}
+
+For a two-by-two array the two matching sums are independent,
+each the sum of two uniforms. Consequently the distribution
+function on $[0,1]$ is $t^4/4$ and on $[1,2]$ it is
+$(1-(2-t)^2/2)^2$. The limiting mean is $37/30$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CT} C. Carminati and G. Tiozzo, \emph{The local H\"older
+exponent for the dimension of invariant subsets of the circle},
+\arxiv{1410.5761}.
+\bibitem{Tower} K. Jiang, \emph{Common realizations of sparse projections
+along divisibility towers}, \href{https://github.com/LabmemJiang/math/tree/main/sparse-projection-towers}{preprint}.
+\bibitem{KS} H. Kaneko and W. Steiner, \emph{Markoff--Lagrange
+spectrum of one-sided shifts}, \arxiv{2310.05454}.
+\end{thebibliography}
+\end{document}

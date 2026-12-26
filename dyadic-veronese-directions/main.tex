@@ -1,0 +1,692 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\addtolength{\textheight}{1.25\baselineskip}
+\addtolength{\topmargin}{-0.625\baselineskip}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\title[Dyadic Veronese directions]{Optimal Heights for Veronese Directions over Dyadic Clopen Sets}
+\author{Kenan Jiang}
+\date{December 26, 2026}
+\hypersetup{pdfauthor={Kenan Jiang},pdftitle={Optimal Heights for Veronese Directions over Dyadic Clopen Sets}}
+\begin{document}
+\begin{abstract}
+We recover elliptic subgroups in Veronese directions from
+three-dimensional graphs with a common compatible report.
+For the rational points in a nonempty clopen subset of the
+dyadic projective plane, a degree bound linear in the odd
+precision modulus, measured in square root of normalized degree,
+is possible exactly for a proper subset. The optimal exponent
+of the primitive parameter height is $d+1$ if a dyadic line
+misses the set and $d+2$ otherwise, where $d\ge2$ is the Veronese
+degree. The construction uses one copy of the graph and attains
+the largest integral image lattice. The lower bound allows any
+fixed number of copies.
+\end{abstract}
+\maketitle
+
+\section{Two heights}
+
+For a primitive integral column $x=(x_1,x_2,x_3)^t$ put
+\[
+ h=\|x\|_\infty,\qquad y=\nu_d(x)=(x^\alpha)_{|\alpha|=d},
+ \qquad m=\binom{d+2}{2},\qquad d\ge2.
+\]
+The column $y$ is primitive and $\|y\|_\infty=h^d$. Let $E/\C$
+be an elliptic curve with $\End(E)=\Z$. The homomorphism defined
+by $y$ embeds $E$ in $E^m$ with image $B_y$, which depends only
+on $[x]$. We take as targets the subgroups indexed by
+\[
+ [x]\in U\cap\PP^2(\Q),\qquad
+ \varnothing\ne U\subseteq\PP^2(\Q_2)\quad\text{clopen}.
+\]
+Equivalently $U$ is a union of finitely many projective residue
+balls modulo a common $2^k$, with primitive coordinates taken
+up to units.
+
+\subsection{Fixed projections}
+Fix $e\ge1$, $L=42\cdot5^e$, $L_0=L/2$ and $A=2^{12\cdot5^{e-1}}$.
+An integral $n$-by-$3$ matrix $\B$ with top block $I_3$ gives a
+graph $\Gamma\subset E^n$. Define its size and cost by
+\[
+ K(\B)=\sqrt{\det(\B^t\B)},\qquad H(\B)=\log_A K(\B).
+\]
+Thus $K^2$ is the degree for the product principal polarization
+divided by $3!$, by pullback of the alternating form. The
+system fixes $\B\bmod L$ and the full images of a finite
+number of coordinate projections on torsion at every level
+$LN$ with $N$ odd. Equivalently one fixes the column lattices
+of the selected rows over each odd $\Z_p$ and their column
+spaces modulo two. Indeed $E[LN]$ has two period coordinates
+and local integral images are compact. A graph is admissible
+if it satisfies these tests.
+
+Fix integral matrices $\theta_j$ giving a homomorphism
+$\Theta\colon(E^n)^s\to E^m$ on $s$ copies. Every admissible
+graph must have $\Theta(\Gamma^s)$ among the targets. The
+integral image lattice is the column lattice of
+\[
+ \mathcal M(\B)=[\,\theta_1\B\ \cdots\ \theta_s\B\,] .
+\]
+For each odd $N$ prescribe a single full report modulo $LN$,
+compatible under divisibility. For every target and every $N$
+there must be an admissible graph meeting the report and giving
+that target. The report includes every auxiliary row. Write
+$H_N(y)$ for the least cost of such a graph. With finite families
+the common rational intersection and the intersection modulo
+two govern the loss of torsion \cite{Common}. Here the family is
+infinite and we charge separately for its parameter height.
+
+\begin{theorem}\label{main}
+A fixed system with a uniform estimate
+\begin{equation}\label{goal}
+ H_N(y)\le\log_A N+C\log_A h+O(1)
+\end{equation}
+exists if and only if $U$ is proper. For proper $U$ the least
+possible $C$ is $d+a$, where
+\[
+ a=\begin{cases}
+ 1&\text{if a projective line over $\Q_2$ misses $U$},\\
+ 2&\text{if every such line meets $U$}.
+ \end{cases}
+\]
+The lower bound holds for every fixed $s$. One copy suffices
+for the upper bound. In that construction put
+\[
+ R_N=\begin{cases}
+ L_0N&\text{if all the points have the same reduction modulo two},\\
+ LN&\text{otherwise}.
+ \end{cases}
+\]
+The same realizing graph at $(x,N)$ has the largest possible
+image lattice $R_N\Z y$ and satisfies
+$\Theta(\Gamma[R_N M])=B_y[M]$ for every $M\ge1$.
+\end{theorem}
+
+The line test is finite. If $U$ is specified modulo $2^k$, test
+primitive rows $\ell$ modulo $2^k$ for $\ell x\not\equiv0$
+on all selected balls. A zero residue permits correction to an
+actual zero inside the ball by a unit coefficient. Conversely
+a passing row lifts to a rational line avoiding $U$.
+A single residue class modulo two has $a=1$. The complement
+of one ball modulo two has $a=2$, since each projective line
+over $\F_2$ has three points and a primitive equation lifts
+each such point on its line. The theorem decides attainment
+of coefficient one on $\log_A N$. The optimal precision
+coefficient for the full quadratic surface is a different question.
+
+\section{Two simultaneous targets force a rational report}
+
+We give the rigidity argument only in the linear range needed
+for \eqref{goal}. This allows a direct compactness argument
+with bounded integral exterior products.
+
+Let $\widehat P_p$ be the matrix of the reports at an odd prime
+$p$. The images of its columns under every $\theta_j$ lie in
+the intersection of any two distinct target lines over $\Q_p$,
+hence are zero. Consequently for each delivery at level $N$,
+\begin{equation}\label{divisibility}
+ L_0 N\mid\mathcal M(\B)\quad\text{entrywise}.
+\end{equation}
+Also each projection of $\widehat P_p$ has exactly its prescribed
+local image. To see equality, reduce to every depth using the
+deliveries and then use closedness. Modulo two, each output
+column belongs to the intersection of all reduced target lines.
+The pure monomials recover $x\bmod2$ from $y\bmod2$, so this
+intersection is zero unless the reductions agree. This proves
+the lattice upper bound in Theorem~\ref{main}.
+
+For every fixed target with $K(\B)\ll_x N$ the vertical stack
+of the $\theta_j\B$ has rank one for large $N$. Indeed all its
+two-row minors are $O(K)$ by the identity block and Cauchy--Binet,
+and are divisible by $(L_0N)^2$. At least one row is nonzero.
+Write each row as an integral multiple of $L_0N v$ with $v$ a
+primitive row of length three. Then for every row $b$ of $\B$,
+\begin{equation}\label{wedge}
+ \|v\|_\infty,\quad \|b\wedge v\|_\infty
+ \ll_\Theta K(\B)/N .
+\end{equation}
+Indeed a nonzero output row and its exterior products with $b$
+are fixed combinations of entries and minors of $\B$.
+All minors of order at most three are bounded by $K$ since
+nonzero smaller minors can be completed with identity rows.
+
+\begin{lemma}\label{two}
+If two distinct targets admit deliveries of size $K\ll N$
+for all odd $N$, then there is a single matrix
+$P\in\Z[1/2]^{n\times3}$ equal to $\widehat P_p$ at every odd $p$.
+\end{lemma}
+
+\begin{proof}
+Take $N_j$ equal to the odd part of $(2j+1)!$. Every odd prime
+occurs to unbounded depth and $v_3(N_j)\gg j$, whereas
+$\log N_j=O(j\log(j+1))$. At each level choose the two deliveries
+$\B_1,\B_2$. By \eqref{wedge}, along a subsequence each of
+their primitive rows $v_1,v_2$ and all row exterior products
+with the respective $v_i$ are constant.
+
+We first exclude parallel $v_1,v_2$. If parallel, take the same
+orientation. The corresponding row differences wedge to zero
+with that direction by congruence modulo $LN_j$ and boundedness.
+Thus $\B_2-\B_1$ has rank one. We show that for large $j$ the
+line $\B(t)=\B_1+t(\B_2-\B_1)$ contains infinitely many
+admissible integer parameters.
+
+For a fixed projection the two endpoint matrices have the same
+rational column space, of rank $k$, and the same odd local
+lattices. Skip rank zero. The vector $c(t)$ of all $k$-minors
+is affine in $t$. If $c(0)$ and $c(1)$ are independent, a
+nonzero two-row minor of this pair ensures that $c(t)$ is
+nonzero modulo every odd prime outside a finite set for all
+integral $t$. At those primes the columns lie in the prescribed
+lattice and generate it, by the unit minor. At the remaining
+odd primes take $t$ divisible by the prime. The columns agree
+with the first endpoint modulo the prime times the common lattice
+and generate it there as well.
+
+If the two vectors are proportional the ratio is $\pm2^a$,
+since the minimum minor valuation is fixed at each odd prime
+by the common image lattice. Moreover $|a|=O(\log N_j)$ by
+the size bound. At three this ratio is one modulo
+$3^{v_3(N_j)-g}$ where $g$ is the fixed minimum valuation.
+For $a\ne0$, squaring and using
+$v_3(4^{|a|}-1)=1+v_3(a)$ contradicts this depth. Thus the
+ratio equals one for large $j$. The minors stay constant and
+the local lattices are preserved by inclusion and equality of
+their top exterior powers. This applies to all finitely many
+projections. The base and top block remain fixed.
+
+Two independent endpoint output directions would now give a
+projective line in the Veronese image. Indeed choose a rational
+input vector whose images at both endpoints are nonzero and vary
+$t$ over the infinite progression. This is impossible for $d\ge2$.
+After a linear change of coordinates a line between two distinct
+pure powers contains points with two nonzero pure coordinates
+and all mixed coordinates zero. Thus $v_1,v_2$ are independent.
+
+For each row the two constant exterior products prescribe two
+affine lines over $\Q$, parallel to $v_1,v_2$. In every $\Q_p$
+with $p$ odd their intersection contains the row of $\widehat P_p$,
+by passage to the limit. This consistent rational linear system
+has a unique solution, necessarily rational and independent of
+$p$. Its entries are integral at every odd prime.
+\end{proof}
+
+\section{From a row direction to a rational map}
+
+Suppose that each fixed target admits $K\ll_x N$. Lemma~\ref{two}
+applies because a nonempty dyadic ball contains infinitely many
+rational points. For fixed $x$ take $N=3^j$ sufficiently large.
+By \eqref{wedge} each $(b-P_{\rm row})\wedge v$ is bounded in
+the real norm and, after clearing a fixed power of two, divisible
+by $N$. Hence
+\begin{equation}\label{rankone}
+ \B=P+qv,\qquad q\in\Q^n,\qquad v\in\Z^{1\times3}\ \text{primitive}.
+\end{equation}
+Choose the smallest $a_0\ge0$ with $2^{a_0}P$ integral. The
+reduction of $2^{a_0}(\B-P)$ modulo two is fixed and nonzero.
+For $a_0>0$ this follows by minimality. Otherwise, if it vanished,
+$P$ itself would meet the base and every projection condition,
+but have zero output. Since $2^{a_0}q$ is integral by primitivity,
+the row space of this fixed matrix gives a single class
+\begin{equation}\label{parity}
+ [v]_2=\xi\in\PP^2(\F_2).
+\end{equation}
+
+For each projection retain a maximal independent set of its rows
+at $P$, giving a matrix $P_*$ of rank $k$. The remaining row
+relations persist at $\B$ by equality of rational column spaces.
+Impose these linear relations on the displacement column $q$,
+and require the top three entries of $q$ to vanish. When $v$
+belongs to the row space of $P_*$, write $v=\ell P_*$ uniquely
+and impose the further linear condition
+\begin{equation}\label{lin}
+ \ell q_*=0 ,
+\end{equation}
+where $q_*$ consists of the retained entries. Indeed the retained
+matrix at $\B$ is $(I+q_*\ell)P_*$. The ratio of maximal minors
+is $1+\ell q_*$, an odd local unit everywhere, hence a signed
+power of two. Its exponent is $O_x(\log N)$ by a fixed nonzero
+minor at $P_*$ and the dyadic denominators. It is one modulo
+$3^{j-O(1)}$, so the valuation argument of Lemma~\ref{two}
+forces the ratio to equal one.
+
+Denote the solution space for the displacement by $K(v)$.
+For every $q'\in K(v)$ infinitely many integral values of $t$
+make $P+(q+t(q'-q))v$ admissible. To see this, keep the base
+residue and integrality by divisibility of $t$. For projections
+with \eqref{lin} the retained maximal minors are constant.
+For the other projections the restriction of $P_*$ to $\ker v$
+has rank $k$ and stays fixed. In either case the prescribed
+image follows at all but finitely many primes, by full rank
+modulo those primes on the retained rows and the fixed rational
+row relations. At the remaining odd primes make the increment
+zero modulo the prime times the given lattice. This is possible
+because the column spaces are fixed over $\Q$.
+
+Since the Veronese image contains no line, interpolation as in
+Lemma~\ref{two} implies
+\begin{equation}\label{space}
+ \sum_j\theta_j K(v)=\Q y .
+\end{equation}
+Indeed the output of $P$ vanishes. If a column $\theta_j q'$
+were outside $\Q y$, a rational linear combination of the output
+columns could be chosen with independent values at $q$ and $q'$.
+The infinite progression would again trace a projective line.
+
+\begin{proposition}\label{map}
+Off a fixed proper closed subset of the target plane, every
+required rational parameter $[x]$ is the value of one dominant
+rational map $f\colon\PP^2\dashrightarrow\PP^2$ at a rational
+$[v]$ satisfying \eqref{parity}. Under \eqref{goal} we can take
+\begin{equation}\label{inverseheight}
+ \|v\|_\infty\ll h^{C-d}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Remove from the source plane the row spaces of projections of
+rank less than three, projectivized. On the remaining open set
+the system defining $K(v)$ is fixed with coefficients constant
+or linear in $v$. Pass to a pivot chart of generic rank and
+compute a rational basis. On the complement, stratify by row
+space membership, pivots and nonvanishing output columns. This
+is a finite stratification. On each piece satisfying \eqref{space}
+a nonzero output column gives a rational expression for the
+target. Apply the inverse Veronese map, given on a pure-power
+chart by ratios of adjacent monomials. The lower-dimensional
+pieces give images of dimension at most one. The required points
+are Zariski dense, so the generic chart contributes densely.
+There \eqref{space} holds generically by the minor equations
+and the equations of the Veronese image. All nonzero choices
+give the same map. This proves dominance and the assertion
+about exceptions.
+
+A nonzero output block in \eqref{rankone} has shape $c y v$.
+Primitivity of both vectors and \eqref{divisibility} give
+$c\in L_0N\Z\setminus\{0\}$. Its largest entry is bounded by
+a fixed multiple of $K(\B)$, proving \eqref{inverseheight}.
+The starting depth may depend on the point, but the constant
+in this estimate is uniform.
+\end{proof}
+
+\section{The lower bound on parameter height}
+
+The map in Proposition~\ref{map} is birational. For suppose its
+generic degree is $m_0>1$. Take a residue ball contained in $U$
+and change rational coordinates so it is the class of $[1:0:0]$
+modulo $2^k$. Choose a prime $l$ not dividing $m_0$. The map
+\[
+ (r,s)\longmapsto[1:\varphi(r):\varphi(s)],\qquad
+ \varphi(t)=2^k/(t^l+t+1)
+\]
+sends every rational input into that ball. For integral dyadic
+$t$ the denominator is odd, and for negative valuation its
+leading term dominates. The map has degree $l^2$. Coprimality
+of degrees makes the generic pullback of $f$ a field of degree
+$m_0$ over $\Q(r,s)$. Shrinking the common open sets removes
+exceptional images and gives an integral generically finite
+cover. Proposition~\ref{map} gives a rational lift for every
+rational point of a nonempty open subset of the parameter plane,
+contradicting Hilbert irreducibility \cite[Theorem~3.4.1]{Serre}.
+
+Write $g=f^{-1}$. On isomorphic open sets, after removing the
+images of exceptional loci, $[v]=g([x])$ is forced. Rational
+points in $U$ avoiding any proper algebraic subset are dyadically
+dense in $U$. Continuity gives $[g(x)]_2=\xi$ everywhere on
+$U$ where $g$ is defined. If $U$ were the whole plane this would
+contradict density of the open image in $\PP^2(\Q_2)$. If $g$
+has degree one, move $\xi$ to $[1:0:0]$ by an integral unimodular
+change. The first row of the resulting matrix defines a line
+missing $U$.
+
+Let $b$ be the degree of homogeneous coordinates of $g$ without
+common factor. Their base locus is finite. Choose a rational line
+avoiding the geometric base points, meeting a ball in $U$ and
+not contained in the exceptional set. Such lines exist by
+dyadic approximation in the dual plane. On it the three binary
+forms of degree $b$ have no common zero. Their maximum is
+comparable to the $b$th power of the input norm by real compactness.
+Their common divisor on primitive integer pairs is bounded, since
+integral combinations of the forms give fixed nonzero integer
+multiples of powers of each parameter coordinate. A fixed rational
+parametrization of the line likewise changes primitive height
+by bounded factors. Taking points of unbounded height in the
+ball now gives $\|v\|_\infty\asymp h^b$. By \eqref{inverseheight},
+$C\ge d+b\ge d+a$.
+
+\section{Two parametrizations}
+
+For the upper bound we construct fixed integral matrices $A_j$
+giving bilinear equations
+\begin{equation}\label{pair}
+ v A_j x=0\qquad\text{for all }j .
+\end{equation}
+Each nonzero rational row $v$ determines a unique projective
+column $x$ and conversely. For delivery at a selected $[x]$
+the primitive row satisfies
+\begin{equation}\label{good}
+ v\equiv e_1\bmod2,\qquad v_i\ne v_j\ (i\ne j),\qquad
+ \|v\|_\infty\ll h^a .
+\end{equation}
+Here $e_i$ are the three coordinate rows, also used for
+multi-indices.
+
+\subsection{An avoided line}
+Choose a primitive integral row defining a line missing $U$,
+as in the finite test. Complete it to a unimodular coordinate
+change $x\mapsto x'$. Compactness gives
+$\ord_2(x'_1)\le K_0$ for all primitive representatives in $U$.
+Take the auxiliary projective parameter $\gamma=(s,t,u)$
+represented by
+\[
+ 2^{-\ord_2(x'_1)}(x'_1,2^{K_0}x'_2,2^{K_0}x'_3).
+\]
+This is integral and primitive, with $s$ odd and norm $O(h)$.
+The projective substitution is linear.
+
+\subsection{An avoided ball}
+When $a=2$, choose a ball modulo $2^k$ outside $U$, taking
+its center to $[1:0:0]$ by a unimodular substitution. Use
+\[
+ F=\Q[z]/(z^3+z^2+z+2).
+\]
+The cubic has no rational root. Modulo two it factors as
+$z(z^2+z+1)$, so Hensel lifting and the Chinese remainder theorem
+give a local order $\Z_2\times\mathcal O$, where $\mathcal O$
+is the unramified quadratic integer ring. Take a rational basis
+$b_0,b_1,b_2$ approximating the product basis modulo $2^k$,
+using integral coefficients in $1,z,z^2$. Let $Bx$ denote the
+element of $F$ in these coordinates after the substitution.
+For a primitive $x$ its two component valuations have minimum
+zero. Outside the avoided ball they satisfy
+\[
+ \ord_2(Bx)_2-\ord_2(Bx)_1\le k-1 ,
+\]
+where subscripts distinguish the quadratic and linear factors,
+respectively. Both components of a nonzero field element are
+nonzero.
+
+Set $G(\gamma)=s b_0+2^{1-k}(t b_1+u b_2)$ and require
+$[G(\gamma)]=[(Bx)^{-1}]$. The weighted basis is a local basis
+of $\Z_2\times2^{1-k}\mathcal O$, since the change in these
+coordinates is the identity modulo two. For primitive $\gamma$
+the minimum of $\ord_2 G_1$ and $\ord_2 G_2+k-1$ is zero.
+The inequality just proved for $Bx$ becomes
+$\ord_2 G_1\le\ord_2 G_2+k-1$, so the first component is a unit
+and $s$ is odd. Inversion is projectively quadratic by the adjugate
+of the multiplication matrix applied to the unit element. It
+has no indeterminacy at rational points, in either direction.
+Clearing the fixed denominators gives a primitive representative
+of norm $O(h^2)$.
+
+\subsection{A common output direction}
+In both cases put
+\[
+ v=(s,2s+8t,4s+8u).
+\]
+This is primitive because the change is invertible at every odd
+prime and $s$ is odd. Reduction modulo eight distinguishes the
+three entries. Thus \eqref{good} holds. Express $\gamma$ back
+in terms of $v$. In the linear case use the two-row minors for
+proportionality of $\gamma$ and $(x'_1,2^{K_0}x'_2,2^{K_0}x'_3)$.
+In the quadratic case take the two components of $G(\gamma)Bx$
+in $F/\Q\cdot1$. Clearing fixed denominators gives \eqref{pair}.
+Invertibility of the substitutions and the field property prove
+both uniqueness assertions.
+
+\section{Implementing row combinations by projections}
+
+A sum of variable rows need not have a prescribed joint image
+with the next summand. We construct the sums with extra rows
+while keeping every varying part parallel to $v$.
+
+\begin{lemma}\label{implement}
+Consider finitely many integral row variables $D_j$ with prescribed
+residues $0$ or $e_1$ modulo two. For a finite list of matrices
+\begin{equation}\label{tests}
+ I_3+L_0 T,\qquad T_i=\sum_j n_{ij}D_j,\quad n_{ij}\in\Z,
+\end{equation}
+one can force full image by fixed coordinate projections and
+read $L_0D_j$ by a fixed homomorphism. Suppose the intended
+values are $D_j=N d_j v$ with $d_j\in\Z$, satisfying the parities,
+\eqref{good} and determinant one in every test. Then they admit
+completion with a common compatible report. Each row of the
+resulting graph is a fixed row plus a multiple of $v$ of size
+in the coefficient at most
+\begin{equation}\label{overhead}
+ O\big(N(h+\max_j |d_j|)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $a_0=(1,1,1)$. Use two physical rows
+\[
+ R_j^+=a_0+L_0Y_j,\qquad R_j^-=-a_0+L_0Y'_j,\qquad
+ D_j=Y_j+Y'_j .
+\]
+The base report gives $Y_j$ the desired parity and $Y'_j$ zero
+parity. Adding the physical rows reads $L_0D_j$.
+For a required final row $F=b+L_0\sum n_jD_j$, $b=e_i$, denote
+the formal partial sums by $Z_0=b$, $Z_l=Z_{l-1}+m_l R_l$,
+$Z_n=F$, expanding the two signs of each term. Use fresh auxiliary
+rows $U_l=a_0+L_0Y_l^*$ with even $Y_l^*$, separately for each
+final row. First form $b+U_0$. Implement step $l$ by
+\[
+ \begin{aligned}
+ Z_{l-1}+U_{l-1}&\longmapsto Z_l+U_{l-1}\\
+ &\longmapsto Z_l+U_{l-1}+U_l
+ \longmapsto Z_l+U_l .
+ \end{aligned}
+\]
+The operations add $m_l R_l$, add $U_l$ and subtract $U_{l-1}$.
+Finally subtract $U_n$. An empty sum uses $b$ directly.
+For each operation prescribe full joint image of the input
+pair at odd primes and the linear graph over it. Modulo two
+use the actual fixed base image and the corresponding graph.
+Unbounded depth forces the integer identities. Require each
+final triple to have full image at every prime.
+
+It remains to choose the rows so the indicated input pairs
+really are full. Write $\mu=L_0 N$ and take
+\[
+ Y_j=N t_jv,\qquad Y'_j=N(d_j-t_j)v,\qquad Y_l^*=Nq_l v
+\]
+with the required parity of $t_j$ and even $q_l$. The fixed
+parts of an accumulated row and the next input are $b+c a_0$
+and $\pm a_0$ for some integer $c$. Thus the pairs are full
+modulo odd primes dividing $\mu$, and also when $b,a_0,v$
+are independent modulo the prime, by reducing modulo the span
+of $v$. Only the primes
+\begin{equation}\label{avoid}
+ p\nmid\mu,\quad p\ \text{odd},\qquad
+ p\mid\prod_{i=1}^3\det(e_i,a_0,v)
+\end{equation}
+remain. The product is nonzero by \eqref{good} and these primes
+are at least eleven.
+
+When $v$ is parallel to $a_0$ modulo $p$, keep both $R_j^\pm$
+nonzero, excluding at most two classes of $t_j$, and keep each
+$U_l$ nonzero, excluding at most one class of $q_l$. The
+accumulated row is $b$ modulo the span of $a_0$. For the remaining
+dependent triples write $v=\rho b+\sigma a_0$ with $\rho\ne0$.
+After the $t_j$ are chosen, work in the basis $(b,a_0)$.
+Before adding $m_l R_l$ the pair determinant has coefficient
+$\pm\mu\rho$ in $q_{l-1}$. The two changes of auxiliary row
+have determinants of the pairs
+\[
+ (Z_l+U_{l-1},U_l),\qquad (Z_l+U_l,U_{l-1}).
+\]
+These are affine in the two adjacent variables since both
+vary along $v$. They have nonzero coefficients in $q_{l-1}$
+and $q_l$, respectively. For the endpoint pairs $(b,U_0)$,
+$(F,U_n)$ the coefficient is $\mu\sigma$. When $\sigma=0$,
+$F$ is a nonzero multiple of $b$ modulo $p$ by the final
+determinant, so both endpoint pairs are automatically full.
+Choose the $q_l$ in order, excluding a residue for each affine
+condition at its last variable with nonzero coefficient.
+Each variable occurs in at most five conditions, from its two
+neighboring changes, an addition and the applicable endpoints.
+
+For $r$ distinct primes in \eqref{avoid}, each new variable
+is of the form $2t+\epsilon$ with fixed parity. Inclusion-exclusion
+and the Chinese remainder theorem give at least
+$T(1-5/11)^r-6^r$ valid choices for $0\le t<T$. Thus
+$T=2\cdot12^r$ suffices. By \eqref{good},
+$(r+1)!\le\prod p\ll h^6$, so $12^r\ll h$.
+This proves \eqref{overhead}. All varying parts are multiples
+of $L_0N$ on the physical rows. Report the fixed parts at odd
+primes and the fixed parities at two, propagating these data
+through all additions. This gives one compatible report for
+every intended completion.
+\end{proof}
+
+\section{Forcing a common parameter}
+
+Store an unrestricted integral row $X$ via an even variable
+$D=2X$. If the rows of a matrix $M$ are fixed rational linear
+combinations of row variables, clear denominators by $b>0$
+and require full image of
+\[
+ I_3+t L_0 b M,\qquad t=1,2,3 .
+\]
+All three determinants are $\pm1$ and one modulo three.
+Together with $t=0$, interpolation yields
+$\det(I_3+T M)\equiv1$, so $M$ is nilpotent.
+Conversely nilpotence makes these determinants one. We can
+therefore force any homogeneous scalar linear equation on row
+entries by putting its coefficients on the appropriate rows so
+that the trace is that linear form. For the intended completions
+all rows are parallel, and trace zero for rank at most one gives
+nilpotence. This also implements equalities of rows and divisibility
+by $2^k$ by introducing an integral quotient row.
+
+\begin{lemma}\label{slice}
+Fixed tests force a single rational parameter $[x]$ and, for
+each desired positive degree $j$, a family of integral rows
+\[
+ X_\alpha=c x^\alpha v\quad (|\alpha|=j),\qquad c\in\Z ,
+\]
+where $x,v$ are primitive and satisfy \eqref{pair}, with
+$v\equiv e_1\bmod2$. Different families may have independent
+multipliers. All intended families with these properties satisfy
+the matrix tests.
+\end{lemma}
+
+\begin{proof}
+Introduce a common integral matrix $S$. For
+$K=pq^t-qp^t$, $p,q\in\{0,1,2\}^3$, require $KS$ nilpotent.
+The traces for coordinate vectors imply symmetry of $S$.
+The quadratic coefficient yields
+\[
+ (p^tSp)(q^tSq)-(p^tSq)^2=0.
+\]
+The degree in each variable is at most two, so this holds
+identically by interpolation. Fix a nonzero diagonal entry and
+polarize in $q$ to get rank at most one. If every diagonal
+entry vanishes the equation already gives $S=0$. Require the
+first row of $S$ to be $e_1$ modulo two. Hence
+$S=\lambda v^t v$ for a primitive $v\equiv e_1\bmod2$ and
+a nonzero integer $\lambda$, by symmetry and primitivity.
+
+For an integral three-row matrix $X$, test $M=A_j X$ and
+$M+KS$ for nilpotence for all $j$ and each of the three
+basic skew matrices $K$. Taking traces of squares gives
+\[
+ 0=\tr(MKS)=\lambda v M K v^t .
+\]
+The columns $Kv^t$ span $\ker v$, so $vM$ is proportional
+to $v$. Its eigenvalue is zero by nilpotence. Thus $vA_j X=0$
+for all $j$ and \eqref{pair} gives $X=xw$ for some row $w$.
+Now $\tr(A_jX)=wA_jx=0$ forces $w$ proportional to $v$.
+Conversely for $X=cxv$ all these tests have parallel rows and
+trace zero.
+
+For each $|\beta|=j-1$ test the slice with rows
+$X_{\beta+e_i}$, $i=1,2,3$, as the matrix $X$. All the rows
+are parallel to $v$. Their coefficients in every slice are
+proportional to $x$. Moving indices successively to a fixed
+coordinate where $x_i\ne0$ gives a common rational multiplier
+of $x^\alpha$ throughout. Since $v$ and the full monomial
+column are primitive the multiplier is integral.
+\end{proof}
+
+\section{Selecting the balls and recovering torsion}
+
+Write $U$ as a finite union of balls $B$. On each choose a unit
+coordinate $i=i(B)$ and write its equations as
+$x_j\equiv r_jx_i\bmod 2^{k_B}$ for $j\ne i$.
+Use a degree-$d$ family $X^B$ from Lemma~\ref{slice} for each
+ball, with coefficient $c_B$. Impose
+\begin{align}
+ X^B_{\delta+e_j}-r_jX^B_{\delta+e_i}
+ &\equiv0\pmod{2^{k_B}}\qquad(|\delta|=d-1,\ j\ne i),\notag\\
+ \sum_B X^B_{d e_{i(B)}}&\equiv e_1\pmod2 .\label{balls}
+\end{align}
+Implement the last condition by equality to a row variable of
+that parity. If $c_B$ is odd, use for $\delta$ a pure power of
+an odd coordinate of $x$. The congruences give the equations of
+the ball and force $x_i$ odd by primitivity. Thus \eqref{balls}
+ensures that some ball is hit and that $\sum_B c_B$ is odd.
+Even coefficients on the other balls cannot cancel the output.
+
+The fixed homomorphism sums the two physical rows for
+$D=2X^B_\alpha$ over $B$, giving
+$L(\sum_B c_B)x^\alpha v$ in coordinate $\alpha$.
+If all parameter reductions agree, impose equality of
+$\sum_B X^B_\alpha$ to a separate variable of parity
+$(x^\alpha\bmod2)e_1$, known in advance. Reading this latter
+variable gives the factor $L_0$ instead. Every admissible graph
+therefore gives an allowed nonzero target.
+
+For delivery choose an eligible ball and take $c_B=N$ on it,
+zero elsewhere, and $S=Nv^tv$. The direction from Section~5
+satisfies \eqref{good}. The coefficients of $v$ in $S$ are
+$O(Nh^a)$, and in the monomial rows they are $O(Nh^d)$.
+Division by a fixed power of two preserves the factor $N$
+because $N$ is odd. All row variables in Lemma~\ref{implement}
+therefore have coefficients $O(Nh^d)$ since $d\ge a$.
+That lemma supplies the physical graph with every row a constant
+plus $O(Nh^d)$ times $v$. Terms containing two varying parts
+vanish in every maximal minor. Hence
+\[
+ K(\B)\ll N h^d\|v\|_\infty\ll N h^{d+a}.
+\]
+The output matrix is exactly $R_N yv$. Primitivity of $v$
+gives its column lattice $R_N\Z y$. The same row maps
+$E[R_N M]^3$ onto $E[R_N M]$ for all $M$, and multiplication
+by $R_N$ then gives $E[M]$. This proves the asserted torsion
+identity and completes Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Common} K. Jiang, \emph{Common reports for finite families
+of abelian subvarieties and optimal recovery of torsion},
+\href{https://github.com/LabmemJiang/math/tree/main/common-torsion-reports}{preprint}.
+\bibitem{Serre} J.-P. Serre, \emph{Topics in Galois Theory},
+notes by H. Darmon, Research Notes in Mathematics 1, Jones and
+Bartlett, 1992, \S3.1 and Theorem~3.4.1.
+\end{thebibliography}
+\end{document}
